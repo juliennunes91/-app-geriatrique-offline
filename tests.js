@@ -1037,6 +1037,20 @@ console.log('\n🧪 Oracle — bio_strict (START à condition bio)');
         assert.deepStrictEqual(ss(['Insuline lispro']), ['EV_BEERS_02'], 'sliding scale seule : une carte');
         assert.deepStrictEqual(ss(['Insuline lispro', 'Insuline glargine']), [], 'basale prescrite : la case est démentie');
     });
+    test('Audit des cases, arbitrages du lot 5 (5.83) : IN_C02 palliatif, IN_B10 contrôle de fréquence', () => {
+        const ids = c => [...new Set((Object.values(analyzeCase(Object.assign({ age: 84, sexe: 'F', dfg: 55 }, c))._html).join(' ')
+            .match(/id:[A-Z_0-9]+/g) || []))].map(x => x.slice(3));
+        const a = (c, id) => ids(c).includes(id);
+        assert.ok(!a({ flags: ['chkAvc', 'chkPalliatif'], meds: ['Paracetamol'] }, 'IN_C02'), 'palliatif (case) : pas d\'antiagrégant');
+        assert.ok(!a({ flags: ['chkAvc'], comorbs: ['PAT_030'], meds: ['Paracetamol'] }, 'IN_C02'), 'palliatif (liste) : idem');
+        assert.ok(a({ flags: ['chkAvc'], meds: ['Paracetamol'] }, 'IN_C02'), 'hors palliatif : antiagrégant proposé');
+        for (const m of ['Diltiazem', 'Verapamil', 'Digoxine'])
+            assert.ok(!a({ comorbs: ['PAT_006'], meds: [m, 'Apixaban'] }, 'IN_B10'), `FA sous ${m} : pas de bêtabloquant proposé`);
+        assert.ok(a({ comorbs: ['PAT_006'], meds: ['Apixaban'] }, 'IN_B10'), 'FA sans ralentisseur : bêtabloquant proposé');
+        const fs = require('fs');
+        for (const f of ['index.html', 'index_modern.html'])
+            assert.ok(/id="chkAvc"[^\n]*AVC ischémique \/ AIT/.test(fs.readFileSync(f, 'utf8')), `${f} : la case dit « ischémique »`);
+    });
     test('Score PIM global (5.81) : retirer une alerte informative ne l\'aggrave pas, en ajouter une grave l\'aggrave', () => {
         const { loadApp } = require('./oracle_harness');
         const vm = require('vm'); const { sandbox } = loadApp();
@@ -4521,7 +4535,8 @@ console.log('\n📚 Conformité littérature — cas polymédiqué (STOPP/START/
         ['START A1 — Anticoagulation FA', ini, /Anticoagulant pour FA/i],
         ['START — Bisphosphonate/anabolique ostéoporose', ini, /Anti-résorptif ou anabolique/i],
         ['START — Vitamine D ostéoporose', ini, /Vitamine D pour ostéoporose/i],
-        ['START — Bêtabloquant contrôle fréquence FA', ini, /Bêtabloquant pour FA/i],
+        // « START — Bêtabloquant contrôle fréquence FA » retiré en 5.83 : ce dossier est sous digoxine,
+        // déjà un contrôle de fréquence de première ligne (IN_B10 se tait ; testé dans « arbitrages du lot 5 »).
         ['START — IPP avec AINS', ini, /IPP avec AINS/i],
     ];
     attendus.forEach(([label, hay, re]) => {

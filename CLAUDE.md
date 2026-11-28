@@ -604,6 +604,11 @@ devient informative, se tait sur MTEV en cours/récidivante et sur FA ; la case 
 est démentie par une insuline basale prescrite (contexte non produit), `SUP_STOP_053` en
 quarantaine (doublon d'`EV_BEERS_02`). Arbitrages restants : fin de `docs/audit_cases_cliniques.md`.
 
+**Arbitrages tranchés (5.83)** : la case `chkAvc` dit « AVC **ischémique** / AIT » (`PAT_008` = I63 ;
+un AVC hémorragique recevait statine et antiagrégant) ; `IN_C02` se tait en soins palliatifs
+(contexte `palliatif`) ; `IN_B10` ne propose pas de bêtabloquant sous diltiazem, vérapamil ou
+digoxine (contrôle de fréquence de première ligne déjà assuré, ESC 2024 AF).
+
 ## Anticoagulant oral + antiagrégant après SCA ou angioplastie (5.80)
 
 La case « stent récent (< 6 mois) » ne permettait de juger aucune durée. Champ **`dateAngioplastie`**

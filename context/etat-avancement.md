@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 28/11/2026 — **version 5.82**, `BUILD_ID` `20261128-audit-cases-lot5`,
-cache `geriaassist-v181`.*
+*Dernière mise à jour : 28/11/2026 — **version 5.83**, `BUILD_ID` `20261128-lot5-arbitrages`,
+cache `geriaassist-v182`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -98,6 +98,9 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 ---
 
 ## 4. Historique des livraisons (récent → ancien)
+
+- **5.83** (28/11) — Arbitrages du lot 5 : case « ATCD d'AVC ischémique / AIT », IN_C02 muet en
+  soins palliatifs, IN_B10 muet sous diltiazem/vérapamil/digoxine.
 
 - **5.82** (28/11) — Audit des cases, lot 5 (10 cases jamais relues) : IN_C02 muet sous
   anticoagulant, palliatif dans `frailty_exclude`, MTEV (SUP_STOP_010/011 fusionnés, info),
@@ -246,9 +249,9 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 
 **Arbitrages de l'audit** : A1, A2, A4, A6, A7 livrés en 5.70, A5 en 5.80. **A3 abandonné**
 (hypnotiques Z : l'utilisateur ne veut pas de durée « < 2 semaines » — sevrage refusé en
-institution). **A8 livré en 5.81** (somme saturante). **Lot 5** (5.82) : arbitrages ouverts — libellé AVC
-ischémique, IN_C02 en fin de vie, EV_SFGG_AD_08 « 1ère ligne », fusion IN_D02/IN_SFGG_AD_01,
-IAChE dans la DLFT, IN_B10 sous diltiazem/digoxine.
+institution). **A8 livré en 5.81** (somme saturante). **Lot 5** (5.82) ; arbitrages 1, 2, 6 livrés en 5.83. Ouverts :
+EV_SFGG_AD_08 « 1ère ligne » (reformulation à expliquer à l'utilisateur), fusion
+IN_D02/IN_SFGG_AD_01 (idem), IAChE dans la DLFT (point biblio demandé).
 ESC 2023 SCA lue par source secondaire (revue Storey, ICR 2024 ; ESC CardioPractice) : la
 prolongation de la trithérapie à 1 mois et le schéma de l'angioplastie programmée ne sont
 pas codés, faute de texte vérifié.

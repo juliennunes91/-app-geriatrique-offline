@@ -27,7 +27,6 @@
    "warning | Anti-résorptif ou anabolique osseux pour ostéoporose",
    "warning | Antidépresseur non tricyclique pour dépression majeure",
    "warning | Antihypertenseur si PAS > 140 (ou > 150 si fragile)",
-   "warning | Bêtabloquant pour FA chronique (contrôle de fréquence)",
    "warning | IPP avec AINS (cure courte ou prolongée)",
    "warning | Vitamine D chez le sujet âgé fragile / institutionnalisé / confiné / chuteur",
    "warning | Vitamine D pour ostéoporose et/ou fracture de fragilité"
@@ -1354,10 +1353,7 @@
    "warning | AVK en 1ère intention dans FA (sauf valve mécanique/sténose mitrale/ClCr < 15)",
    "warning | AVK sans surveillance INR régulière documentée"
   ],
-  "alertes-initier": [
-   "info | Réévaluation planifiée",
-   "warning | Bêtabloquant pour FA chronique (contrôle de fréquence)"
-  ],
+  "alertes-initier": [],
   "alertes-bio": [],
   "alertes-interact": [],
   "alertes-suivi": [
@@ -1375,7 +1371,7 @@
    "danger | HAS-BLED : 1 point(s)",
    "info | CHA₂DS₂-VA : 2 point(s)",
    "info | Score ACB : 0",
-   "info | Score PIM Global : 26/100 — RISQUE FAIBLE",
+   "info | Score PIM Global : 25/100 — RISQUE FAIBLE",
    "warning | DOAC Score : 6 point(s)",
    "warning | ORBIT-AF : 1 point(s)"
   ],

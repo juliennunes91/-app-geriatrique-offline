@@ -124,3 +124,6 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   — « Trouve une solution intelligente », proposition acceptée.
 - **28/11/2026** — `frailty_exclude` lit aussi les soins palliatifs / EV < 1 an (`finDeVie`) :
   STOPPFrail vise d'abord cette population. — Lot 5 de l'audit (IN_B02 titré « sauf fin de vie »).
+- **28/11/2026** — Lot 5 : la case AVC dit « ischémique » (PAT_008 = I63) ; IN_C02 se tait en soins
+  palliatifs ; IN_B10 ne propose pas de bêtabloquant sous diltiazem, vérapamil ou digoxine
+  (contrôle de fréquence déjà assuré, ESC 2024). — Arbitrages du prescripteur.

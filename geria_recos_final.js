@@ -2836,7 +2836,11 @@ const GERIA_RECOS_DB = {
             severite: "warning",
             condition: {
                 comorbs: ["PAT_006"],
-                med_absent: ["betabloquant", "bisoprolol", "metoprolol", "atenolol", "nebivolol", "carvedilol"]
+                // Diltiazem, vérapamil et digoxine sont, comme le bêtabloquant, des options de
+                // contrôle de fréquence de première ligne (ESC 2024 AF) : sous l'un d'eux, le
+                // contrôle est déjà assuré et proposer un bêtabloquant en plus serait un ajout,
+                // pas une omission. Arbitrage du prescripteur, lot 5 de l'audit.
+                med_absent: ["betabloquant", "bisoprolol", "metoprolol", "atenolol", "nebivolol", "carvedilol", "diltiazem", "verapamil", "digoxine"]
             },
             alternatives: "Bisoprolol 2.5-10 mg/j, métoprolol 50-200 mg/j, nébivolol 2.5-10 mg/j. Alternative : diltiazem/vérapamil (si FEVG préservée et CI BB)."
         },
@@ -2895,7 +2899,10 @@ const GERIA_RECOS_DB = {
                 comorbs_any: ["PAT_004", "PAT_007", "PAT_008"],
                 // Sous anticoagulant oral (FA + AVC, par exemple), l'anticoagulant seul est la
                 // règle : proposer un antiagrégant contredisait STOPP C4 (EV_C04). Lot 5 de l'audit.
-                med_absent: ["antiagreg", "acide acetylsalicylique", "clopidogrel", "prasugrel", "ticagrelor", "aod", "avk"]
+                med_absent: ["antiagreg", "acide acetylsalicylique", "clopidogrel", "prasugrel", "ticagrelor", "aod", "avk"],
+                // En soins palliatifs (case ou PAT_030), une prévention secondaire au long cours
+                // n'a plus d'objet (STOPPFrail). Arbitrage du prescripteur, lot 5.
+                contexte_clinique_absent: ["palliatif"]
             },
             alternatives: "Aspirine 75-100 mg ou clopidogrel 75 mg"
         },
