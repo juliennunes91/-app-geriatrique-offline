@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 28/11/2026 — **version 5.86**, `BUILD_ID` `20261128-lignes-febuxostat-ptu`,
-cache `geriaassist-v185`.*
+*Dernière mise à jour : 28/11/2026 — **version 5.87**, `BUILD_ID` `20261128-ligne-irsn-tnc`,
+cache `geriaassist-v186`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -98,6 +98,9 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 ---
 
 ## 4. Historique des livraisons (récent → ancien)
+
+- **5.87** (28/11) — IRSN / vortioxétine dans la dépression d'un TNC : 2e intention après
+  sertraline / mirtazapine (SFGG/FCM/SF3PA 2024, texte intégral), ligne demandée (`SUP_AD_TNC_01`).
 
 - **5.86** (28/11) — Fébuxostat (ACR 2020 : allopurinol en 1ère intention ; switch si maladie
   cardiovasculaire) et propylthiouracile (ATA 2016 : thiamazole préféré), ligne demandée.
@@ -261,9 +264,9 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 **Arbitrages de l'audit** : A1, A2, A4, A6, A7 livrés en 5.70, A5 en 5.80. **A3 abandonné**
 (hypnotiques Z : l'utilisateur ne veut pas de durée « < 2 semaines » — sevrage refusé en
 institution). **A8 livré en 5.81** (somme saturante). **Lot 5** (5.82) clos en 5.83-5.84. Bilan des molécules de 2e/3e ligne fait (28/11) :
-livré en 5.84-5.85 ; fébuxostat et PTU livrés en 5.86 ; **reste** IRSN/vortioxétine : le consensus
-SFGG/SF3PA/SFPC 2026 (Houix, Eur Psychiatry 2026) n'est lisible qu'en résumé — PDF demandé à
-l'utilisateur avant d'écrire une règle.
+livré en 5.84-5.85 ; fébuxostat et PTU livrés en 5.86 ; IRSN/vortioxétine livrés en 5.87 pour la dépression des TNC
+(rapport SFGG 2024 sur les SPC fourni par l'utilisateur) ; hors TNC, le consensus 2026 (Houix,
+Eur Psychiatry 2026) n'est lisible qu'en résumé — rien de codé.
 Non retenus : antibiotiques de réserve, évolocumab, romosozumab, roflumilast, pimavansérine,
 midodrine, varénicline, ézétimibe, montélukast, silodosine, bisacodyl.
 ESC 2023 SCA lue par source secondaire (revue Storey, ICR 2024 ; ESC CardioPractice) : la

@@ -4602,6 +4602,26 @@ const RECOS_SUPPLEMENT = [
         alternatives: "Troubles du comportement de la DLFT : approches non médicamenteuses en premier ; un ISRS (ou la trazodone) est l'option médicamenteuse la plus étudiée."
     },
     {
+        // Dépression d'un trouble neurocognitif : SFGG/FCM/SF3PA 2024 (SPC), p. 44-45, lu au
+        // texte intégral — « les antidépresseurs à choisir en première intention […] sont la
+        // sertraline […] et la mirtazapine […]. Les autres antidépresseurs, ISRS ou IRSNa sont
+        // possibles en cas de résistance au traitement de première ligne, comme la venlafaxine » ;
+        // tableau : 2e intention duloxétine, venlafaxine LP, vortioxétine. La vortioxétine n'a pas
+        // montré d'efficacité contre placebo dans la dépression de la MA (essai en double aveugle).
+        // Informative : un choix de ligne, pas un risque. La ligne se déclare (5.87).
+        id: "SUP_AD_TNC_01", sources: ["SFGG_FCM_SF3PA_2024_SPC"],
+        titre: "IRSN ou vortioxétine dans la dépression d'un trouble neurocognitif : 2e intention (ou ligne non précisée)",
+        message: "SFGG/FCM/SF3PA 2024 : dans la dépression d'un trouble neurocognitif, la 1ère intention est la sertraline (anhédonie, tristesse) ou la mirtazapine (anxiété, insomnie) ; les IRSN (venlafaxine, duloxétine) et la vortioxétine sont proposés en 2e intention, en cas de résistance au traitement de 1ère ligne. La vortioxétine n'a pas montré d'efficacité contre placebo dans la dépression de la maladie d'Alzheimer (essai en double aveugle). Préciser (✎) la ligne si un traitement de 1ère intention a déjà été essayé.",
+        severite: "info",
+        condition: {
+            med_keys: ["venlafaxine", "desvenlafaxine", "duloxetine", "vortioxetine"],
+            comorbs: ["PAT_032"],
+            comorbs_any: ["PAT_010", "PAT_011", "PAT_012", "PAT_013", "PAT_014", "PAT_041", "PAT_042"],
+            contexte_clinique_absent: ["antidepresseur_apres_echec"]
+        },
+        alternatives: "Sertraline 50-200 mg/j ou mirtazapine 15-45 mg/j en 1ère intention."
+    },
+    {
         // Fébuxostat et maladie cardiovasculaire : ACR 2020, recommandation 22 (conditionnelle,
         // certitude modérée) — « switching to an alternative ULT agent » chez le patient sous
         // fébuxostat avec antécédent cardiovasculaire ou nouvel événement (essai CARES). 5.86.

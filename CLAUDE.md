@@ -639,8 +639,16 @@ allergie (`antihistaminique_hors_allergie`) ou après échec (`antihistaminique_
 devant une maladie cardiovasculaire, où `SUP_FEBU_01` (orange, rec. 22 conditionnelle, CARES) parle
 seul — la ligne ne fait pas taire ce risque. `SUP_PTU_01` (orange, ATA 2016 rec. 13 forte, nécrose
 hépatique fulminante) se tait après échec du thiamazole. ACR et ATA lus au **texte intégral**.
-**IRSN / vortioxétine non codés** : le consensus SFGG/SF3PA/SFPC 2026 n'a été lu qu'en résumé
-(texte Cambridge inaccessible) — les items 13 et 47 cités en base ne sont pas vérifiés.
+**5.87 — IRSN / vortioxétine dans la dépression d'un trouble neurocognitif** : famille
+`antidepresseur_seconde_ligne` (venlafaxine, desvenlafaxine, duloxétine, vortioxétine ; champ
+`ligne`) → `antidepresseur_apres_echec`. `SUP_AD_TNC_01` (info) : dépression (`PAT_032`) + trouble
+neurocognitif (démences `PAT_010`-`014`, `041`, `042`) sous l'une d'elles, ligne non précisée → la
+sertraline (anhédonie, tristesse) ou la mirtazapine (anxiété, insomnie) sont la 1ère intention.
+Source : recommandations **SFGG/FCM/SF3PA 2024 sur les SPC**, lues au texte intégral (p. 44-45 :
+« les autres antidépresseurs, ISRS ou IRSNa, sont possibles en cas de résistance au traitement de
+première ligne ») — périmètre **limité à la dépression des TNC**. Le consensus SFGG/SF3PA/SFPC 2026
+(items 13 et 47, dépression du sujet âgé en général) reste lu en résumé seulement : rien n'est codé
+hors TNC.
 
 ## Anticoagulant oral + antiagrégant après SCA ou angioplastie (5.80)
 

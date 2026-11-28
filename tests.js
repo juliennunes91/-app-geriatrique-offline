@@ -1115,6 +1115,17 @@ console.log('\n🧪 Oracle — bio_strict (START à condition bio)');
         assert.deepStrictEqual(f({ meds: ['Propylthiouracile'], precisions: ech('Propylthiouracile') }), [], 'PTU après le thiamazole : rien');
         assert.deepStrictEqual(f({ meds: ['Thiamazole'] }), [], 'thiamazole : rien');
     });
+    test('Ligne de traitement (5.87) : IRSN / vortioxétine dans la dépression d\'un TNC (SFGG 2024)', () => {
+        const f = c => [...new Set((Object.values(analyzeCase(Object.assign({ age: 84, sexe: 'F', dfg: 60 }, c))._html).join(' ')
+            .match(/id:SUP_AD_TNC_01/g) || []))].length;
+        const dd = ['PAT_011', 'PAT_032'];
+        assert.strictEqual(f({ comorbs: dd, meds: ['Venlafaxine'] }), 1, 'Alzheimer + dépression sous venlafaxine, ligne non précisée');
+        assert.strictEqual(f({ comorbs: dd, meds: ['Vortioxétine'] }), 1, 'vortioxétine');
+        assert.strictEqual(f({ comorbs: dd, meds: ['Vortioxétine'], precisions: { 'Vortioxétine': { ligne: 'apres_echec' } } }), 0, 'après échec de la 1ère ligne : rien');
+        assert.strictEqual(f({ comorbs: ['PAT_032'], meds: ['Venlafaxine'] }), 0, 'sans trouble neurocognitif : rien');
+        assert.strictEqual(f({ comorbs: ['PAT_011'], meds: ['Venlafaxine'] }), 0, 'sans dépression déclarée : rien');
+        assert.strictEqual(f({ comorbs: dd, meds: ['Sertraline'] }), 0, 'sertraline (1ère intention) : rien');
+    });
     test('Score PIM global (5.81) : retirer une alerte informative ne l\'aggrave pas, en ajouter une grave l\'aggrave', () => {
         const { loadApp } = require('./oracle_harness');
         const vm = require('vm'); const { sandbox } = loadApp();

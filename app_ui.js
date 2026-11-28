@@ -380,7 +380,8 @@ const MED_PRECISION_FIELDS = {
     tricyclique: ['indication_tca', 'ligne'],
     antihistaminique_h1: ['indication_ah1', 'ligne'],
     febuxostat: ['ligne'],
-    propylthiouracile: ['ligne']
+    propylthiouracile: ['ligne'],
+    antidepresseur_seconde_ligne: ['ligne']
 };
 const PRECISION_FIELD_DEFS = {
     duree: { label: 'Durée de traitement', type: 'select',

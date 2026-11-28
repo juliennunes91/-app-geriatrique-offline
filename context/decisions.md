@@ -138,3 +138,6 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   (`SUP_AH1_01`) — retirer une affirmation fausse ne retire pas le risque. — « Fais tout ».
 - **28/11/2026** — Fébuxostat et PTU (5.86) : règles écrites sur ACR 2020 et ATA 2016 lus au texte
   intégral ; IRSN/vortioxétine non codés tant que le texte SFGG 2026 n'est pas lu (résumé seul).
+- **28/11/2026** — IRSN / vortioxétine (5.87) : codés en 2e intention dans la seule dépression des
+  troubles neurocognitifs, sur le rapport SFGG/FCM/SF3PA 2024 (SPC) lu au texte intégral ; règle
+  informative qui demande la ligne. Hors TNC, rien tant que le consensus 2026 n'est pas lu.
