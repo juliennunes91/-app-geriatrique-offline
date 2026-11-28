@@ -131,3 +131,8 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   molécule à la 2e ligne (tricyclique, phénothiazine) ; non précisée, la règle sort. Une carte pour
   « initier un antidépresseur » (SFGG) ; SUP_DLFT_01 (anticholinestérasique dans la DLFT). —
   Arbitrages du prescripteur (« globalement intéressant dès qu'on prescrit des 2e/3e lignes »).
+- **28/11/2026** — Bilan des 2e/3e lignes (5.85) : STOPP D2 exige la dépression ; place de l'AVK
+  demandée (AOD contre-indiqué / non toléré) et DFG < 15 lu ; amiodarone muette sous bêtabloquant,
+  digoxine, vérapamil, diltiazem (comme B21) ; antihistaminique H1 : hors allergie ou après échec,
+  STOPP D24 se tait mais Beers 2023 (à éviter quelle que soit l'indication) reste en orange
+  (`SUP_AH1_01`) — retirer une affirmation fausse ne retire pas le risque. — « Fais tout ».

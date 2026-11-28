@@ -358,7 +358,7 @@ const MED_PRECISION_FIELDS = {
     epargnant_k: ['k_recent'],
     diuretique: ['indication_diu', 'iono_recent'],
     lithium: ['lithium_recent'],
-    avk: ['inr_recent'],
+    avk: ['inr_recent', 'ligne_avk'],
     antiarythmique: ['ecg_recent'],
     anticholinesterase: ['ecg_recent'],
     digoxine: ['digox_recent', 'dose', 'duree'],
@@ -377,7 +377,8 @@ const MED_PRECISION_FIELDS = {
     gabapentinoide: ['indication_gaba', 'dose'],
     isrs_qt: ['dose'],
     insuline: ['schema_insuline'],
-    tricyclique: ['indication_tca', 'ligne']
+    tricyclique: ['indication_tca', 'ligne'],
+    antihistaminique_h1: ['indication_ah1', 'ligne']
 };
 const PRECISION_FIELD_DEFS = {
     duree: { label: 'Durée de traitement', type: 'select',
@@ -462,6 +463,21 @@ const PRECISION_FIELD_DEFS = {
                   ['depression', 'Épisode dépressif'],
                   ['douleur', 'Douleur neuropathique ou prévention de la migraine'],
                   ['autre', 'Autre (TOC, énurésie, insomnie…)']] },
+    // AVK dans la FA : STOPP v3 C11 vise l'AVK en 1ère intention. Il reste le traitement de
+    // référence quand un AOD est contre-indiqué (valve mécanique, sténose mitrale modérée à
+    // sévère) ou n'a pas été toléré — ce que l'ordonnance ne dit pas (5.85).
+    ligne_avk: { label: 'Place de l\'AVK', type: 'select',
+        options: [['', 'Non précisée'],
+                  ['premiere', '1ère intention (un AOD était possible)'],
+                  ['aod_ci', 'AOD contre-indiqué (valve mécanique, sténose mitrale modérée à sévère…)'],
+                  ['aod_echec', 'Après échec ou intolérance d\'un AOD']] },
+    indication_ah1: { label: 'Indication de l\'antihistaminique', type: 'select',
+        options: [['', 'Non précisée'],
+                  ['allergie', 'Allergie ou prurit'],
+                  ['insomnie', 'Insomnie'],
+                  ['anxiete', 'Anxiété'],
+                  ['nausees', 'Nausées, vertiges, mal des transports'],
+                  ['autre', 'Autre (stimulation de l\'appétit…)']] },
     digox_recent: { label: 'Digoxinémie contrôlée (cible 0,5-0,9 ng/mL) ?', type: 'select',
         options: [['', 'Non précisé'], ['oui', 'Oui — dans la cible'], ['non', 'Non / hors cible']] }
 };
@@ -475,6 +491,9 @@ function _medPrecisionSpec(med) {
     // Phénothiazine : STOPP v3 D21 la réserve à la seconde ligne — la ligne se demande. Les
     // autres antipsychotiques n'ont pas la question (elle ne changerait rien).
     if (key === 'antipsychotique' && _PHENOTHIAZINE_LIGNE.test(med.dci || '')) return { key: key, fields: ['duree', 'ligne'] };
+    // Amiodarone : STOPP v3 B6 la réserve après bêtabloquant, digoxine, vérapamil ou diltiazem
+    // dans les tachycardies supraventriculaires. Les autres antiarythmiques n'ont pas la question.
+    if (key === 'antiarythmique' && /amiodarone/i.test(med.dci || '')) return { key: key, fields: ['ecg_recent', 'ligne'] };
     return { key: key, fields: MED_PRECISION_FIELDS[key] || [] };
 }
 function _medPrecisionEsc(e) { if (e.key === 'Escape') closeMedPrecisionModal(); }
@@ -645,6 +664,8 @@ const _RESUME_PRECISION = {
     indication_gaba: { neuropathique: 'douleur neuropathique', epilepsie: 'épilepsie', tag: 'TAG', autre: 'hors douleur neuropathique' },
     indication_tca: { depression: 'dépression', douleur: 'douleur / migraine', autre: 'autre indication' },
     ligne:          { premiere: '1ère intention', apres_echec: '2e ligne ou plus' },
+    ligne_avk:      { premiere: '1ère intention', aod_ci: 'AOD contre-indiqué', aod_echec: 'après échec d\'un AOD' },
+    indication_ah1: { allergie: 'allergie / prurit', insomnie: 'insomnie', anxiete: 'anxiété', nausees: 'nausées / vertiges', autre: 'autre indication' },
     indication_diu: { ic: 'insuffisance cardiaque', irc: 'surcharge IRC', cirrhose: 'ascite',
                       nephrotique: 'syndrome néphrotique', hta: 'HTA', oedemes: 'œdèmes isolés' }
 };

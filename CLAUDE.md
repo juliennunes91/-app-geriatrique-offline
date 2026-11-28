@@ -622,6 +622,19 @@ une autre molécule de 2e ligne : ajouter `ligne` à ses champs, produire un con
 `<famille>_apres_echec`, le lire en `contexte_clinique_absent` — jamais une question sans règle qui
 la lise.
 
+**Bilan des 2e/3e lignes (5.85)** : `EV_D02` (STOPP D2) exige la dépression (`PAT_032`) et lit
+`tca_apres_echec` / `tca_hors_depression` ; `EV_SFGG_AD_08` rejoint `GRP_TCA` (une carte).
+**AVK** (`EV_C11`) : champ `ligne_avk` (1ère intention / AOD contre-indiqué — valve mécanique,
+sténose mitrale — / après échec d'un AOD) → `avk_aod_exclu` ; DFG < 15 → `dfg_inf_quinze` (et
+hémodialyse) ; le titre n'énumère plus d'exceptions non vérifiées. **Amiodarone** (`EV_B06`) :
+`ligne` (cas particulier de la famille `antiarythmique`) → `amiodarone_apres_echec`, et
+`med_absent` bêtabloquant / digoxine / vérapamil / diltiazem (comme `EV_B21`). **Antihistaminique
+H1 de 1ère génération** : famille `antihistaminique_h1` (`indication_ah1` + `ligne`) ; hors
+allergie (`antihistaminique_hors_allergie`) ou après échec (`antihistaminique_apres_echec`), `EV_D24` se tait et
+**`SUP_AH1_01`** (Beers 2023, orange) dit que le risque demeure ; l'indication « insomnie »
+(`antihistaminique_insomnie`) arme `EV_D25`, qui lit aussi `insomnie` (produit par `PAT_027`). Restent à
+sourcer : IRSN/vortioxétine, fébuxostat, propylthiouracile.
+
 ## Anticoagulant oral + antiagrégant après SCA ou angioplastie (5.80)
 
 La case « stent récent (< 6 mois) » ne permettait de juger aucune durée. Champ **`dateAngioplastie`**

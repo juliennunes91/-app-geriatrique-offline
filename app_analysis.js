@@ -816,6 +816,10 @@ function _buildPatientContext(patientAge, sexe, isFragile) {
     if(_declare('chkTvp')) ctxClinique.push("mtev");
     if(_declare('chkAvc')) ctxClinique.push("avc");
     if(_declare('chkDialyse')) ctxClinique.push("hemodialyse");
+    // DFG < 15 : les AOD n'y sont pas recommandés — l'AVK n'y est pas une 1ère intention discutable (STOPP C11).
+    { const _dfg = getVal('patientDFG'); if (_dfg > 0 && _dfg < 15) ctxClinique.push("dfg_inf_quinze"); }
+    // Insomnie déclarée (STOPP D25) — le même fait peut venir de l'indication de l'antihistaminique.
+    if (activeComorbs.includes('PAT_027')) ctxClinique.push("insomnie");
     if(_declare('chkStent') || _declare('chkScaAigu')) ctxClinique.push("coronarien_aigu");
     if(_declare('chkHtaNonControlee')) ctxClinique.push("hta_non_controlee");
     if(_declare('chkAlcool')) ctxClinique.push("alcool");
@@ -1002,6 +1006,16 @@ function _buildPatientContext(patientAge, sexe, isFragile) {
             // Phénothiazine en seconde ligne déclarée : STOPP D21 est satisfait.
             if (fam === 'antipsychotique' && p.ligne === 'apres_echec'
                 && /chlorpromazine|levomepromazine|cyamemazine|propericiazine|pipotiazine|fluphenazine/.test(sanitizeText(m.dci || ''))) ctxClinique.push('phenothiazine_apres_echec');
+            // AVK dans la FA (STOPP C11) : un AOD contre-indiqué ou non toléré fait de l'AVK le
+            // traitement de référence, non une 1ère intention discutable (5.85).
+            if (fam === 'avk' && (p.ligne_avk === 'aod_ci' || p.ligne_avk === 'aod_echec')) ctxClinique.push('avk_aod_exclu');
+            // Amiodarone après bêtabloquant, digoxine, vérapamil ou diltiazem : STOPP B6 satisfait.
+            if (fam === 'antiarythmique' && p.ligne === 'apres_echec' && /amiodarone/.test(sanitizeText(m.dci || ''))) ctxClinique.push('amiodarone_apres_echec');
+            // Antihistaminique H1 de 1ère génération : STOPP D24 vise l'allergie et le prurit en
+            // 1ère intention, D25 l'insomnie. Beers 2023 l'écarte quelle que soit l'indication.
+            if (fam === 'antihistaminique_h1' && p.indication_ah1 && p.indication_ah1 !== 'allergie') ctxClinique.push('antihistaminique_hors_allergie');
+            if (fam === 'antihistaminique_h1' && p.indication_ah1 === 'insomnie') ctxClinique.push('antihistaminique_insomnie');
+            if (fam === 'antihistaminique_h1' && p.ligne === 'apres_echec') ctxClinique.push('antihistaminique_apres_echec');
             // Antipsychotique durée brève → désarme EV_D05 (durée > 3 mois / 12 sem)
             if (fam === 'antipsychotique' && p.duree === 'courte') ctxClinique.push('antipsychotique_duree_breve');
             // REMEDIES « long cours » — durée brève désarme la suggestion de déprescription
@@ -1582,7 +1596,10 @@ function analyserPrescription() {
                 //     nomme lui-même les fractures parmi les risques du traitement prolongé.
                 //     Sous pantoprazole chez une ostéoporotique, « IPP au long cours » et
                 //     « Prudence ostéoporose » disaient la même chose sur deux cartes.
-                const ABSORPTION_DECLAREE = { EV_F02: ['PAT_025'] };
+                //   • EV_D25 (antihistaminique H1 pour insomnie) ↔ insomnie : depuis 5.85 la règle
+                //     lit l'insomnie par contexte (pathologie OU indication déclarée), plus par
+                //     `comorbs` — la carte « Déconseillé Insomnie » redevenait un doublon.
+                const ABSORPTION_DECLAREE = { EV_F02: ['PAT_025'], EV_D25: ['PAT_027'] };
                 activeMeds.forEach(m => {
                     if (/VOIE TOPIQUE/.test(m.classe || '')) return;
                     let clauses = [];

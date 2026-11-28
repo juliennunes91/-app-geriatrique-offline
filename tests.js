@@ -1071,6 +1071,37 @@ console.log('\n🧪 Oracle — bio_strict (START à condition bio)');
         assert.ok(f({ meds: ['Cyamemazine'] }, /EV_D21/).length, 'phénothiazine, ligne non précisée : STOPP D21');
         assert.ok(!f({ meds: ['Cyamemazine'], precisions: { Cyamemazine: { ligne: 'apres_echec' } } }, /EV_D21/).length, 'phénothiazine en 2e ligne : rien');
     });
+    test('Ligne de traitement, suite (5.85) : STOPP D2, AVK, amiodarone, antihistaminique H1', () => {
+        const html = c => Object.values(analyzeCase(Object.assign({ age: 84, sexe: 'F', dfg: 55 }, c))._html).join(' ');
+        const ids = c => [...new Set((html(c).match(/id:[A-Z_0-9]+/g) || []))].map(x => x.slice(3));
+        const f = (c, re) => ids(c).filter(x => re.test(x)).sort();
+        // STOPP D2 : son message est fusionné sous la carte tricyclique, on lit donc le texte.
+        const D2 = /Initiation d'un tricyclique en première intention/;
+        assert.ok(!D2.test(html({ meds: ['Amitriptyline'] })), 'sans dépression déclarée : STOPP D2 se tait');
+        assert.ok(D2.test(html({ comorbs: ['PAT_032'], meds: ['Amitriptyline'] })), 'dépression, ligne non précisée : STOPP D2');
+        assert.ok(!D2.test(html({ comorbs: ['PAT_032'], meds: ['Amitriptyline'], precisions: { Amitriptyline: { ligne: 'apres_echec' } } })), 'après échec : STOPP D2 se tait');
+        // AVK dans la FA (STOPP C11)
+        const avk = c => f(Object.assign({ comorbs: ['PAT_006'], meds: ['Warfarine'] }, c), /^EV_C11$/);
+        assert.deepStrictEqual(avk({}), ['EV_C11'], 'AVK, place non précisée');
+        assert.deepStrictEqual(avk({ precisions: { Warfarine: { ligne_avk: 'premiere' } } }), ['EV_C11'], 'AVK en 1ère intention');
+        assert.deepStrictEqual(avk({ precisions: { Warfarine: { ligne_avk: 'aod_ci' } } }), [], 'AOD contre-indiqué');
+        assert.deepStrictEqual(avk({ precisions: { Warfarine: { ligne_avk: 'aod_echec' } } }), [], 'après échec d\'un AOD');
+        assert.deepStrictEqual(avk({ dfg: 12 }), [], 'DFG < 15');
+        // Amiodarone dans la FA (STOPP B6)
+        const amio = c => f(Object.assign({ comorbs: ['PAT_006'] }, c), /^EV_B06$/);
+        assert.deepStrictEqual(amio({ meds: ['Amiodarone'] }), ['EV_B06'], 'amiodarone seule');
+        assert.deepStrictEqual(amio({ meds: ['Amiodarone', 'Bisoprolol'] }), [], 'sous bêtabloquant : ce n\'est pas une 1ère intention');
+        assert.deepStrictEqual(amio({ meds: ['Amiodarone'], precisions: { Amiodarone: { ligne: 'apres_echec' } } }), [], 'ligne déclarée');
+        // Antihistaminique H1 (STOPP D24 / D25, Beers)
+        const AH = /^(EV_D24|EV_D25|SUP_AH1_01)$/;
+        const ah = (p, c) => f(Object.assign({ meds: ['Hydroxyzine'], precisions: p ? { Hydroxyzine: p } : {} }, c || {}), AH);
+        assert.deepStrictEqual(ah(null), ['EV_D24'], 'indication non précisée : STOPP D24');
+        assert.deepStrictEqual(ah({ indication_ah1: 'allergie' }), ['EV_D24'], 'allergie : STOPP D24');
+        assert.deepStrictEqual(ah({ indication_ah1: 'anxiete' }), ['SUP_AH1_01'], 'anxiété : D24 se tait, le risque Beers demeure');
+        assert.deepStrictEqual(ah({ indication_ah1: 'allergie', ligne: 'apres_echec' }), ['SUP_AH1_01'], 'après échec d\'un non sédatif : idem');
+        assert.deepStrictEqual(ah({ indication_ah1: 'insomnie' }), ['EV_D25'], 'insomnie déclarée par l\'indication : STOPP D25');
+        assert.deepStrictEqual(ah(null, { comorbs: ['PAT_027'] }), ['EV_D24', 'EV_D25'], 'insomnie déclarée par la pathologie : D25 sort toujours');
+    });
     test('Score PIM global (5.81) : retirer une alerte informative ne l\'aggrave pas, en ajouter une grave l\'aggrave', () => {
         const { loadApp } = require('./oracle_harness');
         const vm = require('vm'); const { sandbox } = loadApp();

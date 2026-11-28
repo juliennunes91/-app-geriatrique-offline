@@ -191,12 +191,17 @@ const GERIA_RECOS_DB = {
             sources: ["STOPP3"],
             ref_code: "STOPP3-B6",
             section: "Cardiovasculaire",
-            titre: "Amiodarone en 1ère intention (TSV)",
+            titre: "Amiodarone en 1ère intention dans la FA (ou ligne non précisée)",
             message: "Amiodarone en première ligne pour les tachycardies supraventriculaires : effets indésirables majeurs (thyroïde, poumon, foie, neuropathie, photosensibilité).",
             severite: "warning",
             condition: {
                 med_keys: ["amiodarone"],
-                comorbs: ["PAT_006"]
+                comorbs: ["PAT_006"],
+                // « 1ère intention » est une affirmation sur l'ordonnance entière (cf. EV_B21) :
+                // sous bêtabloquant, digoxine, vérapamil ou diltiazem, ce sont les alternatives
+                // que la règle propose qui sont déjà prescrites. La ligne se déclare aussi (5.85).
+                med_absent: ["betabloquant", "digoxine", "verapamil", "diltiazem"],
+                contexte_clinique_absent: ["amiodarone_apres_echec"]
             },
             alternatives: "Bêtabloquant, digoxine, vérapamil ou diltiazem selon contexte"
         },
@@ -575,12 +580,16 @@ const GERIA_RECOS_DB = {
             sources: ["STOPP3"],
             ref_code: "STOPP3-C11",
             section: "Coagulation",
-            titre: "AVK en 1ère intention dans FA (sauf valve mécanique/sténose mitrale/ClCr < 15)",
-            message: "AVK en première intention pour la FA (sauf valve mécanique, sténose mitrale modérée-sévère, ou ClCr < 15 ml/min) : les AOD sont aussi efficaces et plus sûrs.",
+            titre: "AVK en 1ère intention dans la FA (ou place non précisée)",
+            message: "AVK en première intention pour la FA : les AOD sont au moins aussi efficaces et plus sûrs. L'AVK reste la référence en cas de valve mécanique, de sténose mitrale modérée à sévère, de DFG < 15 ml/min ou d'intolérance à un AOD — à préciser (✎) sur la ligne de l'AVK.",
             severite: "warning",
             condition: {
                 med_keys: ["acenocoumarol", "warfarine", "fluindione"],
-                comorbs: ["PAT_006"]
+                comorbs: ["PAT_006"],
+                // Le titre énumérait des exceptions qu'aucune condition ne vérifiait. Valve et
+                // sténose mitrale n'ont pas de pathologie en base : elles se déclarent avec la
+                // place de l'AVK ; le DFG < 15 se lit (5.85).
+                contexte_clinique_absent: ["avk_aod_exclu", "dfg_inf_quinze", "hemodialyse"]
             },
             alternatives: "AOD (apixaban, rivaroxaban, edoxaban, dabigatran)"
         },
@@ -681,11 +690,16 @@ const GERIA_RECOS_DB = {
             sources: ["STOPP3", "BEERS", "PRISCUS"],
             ref_code: "STOPP3-D2",
             section: "SNC",
-            titre: "Antidépresseur tricyclique en 1ère intention pour dépression majeure",
+            titre: "Antidépresseur tricyclique en 1ère intention pour dépression majeure (ou ligne non précisée)",
             message: "Initiation d'un tricyclique en première intention pour dépression majeure : plus d'effets indésirables que les ISRS/IRSN.",
             severite: "warning",
             condition: {
-                med_keys: ["antidepresseur tricyclique", "amitriptyline", "clomipramine", "imipramine", "doxepine", "nortriptyline", "trimipramine"]
+                med_keys: ["antidepresseur tricyclique", "amitriptyline", "clomipramine", "imipramine", "doxepine", "nortriptyline", "trimipramine"],
+                // Le titre affirme une dépression et une 1ère intention : la dépression est
+                // déclarée, la ligne et l'indication se précisent (✎), comme pour SFGG item 9
+                // (5.84). Sans dépression, la règle ne décrivait pas la prescription (5.85).
+                comorbs: ["PAT_032"],
+                contexte_clinique_absent: ["tca_apres_echec", "tca_hors_depression"]
             },
             alternatives: "ISRS (sertraline, escitalopram, citalopram ≤ 20 mg) ou IRSN (venlafaxine, duloxétine)"
         },
@@ -998,11 +1012,15 @@ const GERIA_RECOS_DB = {
             sources: ["STOPP3", "BEERS", "PRISCUS", "EU7PIM"],
             ref_code: "STOPP3-D24",
             section: "SNC",
-            titre: "Antihistaminique H1 1ère génération en 1ère intention (allergie/prurit)",
+            titre: "Antihistaminique H1 1ère génération en 1ère intention pour allergie/prurit (ou indication non précisée)",
             message: "Antihistaminique H1 de 1ère génération en première intention pour allergie ou prurit : sédation, effets anticholinergiques. PIM selon Beers/PRISCUS. Des antihistaminiques non sédatifs sont disponibles.",
             severite: "danger",
             condition: {
-                med_keys: ["antihistaminique H1 1ere generation", "hydroxyzine", "dexchlorpheniramine", "mequitazine", "promethazine", "alimemazine", "diphenhydramine", "chlorpheniramine", "brompheniramine", "doxylamine", "carbinoxamine", "cyproheptadine"]
+                med_keys: ["antihistaminique H1 1ere generation", "hydroxyzine", "dexchlorpheniramine", "mequitazine", "promethazine", "alimemazine", "diphenhydramine", "chlorpheniramine", "brompheniramine", "doxylamine", "carbinoxamine", "cyproheptadine"],
+                // Indication et ligne se déclarent (✎). Hors allergie, ou après échec d'un
+                // antihistaminique non sédatif, STOPP D24 ne décrit pas la prescription — le
+                // risque, lui, demeure : SUP_AH1_01 (Beers 2023) prend le relais (5.85).
+                contexte_clinique_absent: ["antihistaminique_hors_allergie", "antihistaminique_apres_echec"]
             },
             alternatives: "Cétirizine, lévocétirizine, loratadine, desloratadine, bilastine, fexofénadine"
         },
@@ -1016,7 +1034,9 @@ const GERIA_RECOS_DB = {
             severite: "danger",
             condition: {
                 med_keys: ["hydroxyzine", "doxylamine", "diphenhydramine", "alimemazine", "promethazine"],
-                comorbs: ["PAT_027"]
+                // Insomnie déclarée (PAT_027) ou indication « insomnie » de l'antihistaminique :
+                // un fait, deux chemins de saisie (5.85).
+                contexte_clinique_any: ["insomnie", "antihistaminique_insomnie"]
             },
             alternatives: "Hygiène du sommeil, mélatonine LP, Z-drug courte durée si indispensable"
         },
@@ -4580,6 +4600,23 @@ const RECOS_SUPPLEMENT = [
         alternatives: "Troubles du comportement de la DLFT : approches non médicamenteuses en premier ; un ISRS (ou la trazodone) est l'option médicamenteuse la plus étudiée."
     },
     {
+        // Relais d'EV_D24 (STOPP D24) quand l'indication déclarée n'est pas l'allergie ou que
+        // l'antihistaminique vient après échec d'un non sédatif. Beers 2023 écarte les H1 de
+        // 1ère génération chez le sujet âgé QUELLE QUE SOIT l'indication : retirer
+        // l'affirmation « 1ère intention pour allergie » ne doit pas retirer le risque (5.85).
+        // L'insomnie a sa propre règle (EV_D25), d'où l'exclusion.
+        id: "SUP_AH1_01", sources: ["BEERS"],
+        titre: "Antihistaminique H1 de 1ère génération chez le sujet âgé (indication ou ligne déclarée)",
+        message: "Beers 2023 : antihistaminiques H1 de 1ère génération à éviter chez le sujet âgé, quelle que soit l'indication — fortement anticholinergiques (confusion, rétention urinaire, constipation, sécheresse buccale), clairance réduite avec l'âge, tolérance à l'effet sédatif. L'indication ou la ligne déclarée sort la prescription du critère STOPP D24 ; le risque demeure. Réévaluer la durée et chercher une alternative propre à l'indication.",
+        severite: "warning",
+        condition: {
+            med_keys: ["antihistaminique H1 1ere generation", "hydroxyzine", "dexchlorpheniramine", "mequitazine", "promethazine", "alimemazine", "diphenhydramine", "chlorpheniramine", "brompheniramine", "doxylamine", "carbinoxamine", "cyproheptadine"],
+            contexte_clinique_any: ["antihistaminique_hors_allergie", "antihistaminique_apres_echec"],
+            contexte_clinique_absent: ["antihistaminique_insomnie"]
+        },
+        alternatives: "Allergie : cétirizine, lévocétirizine, loratadine, desloratadine, bilastine. Anxiété : approche non médicamenteuse, ISRS au long cours. Nausées et vertiges : traiter la cause, durée la plus courte."
+    },
+    {
         // Cardioversion de FA (case scindée de l'arrêt cardiaque en 5.70). ESC 2024 AF :
         // anticoagulation thérapeutique au moins 3 semaines avant une cardioversion
         // programmée (ou ETO), et au moins 4 semaines après, QUEL QUE SOIT le score
@@ -5317,7 +5354,7 @@ const CROSS_REF_GROUPS = [
         group_id: "GRP_TCA",
         theme: "Antidépresseurs tricycliques chez le sujet âgé",
         merged_sources: ["STOPP3", "BEERS", "PRISCUS", "FORTA", "EU7PIM"],
-        rule_ids: ["EV_D01", "SUP_TCA_01", "EV_D02", "EV_FORTA_03", "EV_FORTA_04"],
+        rule_ids: ["EV_D01", "SUP_TCA_01", "EV_D02", "EV_FORTA_03", "EV_FORTA_04", "EV_SFGG_AD_08"],
         pim_dict_keys: ["amitriptyline", "clomipramine", "imipramine", "doxepine", "trimipramine", "nortriptyline", "maprotiline", "dosulepine"],
         fusion_strategy: "merge_display",  // fusionner en une alerte unique si mêmes meds détectés
         note: "EV_D01 (TCA + comorbidités) et EV_D02 (TCA en 1ère intention) couvrent des contextes différents. EV_FORTA_03/04 sont des cas particuliers (amitriptyline, doxépine) — à absorber dans l'alerte TCA générale avec mention spécifique."
@@ -5343,7 +5380,7 @@ const CROSS_REF_GROUPS = [
         group_id: "GRP_ANTIH1_1G",
         theme: "Antihistaminiques H1 1ère génération",
         merged_sources: ["STOPP3", "BEERS", "PRISCUS", "EU7PIM", "FORTA"],
-        rule_ids: ["EV_D24", "EV_D25", "EV_K06"],
+        rule_ids: ["EV_D24", "EV_D25", "EV_K06", "SUP_AH1_01"],
         pim_dict_keys: ["hydroxyzine", "dexchlorpheniramine", "promethazine", "diphenhydramine", "doxylamine", "mequitazine", "alimemazine", "chlorpheniramine", "brompheniramine", "carbinoxamine", "cyproheptadine"],
         fusion_strategy: "distinct_context",
         note: "D24=allergie/prurit, D25=insomnie, K6=chutes. Contextes différents, même classe."

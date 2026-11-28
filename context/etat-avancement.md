@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 28/11/2026 — **version 5.84**, `BUILD_ID` `20261128-ligne-tricyclique`,
-cache `geriaassist-v183`.*
+*Dernière mise à jour : 28/11/2026 — **version 5.85**, `BUILD_ID` `20261128-lignes-avk-amio-ah1`,
+cache `geriaassist-v184`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -98,6 +98,11 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 ---
 
 ## 4. Historique des livraisons (récent → ancien)
+
+- **5.85** (28/11) — Bilan des « nième ligne » : STOPP D2 exige la dépression et lit la ligne ;
+  place de l'AVK (C11, + DFG < 15), ligne de l'amiodarone (B6, muette sous BB/digoxine/vérapamil/
+  diltiazem), indication et ligne de l'antihistaminique H1 (D24 ; D25 lit l'indication insomnie ;
+  relais Beers `SUP_AH1_01`).
 
 - **5.84** (28/11) — Lot 5 clos : une carte « initier un antidépresseur » (SFGG), SUP_DLFT_01
   (anticholinestérasique dans la DLFT), précision « ligne de traitement » (tricyclique, phénothiazine).
@@ -252,8 +257,11 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 
 **Arbitrages de l'audit** : A1, A2, A4, A6, A7 livrés en 5.70, A5 en 5.80. **A3 abandonné**
 (hypnotiques Z : l'utilisateur ne veut pas de durée « < 2 semaines » — sevrage refusé en
-institution). **A8 livré en 5.81** (somme saturante). **Lot 5** (5.82) clos en 5.83-5.84. Piste ouverte par l'utilisateur : demander la ligne de
-traitement pour d'autres molécules de 2e/3e ligne (mécanisme `ligne` prêt, voir CLAUDE.md).
+institution). **A8 livré en 5.81** (somme saturante). **Lot 5** (5.82) clos en 5.83-5.84. Bilan des molécules de 2e/3e ligne fait (28/11) :
+livré en 5.84-5.85 ; **reste (5.86)** IRSN/vortioxétine (SFGG 2026 items 13/47), fébuxostat
+(ACR 2020, EULAR 2016), propylthiouracile (ATA 2016) — sources à lire AVANT d'écrire la règle.
+Non retenus : antibiotiques de réserve, évolocumab, romosozumab, roflumilast, pimavansérine,
+midodrine, varénicline, ézétimibe, montélukast, silodosine, bisacodyl.
 ESC 2023 SCA lue par source secondaire (revue Storey, ICR 2024 ; ESC CardioPractice) : la
 prolongation de la trithérapie à 1 mois et le schéma de l'angioplastie programmée ne sont
 pas codés, faute de texte vérifié.

@@ -837,7 +837,8 @@ function matchesDrugClassAnsm(dci, classe, rawTerm) {
 // (contextes cliniques transmis au moteur) — les deux usages DOIVENT rester
 // synchronisés. Retourne 'cortico'|'opioide'|'ipp'|'bzd'|'ains'|'fer'|
 // 'iec_ara2'|'epargnant_k'|'diuretique'|'lithium'|'avk'|'antiarythmique'|
-// 'digoxine'|'clozapine'|'anticholinesterase'|'statine'|'antipsychotique'
+// 'digoxine'|'clozapine'|'anticholinesterase'|'statine'|'antipsychotique'|
+// 'tricyclique'|'antihistaminique_h1'
 // ou null. La détection ordonne les classes spécifiques avant les classes
 // génériques (clozapine avant antipsychotique, épargnant_k avant diurétique).
 function medPrecisionFamily(classe, dci) {
@@ -860,6 +861,10 @@ function medPrecisionFamily(classe, dci) {
     // Insuline rapide ou humaine : seule, en doses de correction, c'est le « sliding scale »
     // de Beers 2023. Les basales n'ont pas la question.
     if (/^insuline\s+(aspart|lispro|glulisine|humaine)$/i.test(d)) return 'insuline';
+    // Antihistaminique H1 de 1ère génération : STOPP v3 D24 vise l'allergie et le prurit en
+    // 1ère intention, D25 l'insomnie. L'ordonnance ne dit ni l'indication ni la ligne (5.85).
+    // Avant 'antipsychotique' : prométhazine et alimémazine sont des phénothiazines.
+    if (/^(hydroxyzine|dexchlorph[eé]niramine|chlorph[eé]niramine|m[eé]quitazine|prom[eé]thazine|alim[eé]mazine|diph[eé]nhydramine|brompheniramine|doxylamine|carbinoxamine|cyproheptadine)$/i.test(d)) return 'antihistaminique_h1';
     if (/corticoïde|corticoide|glucocorticoïde/i.test(cl) && !/inhalé|\bICS\b/i.test(cl)) return 'cortico';
     if (/opio[iï]de|opiac/i.test(cl) && !/antidiarrh|antidépresseur/i.test(cl)) return 'opioide';
     if (/pompe à protons|pompe a protons|\(IPP\)/i.test(cl)) return 'ipp';

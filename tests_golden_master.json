@@ -9,7 +9,6 @@
    "danger | Digoxine ≥ 125 µg/j au long cours + DFG < 30",
    "danger | GLIBENCLAMIDE — CI Diabète de type 2",
    "danger | Sulfamide à longue demi-vie (glibenclamide, chlorpropamide, glimépiride)",
-   "danger | Tricyclique (TCA) en 1ère ligne pour dépression (ou ligne non précisée)",
    "info | Action immédiate",
    "info | Benzodiazépines / Z-drugs : DIAZEPAM",
    "info | Polypharmacie (≥ 5 médicaments) : réévaluation annuelle de chaque traitement",
@@ -776,8 +775,8 @@
  "anticholinergique_charge": {
   "alertes-eviter": [
    "danger | 2 médicaments à effet anticholinergique concomitants",
-   "danger | Antidépresseurs tricycliques chez le sujet âgé",
-   "danger | Antihistaminique H1 1ère génération en 1ère intention (allergie/prurit)",
+   "danger | Amitriptyline (FORTA-D)",
+   "danger | Antihistaminique H1 1ère génération en 1ère intention pour allergie/prurit (ou indication non précisée)",
    "danger | Oxybutynine (toutes formes)",
    "info | Action immédiate",
    "warning | Deux classes pourvoyeuses de chutes associées",
@@ -890,7 +889,7 @@
   "alertes-eviter": [
    "info | Amiodarone FORTA C (FA refractaire)",
    "info | Réévaluation planifiée",
-   "warning | Amiodarone en 1ère intention (TSV)",
+   "warning | Amiodarone en 1ère intention dans la FA (ou ligne non précisée)",
    "warning | Antiarythmique classe I/III sans ECG régulier",
    "warning | Médicament à risque QT établi — ECG, kaliémie et magnésémie"
   ],
@@ -1350,7 +1349,7 @@
    "danger | Dabigatran + Diltiazem/Vérapamil",
    "danger | Doublon thérapeutique — Anticoagulants curatifs",
    "info | Action immédiate",
-   "warning | AVK en 1ère intention dans FA (sauf valve mécanique/sténose mitrale/ClCr < 15)",
+   "warning | AVK en 1ère intention dans la FA (ou place non précisée)",
    "warning | AVK sans surveillance INR régulière documentée"
   ],
   "alertes-initier": [],
@@ -1673,7 +1672,7 @@
  },
  "cov_EV_D25_EV_BEERS_01": {
   "alertes-eviter": [
-   "danger | Antihistaminique H1 1ère génération en 1ère intention (allergie/prurit)",
+   "danger | Antihistaminique H1 1ère génération en 1ère intention pour allergie/prurit (ou indication non précisée)",
    "danger | Antihistaminique H1 1ère génération pour insomnie",
    "danger | Méprobamate, barbituriques",
    "info | Action immédiate",
@@ -1732,7 +1731,7 @@
  },
  "cov_EV_FORTA_04": {
   "alertes-eviter": [
-   "danger | Antidépresseurs tricycliques chez le sujet âgé",
+   "danger | Doxépine > 6 mg/j (FORTA-D)",
    "info | Action immédiate",
    "warning | Risque de délirium — anticholinergique fort chez le sujet âgé"
   ],
@@ -1748,7 +1747,7 @@
   ],
   "alertes-scores": [
    "danger | Score ACB : 3",
-   "danger | Score PIM Global : 73/100 — RISQUE ÉLEVÉ"
+   "danger | Score PIM Global : 70/100 — RISQUE ÉLEVÉ"
   ],
   "alertes-synthese": [
    "danger | Dossier avec alertes critiques"
@@ -1758,7 +1757,6 @@
   "alertes-eviter": [
    "danger | Anticholinergique puissant + démence, trouble cognitif léger ou delirium",
    "danger | Antidépresseurs tricycliques chez le sujet âgé",
-   "danger | Tricyclique (TCA) en 1ère ligne pour dépression (ou ligne non précisée)",
    "info | Action immédiate",
    "warning | Deux classes pourvoyeuses de chutes associées",
    "warning | Risque de délirium — anticholinergique fort chez le sujet âgé"
@@ -2536,7 +2534,7 @@
   "alertes-eviter": [
    "danger | 2 médicaments à effet anticholinergique concomitants",
    "danger | Antihistaminique H1 1ère gén. chez patient chuteur",
-   "danger | Antihistaminique H1 1ère génération en 1ère intention (allergie/prurit)",
+   "danger | Antihistaminique H1 1ère génération en 1ère intention pour allergie/prurit (ou indication non précisée)",
    "info | Action immédiate",
    "warning | Antiépileptique chez patient chuteur",
    "warning | Risque de délirium — anticholinergique fort chez le sujet âgé",
@@ -2819,7 +2817,7 @@
  },
  "cov_SUP_TCA_01": {
   "alertes-eviter": [
-   "danger | Antidépresseurs tricycliques chez le sujet âgé",
+   "danger | Antidépresseur tricyclique + HBP / rétention urinaire ou constipation chronique",
    "info | Action immédiate",
    "info | Mesure de la TA couché-debout — au moins deux médicaments hypotenseurs ou orthostatiques (≥ 75 ans)",
    "warning | Risque de délirium — anticholinergique fort chez le sujet âgé"
@@ -2842,7 +2840,7 @@
    "danger | Score ACB : 3",
    "info | RISQ-PATH : 1 point(s)",
    "info | Score de Tisdale : 1 point(s)",
-   "warning | Score PIM Global : 58/100 — RISQUE MODÉRÉ"
+   "warning | Score PIM Global : 55/100 — RISQUE MODÉRÉ"
   ],
   "alertes-synthese": [
    "danger | Dossier avec alertes critiques"
