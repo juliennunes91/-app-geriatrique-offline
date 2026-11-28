@@ -914,6 +914,10 @@ function medPrecisionFamily(classe, dci) {
         || /\bIEC\b|\bARA2\b|sartan/i.test(cl)) return 'iec_ara2';
     if (/atorvastatine|rosuvastatine|simvastatine|pravastatine|fluvastatine|pitavastatine/i.test(d)
         || /statine/i.test(cl)) return 'statine';
+    // Antidépresseur tricyclique : l'indication (dépression, douleur neuropathique, migraine…)
+    // et la LIGNE de traitement se déclarent. SFGG 2026 (item 9) le réserve après échec des
+    // ISRS et IRSN dans la dépression ; l'ordonnance seule ne dit ni l'un ni l'autre.
+    if (/tricyclique/i.test(cl) && !/t[eé]tracyclique/i.test(cl)) return 'tricyclique';
     if (/haloperidol|halopéridol|risperidone|rispéridone|olanzapine|quetiapine|quétiapine|aripiprazole|paliperidone|palipéridone|chlorpromazine|cyamemazine|cyamémazine|loxapine|levomepromazine|lévomépromazine|fluphenazine|fluphénazine|tiapride|sulpiride|pimozide/i.test(d)
         || /antipsychotique|neuroleptique/i.test(cl)) return 'antipsychotique';
     return null;

@@ -32,6 +32,7 @@ const GERIA_RECOS_DB = {
         "REMEDIES":  { nom: "REMEDIES",              annee: 2020, ref: "McIntosh J. et al., Expert Opin Drug Saf 2020" },
         "ESC_HF":    { nom: "ESC 2021/2023 IC",      annee: 2023, ref: "McDonagh TA et al., Eur Heart J 2021 + 2023 Focused Update | PARADIGM-HF | DAPA-HF | EMPEROR-Reduced | STRONG-HF" },
         "AASM_RBD":  { nom: "AASM 2023 TCSP",        annee: 2023, ref: "Howell M et al., J Clin Sleep Med 2023;19(4):769-810 (doi 10.5664/jcsm.10426)" },
+        "BAP_DEMENCE": { nom: "BAP 2017 antidémentiels", annee: 2017, ref: "O'Brien JT et al., Clinical practice with anti-dementia drugs: revised (third) consensus statement from the British Association for Psychopharmacology, J Psychopharmacol 2017;31(2):147-168 — lu par source secondaire (López-Pousa, Am J Alzheimers Dis Other Demen 2012;27:260) | Kaye ED et al., J Neuropsychiatry Clin Neurosci 2010;22:19-29 | Mendez MF et al., Am J Geriatr Psychiatry 2007;15:84-87" },
         "ESC_ACS":   { nom: "ESC 2023 SCA",          annee: 2023, ref: "Byrne RA et al., 2023 ESC Guidelines for the management of acute coronary syndromes, Eur Heart J 2023;44:3720-3826 (doi 10.1093/eurheartj/ehad191) | AUGUSTUS (Lopes, NEJM 2019;380:1509) | AFIRE (Yasuda, NEJM 2019;381:1103)" },
         "ESC_AF":    { nom: "ESC 2024 AF",           annee: 2024, ref: "Van Gelder IC et al., Eur Heart J 2024 AF-CARE Guidelines" },
         "ADA":       { nom: "ADA Standards of Care", annee: 2025, ref: "American Diabetes Association Standards of Care in Diabetes 2025" },
@@ -963,7 +964,10 @@ const GERIA_RECOS_DB = {
             message: "STOPP/START v3 réserve les phénothiazines à la seconde ligne : sédation marquée et charge anticholinergique élevée, pour une efficacité qui n'excède pas celle des antipsychotiques atypiques. Si l'indication est une psychose ou des symptômes psycho-comportementaux, une alternative mieux tolérée est à privilégier. Font exception les usages non psychiatriques, où la molécule est choisie pour une autre propriété : chlorpromazine dans le hoquet rebelle, prochlorpérazine dans les nausées et vertiges, lévomépromazine comme anti-émétique en soins palliatifs.",
             severite: "warning",
             condition: {
-                med_keys: ["chlorpromazine", "levomepromazine", "cyamemazine", "propericiazine", "pipotiazine", "fluphenazine"]
+                med_keys: ["chlorpromazine", "levomepromazine", "cyamemazine", "propericiazine", "pipotiazine", "fluphenazine"],
+                // Seconde ligne déclarée (✎, 5.84) : la position que STOPP D21 réserve à la
+                // phénothiazine est atteinte, le critère est satisfait.
+                contexte_clinique_absent: ["phenothiazine_apres_echec"]
             },
             alternatives: "Rispéridone faible dose (0.25-1 mg), quétiapine, aripiprazole"
         },
@@ -2221,12 +2225,16 @@ const GERIA_RECOS_DB = {
             sources: ["SFGG_SF3PA_SFPC_2026"],
             ref_code: "SFGG-AD-9",
             section: "SNC — Antidépresseurs",
-            titre: "Tricyclique (TCA) en 1ère ligne pour dépression",
+            titre: "Tricyclique (TCA) en 1ère ligne pour dépression (ou ligne non précisée)",
             message: "Consensus SFGG/SF3PA/SFPC 2026 (item 9) : ne pas prescrire de tricyclique (amitriptyline, clomipramine, imipramine, doxépine, dosulépine, nortriptyline, trimipramine) en 1ère ligne d'un EDM chez le sujet âgé — ACB élevé, QT, hypotension orthostatique, chutes, confusion. Clomipramine = uniquement 4e ligne hospitalière (item 55).",
             severite: "danger",
             condition: {
                 med_keys: ["amitriptyline", "clomipramine", "imipramine", "doxepine", "nortriptyline", "trimipramine", "dosulepine"],
-                comorbs: ["PAT_032"]
+                comorbs: ["PAT_032"],
+                // L'application ne voit pas la ligne : elle se déclare (✎). Après échec d'un ISRS
+                // ou d'un IRSN, ou hors dépression (douleur neuropathique, migraine), la règle ne
+                // décrit pas la prescription. Non précisée, elle sort. Arbitrage du prescripteur, 5.84.
+                contexte_clinique_absent: ["tca_apres_echec", "tca_hors_depression"]
             },
             alternatives: "Sertraline 1ère intention (item 11), citalopram/escitalopram (item 11), mirtazapine si insomnie/dénutrition (item 12). IRSN en 2e ligne (item 13)."
         },
@@ -2934,6 +2942,14 @@ const GERIA_RECOS_DB = {
             severite: "warning",
             condition: {
                 contexte_clinique: "depression",
+                // Sans aucun antidépresseur, IN_SFGG_AD_01 (sertraline en 1ère intention) dit la
+                // même chose avec plus de précision : une seule carte. START D2 ne garde que ce
+                // qu'il est seul à dire — un tricyclique prescrit, sans antidépresseur non
+                // tricyclique. Arbitrage du prescripteur, lot 5 de l'audit (5.84).
+                med_keys: ["antidepresseur tricyclique"],
+                // Tricyclique déclaré après échec des autres classes : proposer un non-tricyclique
+                // reviendrait à reproposer ce qui a échoué.
+                contexte_clinique_absent: ["tca_apres_echec"],
                 med_absent: ["isrs", "sertraline", "citalopram", "escitalopram", "fluoxetine", "paroxetine", "venlafaxine", "duloxetine", "mirtazapine", "mianserine"]
             },
             alternatives: "Sertraline 25-50 mg, escitalopram 5-10 mg, mirtazapine 15-30 mg"
@@ -4550,6 +4566,18 @@ const RECOS_SUPPLEMENT = [
         severite: "info",
         condition: { comorbs: ["PAT_050"], med_keys: ["isrs", "irsn", "antidepresseur tricyclique", "mirtazapine"] },
         alternatives: "Sécuriser l'environnement de sommeil ; mélatonine à libération immédiate en première intention chez le sujet âgé, le clonazépam exposant aux chutes et à la confusion."
+    },
+    {
+        // Anticholinestérasique dans la DLFT (lot 5 de l'audit, 5.84). BAP 2017 : inefficaces dans
+        // la DLFT, à éviter (agitation) — recommandation lue par source secondaire. Revue de Kaye
+        // 2010 : résultats inconstants, désinhibition et compulsions aggravées sous donépézil,
+        // galantamine inefficace dans la forme comportementale (essai contre placebo, 34 patients).
+        id: "SUP_DLFT_01", sources: ["BAP_DEMENCE"],
+        titre: "Anticholinestérasique dans une DLFT : inefficace, aggravation comportementale possible",
+        message: "Les inhibiteurs de l'acétylcholinestérase (donépézil, rivastigmine, galantamine) n'ont pas montré d'efficacité dans la dégénérescence lobaire fronto-temporale, où le déficit n'est pas cholinergique ; la British Association for Psychopharmacology (2017) recommande de les éviter. Des aggravations comportementales (désinhibition, compulsions, agitation) sont rapportées sous donépézil. Vérifier le diagnostic (une maladie d'Alzheimer à présentation frontale en relève), puis discuter l'arrêt.",
+        severite: "warning",
+        condition: { comorbs: ["PAT_013"], med_keys: ["donepezil", "rivastigmine", "galantamine"] },
+        alternatives: "Troubles du comportement de la DLFT : approches non médicamenteuses en premier ; un ISRS (ou la trazodone) est l'option médicamenteuse la plus étudiée."
     },
     {
         // Cardioversion de FA (case scindée de l'arrêt cardiaque en 5.70). ESC 2024 AF :

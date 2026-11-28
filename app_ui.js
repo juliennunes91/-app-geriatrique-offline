@@ -376,7 +376,8 @@ const MED_PRECISION_FIELDS = {
     aspirine: ['dose'],
     gabapentinoide: ['indication_gaba', 'dose'],
     isrs_qt: ['dose'],
-    insuline: ['schema_insuline']
+    insuline: ['schema_insuline'],
+    tricyclique: ['indication_tca', 'ligne']
 };
 const PRECISION_FIELD_DEFS = {
     duree: { label: 'Durée de traitement', type: 'select',
@@ -449,15 +450,31 @@ const PRECISION_FIELD_DEFS = {
         options: [['', 'Non précisé'],
                   ['basal_bolus', 'En complément d\'une insuline basale (basal-bolus)'],
                   ['sliding', 'Seule, en doses de correction (« sliding scale »), sans basale']] },
+    // Ligne de traitement : plusieurs critères (tricyclique, phénothiazine) réservent une
+    // molécule à la seconde ligne. L'ordonnance ne dit pas ce qui a été essayé avant :
+    // la question se pose. Non précisée, la règle sort (forme la plus exposante).
+    ligne: { label: 'Ligne de traitement', type: 'select',
+        options: [['', 'Non précisée'],
+                  ['premiere', '1ère intention'],
+                  ['apres_echec', 'Après échec ou intolérance d\'un traitement de 1ère intention']] },
+    indication_tca: { label: 'Indication du tricyclique', type: 'select',
+        options: [['', 'Non précisée'],
+                  ['depression', 'Épisode dépressif'],
+                  ['douleur', 'Douleur neuropathique ou prévention de la migraine'],
+                  ['autre', 'Autre (TOC, énurésie, insomnie…)']] },
     digox_recent: { label: 'Digoxinémie contrôlée (cible 0,5-0,9 ng/mL) ?', type: 'select',
         options: [['', 'Non précisé'], ['oui', 'Oui — dans la cible'], ['non', 'Non / hors cible']] }
 };
+const _PHENOTHIAZINE_LIGNE = /chlorpromazine|l[eé]vom[eé]promazine|cyam[eé]mazine|prop[eé]riciazine|pipotiazine|fluph[eé]nazine/i;
 function _medPrecisionSpec(med) {
     if (!med) return null;
     const key = (typeof medPrecisionFamily === 'function') ? medPrecisionFamily(med.classe, med.dci) : null;
     if (!key) return null;
     // Le fentanyl se prescrit en dispositif transdermique : sa dose se dit en µg/h.
     if (key === 'opioide' && /fentanyl/i.test(med.dci || '')) return { key: key, fields: ['indication', 'dose_patch'] };
+    // Phénothiazine : STOPP v3 D21 la réserve à la seconde ligne — la ligne se demande. Les
+    // autres antipsychotiques n'ont pas la question (elle ne changerait rien).
+    if (key === 'antipsychotique' && _PHENOTHIAZINE_LIGNE.test(med.dci || '')) return { key: key, fields: ['duree', 'ligne'] };
     return { key: key, fields: MED_PRECISION_FIELDS[key] || [] };
 }
 function _medPrecisionEsc(e) { if (e.key === 'Escape') closeMedPrecisionModal(); }
@@ -626,6 +643,8 @@ const _RESUME_PRECISION = {
     association_dopa: Object.fromEntries(Object.entries(typeof DOPA_ASSOCIATIONS !== 'undefined' ? DOPA_ASSOCIATIONS : {}).map(([k, v]) => [k, v.court])),
     schema_insuline: { basal_bolus: 'basal-bolus', sliding: 'sliding scale seule' },
     indication_gaba: { neuropathique: 'douleur neuropathique', epilepsie: 'épilepsie', tag: 'TAG', autre: 'hors douleur neuropathique' },
+    indication_tca: { depression: 'dépression', douleur: 'douleur / migraine', autre: 'autre indication' },
+    ligne:          { premiere: '1ère intention', apres_echec: '2e ligne ou plus' },
     indication_diu: { ic: 'insuffisance cardiaque', irc: 'surcharge IRC', cirrhose: 'ascite',
                       nephrotique: 'syndrome néphrotique', hta: 'HTA', oedemes: 'œdèmes isolés' }
 };

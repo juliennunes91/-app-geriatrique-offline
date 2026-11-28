@@ -105,7 +105,7 @@ const PANEL = {
     'cov_EV_D25_EV_BEERS_01': {"age":82,"sexe":"F","comorbs":["PAT_027"],"bio":{"patientDFG":60},"meds":["Hydroxyzine","Meprobamate"]},
     'cov_EV_SF06': {"age":82,"sexe":"F","cfs":8,"comorbs":["PAT_010"],"flags":["patientFragile"],"bio":{"patientDFG":60},"meds":["Donépézil"]},
     'cov_EV_FORTA_04': {"age":82,"sexe":"F","bio":{"patientDFG":60},"meds":["Doxepine"]},
-    'cov_IN_D01_IN_D02': {"age":82,"sexe":"F","comorbs":["PAT_014"],"flags":["chkDepression"],"bio":{"patientDFG":60},"meds":[]},
+    'cov_IN_D01_IN_D02': {"age":82,"sexe":"F","comorbs":["PAT_014"],"flags":["chkDepression"],"bio":{"patientDFG":60},"meds":["Amitriptyline"]},
     'cov_IN_D03_IN_D05': {"age":82,"sexe":"F","comorbs":["PAT_011","PAT_044"],"bio":{"patientDFG":60},"meds":[]},
     'cov_IN_D06_IN_J04': {"age":82,"sexe":"F","comorbs":["PAT_051","PAT_015"],"bio":{"patientDFG":60},"meds":[]},
     'cov_EV_E02_EV_E03': {"age":82,"sexe":"F","bio":{"patientDFG":13.5},"meds":["Dabigatran","Rivaroxaban"]},
@@ -345,7 +345,7 @@ function runExtendedAudits(test, assert) {
         // Vocabulaire des sources autorisées (guidelines, agences, sociétés savantes,
         // bases QT). Étendre ICI lors d'un ajout légitime — le test attrape alors les
         // typos (« STPOP », « BERS »…). Liste calée sur le corpus réel.
-        const KNOWN = new Set(['STOPP3', 'STOPP', 'START', 'BEERS', 'FORTA', 'PRISCUS', 'EU7PIM', 'STOPPFRAIL', 'REMEDIES', 'PIM_CHECK',
+        const KNOWN = new Set(['STOPP3', 'BAP_DEMENCE', 'STOPP', 'START', 'BEERS', 'FORTA', 'PRISCUS', 'EU7PIM', 'STOPPFRAIL', 'REMEDIES', 'PIM_CHECK',
             'Pharmacovigilance', 'ANSM', 'EMA', 'FDA', 'HAS', 'Maudsley', 'CANMAT', 'KDIGO', 'GOLD', 'SFGG', 'CredibleMeds',
             'ESC', 'ESC_HTN_2024', 'ESC_HF', 'ESC_AF', 'ESC_ACS', 'AASM_RBD', 'ESMO', 'ACR', 'IOF', 'ICI', 'ERC', 'ATA 2014/ETA 2013', 'ATA 2016/ETA 2018', 'ILAE 2022',
             'SFGG_SF3PA_SFPC_2026', 'SFGG_FCM_SF3PA_2024_SPC',

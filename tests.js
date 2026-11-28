@@ -1051,6 +1051,26 @@ console.log('\n🧪 Oracle — bio_strict (START à condition bio)');
         for (const f of ['index.html', 'index_modern.html'])
             assert.ok(/id="chkAvc"[^\n]*AVC ischémique \/ AIT/.test(fs.readFileSync(f, 'utf8')), `${f} : la case dit « ischémique »`);
     });
+    test('Arbitrages du lot 5, suite (5.84) : une carte antidépresseur, DLFT, ligne du tricyclique', () => {
+        const ids = c => [...new Set((Object.values(analyzeCase(Object.assign({ age: 84, sexe: 'F', dfg: 55 }, c))._html).join(' ')
+            .match(/id:[A-Z_0-9]+/g) || []))].map(x => x.slice(3));
+        const f = (c, re) => ids(c).filter(x => re.test(x));
+        const AD = /^(IN_D02|IN_SFGG_AD_01)$/;
+        assert.deepStrictEqual(f({ comorbs: ['PAT_032'], meds: ['Paracetamol'] }, AD), ['IN_SFGG_AD_01'], 'dépression sans antidépresseur : une carte (SFGG)');
+        assert.deepStrictEqual(f({ flags: ['chkDepression'], meds: ['Paracetamol'] }, AD), ['IN_SFGG_AD_01'], 'idem par la case');
+        assert.deepStrictEqual(f({ comorbs: ['PAT_032'], meds: ['Amitriptyline'] }, AD), ['IN_D02'], 'sous tricyclique seul : START D2');
+        assert.ok(f({ comorbs: ['PAT_013'], meds: ['Donepezil'] }, /SUP_DLFT_01/).length, 'DLFT + donépézil');
+        assert.ok(f({ flags: ['chkDemence', 'demTypeDLFT'], meds: ['Rivastigmine'] }, /SUP_DLFT_01/).length, 'DLFT (case) + rivastigmine');
+        assert.ok(!f({ comorbs: ['PAT_011'], meds: ['Donepezil'] }, /SUP_DLFT_01/).length, 'Alzheimer : non');
+        const T = /^(EV_SFGG_AD_08|IN_D02)$/;
+        const tca = p => f({ comorbs: ['PAT_032'], meds: ['Amitriptyline'], precisions: p ? { Amitriptyline: p } : {} }, T);
+        assert.deepStrictEqual(tca(null).sort(), ['EV_SFGG_AD_08', 'IN_D02'], 'ligne non précisée : sort');
+        assert.deepStrictEqual(tca({ ligne: 'premiere' }).sort(), ['EV_SFGG_AD_08', 'IN_D02'], '1ère intention : sort');
+        assert.deepStrictEqual(tca({ ligne: 'apres_echec' }), [], 'après échec : rien');
+        assert.deepStrictEqual(tca({ indication_tca: 'douleur' }), ['IN_D02'], 'douleur : le critère « 1ère ligne d\'un EDM » se tait, la dépression reste à traiter');
+        assert.ok(f({ meds: ['Cyamemazine'] }, /EV_D21/).length, 'phénothiazine, ligne non précisée : STOPP D21');
+        assert.ok(!f({ meds: ['Cyamemazine'], precisions: { Cyamemazine: { ligne: 'apres_echec' } } }, /EV_D21/).length, 'phénothiazine en 2e ligne : rien');
+    });
     test('Score PIM global (5.81) : retirer une alerte informative ne l\'aggrave pas, en ajouter une grave l\'aggrave', () => {
         const { loadApp } = require('./oracle_harness');
         const vm = require('vm'); const { sandbox } = loadApp();

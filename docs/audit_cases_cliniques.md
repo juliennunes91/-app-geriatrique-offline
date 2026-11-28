@@ -114,9 +114,9 @@ aucun lot. Tabac, sonde à demeure, prothèses, SPC et MBI l'avaient été dans 
 | Soins palliatifs | `IN_C02` propose encore un antiagrégant en prévention secondaire. | A | 5.83 : se tait en soins palliatifs (case ou `PAT_030`) |
 | ATCD EP / TVP | `SUP_STOP_010` et `011` affirmaient « premier épisode, > 6 / 12 mois, sans facteur persistant » (rien n'est saisi), sortaient ensemble, y compris sur MTEV en cours et sous AOD pour FA. | D | 5.82 : une règle, informative, muette sur `mtev_active` et FA |
 | Sliding scale | Case cochée + insuline basale prescrite : deux cartes (`EV_BEERS_02`, `SUP_STOP_053`) annonçant « sans basale ». | D | 5.82 : la basale dément la case ; `SUP_STOP_053` en quarantaine |
-| Dépression | `EV_SFGG_AD_08` titre un tricyclique « en 1ère ligne » : l'application ne voit pas la ligne (famille `EV_D21`). | D | à reformuler en règle de choix |
-| Dépression | `IN_D02` (START) et `IN_SFGG_AD_01` (sertraline) : deux cartes pour « initier un antidépresseur ». | D | fusion ? |
-| DLFT | IAChE dans la DLFT : aucune règle (inefficaces, aggravation comportementale possible). | T / A | source à arrêter |
+| Dépression | `EV_SFGG_AD_08` titre un tricyclique « en 1ère ligne » : l'application ne voit pas la ligne (famille `EV_D21`). | D | 5.84 : la ligne (et l'indication) se demandent à la saisie du tricyclique ; après échec ou hors dépression, la règle se tait |
+| Dépression | `IN_D02` (START) et `IN_SFGG_AD_01` (sertraline) : deux cartes pour « initier un antidépresseur ». | D | 5.84 : une carte (SFGG) ; START D2 ne sort que sous tricyclique |
+| DLFT | IAChE dans la DLFT : aucune règle (inefficaces, aggravation comportementale possible). | T / A | 5.84 : `SUP_DLFT_01` (orange, BAP 2017 par source secondaire) |
 | FA (hors case, vu au passage) | `IN_B10` propose un bêtabloquant sous diltiazem, vérapamil ou digoxine. | D | 5.83 : diltiazem, vérapamil, digoxine dans `med_absent` (ESC 2024 AF, première ligne) |
 | Institution, confiné | `IN_H05` (vitamine D) cohérent. | — | — |
 | ESPT, TSA / DI | Produisent `psychiatrie_primaire_chronique`, lu par `SUP_PSYC_*` : cohérent. | — | — |

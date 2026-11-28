@@ -127,3 +127,7 @@ Format : date — décision — raison. Ajouter en fin de fichier.
 - **28/11/2026** — Lot 5 : la case AVC dit « ischémique » (PAT_008 = I63) ; IN_C02 se tait en soins
   palliatifs ; IN_B10 ne propose pas de bêtabloquant sous diltiazem, vérapamil ou digoxine
   (contrôle de fréquence déjà assuré, ESC 2024). — Arbitrages du prescripteur.
+- **28/11/2026** — La ligne de traitement se DEMANDE (précision `ligne`) quand un critère réserve une
+  molécule à la 2e ligne (tricyclique, phénothiazine) ; non précisée, la règle sort. Une carte pour
+  « initier un antidépresseur » (SFGG) ; SUP_DLFT_01 (anticholinestérasique dans la DLFT). —
+  Arbitrages du prescripteur (« globalement intéressant dès qu'on prescrit des 2e/3e lignes »).

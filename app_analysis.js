@@ -994,6 +994,14 @@ function _buildPatientContext(patientAge, sexe, isFragile) {
             // Citalopram ≤ 20 mg / escitalopram ≤ 10 mg déclarés : sous le seuil de l'item 30.
             if (fam === 'isrs_qt' && Number(p.dose) > 0 && Number(p.dose) <= (/^escitalopram/i.test(m.dci) ? 10 : 20)) ctxClinique.push('isrs_qt_dose_basse');
             if (fam === 'gabapentinoide' && p.indication_gaba === 'autre') ctxClinique.push('gaba_hors_neuropathique');
+            // Tricyclique : indication et ligne déclarées (5.84). Hors dépression, le critère SFGG
+            // « 1ère ligne d'un EDM » ne décrit pas la prescription ; après échec d'un traitement
+            // de 1ère intention, la ligne qu'il réserve au tricyclique est précisément atteinte.
+            if (fam === 'tricyclique' && p.indication_tca && p.indication_tca !== 'depression') ctxClinique.push('tca_hors_depression');
+            if (fam === 'tricyclique' && p.ligne === 'apres_echec') ctxClinique.push('tca_apres_echec');
+            // Phénothiazine en seconde ligne déclarée : STOPP D21 est satisfait.
+            if (fam === 'antipsychotique' && p.ligne === 'apres_echec'
+                && /chlorpromazine|levomepromazine|cyamemazine|propericiazine|pipotiazine|fluphenazine/.test(sanitizeText(m.dci || ''))) ctxClinique.push('phenothiazine_apres_echec');
             // Antipsychotique durée brève → désarme EV_D05 (durée > 3 mois / 12 sem)
             if (fam === 'antipsychotique' && p.duree === 'courte') ctxClinique.push('antipsychotique_duree_breve');
             // REMEDIES « long cours » — durée brève désarme la suggestion de déprescription

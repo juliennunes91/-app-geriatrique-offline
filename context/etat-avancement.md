@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 28/11/2026 — **version 5.83**, `BUILD_ID` `20261128-lot5-arbitrages`,
-cache `geriaassist-v182`.*
+*Dernière mise à jour : 28/11/2026 — **version 5.84**, `BUILD_ID` `20261128-ligne-tricyclique`,
+cache `geriaassist-v183`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -98,6 +98,9 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 ---
 
 ## 4. Historique des livraisons (récent → ancien)
+
+- **5.84** (28/11) — Lot 5 clos : une carte « initier un antidépresseur » (SFGG), SUP_DLFT_01
+  (anticholinestérasique dans la DLFT), précision « ligne de traitement » (tricyclique, phénothiazine).
 
 - **5.83** (28/11) — Arbitrages du lot 5 : case « ATCD d'AVC ischémique / AIT », IN_C02 muet en
   soins palliatifs, IN_B10 muet sous diltiazem/vérapamil/digoxine.
@@ -249,9 +252,8 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 
 **Arbitrages de l'audit** : A1, A2, A4, A6, A7 livrés en 5.70, A5 en 5.80. **A3 abandonné**
 (hypnotiques Z : l'utilisateur ne veut pas de durée « < 2 semaines » — sevrage refusé en
-institution). **A8 livré en 5.81** (somme saturante). **Lot 5** (5.82) ; arbitrages 1, 2, 6 livrés en 5.83. Ouverts :
-EV_SFGG_AD_08 « 1ère ligne » (reformulation à expliquer à l'utilisateur), fusion
-IN_D02/IN_SFGG_AD_01 (idem), IAChE dans la DLFT (point biblio demandé).
+institution). **A8 livré en 5.81** (somme saturante). **Lot 5** (5.82) clos en 5.83-5.84. Piste ouverte par l'utilisateur : demander la ligne de
+traitement pour d'autres molécules de 2e/3e ligne (mécanisme `ligne` prêt, voir CLAUDE.md).
 ESC 2023 SCA lue par source secondaire (revue Storey, ICR 2024 ; ESC CardioPractice) : la
 prolongation de la trithérapie à 1 mois et le schéma de l'angioplastie programmée ne sont
 pas codés, faute de texte vérifié.

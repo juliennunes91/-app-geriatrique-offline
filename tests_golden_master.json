@@ -9,7 +9,7 @@
    "danger | Digoxine ≥ 125 µg/j au long cours + DFG < 30",
    "danger | GLIBENCLAMIDE — CI Diabète de type 2",
    "danger | Sulfamide à longue demi-vie (glibenclamide, chlorpropamide, glimépiride)",
-   "danger | Tricyclique (TCA) en 1ère ligne pour dépression",
+   "danger | Tricyclique (TCA) en 1ère ligne pour dépression (ou ligne non précisée)",
    "info | Action immédiate",
    "info | Benzodiazépines / Z-drugs : DIAZEPAM",
    "info | Polypharmacie (≥ 5 médicaments) : réévaluation annuelle de chaque traitement",
@@ -1755,25 +1755,34 @@
   ]
  },
  "cov_IN_D01_IN_D02": {
-  "alertes-eviter": [],
+  "alertes-eviter": [
+   "danger | Anticholinergique puissant + démence, trouble cognitif léger ou delirium",
+   "danger | Antidépresseurs tricycliques chez le sujet âgé",
+   "danger | Tricyclique (TCA) en 1ère ligne pour dépression (ou ligne non précisée)",
+   "info | Action immédiate",
+   "warning | Deux classes pourvoyeuses de chutes associées",
+   "warning | Risque de délirium — anticholinergique fort chez le sujet âgé"
+  ],
   "alertes-initier": [
    "info | Réévaluation planifiée",
-   "info | Sertraline en 1ère intention pour dépression du sujet âgé",
    "warning | Antidépresseur non tricyclique pour dépression majeure",
    "warning | L-DOPA ou agoniste dopaminergique pour Parkinson avec handicap fonctionnel"
   ],
   "alertes-bio": [],
   "alertes-interact": [],
   "alertes-suivi": [
-   "info | Tableau croisé — Surveillance biologique"
+   "info | Tableau croisé — Surveillance biologique",
+   "warning | AMITRIPTYLINE — Alertes cliniques"
   ],
-  "alertes-usage": [],
+  "alertes-usage": [
+   "success | Posologies : AMITRIPTYLINE"
+  ],
   "alertes-scores": [
-   "info | Score ACB : 0",
-   "info | Score PIM Global : 0/100 — ACCEPTABLE"
+   "danger | Score ACB : 3",
+   "danger | Score PIM Global : 75/100 — RISQUE ÉLEVÉ"
   ],
   "alertes-synthese": [
-   "warning | Dossier nécessitant vigilance"
+   "danger | Dossier avec alertes critiques"
   ]
  },
  "cov_IN_D03_IN_D05": {

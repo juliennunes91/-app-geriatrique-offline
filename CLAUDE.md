@@ -609,6 +609,19 @@ un AVC hémorragique recevait statine et antiagrégant) ; `IN_C02` se tait en so
 (contexte `palliatif`) ; `IN_B10` ne propose pas de bêtabloquant sous diltiazem, vérapamil ou
 digoxine (contrôle de fréquence de première ligne déjà assuré, ESC 2024 AF).
 
+**Suite (5.84)** : `IN_D02` (START D2) ne sort plus que sous **tricyclique** — sans antidépresseur,
+`IN_SFGG_AD_01` (sertraline) dit la même chose : une carte. `SUP_DLFT_01` (orange) :
+anticholinestérasique dans une DLFT (`PAT_013`) — BAP 2017 (lue par source secondaire), Kaye 2010.
+**La ligne de traitement se demande** (précision `ligne`, `app_ui.js`) quand un critère réserve une
+molécule à la seconde ligne — l'ordonnance ne dit pas ce qui a été essayé avant. Famille
+`tricyclique` (`indication_tca` + `ligne`) : `tca_apres_echec` fait taire `EV_SFGG_AD_08` et
+`IN_D02`, `tca_hors_depression` (douleur, migraine…) `EV_SFGG_AD_08` seul (la dépression reste à
+traiter). Phénothiazines (`_PHENOTHIAZINE_LIGNE`, champs `duree` + `ligne`) :
+`phenothiazine_apres_echec` fait taire `EV_D21`. Non précisée → la règle sort. Pour l'étendre à
+une autre molécule de 2e ligne : ajouter `ligne` à ses champs, produire un contexte
+`<famille>_apres_echec`, le lire en `contexte_clinique_absent` — jamais une question sans règle qui
+la lise.
+
 ## Anticoagulant oral + antiagrégant après SCA ou angioplastie (5.80)
 
 La case « stent récent (< 6 mois) » ne permettait de juger aucune durée. Champ **`dateAngioplastie`**
