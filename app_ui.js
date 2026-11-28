@@ -378,7 +378,9 @@ const MED_PRECISION_FIELDS = {
     isrs_qt: ['dose'],
     insuline: ['schema_insuline'],
     tricyclique: ['indication_tca', 'ligne'],
-    antihistaminique_h1: ['indication_ah1', 'ligne']
+    antihistaminique_h1: ['indication_ah1', 'ligne'],
+    febuxostat: ['ligne'],
+    propylthiouracile: ['ligne']
 };
 const PRECISION_FIELD_DEFS = {
     duree: { label: 'Durée de traitement', type: 'select',

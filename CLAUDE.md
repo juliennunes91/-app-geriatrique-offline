@@ -632,8 +632,15 @@ hémodialyse) ; le titre n'énumère plus d'exceptions non vérifiées. **Amioda
 H1 de 1ère génération** : famille `antihistaminique_h1` (`indication_ah1` + `ligne`) ; hors
 allergie (`antihistaminique_hors_allergie`) ou après échec (`antihistaminique_apres_echec`), `EV_D24` se tait et
 **`SUP_AH1_01`** (Beers 2023, orange) dit que le risque demeure ; l'indication « insomnie »
-(`antihistaminique_insomnie`) arme `EV_D25`, qui lit aussi `insomnie` (produit par `PAT_027`). Restent à
-sourcer : IRSN/vortioxétine, fébuxostat, propylthiouracile.
+(`antihistaminique_insomnie`) arme `EV_D25`, qui lit aussi `insomnie` (produit par `PAT_027`). 
+
+**5.86** : familles `febuxostat` et `propylthiouracile` (champ `ligne`). `SUP_FEBU_02` (info, ACR
+2020 rec. 10 forte : allopurinol en 1ère intention, MRC comprise) se tait après échec déclaré et
+devant une maladie cardiovasculaire, où `SUP_FEBU_01` (orange, rec. 22 conditionnelle, CARES) parle
+seul — la ligne ne fait pas taire ce risque. `SUP_PTU_01` (orange, ATA 2016 rec. 13 forte, nécrose
+hépatique fulminante) se tait après échec du thiamazole. ACR et ATA lus au **texte intégral**.
+**IRSN / vortioxétine non codés** : le consensus SFGG/SF3PA/SFPC 2026 n'a été lu qu'en résumé
+(texte Cambridge inaccessible) — les items 13 et 47 cités en base ne sont pas vérifiés.
 
 ## Anticoagulant oral + antiagrégant après SCA ou angioplastie (5.80)
 

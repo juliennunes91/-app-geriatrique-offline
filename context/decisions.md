@@ -136,3 +136,5 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   digoxine, vérapamil, diltiazem (comme B21) ; antihistaminique H1 : hors allergie ou après échec,
   STOPP D24 se tait mais Beers 2023 (à éviter quelle que soit l'indication) reste en orange
   (`SUP_AH1_01`) — retirer une affirmation fausse ne retire pas le risque. — « Fais tout ».
+- **28/11/2026** — Fébuxostat et PTU (5.86) : règles écrites sur ACR 2020 et ATA 2016 lus au texte
+  intégral ; IRSN/vortioxétine non codés tant que le texte SFGG 2026 n'est pas lu (résumé seul).

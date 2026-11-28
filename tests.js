@@ -1102,6 +1102,19 @@ console.log('\n🧪 Oracle — bio_strict (START à condition bio)');
         assert.deepStrictEqual(ah({ indication_ah1: 'insomnie' }), ['EV_D25'], 'insomnie déclarée par l\'indication : STOPP D25');
         assert.deepStrictEqual(ah(null, { comorbs: ['PAT_027'] }), ['EV_D24', 'EV_D25'], 'insomnie déclarée par la pathologie : D25 sort toujours');
     });
+    test('Ligne de traitement (5.86) : fébuxostat (ACR 2020), propylthiouracile (ATA 2016)', () => {
+        const f = c => [...new Set((Object.values(analyzeCase(Object.assign({ age: 82, sexe: 'M', dfg: 50 }, c))._html).join(' ')
+            .match(/id:SUP_(FEBU|PTU)_0\d/g) || []))].map(x => x.slice(3)).sort();
+        const ech = d => ({ [d]: { ligne: 'apres_echec' } });
+        assert.deepStrictEqual(f({ meds: ['Febuxostat'] }), ['SUP_FEBU_02'], 'fébuxostat, ligne non précisée : allopurinol préféré');
+        assert.deepStrictEqual(f({ meds: ['Febuxostat'], precisions: ech('Febuxostat') }), [], 'après échec de l\'allopurinol : rien');
+        assert.deepStrictEqual(f({ comorbs: ['PAT_004'], meds: ['Febuxostat'] }), ['SUP_FEBU_01'], 'coronarien : une carte, la cardiovasculaire');
+        assert.deepStrictEqual(f({ comorbs: ['PAT_008'], meds: ['Febuxostat'], precisions: ech('Febuxostat') }), ['SUP_FEBU_01'], 'la ligne ne fait pas taire le risque cardiovasculaire');
+        assert.deepStrictEqual(f({ meds: ['Allopurinol'] }), [], 'allopurinol : rien');
+        assert.deepStrictEqual(f({ meds: ['Propylthiouracile'] }), ['SUP_PTU_01'], 'PTU, ligne non précisée');
+        assert.deepStrictEqual(f({ meds: ['Propylthiouracile'], precisions: ech('Propylthiouracile') }), [], 'PTU après le thiamazole : rien');
+        assert.deepStrictEqual(f({ meds: ['Thiamazole'] }), [], 'thiamazole : rien');
+    });
     test('Score PIM global (5.81) : retirer une alerte informative ne l\'aggrave pas, en ajouter une grave l\'aggrave', () => {
         const { loadApp } = require('./oracle_harness');
         const vm = require('vm'); const { sandbox } = loadApp();

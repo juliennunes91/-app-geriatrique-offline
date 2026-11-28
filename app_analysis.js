@@ -1016,6 +1016,9 @@ function _buildPatientContext(patientAge, sexe, isFragile) {
             if (fam === 'antihistaminique_h1' && p.indication_ah1 && p.indication_ah1 !== 'allergie') ctxClinique.push('antihistaminique_hors_allergie');
             if (fam === 'antihistaminique_h1' && p.indication_ah1 === 'insomnie') ctxClinique.push('antihistaminique_insomnie');
             if (fam === 'antihistaminique_h1' && p.ligne === 'apres_echec') ctxClinique.push('antihistaminique_apres_echec');
+            // Fébuxostat après l'allopurinol (ACR 2020), propylthiouracile après le thiamazole (ATA 2016).
+            if (fam === 'febuxostat' && p.ligne === 'apres_echec') ctxClinique.push('febuxostat_apres_echec');
+            if (fam === 'propylthiouracile' && p.ligne === 'apres_echec') ctxClinique.push('propylthiouracile_apres_echec');
             // Antipsychotique durée brève → désarme EV_D05 (durée > 3 mois / 12 sem)
             if (fam === 'antipsychotique' && p.duree === 'courte') ctxClinique.push('antipsychotique_duree_breve');
             // REMEDIES « long cours » — durée brève désarme la suggestion de déprescription

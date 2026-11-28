@@ -54,6 +54,8 @@ const GERIA_RECOS_DB = {
         "NICE":      { nom: "NICE",                    annee: 2010, ref: "NICE CG100 — Alcohol-use disorders: diagnosis and management of physical complications" },
         "EFNS":      { nom: "EFNS",                    annee: 2010, ref: "Galvin R. et al., EFNS guidelines for diagnosis, therapy and prevention of Wernicke encephalopathy, Eur J Neurol 2010" },
         "ACR":       { nom: "ACR",                   annee: 2017, ref: "American College of Rheumatology — Glucocorticoid-Induced Osteoporosis Guideline" },
+        "ACR_GOUT":  { nom: "ACR 2020 goutte",        annee: 2020, ref: "FitzGerald JD et al., 2020 American College of Rheumatology Guideline for the Management of Gout, Arthritis Care Res 2020;72(6):744-760 (recommandations 7, 10, 22 lues au texte intégral)" },
+        "ATA_HYPER": { nom: "ATA 2016 hyperthyroïdie", annee: 2016, ref: "Ross DS et al., 2016 American Thyroid Association Guidelines for Diagnosis and Management of Hyperthyroidism and Other Causes of Thyrotoxicosis, Thyroid 2016;26(10):1343-1421 (recommandations 13-14 lues au texte intégral)" },
         "IOF":       { nom: "IOF",                   annee: 2024, ref: "International Osteoporosis Foundation Recommendations" },
         "ICI":       { nom: "ICI",                   annee: 2017, ref: "International Continence Society / International Consultation on Incontinence" },
         "CredibleMeds_KR": { nom: "CredibleMeds Risk_KR", annee: 2024, ref: "Known Risk of Torsades de Pointes (CredibleMeds 2024)" }
@@ -4598,6 +4600,46 @@ const RECOS_SUPPLEMENT = [
         severite: "warning",
         condition: { comorbs: ["PAT_013"], med_keys: ["donepezil", "rivastigmine", "galantamine"] },
         alternatives: "Troubles du comportement de la DLFT : approches non médicamenteuses en premier ; un ISRS (ou la trazodone) est l'option médicamenteuse la plus étudiée."
+    },
+    {
+        // Fébuxostat et maladie cardiovasculaire : ACR 2020, recommandation 22 (conditionnelle,
+        // certitude modérée) — « switching to an alternative ULT agent » chez le patient sous
+        // fébuxostat avec antécédent cardiovasculaire ou nouvel événement (essai CARES). 5.86.
+        id: "SUP_FEBU_01", sources: ["ACR_GOUT"],
+        titre: "Fébuxostat chez un patient aux antécédents cardiovasculaires",
+        message: "ACR 2020 (recommandation 22, conditionnelle) : sous fébuxostat, en cas d'antécédent cardiovasculaire ou de nouvel événement cardiovasculaire, passer à un autre hypo-uricémiant si possible — surmortalité cardiovasculaire et toutes causes observée dans l'essai CARES. L'allopurinol, débuté à faible dose (≤ 100 mg/j, moins en cas de MRC stade ≥ 3) puis titré jusqu'à la cible d'uricémie, est l'alternative habituelle.",
+        severite: "warning",
+        condition: { med_keys: ["febuxostat"], comorbs_any: ["PAT_002", "PAT_003", "PAT_004", "PAT_007", "PAT_008"] },
+        alternatives: "Allopurinol à faible dose puis titration (≤ 100 mg/j au départ, moins si DFG < 60)."
+    },
+    {
+        // Fébuxostat en 1ère intention : ACR 2020, recommandation 10 (forte, certitude modérée)
+        // — allopurinol préféré à tout autre hypo-uricémiant en 1ère intention, MRC stade ≥ 3
+        // comprise. La ligne se déclare (✎) : après échec ou intolérance de l'allopurinol, le
+        // fébuxostat est à sa place. Se tait quand SUP_FEBU_01 parle (une carte). 5.86.
+        id: "SUP_FEBU_02", sources: ["ACR_GOUT"],
+        titre: "Fébuxostat en 1ère intention (ou ligne non précisée) : l'allopurinol est préféré",
+        message: "ACR 2020 (recommandation 10, forte) : l'allopurinol est l'hypo-uricémiant de première intention, y compris en cas de maladie rénale chronique de stade ≥ 3, à débuter à faible dose (≤ 100 mg/j, moins en cas de MRC) puis à titrer jusqu'à la cible. Le fébuxostat reste l'option après échec ou intolérance de l'allopurinol — à préciser (✎) sur sa ligne.",
+        severite: "info",
+        condition: {
+            med_keys: ["febuxostat"],
+            comorbs_absent: ["PAT_002", "PAT_003", "PAT_004", "PAT_007", "PAT_008"],
+            contexte_clinique_absent: ["febuxostat_apres_echec"]
+        },
+        alternatives: "Allopurinol à faible dose puis titration jusqu'à la cible d'uricémie."
+    },
+    {
+        // Propylthiouracile : ATA 2016, recommandation 13 (forte, certitude modérée) — le
+        // thiamazole (MMI ; le carbimazole en est la prodrogue) « should be used in virtually
+        // every patient », sauf 1er trimestre de grossesse, crise thyrotoxique, réactions
+        // mineures au MMI chez un patient qui refuse l'iode radioactif ou la chirurgie.
+        // Nécrose hépatique fulminante possible (alerte FDA 2010). La ligne se déclare. 5.86.
+        id: "SUP_PTU_01", sources: ["ATA_HYPER"],
+        titre: "Propylthiouracile en 1ère intention (ou ligne non précisée) : thiamazole ou carbimazole préféré",
+        message: "ATA 2016 (recommandation 13, forte) : le thiamazole — ou le carbimazole, sa prodrogue — est l'antithyroïdien de presque tous les patients ; le propylthiouracile est réservé à la crise thyrotoxique et aux réactions mineures au thiamazole quand l'iode radioactif ou la chirurgie sont refusés (le 1er trimestre de grossesse ne concerne pas le sujet âgé). Il expose à une nécrose hépatique fulminante, parfois mortelle (alerte FDA 2010) : consulter sans délai devant des signes d'atteinte hépatique ou d'agranulocytose (recommandation 14).",
+        severite: "warning",
+        condition: { med_keys: ["propylthiouracile"], contexte_clinique_absent: ["propylthiouracile_apres_echec"] },
+        alternatives: "Thiamazole (ou carbimazole) ; propylthiouracile seulement en crise thyrotoxique ou après réaction au thiamazole."
     },
     {
         // Relais d'EV_D24 (STOPP D24) quand l'indication déclarée n'est pas l'allergie ou que
