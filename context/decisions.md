@@ -141,3 +141,7 @@ Format : date — décision — raison. Ajouter en fin de fichier.
 - **28/11/2026** — IRSN / vortioxétine (5.87) : codés en 2e intention dans la seule dépression des
   troubles neurocognitifs, sur le rapport SFGG/FCM/SF3PA 2024 (SPC) lu au texte intégral ; règle
   informative qui demande la ligne. Hors TNC, rien tant que le consensus 2026 n'est pas lu.
+- **28/11/2026** — Consensus SFGG/SF3PA/SFPC 2026 lu au texte intégral (5.88) : IRSN et vortioxétine en
+  2e ligne de la dépression du sujet âgé (items 13, 47), règle informative qui demande la ligne ;
+  HTA non contrôlée = contre-indication des IRSN (item 13), orange. L'exception de dose de
+  citalopram/escitalopram sur terrain QT (item 30) n'est pas dans le texte : à arbitrer.

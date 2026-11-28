@@ -869,7 +869,7 @@ function medPrecisionFamily(classe, dci) {
     if (/^f[eé]buxostat$/i.test(d)) return 'febuxostat';
     // IRSN et vortioxétine : 2e intention de la dépression des troubles neurocognitifs
     // (SFGG/FCM/SF3PA 2024, p. 44-45) — la ligne se déclare (5.87).
-    if (/^(venlafaxine|desvenlafaxine|dulox[eé]tine|vortiox[eé]tine)$/i.test(d)) return 'antidepresseur_seconde_ligne';
+    if (/^(venlafaxine|desvenlafaxine|dulox[eé]tine|milnacipran|vortiox[eé]tine)$/i.test(d)) return 'antidepresseur_seconde_ligne';
     if (/^propylthiouracile$/i.test(d)) return 'propylthiouracile';
     if (/^(hydroxyzine|dexchlorph[eé]niramine|chlorph[eé]niramine|m[eé]quitazine|prom[eé]thazine|alim[eé]mazine|diph[eé]nhydramine|brompheniramine|doxylamine|carbinoxamine|cyproheptadine)$/i.test(d)) return 'antihistaminique_h1';
     if (/corticoïde|corticoide|glucocorticoïde/i.test(cl) && !/inhalé|\bICS\b/i.test(cl)) return 'cortico';

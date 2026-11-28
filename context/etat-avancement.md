@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 28/11/2026 — **version 5.87**, `BUILD_ID` `20261128-ligne-irsn-tnc`,
-cache `geriaassist-v186`.*
+*Dernière mise à jour : 28/11/2026 — **version 5.88**, `BUILD_ID` `20261128-consensus-ad-2026`,
+cache `geriaassist-v187`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -98,6 +98,10 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 ---
 
 ## 4. Historique des livraisons (récent → ancien)
+
+- **5.88** (28/11) — Consensus SFGG/SF3PA/SFPC 2026 lu au texte intégral : IRSN / vortioxétine en
+  2e ligne hors TNC (`SUP_AD_LIGNE_01`), IRSN + HTA non contrôlée (`SUP_IRSN_HTA_01`), citations
+  corrigées. À trancher : exception de dose de l'item 30 (citalopram/escitalopram sur terrain QT).
 
 - **5.87** (28/11) — IRSN / vortioxétine dans la dépression d'un TNC : 2e intention après
   sertraline / mirtazapine (SFGG/FCM/SF3PA 2024, texte intégral), ligne demandée (`SUP_AD_TNC_01`).
@@ -265,8 +269,8 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 (hypnotiques Z : l'utilisateur ne veut pas de durée « < 2 semaines » — sevrage refusé en
 institution). **A8 livré en 5.81** (somme saturante). **Lot 5** (5.82) clos en 5.83-5.84. Bilan des molécules de 2e/3e ligne fait (28/11) :
 livré en 5.84-5.85 ; fébuxostat et PTU livrés en 5.86 ; IRSN/vortioxétine livrés en 5.87 pour la dépression des TNC
-(rapport SFGG 2024 sur les SPC fourni par l'utilisateur) ; hors TNC, le consensus 2026 (Houix,
-Eur Psychiatry 2026) n'est lisible qu'en résumé — rien de codé.
+(rapport SFGG 2024 sur les SPC fourni par l'utilisateur) ; hors TNC, livrés en 5.88 sur le consensus 2026
+lu au texte intégral (PDF fourni par l'utilisateur).
 Non retenus : antibiotiques de réserve, évolocumab, romosozumab, roflumilast, pimavansérine,
 midodrine, varénicline, ézétimibe, montélukast, silodosine, bisacodyl.
 ESC 2023 SCA lue par source secondaire (revue Storey, ICR 2024 ; ESC CardioPractice) : la

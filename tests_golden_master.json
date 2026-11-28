@@ -1453,6 +1453,7 @@
    "info | Action immédiate",
    "info | Mesure de la TA couché-debout — au moins deux médicaments hypotenseurs ou orthostatiques (≥ 75 ans)",
    "warning | Deux classes pourvoyeuses de chutes associées",
+   "warning | IRSN et HTA non contrôlée",
    "warning | Risque de délirium — anticholinergique fort chez le sujet âgé"
   ],
   "alertes-initier": [

@@ -1126,6 +1126,18 @@ console.log('\n🧪 Oracle — bio_strict (START à condition bio)');
         assert.strictEqual(f({ comorbs: ['PAT_011'], meds: ['Venlafaxine'] }), 0, 'sans dépression déclarée : rien');
         assert.strictEqual(f({ comorbs: dd, meds: ['Sertraline'] }), 0, 'sertraline (1ère intention) : rien');
     });
+    test('Ligne de traitement (5.88) : IRSN / vortioxétine hors TNC, IRSN et HTA non contrôlée (consensus 2026)', () => {
+        const f = c => [...new Set((Object.values(analyzeCase(Object.assign({ age: 80, sexe: 'F', dfg: 60 }, c))._html).join(' ')
+            .match(/id:SUP_(AD_TNC_01|AD_LIGNE_01|IRSN_HTA_01)/g) || []))].map(x => x.slice(3)).sort();
+        assert.deepStrictEqual(f({ comorbs: ['PAT_032'], meds: ['Venlafaxine'] }), ['SUP_AD_LIGNE_01'], 'dépression sous venlafaxine, ligne non précisée');
+        assert.deepStrictEqual(f({ comorbs: ['PAT_032'], meds: ['Milnacipran'] }), ['SUP_AD_LIGNE_01'], 'milnacipran');
+        assert.deepStrictEqual(f({ comorbs: ['PAT_032'], meds: ['Vortioxétine'], precisions: { 'Vortioxétine': { ligne: 'apres_echec' } } }), [], 'après échec : rien');
+        assert.deepStrictEqual(f({ comorbs: ['PAT_011', 'PAT_032'], meds: ['Venlafaxine'] }), ['SUP_AD_TNC_01'], 'avec TNC : la carte TNC seule');
+        assert.deepStrictEqual(f({ meds: ['Duloxetine'] }), [], 'sans dépression déclarée (douleur) : rien');
+        assert.deepStrictEqual(f({ flags: ['chkHtaNonControlee'], meds: ['Venlafaxine'] }), ['SUP_IRSN_HTA_01'], 'IRSN + HTA non contrôlée');
+        assert.deepStrictEqual(f({ comorbs: ['PAT_001'], meds: ['Venlafaxine'] }), [], 'HTA simple : rien');
+        assert.deepStrictEqual(f({ flags: ['chkHtaNonControlee'], meds: ['Sertraline'] }), [], 'sertraline + HTA non contrôlée : rien');
+    });
     test('Score PIM global (5.81) : retirer une alerte informative ne l\'aggrave pas, en ajouter une grave l\'aggrave', () => {
         const { loadApp } = require('./oracle_harness');
         const vm = require('vm'); const { sandbox } = loadApp();

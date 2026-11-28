@@ -646,9 +646,16 @@ neurocognitif (démences `PAT_010`-`014`, `041`, `042`) sous l'une d'elles, lign
 sertraline (anhédonie, tristesse) ou la mirtazapine (anxiété, insomnie) sont la 1ère intention.
 Source : recommandations **SFGG/FCM/SF3PA 2024 sur les SPC**, lues au texte intégral (p. 44-45 :
 « les autres antidépresseurs, ISRS ou IRSNa, sont possibles en cas de résistance au traitement de
-première ligne ») — périmètre **limité à la dépression des TNC**. Le consensus SFGG/SF3PA/SFPC 2026
-(items 13 et 47, dépression du sujet âgé en général) reste lu en résumé seulement : rien n'est codé
-hors TNC.
+première ligne ») — périmètre **limité à la dépression des TNC**. **5.88 — consensus SFGG/SF3PA/SFPC 2026 lu au texte intégral** (Houix, *Eur Psychiatry*
+2026;69:e72, tableau 2, 57 items) : hors TNC, `SUP_AD_LIGNE_01` (info) — IRSN (milnacipran compris)
+ou vortioxétine dans une dépression, ligne non précisée → ISRS / sertraline (item 11) ou mirtazapine
+(item 12) d'abord, IRSN après échec (item 13), vortioxétine en 2e ou 3e ligne (item 47) ; complément
+exact de `SUP_AD_TNC_01` (`comorbs_absent` les démences : une carte). `SUP_IRSN_HTA_01` (orange) :
+IRSN + `hta_non_controlee` (item 13 : « contre-indication des IRSN » ; item 28). Citations
+corrigées : aripiprazole en **3e** ligne, 5-10 mg/j max (item 52, `EV_SFGG_AD_02`) ; vortioxétine
+« si bénéfice cognitif » n'est pas dans l'item 47 (`EV_SFGG_AD_03`, `_05`). **Écart non tranché** :
+l'item 30 ne prévoit aucune exception de dose au citalopram/escitalopram sur terrain QT ;
+`isrs_qt_dose_basse` (5.30) est un choix de GeriaAssist.
 
 ## Anticoagulant oral + antiagrégant après SCA ou angioplastie (5.80)
 

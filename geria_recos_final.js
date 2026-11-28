@@ -2176,7 +2176,7 @@ const GERIA_RECOS_DB = {
                 med_keys_2: ["venlafaxine", "duloxetine", "milnacipran", "amitriptyline", "clomipramine", "imipramine", "iproniazide", "moclobemide", "rasagiline", "selegiline"]
             },
             syndrome_declenche: "SYND_043",
-            alternatives: "Stratégie validée 2e ligne : ISRS/IRSN + MIRTAZAPINE (« California Rocket Fuel », item 51) — n'est PAS une combinaison interdite. Augmentation aripiprazole 1-5 mg/j en 1ère ligne après échec 2 monothérapies."
+            alternatives: "Stratégie validée après échec de 2 monothérapies : ISRS ou IRSN + mirtazapine (item 51) — n'est PAS une combinaison interdite. En 3e ligne : ajout d'aripiprazole à faible dose (titration de 1-2 mg/semaine, maximum 5-10 mg/j) ou de quétiapine 50-150 mg/j (item 52), ou de lithium (item 53)."
         },
         {
             id: "EV_SFGG_AD_03",
@@ -2184,7 +2184,7 @@ const GERIA_RECOS_DB = {
             ref_code: "SFGG-AD-30",
             section: "SNC — Antidépresseurs",
             titre: "Citalopram > 20 mg ou Escitalopram > 10 mg ou TCA en cas d'arythmie / QT prolongé / hypokaliémie",
-            message: "Consensus SFGG/SF3PA/SFPC 2026 (item 30) : NE PAS prescrire TCA, citalopram, escitalopram en cas d'arythmie, QT prolongé (≥ 470 ms) ou hypokaliémie (K+ < 3.5). Préférer sertraline ou mirtazapine (item 29). ECG à J7 si QT borderline (item 31).",
+            message: "Consensus SFGG/SF3PA/SFPC 2026 (item 30) : ne pas prescrire de tricyclique, de citalopram ni d'escitalopram en cas d'arythmie, de QT prolongé ou d'hypokaliémie (seuils retenus par GeriaAssist : QTc ≥ 470 ms, K+ < 3,5 mmol/L). Préférer sertraline ou mirtazapine (item 29). ECG à J7 si QT borderline (item 31).",
             severite: "danger",
             condition: {
                 med_keys: ["citalopram", "escitalopram", "amitriptyline", "clomipramine", "imipramine", "doxepine"],
@@ -2193,7 +2193,7 @@ const GERIA_RECOS_DB = {
                 contexte_clinique: ["terrain_qt"],
                 contexte_clinique_absent: ["isrs_qt_dose_basse"]
             },
-            alternatives: "Switch vers sertraline (1ère intention sans cardio-toxicité — item 29) ou mirtazapine (orexigène/insomnie). Vortioxétine si bénéfice cognitif recherché (item 47)."
+            alternatives: "Switch vers sertraline (1ère intention sans cardio-toxicité — item 29) ou mirtazapine (orexigène/insomnie). Vortioxétine en 2e ou 3e ligne (item 47)."
         },
         {
             id: "EV_SFGG_AD_04",
@@ -2215,7 +2215,7 @@ const GERIA_RECOS_DB = {
             message: "Consensus SFGG/SF3PA/SFPC 2026 + RCP Valdoxan 2025 (EMA) : agomélatine NON recommandée ≥ 75 ans (manque de données + hépatotoxicité grave documentée). Si maintenue : BH OBLIGATOIRE M0, S3, S6, S12, S24 et arrêt si transaminases > 3 × LSN (item 38).",
             severite: "warning",
             condition: { med_keys: ["agomelatine"], age_min: 75 },
-            alternatives: "Sertraline (1ère intention — item 11), mirtazapine si insomnie/dénutrition (item 12), vortioxétine si plainte cognitive (item 47)."
+            alternatives: "Sertraline (1ère intention — item 11), mirtazapine si insomnie/dénutrition (item 12), vortioxétine en 2e ou 3e ligne (item 47)."
         },
         {
             id: "EV_SFGG_AD_06",
@@ -4620,6 +4620,38 @@ const RECOS_SUPPLEMENT = [
             contexte_clinique_absent: ["antidepresseur_apres_echec"]
         },
         alternatives: "Sertraline 50-200 mg/j ou mirtazapine 15-45 mg/j en 1ère intention."
+    },
+    {
+        // Hors trouble neurocognitif : consensus SFGG/SF3PA/SFPC 2026 (Houix, Eur Psychiatry
+        // 2026;69:e72), lu au texte intégral — item 11 (ISRS, sertraline, en 1ère intention),
+        // item 12 (mirtazapine en 1ère intention possible), item 13 (« en cas d'échec d'un ISRS
+        // ou de la mirtazapine […] je prescris un IRSN »), item 47 (vortioxétine en 2e ou 3e
+        // ligne). Complément exact de SUP_AD_TNC_01 : une seule des deux sort (5.88).
+        id: "SUP_AD_LIGNE_01", sources: ["SFGG_SF3PA_SFPC_2026"],
+        titre: "IRSN ou vortioxétine dans la dépression du sujet âgé : 2e intention (ou ligne non précisée)",
+        message: "Consensus SFGG/SF3PA/SFPC 2026 : la 1ère intention est un ISRS, de préférence la sertraline (item 11), ou la mirtazapine si un effet orexigène ou une action rapide sur l'insomnie est recherché (item 12). Un IRSN se prescrit en cas d'échec d'un ISRS ou de la mirtazapine, en l'absence d'HTA mal contrôlée (item 13) ; la vortioxétine en 2e ou 3e ligne, faute d'études suffisantes chez le sujet âgé (item 47). Préciser (✎) la ligne si un traitement de 1ère intention a déjà été essayé.",
+        severite: "info",
+        condition: {
+            med_keys: ["venlafaxine", "desvenlafaxine", "duloxetine", "milnacipran", "vortioxetine"],
+            comorbs: ["PAT_032"],
+            comorbs_absent: ["PAT_010", "PAT_011", "PAT_012", "PAT_013", "PAT_014", "PAT_041", "PAT_042"],
+            contexte_clinique_absent: ["antidepresseur_apres_echec"]
+        },
+        alternatives: "Sertraline 25 mg/j puis 50-200 mg/j (item 11) ou mirtazapine 15-45 mg/j (item 12)."
+    },
+    {
+        // Item 13 du consensus 2026 : IRSN « en l'absence d'HTA mal contrôlée (contre-indication
+        // des IRSN) » ; item 28 : HTA contrôlée → prudence au-delà de 150 mg/j de venlafaxine,
+        // TA à chaque palier. Terrain vérifié : hta_non_controlee (case, ou PAS mesurée ≥ 160).
+        id: "SUP_IRSN_HTA_01", sources: ["SFGG_SF3PA_SFPC_2026"],
+        titre: "IRSN et HTA non contrôlée",
+        message: "Consensus SFGG/SF3PA/SFPC 2026 (item 13) : l'HTA mal contrôlée est une contre-indication des IRSN, qui élèvent la pression artérielle de façon dose-dépendante. Une fois l'HTA contrôlée, prudence au-delà de 150 mg/j de venlafaxine et mesure de la TA à chaque augmentation de dose (item 28).",
+        severite: "warning",
+        condition: {
+            med_keys: ["venlafaxine", "desvenlafaxine", "duloxetine", "milnacipran"],
+            contexte_clinique: ["hta_non_controlee"]
+        },
+        alternatives: "En cas d'HTA, préférer un ISRS (sertraline) ou la mirtazapine (item 26)."
     },
     {
         // Fébuxostat et maladie cardiovasculaire : ACR 2020, recommandation 22 (conditionnelle,
