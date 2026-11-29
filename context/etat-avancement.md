@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 29/11/2026 — **version 5.91**, `BUILD_ID` `20261129-alpha-bloquants`,
-cache `geriaassist-v190`.*
+*Dernière mise à jour : 29/11/2026 — **version 5.92**, `BUILD_ID` `20261129-antihypertenseur-central-ligne`,
+cache `geriaassist-v191`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -98,6 +98,10 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 ---
 
 ## 4. Historique des livraisons (récent → ancien)
+
+- **5.92** (29/11) — Antihypertenseur central : famille `antihypertenseur_central` (champ `ligne`) →
+  `antihypertenseur_central_apres_echec` fait taire `EV_B11` (carnet STOPP/START p. 9 : « sauf
+  intolérance ou inefficacité des autres classes »). Reste : prégabaline dans le TAG.
 
 - **5.91** (29/11) — Alpha-1 bloquants : `SUP_STOP_004` (antihypertenseur, HTA, se tait sur HBP)
   reçoit l'urapidil ; `SUP_STOP_004b` le couvre quand une HBP est déclarée (pas d'indication

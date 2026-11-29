@@ -298,11 +298,13 @@ const GERIA_RECOS_DB = {
             sources: ["STOPP3", "BEERS", "PRISCUS"],
             ref_code: "STOPP3-B11",
             section: "Cardiovasculaire",
-            titre: "Antihypertenseur central (méthyldopa, clonidine, moxonidine, rilménidine)",
-            message: "Antihypertenseur d'action centrale : moins bien toléré chez le sujet âgé (sédation, hypotension orthostatique, dépression, bradycardie). PIM selon Beers/PRISCUS.",
+            titre: "Antihypertenseur central (méthyldopa, clonidine, moxonidine, rilménidine) sans échec déclaré des autres classes",
+            message: "Antihypertenseur d'action centrale : moins bien toléré chez le sujet âgé (sédation, hypotension orthostatique, dépression, bradycardie). PIM selon Beers/PRISCUS. STOPP/START : inapproprié sauf intolérance ou inefficacité des autres classes d'antihypertenseurs — à préciser à l'ajout du médicament.",
             severite: "danger",
             condition: {
-                med_keys: ["methyldopa", "clonidine", "moxonidine", "rilmenidine", "guanfacine"]
+                med_keys: ["methyldopa", "clonidine", "moxonidine", "rilmenidine", "guanfacine"],
+                // 5.92 — la ligne déclarée (après échec ou intolérance des autres classes) fait taire la règle.
+                contexte_clinique_absent: ["antihypertenseur_central_apres_echec"]
             },
             alternatives: "IEC/ARA2, inhibiteur calcique, thiazidique"
         },

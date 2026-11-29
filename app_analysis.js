@@ -1021,6 +1021,8 @@ function _buildPatientContext(patientAge, sexe, isFragile) {
             if (fam === 'antidepresseur_seconde_ligne' && p.ligne === 'apres_echec') ctxClinique.push('antidepresseur_apres_echec');
             // Fluoroquinolone après échec, intolérance ou allergie aux antibiotiques habituels (EMA 2018).
             if (fam === 'fluoroquinolone' && p.ligne === 'apres_echec') ctxClinique.push('fluoroquinolone_apres_echec');
+            // Antihypertenseur central après intolérance ou inefficacité des autres classes (STOPP/START).
+            if (fam === 'antihypertenseur_central' && p.ligne === 'apres_echec') ctxClinique.push('antihypertenseur_central_apres_echec');
             // Antipsychotique durée brève → désarme EV_D05 (durée > 3 mois / 12 sem)
             if (fam === 'antipsychotique' && p.duree === 'courte') ctxClinique.push('antipsychotique_duree_breve');
             // REMEDIES « long cours » — durée brève désarme la suggestion de déprescription

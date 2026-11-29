@@ -665,6 +665,10 @@ conviennent pas (allergie, résistance, échec — arbitrage du prescripteur) ; 
 HBP) reçoit l'urapidil ; `SUP_STOP_004b`, complément exact, le couvre sur HBP déclarée (il n'a pas
 d'indication urologique). `EV_K09` (STOPP K9, carnet p. 25 « si hypertension » = terrain du
 patient chuteur, pas indication) ne dit plus « antihypertenseur » ; `SUP_INT_005` exige `sexe: "F"`.
+**5.92 — antihypertenseur central** : famille `antihypertenseur_central` (clonidine, moxonidine,
+rilménidine, méthyldopa, guanfacine ; champ `ligne`) → `antihypertenseur_central_apres_echec` fait
+taire `EV_B11` (carnet STOPP/START p. 9 : « sauf si intolérance ou inefficacité des autres
+classes »). Pas de `med_absent` : une autre classe co-prescrite ne dit pas si elle a échoué.
 
 ## Anticoagulant oral + antiagrégant après SCA ou angioplastie (5.80)
 

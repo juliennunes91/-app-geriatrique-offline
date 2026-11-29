@@ -1145,6 +1145,13 @@ console.log('\n🧪 Oracle — bio_strict (START à condition bio)');
         assert.ok(!f({ meds: ['Levofloxacine'], precisions: { Levofloxacine: { ligne: 'apres_echec' } } }), 'après échec / allergie : rien');
         assert.ok(!f({ meds: ['Amoxicilline'] }), 'autre antibiotique : rien');
     });
+    test('Ligne de traitement (5.92) : antihypertenseur central sauf intolérance ou inefficacité des autres classes (STOPP/START)', () => {
+        const f = c => /id:EV_B11(?![A-Za-z0-9_])/.test(Object.values(analyzeCase(Object.assign({ age: 82, sexe: 'F', dfg: 60, comorbs: ['PAT_005'] }, c))._html).join(' '));
+        assert.ok(f({ meds: ['Clonidine'] }), 'ligne non précisée : la règle sort');
+        assert.ok(f({ meds: ['Moxonidine'], precisions: { Moxonidine: { ligne: 'premiere' } } }), '1ère intention déclarée');
+        assert.ok(!f({ meds: ['Rilmenidine'], precisions: { Rilmenidine: { ligne: 'apres_echec' } } }), 'après échec / intolérance : rien');
+        assert.ok(!f({ meds: ['Amlodipine'] }), 'autre classe : rien');
+    });
     test('Score PIM global (5.81) : retirer une alerte informative ne l\'aggrave pas, en ajouter une grave l\'aggrave', () => {
         const { loadApp } = require('./oracle_harness');
         const vm = require('vm'); const { sandbox } = loadApp();
@@ -2132,7 +2139,8 @@ console.log('\n🧪 Oracle — bio_strict (START à condition bio)');
         const { sandbox } = require('./oracle_harness').loadApp();
         const vm = require('vm');
         assert.strictEqual(vm.runInContext("medPrecisionFamily('Antiparkinsonien (precurseur dopamine)', 'Levodopa')", sandbox), 'levodopa');
-        assert.strictEqual(vm.runInContext("medPrecisionFamily('Antihypertenseur central', 'Methyldopa')", sandbox), null,
+        // 5.92 : la methyldopa a sa propre famille (antihypertenseur central, ligne) — jamais la levodopa.
+        assert.strictEqual(vm.runInContext("medPrecisionFamily('Antihypertenseur central', 'Methyldopa')", sandbox), 'antihypertenseur_central',
             'la methyldopa n\'est pas une dopatherapie');
         const I = (meds, asso) => analyzeCase({ age: 80, sexe: 'M', dfg: 60, meds,
             precisions: asso ? { Levodopa: { association_dopa: asso } } : {} });

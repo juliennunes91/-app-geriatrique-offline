@@ -875,6 +875,9 @@ function medPrecisionFamily(classe, dci) {
     // sinusite et l'otite, seulement si les antibiotiques habituellement recommandés ne
     // conviennent pas (allergie, résistance documentée, échec). La ligne se déclare (5.90).
     if (/^(ciprofloxacine|ofloxacine|l[eé]vofloxacine|moxifloxacine|norfloxacine)$/i.test(d)) return 'fluoroquinolone';
+    // Antihypertenseur central : STOPP/START (carnet 01/2024, p. 9) — « sauf si intolérance ou
+    // inefficacité des autres classes d'antihypertenseurs ». La ligne se déclare (5.92).
+    if (/^(clonidine|moxonidine|rilm[eé]nidine|m[eé]thyldopa|guanfacine)$/i.test(d)) return 'antihypertenseur_central';
     if (/^(hydroxyzine|dexchlorph[eé]niramine|chlorph[eé]niramine|m[eé]quitazine|prom[eé]thazine|alim[eé]mazine|diph[eé]nhydramine|brompheniramine|doxylamine|carbinoxamine|cyproheptadine)$/i.test(d)) return 'antihistaminique_h1';
     if (/corticoïde|corticoide|glucocorticoïde/i.test(cl) && !/inhalé|\bICS\b/i.test(cl)) return 'cortico';
     if (/opio[iï]de|opiac/i.test(cl) && !/antidiarrh|antidépresseur/i.test(cl)) return 'opioide';

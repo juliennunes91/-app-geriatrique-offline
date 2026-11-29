@@ -155,3 +155,7 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   prazosine), à éviter (Beers 2023) ; l'urapidil sort même sur HBP déclarée, faute d'indication
   urologique. Carnet STOPP/START p. 25 « α-bloquant si hypertension » = terrain du patient
   (hypertendu chuteur), pas une indication (lecture corrigée par Julien).
+- **29/11/2026** — Antihypertenseur central (5.92) : la ligne se demande, pas de `med_absent` sur
+  les autres classes (leur co-prescription ne dit pas si elles ont échoué). Source : carnet
+  STOPP/START 01/2024 p. 9 (méthyldopa, clonidine, moxonidine) ; rilménidine et guanfacine
+  suivies par analogie de classe.

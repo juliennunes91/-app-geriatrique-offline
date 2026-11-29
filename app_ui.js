@@ -382,7 +382,8 @@ const MED_PRECISION_FIELDS = {
     febuxostat: ['ligne'],
     propylthiouracile: ['ligne'],
     antidepresseur_seconde_ligne: ['ligne'],
-    fluoroquinolone: ['ligne']
+    fluoroquinolone: ['ligne'],
+    antihypertenseur_central: ['ligne']
 };
 const PRECISION_FIELD_DEFS = {
     duree: { label: 'Durée de traitement', type: 'select',

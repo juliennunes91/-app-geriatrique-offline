@@ -1014,7 +1014,7 @@
  "cov_EV_B11_EV_B13": {
   "alertes-eviter": [
    "danger | Anti-aldostérone + épargnant potassique sans surveillance K+",
-   "danger | Antihypertenseur central (méthyldopa, clonidine, moxonidine, rilménidine)",
+   "danger | Antihypertenseur central (méthyldopa, clonidine, moxonidine, rilménidine) sans échec déclaré des autres classes",
    "info | Action immédiate",
    "info | Mesure de la TA couché-debout — au moins deux médicaments hypotenseurs ou orthostatiques (≥ 75 ans)",
    "warning | Diurétique sans ionogramme de surveillance",
