@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 28/11/2026 — **version 5.88**, `BUILD_ID` `20261128-consensus-ad-2026`,
-cache `geriaassist-v187`.*
+*Dernière mise à jour : 29/11/2026 — **version 5.89**, `BUILD_ID` `20261129-item30-sans-exception`,
+cache `geriaassist-v188`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -99,9 +99,12 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 
 ## 4. Historique des livraisons (récent → ancien)
 
+- **5.89** (29/11) — Item 30 à la lettre : plus d'exception de dose pour citalopram/escitalopram
+  sur terrain QT (`EV_SFGG_AD_03`). Attribution de `SUP_STOP_081` corrigée (item 18, pas 30).
+
 - **5.88** (28/11) — Consensus SFGG/SF3PA/SFPC 2026 lu au texte intégral : IRSN / vortioxétine en
   2e ligne hors TNC (`SUP_AD_LIGNE_01`), IRSN + HTA non contrôlée (`SUP_IRSN_HTA_01`), citations
-  corrigées. À trancher : exception de dose de l'item 30 (citalopram/escitalopram sur terrain QT).
+  corrigées.
 
 - **5.87** (28/11) — IRSN / vortioxétine dans la dépression d'un TNC : 2e intention après
   sertraline / mirtazapine (SFGG/FCM/SF3PA 2024, texte intégral), ligne demandée (`SUP_AD_TNC_01`).

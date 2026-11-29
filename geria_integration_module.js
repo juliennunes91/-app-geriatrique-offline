@@ -1340,7 +1340,7 @@ const RECOS_SUPPLEMENT_INTEGRATION = [
             ],
             "contexte_clinique": "dose_citalopram_elevee"
         },
-        "alternatives": "Reduire a <= 20 mg/j. Si reponse insuffisante, switch vers sertraline ou escitalopram <= 10 mg/j (item 30 SFGG/SF3PA/SFPC 2026).",
+        "alternatives": "Reduire a <= 20 mg/j. Si reponse insuffisante, switch vers sertraline (item 29 SFGG/SF3PA/SFPC 2026 ; dose max RCP escitalopram 10 mg/j, item 18). Sur terrain QT, ni citalopram ni escitalopram (item 30).",
         "forta": "C si dose RCP, D si > 20 mg/j",
         "priscus": "Non (dose-dependant)",
         "nb_sources": 3

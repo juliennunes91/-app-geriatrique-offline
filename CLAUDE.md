@@ -532,8 +532,9 @@ condition vérifie** — sinon on ajoute la question, jamais on ne devine.
   items, hépatopathie cochée sans score = C par prudence) ; `IN_M02` exige l'**encéphalopathie**
   (item du score, contexte `encephalopathie_hepatique`).
 - `EV_SFGG_AD_03` : terrain `terrain_qt` (FA, bradycardie, QTc ≥ 470, K⁺ < 3,5 — item 30
-  SFGG/SF3PA/SFPC 2026) ; la dose de citalopram/escitalopram se déclare (famille `isrs_qt`) et
-  ≤ 20 / ≤ 10 mg fait taire la règle (`isrs_qt_dose_basse`).
+  SFGG/SF3PA/SFPC 2026), **sans exception de dose** depuis 5.89 (item 30 suivi à la lettre,
+  arbitrage du prescripteur). La dose (famille `isrs_qt`) reste demandée : elle arme
+  `SUP_STOP_081` / `082` (citalopram > 20, escitalopram > 10 mg/j — plafonds RCP, item 18).
 - `IN_M01` : un **antécédent** de MTEV n'est pas une indication d'anticoagulation — case
   `chkMtevActive` « MTEV en cours de traitement (< 6 mois) ou récidivante » (deux UIs).
 - **Constantes** `patientFC`, `patientPAS`, `patientPASdebout` (deux UIs, export, reset, hash) :
@@ -653,9 +654,8 @@ ou vortioxétine dans une dépression, ligne non précisée → ISRS / sertralin
 exact de `SUP_AD_TNC_01` (`comorbs_absent` les démences : une carte). `SUP_IRSN_HTA_01` (orange) :
 IRSN + `hta_non_controlee` (item 13 : « contre-indication des IRSN » ; item 28). Citations
 corrigées : aripiprazole en **3e** ligne, 5-10 mg/j max (item 52, `EV_SFGG_AD_02`) ; vortioxétine
-« si bénéfice cognitif » n'est pas dans l'item 47 (`EV_SFGG_AD_03`, `_05`). **Écart non tranché** :
-l'item 30 ne prévoit aucune exception de dose au citalopram/escitalopram sur terrain QT ;
-`isrs_qt_dose_basse` (5.30) est un choix de GeriaAssist.
+« si bénéfice cognitif » n'est pas dans l'item 47 (`EV_SFGG_AD_03`, `_05`). **Écart tranché en 5.89** :
+l'item 30 ne prévoit aucune exception de dose sur terrain QT ; `isrs_qt_dose_basse` est retiré.
 
 ## Anticoagulant oral + antiagrégant après SCA ou angioplastie (5.80)
 

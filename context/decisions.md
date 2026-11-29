@@ -145,3 +145,6 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   2e ligne de la dépression du sujet âgé (items 13, 47), règle informative qui demande la ligne ;
   HTA non contrôlée = contre-indication des IRSN (item 13), orange. L'exception de dose de
   citalopram/escitalopram sur terrain QT (item 30) n'est pas dans le texte : à arbitrer.
+- **29/11/2026** — Item 30 du consensus 2026 suivi à la lettre (arbitrage du prescripteur, 5.89) :
+  citalopram/escitalopram/tricyclique sur terrain QT sortent quelle que soit la dose déclarée
+  (`isrs_qt_dose_basse` retiré). Les plafonds de dose (item 18, RCP) restent à SUP_STOP_081/082.

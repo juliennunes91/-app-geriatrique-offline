@@ -995,8 +995,6 @@ function _buildPatientContext(patientAge, sexe, isFragile) {
             // Gabapentinoïde : STOPP v3 L5 vise la douleur NON neuropathique — c'est
             // l'indication déclarée qui le dit, jamais la seule molécule.
             if (fam === 'gabapentinoide' && p.indication_gaba) ctxClinique.push('gaba_indication_precisee');
-            // Citalopram ≤ 20 mg / escitalopram ≤ 10 mg déclarés : sous le seuil de l'item 30.
-            if (fam === 'isrs_qt' && Number(p.dose) > 0 && Number(p.dose) <= (/^escitalopram/i.test(m.dci) ? 10 : 20)) ctxClinique.push('isrs_qt_dose_basse');
             if (fam === 'gabapentinoide' && p.indication_gaba === 'autre') ctxClinique.push('gaba_hors_neuropathique');
             // Tricyclique : indication et ligne déclarées (5.84). Hors dépression, le critère SFGG
             // « 1ère ligne d'un EDM » ne décrit pas la prescription ; après échec d'un traitement

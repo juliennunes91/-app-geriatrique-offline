@@ -5,7 +5,7 @@
    "danger | Antiagrégant seul en remplacement de l'anticoagulant dans la FA",
    "danger | Antidépresseurs tricycliques chez le sujet âgé",
    "danger | Benzodiazépines chez le sujet âgé",
-   "danger | Citalopram > 20 mg ou Escitalopram > 10 mg ou TCA en cas d'arythmie / QT prolongé / hypokaliémie",
+   "danger | Citalopram, escitalopram ou tricyclique en cas d'arythmie / QT prolongé / hypokaliémie",
    "danger | Digoxine ≥ 125 µg/j au long cours + DFG < 30",
    "danger | GLIBENCLAMIDE — CI Diabète de type 2",
    "danger | Sulfamide à longue demi-vie (glibenclamide, chlorpropamide, glimépiride)",
@@ -520,7 +520,7 @@
  },
  "QT_polypharmacie": {
   "alertes-eviter": [
-   "danger | Citalopram > 20 mg ou Escitalopram > 10 mg ou TCA en cas d'arythmie / QT prolongé / hypokaliémie",
+   "danger | Citalopram, escitalopram ou tricyclique en cas d'arythmie / QT prolongé / hypokaliémie",
    "danger | Flupentixol, fluphénazine, halopéridol > 2 mg/j",
    "danger | Médicament allongeant le QTc + QTc déjà prolongé",
    "info | Action immédiate",

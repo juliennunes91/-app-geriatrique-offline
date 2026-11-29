@@ -1621,7 +1621,10 @@ console.log('\n🧪 Oracle — bio_strict (START à condition bio)');
             ['Child C + benzodiazepine', { comorbs: ['PAT_034'], bio: { cpManual: 'C' }, meds: ['Oxazepam'] }, 'EV_N02', true],
             ['cirrhose sans encephalopathie', { comorbs: ['PAT_034'], flags: ['chkFoie'] }, 'IN_M02', false],
             ['cirrhose avec encephalopathie', { comorbs: ['PAT_034'], flags: ['chkFoie'], bio: { cpEnceph: 2 } }, 'IN_M02', true],
-            ['FA + citalopram 10 mg', { comorbs: ['PAT_006'], meds: ['Citalopram'], precisions: { Citalopram: { dose: 10 } } }, 'EV_SFGG_AD_03', false],
+            // 5.89 : item 30 à la lettre — une dose basse ne fait plus taire la règle.
+            ['FA + citalopram 10 mg', { comorbs: ['PAT_006'], meds: ['Citalopram'], precisions: { Citalopram: { dose: 10 } } }, 'EV_SFGG_AD_03', true],
+            ['FA + escitalopram 5 mg', { comorbs: ['PAT_006'], meds: ['Escitalopram'], precisions: { Escitalopram: { dose: 5 } } }, 'EV_SFGG_AD_03', true],
+            ['citalopram 10 mg sans terrain QT', { meds: ['Citalopram'], precisions: { Citalopram: { dose: 10 } } }, 'EV_SFGG_AD_03', false],
             ['FA + citalopram dose inconnue', { comorbs: ['PAT_006'], meds: ['Citalopram'] }, 'EV_SFGG_AD_03', true],
             ['citalopram + QTc 480 mesure', { meds: ['Citalopram'], bio: { bioQtc: 480 } }, 'EV_SFGG_AD_03', true],
             ['antecedent de MTEV seul', { comorbs: ['PAT_036'], flags: ['chkTvp'] }, 'IN_M01', false],

@@ -2183,15 +2183,16 @@ const GERIA_RECOS_DB = {
             sources: ["SFGG_SF3PA_SFPC_2026", "ANSM"],
             ref_code: "SFGG-AD-30",
             section: "SNC — Antidépresseurs",
-            titre: "Citalopram > 20 mg ou Escitalopram > 10 mg ou TCA en cas d'arythmie / QT prolongé / hypokaliémie",
+            titre: "Citalopram, escitalopram ou tricyclique en cas d'arythmie / QT prolongé / hypokaliémie",
             message: "Consensus SFGG/SF3PA/SFPC 2026 (item 30) : ne pas prescrire de tricyclique, de citalopram ni d'escitalopram en cas d'arythmie, de QT prolongé ou d'hypokaliémie (seuils retenus par GeriaAssist : QTc ≥ 470 ms, K+ < 3,5 mmol/L). Préférer sertraline ou mirtazapine (item 29). ECG à J7 si QT borderline (item 31).",
             severite: "danger",
             condition: {
                 med_keys: ["citalopram", "escitalopram", "amitriptyline", "clomipramine", "imipramine", "doxepine"],
-                // Audit 5.30 : terrain = arythmie, bradycardie, QTc ≥ 470 ms ou hypokaliémie mesurés ;
-                // une dose de citalopram ≤ 20 mg / escitalopram ≤ 10 mg déclarée la fait taire.
-                contexte_clinique: ["terrain_qt"],
-                contexte_clinique_absent: ["isrs_qt_dose_basse"]
+                // Audit 5.30 : terrain = arythmie, bradycardie, QTc ≥ 470 ms ou hypokaliémie mesurés.
+                // 5.89 : item 30 suivi à la lettre (arbitrage du prescripteur) — aucune exception
+                // de dose ; les plafonds de l'item 18 (citalopram 20, escitalopram 10 mg/j) sont
+                // portés par SUP_STOP_081 / SUP_STOP_082, hors terrain QT.
+                contexte_clinique: ["terrain_qt"]
             },
             alternatives: "Switch vers sertraline (1ère intention sans cardio-toxicité — item 29) ou mirtazapine (orexigène/insomnie). Vortioxétine en 2e ou 3e ligne (item 47)."
         },
