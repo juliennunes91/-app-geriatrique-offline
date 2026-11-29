@@ -2568,7 +2568,7 @@
  },
  "cov_EV_K07_EV_K09": {
   "alertes-eviter": [
-   "danger | Alpha-bloquant antihypertenseur chez patient chuteur",
+   "danger | Alpha-bloquant chez patient chuteur",
    "danger | Opioïde chez patient chuteur",
    "info | Action immédiate",
    "info | Opioïde fort : intensité de la douleur non précisée",
@@ -3445,7 +3445,7 @@
    "info | Action immédiate",
    "info | Incontinence urinaire iatrogène — revue médicamenteuse",
    "info | Mesure de la TA couché-debout — au moins deux médicaments hypotenseurs ou orthostatiques (≥ 75 ans)",
-   "warning | Alpha-bloquant HTA + Diurétique de l'anse (femme)",
+   "warning | Alpha-bloquant + Diurétique de l'anse (femme)",
    "warning | Diurétique de l'anse pour œdèmes sans IC/IHC/IRC/syndrome néphrotique",
    "warning | Diurétique sans ionogramme de surveillance",
    "warning | Médicament à risque QT établi — ECG, kaliémie et magnésémie"

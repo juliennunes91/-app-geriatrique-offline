@@ -1747,8 +1747,8 @@ const GERIA_RECOS_DB = {
             sources: ["STOPP3"],
             ref_code: "STOPP3-K9",
             section: "Chutes",
-            titre: "Alpha-bloquant antihypertenseur chez patient chuteur",
-            message: "Alpha-bloquant antihypertenseur chez patient chuteur : hypotension orthostatique.",
+            titre: "Alpha-bloquant chez patient chuteur",
+            message: "Alpha-bloquant (doxazosine, prazosine, urapidil) chez patient chuteur : hypotension orthostatique, risque majoré chez l'hypertendu par le cumul des antihypertenseurs.",
             severite: "danger",
             condition: {
                 med_keys: ["doxazosine", "prazosine", "urapidil"],
@@ -5197,10 +5197,10 @@ const RECOS_SUPPLEMENT = [
     },
     {
         id: "SUP_INT_005", sources: ["BEERS"],
-        titre: "Alpha-bloquant HTA + Diurétique de l'anse (femme)",
-        message: "Beers 2023 : Association alpha-bloquant antihypertenseur + diurétique de l'anse : risque d'incontinence urinaire aggravée chez la femme âgée.",
+        titre: "Alpha-bloquant + Diurétique de l'anse (femme)",
+        message: "Beers 2023 : Association alpha-bloquant + diurétique de l'anse : risque d'incontinence urinaire aggravée chez la femme âgée.",
         severite: "warning",
-        condition: { med_keys: ["doxazosine", "prazosine", "terazosine", "urapidil"], med_keys_2: ["furosemide", "bumetanide"] }
+        condition: { sexe: "F", med_keys: ["doxazosine", "prazosine", "terazosine", "urapidil"], med_keys_2: ["furosemide", "bumetanide"] }
     },
     {
         id: "SUP_INT_006", sources: ["REMEDIES"],

@@ -661,6 +661,10 @@ famille `fluoroquinolone` (champ `ligne`) → `fluoroquinolone_apres_echec`. `SU
 dans les infections courantes, une fluoroquinolone ne vient que si les antibiotiques habituels ne
 conviennent pas (allergie, résistance, échec — arbitrage du prescripteur) ; risque tendineux du sujet
 âgé. Le libellé « après échec » de la question `ligne` dit aussi « contre-indication (allergie…) ».
+**5.91 — alpha-1 bloquants** : `SUP_STOP_004` (comme antihypertenseur, HTA déclarée, se tait sur
+HBP) reçoit l'urapidil ; `SUP_STOP_004b`, complément exact, le couvre sur HBP déclarée (il n'a pas
+d'indication urologique). `EV_K09` (STOPP K9, carnet p. 25 « si hypertension » = terrain du
+patient chuteur, pas indication) ne dit plus « antihypertenseur » ; `SUP_INT_005` exige `sexe: "F"`.
 
 ## Anticoagulant oral + antiagrégant après SCA ou angioplastie (5.80)
 

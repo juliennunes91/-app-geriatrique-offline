@@ -151,3 +151,7 @@ Format : date — décision — raison. Ajouter en fin de fichier.
 - **29/11/2026** — Fluoroquinolones (5.90) : réservées aux cas où les antibiotiques habituels ne
   conviennent pas (EMA 2018), allergie comprise (Julien). Opioïdes forts en 2e ligne : écarté
   (morphine à faible dose bien tolérée chez le sujet âgé, Julien).
+- **29/11/2026** — Alpha-1 bloquants (5.91) : l'usage dans l'HTA existe (urapidil, doxazosine,
+  prazosine), à éviter (Beers 2023) ; l'urapidil sort même sur HBP déclarée, faute d'indication
+  urologique. Carnet STOPP/START p. 25 « α-bloquant si hypertension » = terrain du patient
+  (hypertendu chuteur), pas une indication (lecture corrigée par Julien).

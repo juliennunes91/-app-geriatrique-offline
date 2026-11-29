@@ -1916,6 +1916,13 @@ console.log('\n🧪 Oracle — bio_strict (START à condition bio)');
         assert.ok(sort({ meds: ['Alendronate'], comorbs: ['PAT_021'] }, 'SUP_STOP_036'), '... par la liste comme par la case');
         assert.ok(!sort({ meds: ['Doxazosine'] }, 'SUP_STOP_004') && sort({ meds: ['Doxazosine'], comorbs: ['PAT_005'] }, 'SUP_STOP_004'), 'alpha-bloquant : seulement dans l\'HTA');
         assert.ok(!sort({ meds: ['Doxazosine'], comorbs: ['PAT_005'], flags: ['chkHbp'] }, 'SUP_STOP_004'), '... et pas s\'il traite une HBP');
+        // 5.91 — l'urapidil n'a pas d'indication urologique : il sort dans l'HTA, HBP ou non, en une carte.
+        // Match exact de l'identifiant : 'id:SUP_STOP_004' est un prefixe de 'id:SUP_STOP_004b'.
+        const sortExact = (o, id) => new RegExp('id:' + id + '(?![A-Za-z0-9_])').test(Object.values(analyzeCase({ age: 80, sexe: 'F', dfg: 60, ...o })._html || {}).join(' '));
+        const ura = { meds: ['Urapidil'], comorbs: ['PAT_005'] }, uraHbp = { ...ura, sexe: 'M', flags: ['chkHbp'] };
+        assert.ok(sortExact(ura, 'SUP_STOP_004') && !sortExact(ura, 'SUP_STOP_004b'), 'urapidil dans l\'HTA : SUP_STOP_004');
+        assert.ok(sortExact(uraHbp, 'SUP_STOP_004b') && !sortExact(uraHbp, 'SUP_STOP_004'), 'urapidil + HBP : SUP_STOP_004b seul');
+        assert.ok(sort({ meds: ['Doxazosine', 'Furosemide'] }, 'SUP_INT_005') && !sort({ sexe: 'M', meds: ['Doxazosine', 'Furosemide'] }, 'SUP_INT_005'), 'SUP_INT_005 : femme seulement');
         assert.ok(!sort({ meds: ['Darifenacin'] }, 'SUP_STOP_042') && sort({ meds: ['Darifenacin'], flags: ['chkGlaucome'] }, 'SUP_STOP_042'), 'antimuscarinique : seulement sur glaucome');
         assert.ok(sort({ meds: ['Paroxetine'] }, 'SUP_STOP_016'), 'un PIM d\'age sort toujours sur la molecule');
         // Les huit regles a cle morte : ranimees sous condition, ou retirees.

@@ -71,12 +71,40 @@ const RECOS_SUPPLEMENT_INTEGRATION = [
             "med_keys": [
                 "doxazosine",
                 "prazosine",
-                "terazosine"
+                "terazosine",
+                "urapidil"
             ],
             "comorbs": ["PAT_005"],
             "contexte_clinique_absent": ["hbp"]
         },
         "alternatives": "Acceptable si indication urologiques (BPH). A eviter comme antihypertenseur seul",
+        "forta": "D (FORTA D pour HTA)",
+        "priscus": "Oui",
+        "nb_sources": 8
+    },
+    {
+        // 5.91 — l'urapidil n'a pas d'indication urologique : une HBP déclarée ne fait pas de lui
+        // un traitement de la prostate. Complément exact de SUP_STOP_004 (qui se tait sur HBP).
+        "id": "SUP_STOP_004b",
+        "csv_ref": "RECO_0026",
+        "sources": [
+            "BEERS",
+            "FORTA",
+            "PRISCUS",
+            "REMEDIES",
+            "PIM_CHECK"
+        ],
+        "ref_code": "RECO_0026",
+        "section": "Cardiovasculaire",
+        "titre": "Alpha-1 bloquants comme antihypertenseurs",
+        "message": "Urapidil dans l'HTA (sans indication urologique, même en cas d'HBP) — Hypotension orthostatique, syncope, augmentation mortalite cardiovasculaire (ALLHAT)",
+        "severite": "danger",
+        "condition": {
+            "med_keys": ["urapidil"],
+            "comorbs": ["PAT_005"],
+            "contexte_clinique": ["hbp"]
+        },
+        "alternatives": "A eviter comme antihypertenseur : IEC/ARA2, inhibiteur calcique, thiazidique. L'urapidil ne traite pas l'HBP.",
         "forta": "D (FORTA D pour HTA)",
         "priscus": "Oui",
         "nb_sources": 8

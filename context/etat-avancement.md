@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 29/11/2026 — **version 5.90**, `BUILD_ID` `20261129-fluoroquinolones-ligne`,
-cache `geriaassist-v189`.*
+*Dernière mise à jour : 29/11/2026 — **version 5.91**, `BUILD_ID` `20261129-alpha-bloquants`,
+cache `geriaassist-v190`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -98,6 +98,13 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 ---
 
 ## 4. Historique des livraisons (récent → ancien)
+
+- **5.91** (29/11) — Alpha-1 bloquants : `SUP_STOP_004` (antihypertenseur, HTA, se tait sur HBP)
+  reçoit l'urapidil ; `SUP_STOP_004b` le couvre quand une HBP est déclarée (pas d'indication
+  urologique). `EV_K09` titré « Alpha-bloquant chez patient chuteur » (carnet STOPP/START p. 25 :
+  inapproprié chez l'hypertendu chuteur) ; `SUP_INT_005` exige `sexe: "F"`. Restent : `EV_B11`
+  (ligne — le carnet STOPP/START p. 9 donne l'exception « sauf intolérance ou inefficacité des
+  autres classes » pour méthyldopa, clonidine, moxonidine), prégabaline dans le TAG.
 
 - **5.90** (29/11) — Fluoroquinolones : la ligne se demande, `SUP_FQ_01` (info, EMA 2018).
   Pistes suivantes validées par Julien : antihypertenseurs centraux (`EV_B11`, ligne — attendre
