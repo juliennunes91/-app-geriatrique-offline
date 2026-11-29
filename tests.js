@@ -1138,6 +1138,13 @@ console.log('\n🧪 Oracle — bio_strict (START à condition bio)');
         assert.deepStrictEqual(f({ comorbs: ['PAT_001'], meds: ['Venlafaxine'] }), [], 'HTA simple : rien');
         assert.deepStrictEqual(f({ flags: ['chkHtaNonControlee'], meds: ['Sertraline'] }), [], 'sertraline + HTA non contrôlée : rien');
     });
+    test('Ligne de traitement (5.90) : fluoroquinolone réservée quand les antibiotiques habituels ne conviennent pas (EMA 2018)', () => {
+        const f = c => /id:SUP_FQ_01\b/.test(Object.values(analyzeCase(Object.assign({ age: 82, sexe: 'F', dfg: 60 }, c))._html).join(' '));
+        assert.ok(f({ meds: ['Ciprofloxacine'] }), 'ligne non précisée : la règle demande');
+        assert.ok(f({ meds: ['Ofloxacine'], precisions: { Ofloxacine: { ligne: 'premiere' } } }), '1ère intention déclarée');
+        assert.ok(!f({ meds: ['Levofloxacine'], precisions: { Levofloxacine: { ligne: 'apres_echec' } } }), 'après échec / allergie : rien');
+        assert.ok(!f({ meds: ['Amoxicilline'] }), 'autre antibiotique : rien');
+    });
     test('Score PIM global (5.81) : retirer une alerte informative ne l\'aggrave pas, en ajouter une grave l\'aggrave', () => {
         const { loadApp } = require('./oracle_harness');
         const vm = require('vm'); const { sandbox } = loadApp();

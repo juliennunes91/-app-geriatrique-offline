@@ -1019,6 +1019,8 @@ function _buildPatientContext(patientAge, sexe, isFragile) {
             if (fam === 'propylthiouracile' && p.ligne === 'apres_echec') ctxClinique.push('propylthiouracile_apres_echec');
             // IRSN / vortioxétine après sertraline ou mirtazapine (SFGG 2024, dépression des TNC).
             if (fam === 'antidepresseur_seconde_ligne' && p.ligne === 'apres_echec') ctxClinique.push('antidepresseur_apres_echec');
+            // Fluoroquinolone après échec, intolérance ou allergie aux antibiotiques habituels (EMA 2018).
+            if (fam === 'fluoroquinolone' && p.ligne === 'apres_echec') ctxClinique.push('fluoroquinolone_apres_echec');
             // Antipsychotique durée brève → désarme EV_D05 (durée > 3 mois / 12 sem)
             if (fam === 'antipsychotique' && p.duree === 'courte') ctxClinique.push('antipsychotique_duree_breve');
             // REMEDIES « long cours » — durée brève désarme la suggestion de déprescription

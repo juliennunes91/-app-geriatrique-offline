@@ -3399,6 +3399,7 @@
    "danger | AVK + Amiodarone : surveiller INR étroitement",
    "danger | Théophylline + Fluoroquinolones : toxicité théophylline",
    "info | Action immédiate",
+   "info | Fluoroquinolone en 1ère intention (ou ligne non précisée) : à réserver quand les antibiotiques habituels ne conviennent pas",
    "warning | AVK sans surveillance INR régulière documentée",
    "warning | Antiarythmique classe I/III sans ECG régulier",
    "warning | Médicament à risque QT établi — ECG, kaliémie et magnésémie",

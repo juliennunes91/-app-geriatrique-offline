@@ -871,6 +871,10 @@ function medPrecisionFamily(classe, dci) {
     // (SFGG/FCM/SF3PA 2024, p. 44-45) — la ligne se déclare (5.87).
     if (/^(venlafaxine|desvenlafaxine|dulox[eé]tine|milnacipran|vortiox[eé]tine)$/i.test(d)) return 'antidepresseur_seconde_ligne';
     if (/^propylthiouracile$/i.test(d)) return 'propylthiouracile';
+    // Fluoroquinolone : EMA 2018 (art. 31) — dans la cystite simple, l'exacerbation de BPCO, la
+    // sinusite et l'otite, seulement si les antibiotiques habituellement recommandés ne
+    // conviennent pas (allergie, résistance documentée, échec). La ligne se déclare (5.90).
+    if (/^(ciprofloxacine|ofloxacine|l[eé]vofloxacine|moxifloxacine|norfloxacine)$/i.test(d)) return 'fluoroquinolone';
     if (/^(hydroxyzine|dexchlorph[eé]niramine|chlorph[eé]niramine|m[eé]quitazine|prom[eé]thazine|alim[eé]mazine|diph[eé]nhydramine|brompheniramine|doxylamine|carbinoxamine|cyproheptadine)$/i.test(d)) return 'antihistaminique_h1';
     if (/corticoïde|corticoide|glucocorticoïde/i.test(cl) && !/inhalé|\bICS\b/i.test(cl)) return 'cortico';
     if (/opio[iï]de|opiac/i.test(cl) && !/antidiarrh|antidépresseur/i.test(cl)) return 'opioide';

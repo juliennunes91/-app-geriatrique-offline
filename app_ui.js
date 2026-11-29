@@ -381,7 +381,8 @@ const MED_PRECISION_FIELDS = {
     antihistaminique_h1: ['indication_ah1', 'ligne'],
     febuxostat: ['ligne'],
     propylthiouracile: ['ligne'],
-    antidepresseur_seconde_ligne: ['ligne']
+    antidepresseur_seconde_ligne: ['ligne'],
+    fluoroquinolone: ['ligne']
 };
 const PRECISION_FIELD_DEFS = {
     duree: { label: 'Durée de traitement', type: 'select',
@@ -460,7 +461,7 @@ const PRECISION_FIELD_DEFS = {
     ligne: { label: 'Ligne de traitement', type: 'select',
         options: [['', 'Non précisée'],
                   ['premiere', '1ère intention'],
-                  ['apres_echec', 'Après échec ou intolérance d\'un traitement de 1ère intention']] },
+                  ['apres_echec', 'Après échec, intolérance ou contre-indication (allergie…) d\'un traitement de 1ère intention']] },
     indication_tca: { label: 'Indication du tricyclique', type: 'select',
         options: [['', 'Non précisée'],
                   ['depression', 'Épisode dépressif'],

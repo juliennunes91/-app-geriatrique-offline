@@ -148,3 +148,6 @@ Format : date — décision — raison. Ajouter en fin de fichier.
 - **29/11/2026** — Item 30 du consensus 2026 suivi à la lettre (arbitrage du prescripteur, 5.89) :
   citalopram/escitalopram/tricyclique sur terrain QT sortent quelle que soit la dose déclarée
   (`isrs_qt_dose_basse` retiré). Les plafonds de dose (item 18, RCP) restent à SUP_STOP_081/082.
+- **29/11/2026** — Fluoroquinolones (5.90) : réservées aux cas où les antibiotiques habituels ne
+  conviennent pas (EMA 2018), allergie comprise (Julien). Opioïdes forts en 2e ligne : écarté
+  (morphine à faible dose bien tolérée chez le sujet âgé, Julien).

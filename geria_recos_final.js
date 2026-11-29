@@ -55,6 +55,7 @@ const GERIA_RECOS_DB = {
         "EFNS":      { nom: "EFNS",                    annee: 2010, ref: "Galvin R. et al., EFNS guidelines for diagnosis, therapy and prevention of Wernicke encephalopathy, Eur J Neurol 2010" },
         "ACR":       { nom: "ACR",                   annee: 2017, ref: "American College of Rheumatology — Glucocorticoid-Induced Osteoporosis Guideline" },
         "ACR_GOUT":  { nom: "ACR 2020 goutte",        annee: 2020, ref: "FitzGerald JD et al., 2020 American College of Rheumatology Guideline for the Management of Gout, Arthritis Care Res 2020;72(6):744-760 (recommandations 7, 10, 22 lues au texte intégral)" },
+        "EMA_FQ_2018": { nom: "EMA 2018 fluoroquinolones", annee: 2018, ref: "EMA, réévaluation article 31 des quinolones et fluoroquinolones (EMA/795349/2018, 16/11/2018) et annexe III (RCP 4.1 et 4.4), lues au texte intégral" },
         "ATA_HYPER": { nom: "ATA 2016 hyperthyroïdie", annee: 2016, ref: "Ross DS et al., 2016 American Thyroid Association Guidelines for Diagnosis and Management of Hyperthyroidism and Other Causes of Thyrotoxicosis, Thyroid 2016;26(10):1343-1421 (recommandations 13-14 lues au texte intégral)" },
         "IOF":       { nom: "IOF",                   annee: 2024, ref: "International Osteoporosis Foundation Recommendations" },
         "ICI":       { nom: "ICI",                   annee: 2017, ref: "International Continence Society / International Consultation on Incontinence" },
@@ -4680,6 +4681,20 @@ const RECOS_SUPPLEMENT = [
             contexte_clinique_absent: ["febuxostat_apres_echec"]
         },
         alternatives: "Allopurinol à faible dose puis titration jusqu'à la cible d'uricémie."
+    },
+    {
+        // Fluoroquinolone : EMA 2018 (art. 31). Dans la cystite simple, l'exacerbation de BPCO,
+        // la rhinosinusite et l'otite aiguës, « should be used only when it is considered
+        // inappropriate to use other antibacterial agents that are commonly recommended » ;
+        // jamais dans une infection bénigne ou non bactérienne. Risque tendineux majoré chez le
+        // sujet âgé, l'insuffisant rénal, le transplanté, sous corticoïde. La ligne se déclare :
+        // après échec, intolérance ou allergie (arbitrage du prescripteur, 5.90), la règle se tait.
+        id: "SUP_FQ_01", sources: ["EMA_FQ_2018"],
+        titre: "Fluoroquinolone en 1ère intention (ou ligne non précisée) : à réserver quand les antibiotiques habituels ne conviennent pas",
+        message: "EMA 2018 : dans les infections courantes (cystite simple, exacerbation de BPCO, sinusite, otite), une fluoroquinolone ne s'emploie que si les antibiotiques habituellement recommandés ne conviennent pas — allergie, résistance documentée, échec ; jamais dans une infection bénigne ou non bactérienne, ni en prévention des cystites récidivantes. Le risque de tendinopathie et de rupture tendineuse est majoré chez le sujet âgé, l'insuffisant rénal et sous corticoïde (association à éviter). À préciser (✎) sur sa ligne.",
+        severite: "info",
+        condition: { med_keys: ["ciprofloxacine", "ofloxacine", "levofloxacine", "moxifloxacine", "norfloxacine"], contexte_clinique_absent: ["fluoroquinolone_apres_echec"] },
+        alternatives: "Antibiotique recommandé pour l'infection traitée (selon l'antibiogramme et les recommandations locales) ; fluoroquinolone en cas d'allergie, de résistance ou d'échec."
     },
     {
         // Propylthiouracile : ATA 2016, recommandation 13 (forte, certitude modérée) — le

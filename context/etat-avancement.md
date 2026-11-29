@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 29/11/2026 — **version 5.89**, `BUILD_ID` `20261129-item30-sans-exception`,
-cache `geriaassist-v188`.*
+*Dernière mise à jour : 29/11/2026 — **version 5.90**, `BUILD_ID` `20261129-fluoroquinolones-ligne`,
+cache `geriaassist-v189`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -98,6 +98,12 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 ---
 
 ## 4. Historique des livraisons (récent → ancien)
+
+- **5.90** (29/11) — Fluoroquinolones : la ligne se demande, `SUP_FQ_01` (info, EMA 2018).
+  Pistes suivantes validées par Julien : antihypertenseurs centraux (`EV_B11`, ligne — attendre
+  STOPP v3 au texte : Beers 2023 n'ouvre l'exception qu'à la clonidine), alpha-bloquants
+  (indication HBP/HTA, pas de ligne : Beers « avoid use as an antihypertensive »), prégabaline
+  dans le TAG (ligne, NICE CG113 non lu : site injoignable). Opioïdes forts : écarté par Julien.
 
 - **5.89** (29/11) — Item 30 à la lettre : plus d'exception de dose pour citalopram/escitalopram
   sur terrain QT (`EV_SFGG_AD_03`). Attribution de `SUP_STOP_081` corrigée (item 18, pas 30).

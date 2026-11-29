@@ -656,6 +656,11 @@ IRSN + `hta_non_controlee` (item 13 : « contre-indication des IRSN » ; item 28
 corrigées : aripiprazole en **3e** ligne, 5-10 mg/j max (item 52, `EV_SFGG_AD_02`) ; vortioxétine
 « si bénéfice cognitif » n'est pas dans l'item 47 (`EV_SFGG_AD_03`, `_05`). **Écart tranché en 5.89** :
 l'item 30 ne prévoit aucune exception de dose sur terrain QT ; `isrs_qt_dose_basse` est retiré.
+**5.90 — fluoroquinolones** (EMA 2018, art. 31, communiqué et annexe III lus au texte intégral) :
+famille `fluoroquinolone` (champ `ligne`) → `fluoroquinolone_apres_echec`. `SUP_FQ_01` (info) :
+dans les infections courantes, une fluoroquinolone ne vient que si les antibiotiques habituels ne
+conviennent pas (allergie, résistance, échec — arbitrage du prescripteur) ; risque tendineux du sujet
+âgé. Le libellé « après échec » de la question `ligne` dit aussi « contre-indication (allergie…) ».
 
 ## Anticoagulant oral + antiagrégant après SCA ou angioplastie (5.80)
 
