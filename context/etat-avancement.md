@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 29/11/2026 — **version 5.92**, `BUILD_ID` `20261129-antihypertenseur-central-ligne`,
-cache `geriaassist-v191`.*
+*Dernière mise à jour : 29/11/2026 — **version 5.93**, `BUILD_ID` `20261129-pregabaline-tag`,
+cache `geriaassist-v192`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -101,7 +101,11 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 
 - **5.92** (29/11) — Antihypertenseur central : famille `antihypertenseur_central` (champ `ligne`) →
   `antihypertenseur_central_apres_echec` fait taire `EV_B11` (carnet STOPP/START p. 9 : « sauf
-  intolérance ou inefficacité des autres classes »). Reste : prégabaline dans le TAG.
+  intolérance ou inefficacité des autres classes »).
+
+- **5.93** (29/11) — Prégabaline dans le TAG : option d'indication `tag_apres_echec` ; `SUP_GABA_TAG_01`
+  (info, NICE CG113 lu par source secondaire) sur TAG déclaré (indication ou case cochée sans
+  indication). Les pistes de nième ligne proposées le 29/11 sont toutes traitées.
 
 - **5.91** (29/11) — Alpha-1 bloquants : `SUP_STOP_004` (antihypertenseur, HTA, se tait sur HBP)
   reçoit l'urapidil ; `SUP_STOP_004b` le couvre quand une HBP est déclarée (pas d'indication

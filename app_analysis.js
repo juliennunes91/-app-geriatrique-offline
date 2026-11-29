@@ -982,6 +982,10 @@ function _buildPatientContext(patientAge, sexe, isFragile) {
         }
     }
     if (typeof activeMeds !== 'undefined' && Array.isArray(activeMeds)) {
+        // TAG coché et prégabaline sans indication précisée (même sans fenêtre de précision ouverte).
+        if (ctxClinique.includes('tag') && activeMeds.some(m => m && /pr[eé]gabaline/i.test(m.dci || '')
+                && !(m.precisions && m.precisions.indication_gaba)))
+            ctxClinique.push('pregabaline_tag_premiere');
         activeMeds.forEach(m => {
             const p = m && m.precisions; if (!p) return;
             // Détection de famille centralisée (drug_classes.js) — partagée avec app_ui.js.
@@ -996,6 +1000,11 @@ function _buildPatientContext(patientAge, sexe, isFragile) {
             // l'indication déclarée qui le dit, jamais la seule molécule.
             if (fam === 'gabapentinoide' && p.indication_gaba) ctxClinique.push('gaba_indication_precisee');
             if (fam === 'gabapentinoide' && p.indication_gaba === 'autre') ctxClinique.push('gaba_hors_neuropathique');
+            // Prégabaline dans le TAG (5.93) : NICE CG113 la réserve aux patients qui ne tolèrent
+            // ni les ISRS ni les IRSN. Indication TAG déclarée, ou TAG coché sans indication
+            // précisée (SUP_GABA_02 se tait alors) : la ligne doit être dite.
+            if (fam === 'gabapentinoide' && /pr[eé]gabaline/i.test(m.dci || '') && p.indication_gaba === 'tag')
+                ctxClinique.push('pregabaline_tag_premiere');
             // Tricyclique : indication et ligne déclarées (5.84). Hors dépression, le critère SFGG
             // « 1ère ligne d'un EDM » ne décrit pas la prescription ; après échec d'un traitement
             // de 1ère intention, la ligne qu'il réserve au tricyclique est précisément atteinte.

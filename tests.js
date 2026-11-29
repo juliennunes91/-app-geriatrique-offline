@@ -1152,6 +1152,14 @@ console.log('\n🧪 Oracle — bio_strict (START à condition bio)');
         assert.ok(!f({ meds: ['Rilmenidine'], precisions: { Rilmenidine: { ligne: 'apres_echec' } } }), 'après échec / intolérance : rien');
         assert.ok(!f({ meds: ['Amlodipine'] }), 'autre classe : rien');
     });
+    test('Ligne de traitement (5.93) : prégabaline dans le TAG réservée à l\'intolérance des ISRS et IRSN (NICE CG113)', () => {
+        const f = c => /id:SUP_GABA_TAG_01(?![A-Za-z0-9_])/.test(Object.values(analyzeCase(Object.assign({ age: 82, sexe: 'F', dfg: 60 }, c))._html).join(' '));
+        assert.ok(f({ meds: ['Pregabaline'], precisions: { Pregabaline: { indication_gaba: 'tag' } } }), 'TAG, ligne non précisée : la règle sort');
+        assert.ok(f({ meds: ['Pregabaline'], flags: ['chkAnxieteTAG'] }), 'TAG coché, indication non précisée : la règle sort');
+        assert.ok(!f({ meds: ['Pregabaline'], precisions: { Pregabaline: { indication_gaba: 'tag_apres_echec' } } }), 'après intolérance des ISRS/IRSN : rien');
+        assert.ok(!f({ meds: ['Pregabaline'], flags: ['chkAnxieteTAG'], precisions: { Pregabaline: { indication_gaba: 'neuropathique' } } }), 'douleur neuropathique chez un anxieux : rien');
+        assert.ok(!f({ meds: ['Gabapentine'], precisions: { Gabapentine: { indication_gaba: 'tag' } } }), 'gabapentine : hors champ');
+    });
     test('Score PIM global (5.81) : retirer une alerte informative ne l\'aggrave pas, en ajouter une grave l\'aggrave', () => {
         const { loadApp } = require('./oracle_harness');
         const vm = require('vm'); const { sandbox } = loadApp();

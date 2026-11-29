@@ -159,3 +159,7 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   les autres classes (leur co-prescription ne dit pas si elles ont échoué). Source : carnet
   STOPP/START 01/2024 p. 9 (méthyldopa, clonidine, moxonidine) ; rilménidine et guanfacine
   suivies par analogie de classe.
+- **29/11/2026** — Prégabaline dans le TAG (5.93) : réservée à l'intolérance des ISRS et IRSN
+  (NICE CG113, lu par copies secondaires : formulaire EPUT 2024, GPnotebook 2024 ; site NICE
+  injoignable). Pas de champ `ligne` séparé : la ligne est une option de l'indication, pour ne pas
+  poser la question dans la douleur neuropathique où la prégabaline est de 1ère ligne.

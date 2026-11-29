@@ -669,6 +669,11 @@ patient chuteur, pas indication) ne dit plus « antihypertenseur » ; `SUP_INT_0
 rilménidine, méthyldopa, guanfacine ; champ `ligne`) → `antihypertenseur_central_apres_echec` fait
 taire `EV_B11` (carnet STOPP/START p. 9 : « sauf si intolérance ou inefficacité des autres
 classes »). Pas de `med_absent` : une autre classe co-prescrite ne dit pas si elle a échoué.
+**5.93 — prégabaline dans le TAG** : l'indication `indication_gaba` porte la ligne (`tag` /
+`tag_apres_echec`) — un champ `ligne` serait posé aussi dans la douleur neuropathique, où elle est de
+1ère ligne. `pregabaline_tag_premiere` (indication `tag`, ou TAG coché sans indication) arme
+`SUP_GABA_TAG_01` (info, NICE CG113 : sertraline, puis ISRS/IRSN, prégabaline si intolérance ; lu
+par source secondaire, site NICE injoignable).
 
 ## Anticoagulant oral + antiagrégant après SCA ou angioplastie (5.80)
 
