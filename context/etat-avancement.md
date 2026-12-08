@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 08/12/2026 — **version 6.03**, `BUILD_ID` `20261208-indications-ligne`,
-cache `geriaassist-v193`.*
+*Dernière mise à jour : 08/12/2026 — **version 6.13**, `BUILD_ID` `20261208-indications-cardio`,
+cache `geriaassist-v194`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -98,6 +98,13 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 ---
 
 ## 4. Historique des livraisons (récent → ancien)
+
+- **6.13** (08/12) — Avis pharma, lot 2a : indications et lignes de 37 molécules de l'IC et de la
+  FA (RCP 4.1 BDPM/EPAR, ESC 2026 IC, ESC 2024 FA partiellement lue, STOPP/START). Constat
+  « divergence » entre sources. **Plan complet de la base : `docs/plan_indications.md`** (13 lots,
+  543 molécules, demandé par Julien le 08/12 — enchaîner sans redemander). **Prochain lot** : 2b HTA et maladie coronaire (indications déjà
+  listées sans place) — trouver une recommandation lisible en texte intégral (ESC HTA 2024, ESC
+  SCC 2024), ou demander le PDF à Julien ; les tables 7/14/18 de l'ESC FA 2024 aussi.
 
 - **6.03** (08/12) — Avis pharma : indication (AMM / AAC / hors AMM) et ligne de traitement par
   médicament (`indications_db.js`). Lot 1 = 29 psychotropes : RCP 4.1 relus dans la BDPM/EPAR,

@@ -120,3 +120,8 @@ Bug → solution. Le détail est dans la section correspondante de `CLAUDE.md`.
 - **Avis pharma (6.03)** : l'interface moderne n'a pas Bootstrap — une liste `<ul>` y perd ses
   puces (preflight Tailwind) et `ps-3`/`mb-0` n'existent pas dans son shim : styles en ligne. La
   BDPM se lit par WebFetch (pas par curl, réseau du shell fermé) ; l'Abilify renvoie à l'EPAR EMA.
+- **Indications 6.13** : WebFetch tronque toute page à 120 000 caractères — un guideline ESC
+  complet n'est lisible que jusqu'à sa page ~30 (texte intégral non joignable autrement : pas de
+  PMC). Les RCP des produits centralisés (AOD, iSGLT2, Entresto…) ne sont pas dans l'extrait BDPM :
+  lire l'EPAR EMA ; pour Xarelto 20 mg / Pradaxa 150 mg, la page EPAR (« Product details ») donne
+  l'indication quand le PDF est tronqué avant leur RCP.

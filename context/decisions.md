@@ -169,3 +169,8 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   contexte (sujet âgé / TNC) et sa référence. Le rapprochement ligne déclarée ↔ place publiée est
   un constat dans la grille, pas une alerte : l'analyse n'est pas touchée. Démarrage par les
   psychotropes (sources complètes déjà disponibles), extension par domaines.
+- **08/12/2026** — Indications, lot 2a cardiovasculaire (6.13), domaine choisi par Julien. Quand deux
+  sources placent une molécule différemment (ESC vs STOPP/START), la grille le dit (« divergence »)
+  sans trancher. Un usage hors RCP français mais nommé par l'ESC ou START (diltiazem dans la FA,
+  métoprolol dans l'IC) est « hors AMM », jamais promu AMM. Une source lue en partie le dit dans
+  sa référence (ESC FA 2024 : tables de recommandations 7, 14, 18 non relues).

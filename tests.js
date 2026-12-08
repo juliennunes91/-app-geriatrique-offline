@@ -4864,6 +4864,7 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
             assert.ok(dcis.has(dci), dci + ' : DCI absente de MASTER_DB (la fiche ne serait jamais trouvée)');
             assert.ok(/^https:\/\//.test(f.rcp || ''), dci + ' : URL du RCP (ou de l\'ANSM) manquante');
             assert.ok(f.indications.length > 0, dci + ' : aucune indication');
+            f.indications.forEach(i => { if (i.rcp != null) assert.ok(/^https:\/\//.test(i.rcp), dci + '/' + i.id + ' : URL du RCP propre à l\'indication invalide'); });
         });
     });
     test('Indications : statut connu, hors AMM toujours adossé à une recommandation, références nommées', () => {
@@ -4893,7 +4894,35 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.strictEqual(IDB.comparerLigne(sansPlace, '1'), null, 'pas de place publiée : aucun constat');
         assert.strictEqual(IDB.comparerLigne(IDB.indicationsDe('Paroxetine').indications[0], '1').niveau, 'eviter');
         assert.deepStrictEqual(IDB.deduireDepuisPrecisions('Clomipramine', { indication_tca: 'douleur', ligne: 'apres_echec' }), { ligne: '2', indication: 'douleur_neuro' });
-        assert.strictEqual(IDB.indicationsDe('Furosemide'), null, 'médicament non renseigné : null, pas une fiche vide');
+        assert.strictEqual(IDB.indicationsDe('Paracetamol'), null, 'médicament non renseigné : null, pas une fiche vide');
+    });
+    test('Indications cardiovasculaires (6.13) : IC et FA, sources ESC 2026 / ESC 2024 / STOPP-START', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        // ARNI : ESC d'emblée, STOPP/START après l'IEC — les deux sont dits, rien n'est tranché.
+        const arni = ind('Sacubitril/Valsartan', 'ic');
+        assert.strictEqual(IDB.comparerLigne(arni, '1').niveau, 'divergence');
+        assert.ok(/STOPP\/START/.test(IDB.comparerLigne(arni, '1').texte), 'la source la plus tardive est nommée');
+        assert.strictEqual(IDB.comparerLigne(arni, '2').niveau, 'conforme');
+        // ARA2 : seulement si IEC et ARNI non tolérés.
+        assert.strictEqual(IDB.comparerLigne(ind('Candesartan', 'ic'), '1').niveau, 'avant');
+        // AVK dans la FA non valvulaire : après l'AOD ; sur valve mécanique, en 1er choix.
+        assert.strictEqual(IDB.comparerLigne(ind('Warfarine', 'fa'), '1').niveau, 'avant');
+        assert.strictEqual(IDB.comparerLigne(ind('Warfarine', 'valve'), '1').niveau, 'conforme');
+        assert.strictEqual(IDB.comparerLigne(ind('Apixaban', 'fa'), '1').niveau, 'conforme');
+        // Amiodarone : pas en 1re intention (STOPP p. 10) ; diltiazem : contre-indiqué dans l'IC à FE réduite.
+        assert.strictEqual(IDB.comparerLigne(ind('Amiodarone', 'fa'), '1').niveau, 'avant');
+        const dil = ind('Diltiazem', 'fa_frequence');
+        assert.strictEqual(dil.statut, 'hors_amm', 'pas d\'indication de FA au RCP du diltiazem oral');
+        assert.strictEqual(IDB.comparerLigne(dil, '1').niveau, 'eviter');
+        assert.ok(/FE réduite/.test(IDB.comparerLigne(dil, '1').texte), 'le contexte du déconseil est dit');
+        // Une indication portée par une autre spécialité de la même DCI cite son propre RCP.
+        assert.ok(/60747455/.test(ind('Bisoprolol', 'hta').rcp), 'Detensiel pour l\'HTA');
+        // Pré-remplissage depuis la fenêtre de précision.
+        assert.deepStrictEqual(IDB.deduireDepuisPrecisions('Furosemide', { indication_diu: 'ic' }), { indication: 'oedemes_cardio_renaux' });
+        assert.deepStrictEqual(IDB.deduireDepuisPrecisions('Furosemide', { indication_diu: 'hta' }), { indication: 'hta_irc' });
+        assert.deepStrictEqual(IDB.deduireDepuisPrecisions('Fluindione', { ligne_avk: 'aod_echec' }), { ligne: '2', indication: 'fa' });
+        assert.deepStrictEqual(IDB.deduireDepuisPrecisions('Warfarine', { ligne_avk: 'aod_ci' }), {}, 'AOD contre-indiqué : valve ou DFG < 15 ? rien n\'est déduit');
+        assert.deepStrictEqual(IDB.deduireDepuisPrecisions('Amiodarone', { ligne: 'premiere' }), { ligne: '1' });
     });
 })();
 

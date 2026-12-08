@@ -19,6 +19,9 @@
  * `rang` : 1, 2, 3, 4 (ordre de la stratégie), ou null quand la source ne hiérarchise
  * pas. `avis` : 'eviter' quand la source déconseille la molécule dans l'indication
  * (ce n'est pas un rang). Lot 1 (6.03, 08/12/2026) : psychotropes du sujet âgé.
+ * Lot 2a (6.13) : insuffisance cardiaque et fibrillation atriale (ESC 2026 IC, ESC 2024
+ * FA, carnet STOPP/START). Une indication peut porter son propre `rcp` quand elle
+ * relève d'une autre spécialité de la même DCI (Cardensiel / Detensiel).
  * ============================================================================ */
 (function (root) {
     'use strict';
@@ -43,6 +46,16 @@
             court: 'RCP (rubrique 4.1)',
             ref: 'Résumé des caractéristiques du produit — Base de données publique des médicaments (ANSM) ou EPAR (EMA), consulté le 08/12/2026',
             lecture: 'texte intégral'
+        },
+        ESC_HF_2026: {
+            court: 'ESC 2026 (insuffisance cardiaque)',
+            ref: 'Køber L, Adamo M et al. 2026 ESC Guidelines for the management of heart failure. Eur Heart J 2026;47:5346-5457 (doi 10.1093/eurheartj/ehag100) — Recommendation Table 5 et chapitre 9, tels que transcrits dans l\'onglet guidelines de GeriaAssist (PAT_002, PAT_003) depuis le texte intégral',
+            lecture: 'texte intégral'
+        },
+        ESC_AF_2024: {
+            court: 'ESC 2024 (fibrillation atriale)',
+            ref: 'Van Gelder IC et al. 2024 ESC Guidelines for the management of atrial fibrillation. Eur Heart J 2024;45:3314-3414 (doi 10.1093/eurheartj/ehae176) — tableau 3 (nouvelles recommandations, p. 3322-3323) et figures de parcours AF-CARE (fig. 3 p. 3333, fig. 5 p. 3335, fig. 7 p. 3337)',
+            lecture: 'texte intégral, p. 3314-3340 (les tables de recommandations 7, 14 et 18 n\'ont pas pu être relues)'
         },
         ANSM_AAC_TRAZODONE: {
             court: 'ANSM — accès compassionnel trazodone',
@@ -77,6 +90,52 @@
     const EDM_SA_ISRS = ref => L(1, SA, C26, ref, 'ISRS en 1re intention dans l\'épisode dépressif caractérisé du sujet âgé.');
     const EDM_SA_IRSN = L(2, SA, C26, 'item 13', 'Après échec d\'un ISRS ou de la mirtazapine, en l\'absence d\'HTA mal contrôlée (contre-indication des IRSN).');
     const EDM_TNC_IRSN = L(2, TNC, SPC, 'p. 44 et tableau p. 46', 'Seconde intention, en cas de résistance au traitement de 1re ligne (sertraline, mirtazapine).');
+
+    // ---------------------------------------------------------------- Cardiovasculaire
+    const EMA = nom => 'https://www.ema.europa.eu/fr/documents/product-information/' + nom + '-epar-product-information_fr.pdf';
+    const HF = 'ESC_HF_2026', AF = 'ESC_AF_2024', SS = 'STOPP_START_2024';
+    const IC_R = 'IC à FE réduite (FEVG < 50 %)';
+    const IC_P = 'IC à FE préservée (FEVG ≥ 50 %)';
+    const BB_IC = L(1, IC_R, HF, 'Rec. Table 5, I A', 'Un des quatre piliers du traitement fondamental (bêtabloquant, IEC ou ARNI, ARM, iSGLT2), chez le patient stable ; débuter bas et titrer toutes les 1 à 2 semaines.');
+    const START_IC_BB = L(1, SA, SS, 'p. 29', 'START : IEC + bêtabloquant si IC systolique stable (FE réduite).');
+    const IEC_IC = [
+        L(1, IC_R, HF, 'Rec. Table 5, I A', 'IEC ou ARNI d\'emblée ; passer à l\'ARNI si l\'IC reste symptomatique (I B1).'),
+        L(1, SA, SS, 'p. 29', 'START : IEC + bêtabloquant si IC systolique stable (FE réduite).'),
+        L(null, IC_P, HF, 'Rec. Table 5, IIb C', 'Peut être envisagé pour réduire les hospitalisations pour IC.')
+    ];
+    const ARA2_IC = L(2, IC_R, HF, 'Rec. Table 5, I A', 'ARA2 si l\'IEC et l\'ARNI ne sont pas tolérés.');
+    const ARM_IC_R = L(1, IC_R, HF, 'Rec. Table 5, I A', 'ARM stéroïdien (spironolactone, éplérénone), un des quatre piliers ; K+ < 5,0 mmol/L et DFG > 30 avant introduction.');
+    const ARM_IC_P = L(1, IC_P, HF, 'Rec. Table 5, I A', 'ARM stéroïdien ou non stéroïdien (spironolactone ou finérénone) avec l\'iSGLT2, quelle que soit la FEVG.');
+    const START_IC_ARM = L(1, SA, SS, 'p. 29', 'START : spironolactone ou éplérénone si DFG > 30 mL/min/1,73 m².');
+    const ISGLT2_IC = [
+        L(1, IC_R, HF, 'Rec. Table 5, I A', 'Un des quatre piliers ; initier si DFG ≥ 20 mL/min, poursuivre même s\'il baisse ensuite.'),
+        L(1, IC_P, HF, 'Rec. Table 5, I A', 'Avec l\'ARM, traitement fondamental de l\'IC à FE préservée.'),
+        L(1, SA, SS, 'p. 29', 'START : inhibiteur SGLT2 dans l\'insuffisance cardiaque.')
+    ];
+    const ANSE_IC = L(null, 'IC avec congestion (toute FEVG)', HF, 'Rec. Table 5, I A', 'Posologie dynamique, adaptée à l\'état volémique : un traitement symptomatique, pas un pilier.');
+    // Fibrillation atriale — contrôle de la fréquence (figures de parcours AF-CARE).
+    const FA_FREQ_HORS_AMM = { id: 'fa_frequence', libelle: 'Fibrillation atriale — contrôle de la fréquence', statut: 'hors_amm' };
+    const FA_FREQ_BB_DIG = L(1, 'FA, contrôle de la fréquence, toute FEVG', AF, 'fig. 7 p. 3337, classe I ; tableau 3 p. 3323, I B', 'Bêtabloquant ou digoxine en 1er choix si FEVG ≤ 40 % ; bêtabloquant, digoxine, diltiazem ou vérapamil si FEVG > 40 %.');
+    const START_FA_BB = L(1, SA, SS, 'p. 28', 'START : bêtabloquant si FA rapide non contrôlée.');
+    const FA_FREQ_ICA = L(1, 'FA, contrôle de la fréquence, FEVG > 40 %', AF, 'fig. 7 p. 3337, classe I ; tableau 3 p. 3323, I B', 'Bêtabloquant, digoxine, diltiazem ou vérapamil en 1er choix si FEVG > 40 % ; l\'association à un bêtabloquant seulement sur avis spécialisé (bradycardie).');
+    const ICA_EVITER_IC = EVITER(IC_R, HF, '§9.2-9.3', 'Contre-indiqué dans l\'IC à FE réduite (inotrope négatif).');
+    const ICA_EVITER_STOPP = EVITER('IC décompensée de classe III ou IV', SS, 'p. 11', 'Prescription potentiellement inappropriée (péjoration possible d\'une IC à FE réduite).');
+    // Anticoagulation de la FA.
+    const AOD_FA = { id: 'fa', libelle: 'Prévention de l\'AVC et de l\'embolie systémique dans la FA non valvulaire avec au moins un facteur de risque', statut: 'amm', lignes: [
+        L(1, 'FA sans valve mécanique ni sténose mitrale modérée à sévère', AF, 'fig. 3 p. 3333, classe I', 'AOD en 1er choix de l\'anticoagulation orale.'),
+        L(1, SA, SS, 'p. 12', 'L\'AVK en 1re ligne dans la FA est une prescription potentiellement inappropriée (sauf valve mécanique, sténose mitrale ou DFG < 15).')] };
+    const AVK_INDICATIONS = note => [
+        { id: 'fa', libelle: 'Fibrillation atriale, flutter, tachycardie atriale (cardiopathie emboligène)', statut: 'amm', note: note, lignes: [
+            L(2, 'FA sans valve mécanique ni sténose mitrale modérée à sévère', AF, 'fig. 3 p. 3333, classe I ; tableau 3 p. 3322, IIb B', 'AOD en 1er choix. Garder un AVK bien équilibré plutôt que passer à un AOD peut se discuter à partir de 75 ans en cas de polymédication.'),
+            L(2, SA, SS, 'p. 12', 'AVK en 1re ligne pour une FA : prescription potentiellement inappropriée, sauf valve mécanique, sténose mitrale modérée à sévère ou DFG < 15.')] },
+        { id: 'valve', libelle: 'Prothèse valvulaire ou valvulopathie mitrale (cardiopathie emboligène)', statut: 'amm', note: note, lignes: [
+            L(1, 'valve mécanique ou sténose mitrale modérée à sévère', AF, 'fig. 3 p. 3333, classe I', 'Les AOD n\'y sont pas recommandés ; INR cible 2,0-3,0 dans la FA.')] },
+        { id: 'idm_complique', libelle: 'Infarctus compliqué (thrombus mural, dysfonction VG sévère, dyskinésie emboligène), en relais de l\'héparine', statut: 'amm', note: note, lignes: [] },
+        { id: 'mtev', libelle: 'Traitement de la TVP et de l\'EP, prévention de leurs récidives, en relais de l\'héparine', statut: 'amm', note: note, lignes: [] }
+    ];
+    // Antiarythmiques de classe Ic.
+    const IC1_FA = L(null, 'FA, contrôle du rythme, sans cardiopathie ou avec cardiopathie minime', AF, 'fig. 5 p. 3335, classe I', 'Un des antiarythmiques de 1er choix en l\'absence de cardiopathie significative.');
+    const IC1_EVITER_IC = EVITER(IC_R, HF, '§9.1', 'À éviter dans l\'IC à FE réduite.');
 
     const MEDICAMENTS = {
         // ---------------------------------------------------------------- ISRS
@@ -373,7 +432,324 @@
                 { id: 'depression_resistante', libelle: 'Dépression résistante (doute sur un trouble bipolaire atténué)', statut: 'hors_amm', lignes: [
                     L(3, SA, C26, 'item 54', 'En 3e ou 4e ligne, après échec ou contre-indication du lithium ou de l\'aripiprazole ; titration de 25 mg par semaine (toxicité cutanée).')] }
             ]
+        },
+        // ====================================================== CARDIOVASCULAIRE
+        // Lot 2a (6.13) : insuffisance cardiaque et fibrillation atriale. Les indications
+        // HTA, coronaires, rénales et thromboemboliques veineuses sont celles du RCP ; leur
+        // place dans la stratégie viendra avec le lot HTA / maladie coronaire.
+        // ------------------------------------------------------------ Bêtabloquants
+        'Bisoprolol': {
+            rcp: BDPM('61804539'),
+            indications: [
+                { id: 'ic', libelle: 'Insuffisance cardiaque chronique stable avec réduction de la fonction systolique ventriculaire gauche (Cardensiel)', statut: 'amm', lignes: [BB_IC, START_IC_BB] },
+                { id: 'hta', libelle: 'Hypertension artérielle (Detensiel)', statut: 'amm', rcp: BDPM('60747455'), lignes: [] },
+                { id: 'angor', libelle: 'Prophylaxie des crises d\'angor d\'effort (Detensiel)', statut: 'amm', rcp: BDPM('60747455'), lignes: [] },
+                Object.assign({}, FA_FREQ_HORS_AMM, { lignes: [FA_FREQ_BB_DIG, START_FA_BB] })
+            ]
+        },
+        'Carvedilol': {
+            rcp: BDPM('61271735'),
+            indications: [
+                { id: 'ic', libelle: 'Insuffisance cardiaque chronique stable, légère à sévère, FE ≤ 35 %, en association au traitement conventionnel', statut: 'amm', lignes: [BB_IC, START_IC_BB] },
+                Object.assign({}, FA_FREQ_HORS_AMM, { lignes: [FA_FREQ_BB_DIG, START_FA_BB] })
+            ]
+        },
+        'Nebivolol': {
+            rcp: BDPM('67113350'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle essentielle', statut: 'amm', lignes: [] },
+                { id: 'ic', libelle: 'Insuffisance cardiaque chronique stable, légère et modérée, en association aux traitements conventionnels, à partir de 70 ans', statut: 'amm', lignes: [BB_IC, START_IC_BB] },
+                Object.assign({}, FA_FREQ_HORS_AMM, { lignes: [FA_FREQ_BB_DIG, START_FA_BB] })
+            ]
+        },
+        'Metoprolol': {
+            rcp: BDPM('68179830'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [] },
+                { id: 'angor', libelle: 'Prophylaxie des crises d\'angor d\'effort', statut: 'amm', lignes: [] },
+                { id: 'post_idm', libelle: 'Traitement au long cours après infarctus du myocarde (Seloken 100 mg)', statut: 'amm', lignes: [] },
+                { id: 'fa', libelle: 'Troubles du rythme supraventriculaires, dont la fibrillation et le flutter auriculaires (Seloken 100 mg) — contrôle de la fréquence', statut: 'amm', lignes: [FA_FREQ_BB_DIG, START_FA_BB] },
+                { id: 'migraine', libelle: 'Traitement de fond de la migraine (Seloken LP)', statut: 'amm', rcp: BDPM('68679426'), lignes: [] },
+                { id: 'ic', libelle: 'Insuffisance cardiaque à FE réduite', statut: 'hors_amm',
+                  note: 'L\'ESC et STOPP/START nomment le métoprolol ; les essais portaient sur le succinate de métoprolol, et les spécialités françaises sont du tartrate, sans AMM dans l\'insuffisance cardiaque.',
+                  lignes: [BB_IC, START_IC_BB] }
+            ]
+        },
+        // ------------------------------------------------------------ IEC
+        'Ramipril': {
+            rcp: BDPM('69279730'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [] },
+                { id: 'prevention_cv', libelle: 'Prévention cardiovasculaire : maladie athérothrombotique avérée, ou diabète avec au moins un autre facteur de risque', statut: 'amm', lignes: [] },
+                { id: 'nephropathie', libelle: 'Néphropathie diabétique (micro- ou macroprotéinurie) ou non diabétique avec protéinurie ≥ 3 g/j', statut: 'amm', lignes: [] },
+                { id: 'ic', libelle: 'Insuffisance cardiaque symptomatique', statut: 'amm', lignes: IEC_IC },
+                { id: 'post_idm', libelle: 'Prévention secondaire après infarctus aigu avec signes d\'insuffisance cardiaque (instauration après 48 h)', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Perindopril': {
+            rcp: BDPM('68391071'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [] },
+                { id: 'coronaire', libelle: 'Maladie coronaire stable : réduction des évènements cardiaques après infarctus et/ou revascularisation', statut: 'amm', lignes: [] },
+                { id: 'ic', libelle: 'Insuffisance cardiaque à FE réduite', statut: 'hors_amm',
+                  note: 'Pas d\'indication d\'insuffisance cardiaque dans le RCP de Coversyl ; le carnet STOPP/START nomme le périndopril parmi les IEC à associer au bêtabloquant.',
+                  lignes: IEC_IC }
+            ]
+        },
+        'Enalapril': {
+            rcp: BDPM('64371242'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [] },
+                { id: 'ic', libelle: 'Insuffisance cardiaque symptomatique', statut: 'amm', lignes: IEC_IC },
+                { id: 'dysfonction_vg', libelle: 'Prévention de l\'insuffisance cardiaque symptomatique en cas de dysfonction ventriculaire gauche asymptomatique (FE ≤ 35 %)', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Lisinopril': {
+            rcp: BDPM('66729161'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [] },
+                { id: 'ic', libelle: 'Insuffisance cardiaque symptomatique', statut: 'amm', lignes: IEC_IC },
+                { id: 'idm_aigu', libelle: 'Infarctus du myocarde en phase aiguë, dans les 24 premières heures, patient stable (6 semaines)', statut: 'amm', lignes: [] },
+                { id: 'nephropathie', libelle: 'Atteinte rénale de l\'hypertendu diabétique de type 2 (néphropathie débutante)', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Captopril': {
+            rcp: BDPM('67318234'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [] },
+                { id: 'ic', libelle: 'Insuffisance cardiaque congestive', statut: 'amm', lignes: IEC_IC },
+                { id: 'idm_aigu', libelle: 'Infarctus du myocarde dans les 24 premières heures, patient stable', statut: 'amm', lignes: [] },
+                { id: 'post_idm', libelle: 'Post-infarctus avec dysfonction ventriculaire gauche (FE ≤ 40 %) sans signe clinique d\'insuffisance cardiaque', statut: 'amm', lignes: [] },
+                { id: 'nephropathie', libelle: 'Néphropathie diabétique macroprotéinurique du diabète insulinodépendant', statut: 'amm', lignes: [] }
+            ]
+        },
+        // ------------------------------------------------------------ ARA2 et ARNI
+        'Candesartan': {
+            rcp: BDPM('60323969'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle essentielle', statut: 'amm', lignes: [] },
+                { id: 'ic', libelle: 'Insuffisance cardiaque avec FE ≤ 40 % : intolérance aux IEC, ou en complément d\'un IEC (intolérance aux antagonistes de l\'aldostérone)', statut: 'amm', lignes: [ARA2_IC] }
+            ]
+        },
+        'Valsartan': {
+            rcp: BDPM('61823653'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle essentielle', statut: 'amm', lignes: [] },
+                { id: 'post_idm', libelle: 'Post-infarctus récent (12 h à 10 jours) avec insuffisance cardiaque ou dysfonction systolique VG, patient stable', statut: 'amm', lignes: [] },
+                { id: 'ic', libelle: 'Insuffisance cardiaque symptomatique : intolérance aux IEC ou aux bêtabloquants, ou en complément d\'un IEC si un ARM n\'est pas utilisable', statut: 'amm', lignes: [ARA2_IC] }
+            ]
+        },
+        'Losartan': {
+            rcp: BDPM('69197614'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle essentielle', statut: 'amm', lignes: [] },
+                { id: 'nephropathie', libelle: 'Atteinte rénale de l\'hypertendu diabétique de type 2 avec protéinurie ≥ 0,5 g/j', statut: 'amm', lignes: [] },
+                { id: 'ic', libelle: 'Insuffisance cardiaque chronique (FE ≤ 40 %) lorsqu\'un IEC est inadapté (intolérance, contre-indication) — ne remplace pas un IEC bien toléré', statut: 'amm', lignes: [ARA2_IC] },
+                { id: 'avc_hvg', libelle: 'Réduction du risque d\'AVC de l\'hypertendu avec hypertrophie ventriculaire gauche', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Sacubitril/Valsartan': {
+            rcp: EMA('entresto'),
+            indications: [
+                { id: 'ic', libelle: 'Insuffisance cardiaque chronique symptomatique à fraction d\'éjection réduite', statut: 'amm', lignes: [
+                    L(1, IC_R, HF, 'Rec. Table 5, I A (IEC ou ARNI d\'emblée) ; I B1 pour le passage IEC/ARA2 → ARNI', 'IEC ou ARNI d\'emblée ; passer à l\'ARNI si l\'IC reste symptomatique sous IEC ou ARA2. Délai de 36 h après la dernière prise d\'IEC.'),
+                    L(2, SA, SS, 'p. 29', 'START : sacubitril-valsartan si IC à FE réduite symptomatique malgré une dose maximale d\'IEC ou de sartan.')] }
+            ]
+        },
+        // ------------------------------------------------------------ ARM
+        'Spironolactone': {
+            rcp: BDPM('64565845'),
+            indications: [
+                { id: 'ic', libelle: 'Insuffisance cardiaque NYHA III-IV (FE ≤ 35 %), en association au traitement de fond', statut: 'amm',
+                  note: 'Le RCP vise la classe III-IV avec FE ≤ 35 % ; l\'ESC 2026 recommande l\'ARM dans toute IC symptomatique.',
+                  lignes: [ARM_IC_R, ARM_IC_P, START_IC_ARM] },
+                { id: 'oedemes', libelle: 'États œdémateux avec hyperaldostéronisme secondaire (œdème et ascite de l\'insuffisance cardiaque, syndrome néphrotique, ascite cirrhotique)', statut: 'amm', lignes: [] },
+                { id: 'hta', libelle: 'Hypertension artérielle essentielle', statut: 'amm', lignes: [] },
+                { id: 'hyperaldosteronisme', libelle: 'Hyperaldostéronisme primaire, ou réactionnel à un diurétique', statut: 'amm', lignes: [] },
+                { id: 'autres', libelle: 'Myasthénie (adjuvant, capital potassique) ; hirsutisme', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Eplerenone': {
+            rcp: BDPM('65681906'),
+            indications: [
+                { id: 'post_idm', libelle: 'Après un infarctus récent : FEVG ≤ 40 % avec signes d\'insuffisance cardiaque, en complément du traitement standard', statut: 'amm', lignes: [] },
+                { id: 'ic', libelle: 'Insuffisance cardiaque chronique NYHA II avec FEVG ≤ 30 %, en complément du traitement optimal', statut: 'amm', lignes: [ARM_IC_R, START_IC_ARM] }
+            ]
+        },
+        'Finerenone': {
+            rcp: EMA('kerendia'),
+            indications: [
+                { id: 'mrc_dt2', libelle: 'Maladie rénale chronique avec albuminurie associée à un diabète de type 2', statut: 'amm', lignes: [] },
+                { id: 'ic', libelle: 'Insuffisance cardiaque chronique symptomatique avec FEVG ≥ 40 %', statut: 'amm', lignes: [ARM_IC_P] }
+            ]
+        },
+        // ------------------------------------------------------------ iSGLT2
+        'Dapagliflozin': {
+            rcp: EMA('forxiga'),
+            indications: [
+                { id: 'ic', libelle: 'Insuffisance cardiaque chronique symptomatique', statut: 'amm', lignes: ISGLT2_IC },
+                { id: 'dt2', libelle: 'Diabète de type 2 insuffisamment contrôlé (monothérapie si metformine inadaptée, ou en association)', statut: 'amm', lignes: [] },
+                { id: 'mrc', libelle: 'Maladie rénale chronique', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Empagliflozin': {
+            rcp: EMA('jardiance'),
+            indications: [
+                { id: 'ic', libelle: 'Insuffisance cardiaque chronique symptomatique', statut: 'amm', lignes: ISGLT2_IC },
+                { id: 'dt2', libelle: 'Diabète de type 2 insuffisamment contrôlé (monothérapie si metformine inadaptée, ou en association)', statut: 'amm', lignes: [] },
+                { id: 'mrc', libelle: 'Maladie rénale chronique', statut: 'amm', lignes: [] }
+            ]
+        },
+        // ------------------------------------------------------------ Diurétiques de l'anse
+        'Furosemide': {
+            rcp: BDPM('65606743'),
+            indications: [
+                { id: 'oedemes_cardio_renaux', libelle: 'Œdèmes d\'origine cardiaque ou rénale', statut: 'amm', precision: { indication_diu: ['ic', 'irc', 'nephrotique'] }, lignes: [ANSE_IC] },
+                { id: 'oedemes_hepatiques', libelle: 'Œdèmes d\'origine hépatique (le plus souvent avec un épargneur de potassium)', statut: 'amm', precision: { indication_diu: 'cirrhose' }, lignes: [] },
+                { id: 'hta_irc', libelle: 'HTA de l\'insuffisant rénal chronique (clairance < 30 mL/min), si les thiazidiques sont contre-indiqués', statut: 'amm', precision: { indication_diu: 'hta' }, lignes: [] }
+            ]
+        },
+        'Bumetanide': {
+            rcp: BDPM('68232635'),
+            indications: [
+                { id: 'ic', libelle: 'Insuffisance cardiaque', statut: 'amm', precision: { indication_diu: 'ic' }, lignes: [ANSE_IC] },
+                { id: 'oedemes', libelle: 'Œdèmes d\'origine rénale et hépatique', statut: 'amm', precision: { indication_diu: ['irc', 'cirrhose', 'nephrotique'] }, lignes: [] }
+            ]
+        },
+        // ------------------------------------------------------------ Autres traitements de l'IC
+        'Ivabradine': {
+            rcp: EMA('procoralan'),
+            indications: [
+                { id: 'ic', libelle: 'IC chronique NYHA II-IV avec dysfonction systolique, rythme sinusal, FC ≥ 75/min, avec le bêtabloquant ou s\'il est contre-indiqué ou mal toléré', statut: 'amm', lignes: [
+                    L(2, IC_R, HF, 'Rec. Table 5, IIa B1 (IIa C si bêtabloquant non toléré)', 'FEVG ≤ 35 %, rythme sinusal, FC de repos > 70/min sous traitement fondamental aux doses maximales tolérées.')] },
+                { id: 'angor', libelle: 'Angor stable chronique, rythme sinusal, FC ≥ 70/min : intolérance ou contre-indication aux bêtabloquants, ou contrôle insuffisant sous bêtabloquant', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Vericiguat': {
+            rcp: EMA('verquvo'),
+            indications: [
+                { id: 'ic', libelle: 'IC chronique symptomatique à FE réduite, stabilisée après une décompensation récente ayant nécessité un traitement IV', statut: 'amm', lignes: [
+                    L(2, IC_R, HF, 'Rec. Table 5, IIb B1', 'FEVG < 45 % malgré un traitement fondamental optimal.')] }
+            ]
+        },
+        'Digoxine': {
+            rcp: BDPM('63593820'),
+            indications: [
+                { id: 'ic', libelle: 'Insuffisance cardiaque', statut: 'amm', lignes: [
+                    L(2, IC_R, HF, 'Rec. Table 5, IIa B1', 'FEVG ≤ 40 % restant symptomatique malgré un traitement fondamental optimal, pour réduire les hospitalisations ; titrer sur la digoxinémie.'),
+                    EVITER('décompensation d\'IC à FE préservée', SS, 'p. 11', 'Prescription potentiellement inappropriée.')] },
+                { id: 'fa', libelle: 'Ralentissement ou réduction de la fibrillation ou du flutter auriculaire', statut: 'amm', lignes: [
+                    FA_FREQ_BB_DIG,
+                    L(2, SA, SS, 'p. 11', 'Pas en 1re intention au-delà de 3 mois pour le contrôle de la fréquence.')] }
+            ]
+        },
+        // ------------------------------------------------------------ Anticoagulants oraux
+        'Apixaban': {
+            rcp: EMA('eliquis'),
+            indications: [
+                AOD_FA,
+                { id: 'mtev', libelle: 'Traitement de la TVP et de l\'EP, prévention de leurs récidives', statut: 'amm', lignes: [] },
+                { id: 'prophylaxie_ortho', libelle: 'Prévention de la MTEV après prothèse totale de hanche ou de genou programmée', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Rivaroxaban': {
+            rcp: EMA('xarelto'),
+            indications: [
+                AOD_FA,
+                { id: 'mtev', libelle: 'Traitement de la TVP et de l\'EP, prévention de leurs récidives', statut: 'amm', lignes: [] },
+                { id: 'prophylaxie_ortho', libelle: 'Prévention de la MTEV après prothèse totale de hanche ou de genou programmée (10 mg)', statut: 'amm', lignes: [] },
+                { id: 'coronaire_aomi', libelle: 'Prévention athérothrombotique : SCA avec biomarqueurs élevés, ou coronaropathie / AOMI symptomatique à haut risque, avec l\'aspirine (2,5 mg)', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Dabigatran': {
+            rcp: EMA('pradaxa'),
+            indications: [
+                AOD_FA,
+                { id: 'mtev', libelle: 'Traitement de la TVP et de l\'EP, prévention de leurs récidives', statut: 'amm', lignes: [] },
+                { id: 'prophylaxie_ortho', libelle: 'Prévention de la MTEV après prothèse totale de hanche ou de genou programmée (75 et 110 mg)', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Edoxaban': {
+            rcp: EMA('lixiana'),
+            indications: [
+                AOD_FA,
+                { id: 'mtev', libelle: 'Traitement de la TVP et de l\'EP, prévention de leurs récidives', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Warfarine': { rcp: BDPM('63245753'), indications: AVK_INDICATIONS() },
+        'Acenocoumarol': { rcp: BDPM('61510352'), indications: AVK_INDICATIONS() },
+        'Fluindione': {
+            rcp: BDPM('68133651'),
+            indications: AVK_INDICATIONS('Le RCP limite la fluindione au renouvellement d\'un traitement équilibré : elle ne s\'instaure plus.')
+        },
+        // ------------------------------------------------------------ Antiarythmiques
+        'Amiodarone': {
+            rcp: BDPM('64408662'),
+            indications: [
+                { id: 'fa', libelle: 'Tachycardies supraventriculaires : ralentissement ou réduction de la FA ou du flutter ; prévention des récidives si résistance ou contre-indication aux autres traitements', statut: 'amm', lignes: [
+                    L(2, SA, SS, 'p. 10', 'Prescription potentiellement inappropriée en 1re intention pour une tachycardie supraventriculaire.'),
+                    L(null, 'FA, contrôle du rythme : IC à FEVG ≤ 40 %, IC à FEVG 41-49 % stable, maladie coronaire ou valvulaire', AF, 'fig. 5 p. 3335, classe I', 'Antiarythmique utilisable sur cardiopathie, y compris IC à FE réduite.')] },
+                { id: 'tv', libelle: 'Prévention des récidives de tachycardie ventriculaire (menaçante, ou symptomatique et invalidante) et de fibrillation ventriculaire', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Flecainide': {
+            rcp: BDPM('61264178'),
+            indications: [
+                { id: 'tsv', libelle: 'Prévention des récidives de tachycardies supraventriculaires documentées, sans altération de la fonction ventriculaire gauche', statut: 'amm', lignes: [IC1_FA, IC1_EVITER_IC] },
+                { id: 'tv', libelle: 'Troubles du rythme ventriculaires documentés, symptomatiques et invalidants, sans altération de la fonction VG ni coronaropathie', statut: 'amm', lignes: [] },
+                { id: 'dai', libelle: 'Prévention des chocs électriques chez certains porteurs de défibrillateur implantable', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Propafenone': {
+            rcp: BDPM('66843923'),
+            indications: [
+                { id: 'tsv', libelle: 'Prévention des récidives de tachycardies supraventriculaires documentées, sans altération de la fonction ventriculaire gauche', statut: 'amm', lignes: [IC1_FA, IC1_EVITER_IC] },
+                { id: 'tv', libelle: 'Troubles du rythme ventriculaires documentés, symptomatiques et invalidants, sans altération de la fonction VG ni coronaropathie', statut: 'amm', lignes: [] },
+                { id: 'dai', libelle: 'Prévention des chocs électriques chez certains porteurs de défibrillateur implantable', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Dronedarone': {
+            rcp: EMA('multaq'),
+            indications: [
+                { id: 'fa', libelle: 'Maintien du rythme sinusal après cardioversion réussie, FA paroxystique ou persistante, patient stable — jamais en cas de dysfonction systolique VG ou d\'antécédent d\'insuffisance cardiaque', statut: 'amm', lignes: [
+                    L(2, 'FA paroxystique ou persistante', 'RCP', 'rubrique 4.1', 'Ne doit être prescrite qu\'après avoir envisagé les alternatives thérapeutiques (profil de tolérance).'),
+                    L(null, 'FA, contrôle du rythme : sans cardiopathie significative, ou IC à FEVG 41-49 % stable, maladie coronaire ou valvulaire', AF, 'fig. 5 p. 3335, classe I', 'Un des antiarythmiques de 1er choix selon la cardiopathie.'),
+                    EVITER(IC_R, HF, '§9.1', 'À éviter dans l\'IC à FE réduite.')] }
+            ]
+        },
+        'Sotalol': {
+            rcp: BDPM('62519799'),
+            indications: [
+                { id: 'tsv', libelle: 'Prévention des récidives de tachycardies supraventriculaires documentées, en l\'absence d\'insuffisance cardiaque non contrôlée', statut: 'amm', lignes: [
+                    L(null, 'FA, contrôle du rythme', AF, 'fig. 5 p. 3335, classe IIb', 'Peut être envisagé ; non retenu parmi les choix de classe I.')] },
+                { id: 'tv', libelle: 'Prévention des récidives de tachycardie ventriculaire (menaçante, ou symptomatique et invalidante)', statut: 'amm', lignes: [] }
+            ]
+        },
+        // ------------------------------------------------------------ Inhibiteurs calciques bradycardisants
+        'Diltiazem': {
+            rcp: BDPM('62255584'),
+            indications: [
+                { id: 'angor', libelle: 'Traitement préventif des crises d\'angor (dont angor spontané et de Prinzmetal pour la forme à libération immédiate)', statut: 'amm', rcp: BDPM('63692245'), lignes: [] },
+                { id: 'hta', libelle: 'Hypertension artérielle (formes LP)', statut: 'amm', lignes: [] },
+                Object.assign({}, FA_FREQ_HORS_AMM, {
+                    note: 'Pas d\'indication de FA dans les RCP français du diltiazem oral.',
+                    lignes: [FA_FREQ_ICA, ICA_EVITER_IC, ICA_EVITER_STOPP] })
+            ]
+        },
+        'Verapamil': {
+            rcp: BDPM('66814925'),
+            indications: [
+                { id: 'angor', libelle: 'Angor sous toutes ses formes', statut: 'amm', lignes: [] },
+                { id: 'tsv', libelle: 'Traitement et prévention des tachycardies paroxystiques supraventriculaires', statut: 'amm', lignes: [] },
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [] },
+                { id: 'post_idm', libelle: 'Prévention secondaire de l\'infarctus si bêtabloquant contre-indiqué ou mal toléré, sans insuffisance cardiaque', statut: 'amm', lignes: [] },
+                { id: 'avf', libelle: 'Traitement prophylactique de l\'algie vasculaire de la face', statut: 'amm', lignes: [] },
+                Object.assign({}, FA_FREQ_HORS_AMM, {
+                    note: 'Le RCP vise les tachycardies paroxystiques supraventriculaires ; la fibrillation atriale n\'y est pas nommée.',
+                    lignes: [FA_FREQ_ICA, ICA_EVITER_IC, ICA_EVITER_STOPP] })
+            ]
         }
+
     };
 
     const STATUTS_INDICATION = {
@@ -404,12 +780,20 @@
     function comparerLigne(indication, lignePatient) {
         const n = parseInt(lignePatient, 10);
         if (!indication) return null;
-        const evit = (indication.lignes || []).find(l => l.avis === 'eviter');
-        if (evit) return { niveau: 'eviter', texte: 'La source déconseille cette molécule dans cette indication (' + (SOURCES[evit.source] || {}).court + ', ' + evit.ref + ').' };
-        const rangs = (indication.lignes || []).map(l => l.rang).filter(r => typeof r === 'number');
-        if (!rangs.length || !n) return null;
-        const min = Math.min.apply(null, rangs);
-        if (n < min) return { niveau: 'avant', texte: 'Prescrite en ' + (n === 1 ? '1re' : n + 'e') + ' ligne ; la source la situe en ' + (min === 1 ? '1re' : min + 'e') + ' ligne au plus tôt.' };
+        const lignes = indication.lignes || [];
+        const evit = lignes.find(l => l.avis === 'eviter');
+        if (evit) return { niveau: 'eviter', texte: 'Une source déconseille cette molécule dans cette indication'
+            + (evit.contexte ? ', dans ce contexte : ' + evit.contexte : '') + ' (' + (SOURCES[evit.source] || {}).court + ', ' + evit.ref + ').' };
+        const classees = lignes.filter(l => typeof l.rang === 'number');
+        if (!classees.length || !n) return null;
+        const rg = r => (r === 1 ? '1re' : r + 'e');
+        const min = Math.min.apply(null, classees.map(l => l.rang));
+        if (n < min) return { niveau: 'avant', texte: 'Prescrite en ' + rg(n) + ' ligne ; la source la situe en ' + rg(min) + ' ligne au plus tôt.' };
+        // Deux sources peuvent placer la molécule différemment (ESC : ARNI d'emblée ;
+        // STOPP/START : après l'IEC) : la plus tardive est dite, sans trancher.
+        const plusTard = classees.filter(l => l.rang > n).sort((a, b) => b.rang - a.rang)[0];
+        if (plusTard) return { niveau: 'divergence', texte: 'Position compatible avec une source ; '
+            + (SOURCES[plusTard.source] || {}).court + ' (' + plusTard.ref + ') la situe en ' + rg(plusTard.rang) + ' ligne au plus tôt.' };
         return { niveau: 'conforme', texte: 'Position compatible avec la source.' };
     }
     // Pré-remplissage depuis la fenêtre de précision : une donnée saisie une fois.
@@ -419,8 +803,13 @@
         const out = {};
         if (p.ligne === 'premiere') out.ligne = '1';
         else if (p.ligne === 'apres_echec') out.ligne = '2';
+        // AVK : « AOD contre-indiqué » ne dit pas si c'est une valve ou un DFG < 15 —
+        // rien n'est déduit de cette réponse.
+        if (p.ligne_avk === 'premiere') out.ligne = '1';
+        else if (p.ligne_avk === 'aod_echec') out.ligne = '2';
+        if ((p.ligne_avk === 'premiere' || p.ligne_avk === 'aod_echec') && fiche && fiche.indications.some(i => i.id === 'fa')) out.indication = 'fa';
         if (fiche) {
-            const ind = fiche.indications.find(i => i.precision && Object.keys(i.precision).every(c => p[c] === i.precision[c]));
+            const ind = fiche.indications.find(i => i.precision && Object.keys(i.precision).every(c => [].concat(i.precision[c]).indexOf(p[c]) !== -1));
             if (ind) out.indication = ind.id;
         }
         return out;

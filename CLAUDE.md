@@ -110,6 +110,23 @@ indication pré-remplie (`preRempli`) ne rend pas la ligne « travaillée ». Lo
 recommandation lue, jamais de mémoire ; une indication sans place publiée le dit. Tests Node
 (intégrité, hors AMM sourcé) et Playwright, validé par mutation.
 
+**Lot 2a — IC et FA (6.13)** : 37 molécules (bêtabloquants, IEC, ARA2, ARNI, ARM, iSGLT2,
+diurétiques de l'anse, ivabradine, vériciguat, digoxine, AOD, AVK, antiarythmiques, diltiazem,
+vérapamil). Sources : **ESC 2026 IC** (clé `ESC_HF_2026` — reprise de la transcription de
+l'onglet guidelines PAT_002/PAT_003, faite sur le texte intégral), **ESC 2024 FA** (`ESC_AF_2024` —
+WebFetch plafonne à 120 000 caractères : lus le tableau 3 et les figures de parcours, pas les
+tables 7, 14 et 18 ; la référence le dit), **carnet STOPP/START** p. 10-12, 28-29. Les indications
+HTA, coronaires, rénales et MTEV sont listées depuis le RCP, **sans place** (lot suivant).
+Nouveautés de structure : une indication peut porter son propre `rcp` (Cardensiel / Detensiel) ;
+`precision` accepte une liste (`indication_diu: ['ic','irc','nephrotique']`) ; `ligne_avk`
+pré-remplit l'AVK (`aod_ci` ne déduit rien : valve ou DFG < 15 ?) ; `comparerLigne` rend
+**« divergence »** quand une source place la molécule plus tard qu'une autre (ARNI : ESC d'emblée,
+STOPP/START après l'IEC) et dit le **contexte** d'un déconseil (diltiazem : IC à FE réduite).
+Pièges de statut : diltiazem et vérapamil oraux n'ont pas la FA au RCP français, bisoprolol
+(Detensiel/Cardensiel), carvédilol et nébivolol non plus → hors AMM adossé à l'ESC et à START ;
+métoprolol français = tartrate, sans AMM d'IC ; périndopril sans AMM d'IC ; fluindione limitée
+au renouvellement d'un traitement équilibré.
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour

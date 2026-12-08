@@ -187,7 +187,7 @@
             const coulCmp = cmp && cmp.niveau !== 'conforme' ? '#92400e' : '#0f5132';
             const statutSrc = ind.statut === 'aac' ? ((db.SOURCES[ind.source_statut] || {}).court || 'ANSM') : (ind.statut === 'amm' ? 'RCP, rubrique 4.1' : '');
             detail = `<div class="small mt-1" data-indication-detail style="line-height:1.45;">
-                ${_badgeStatut(ind.statut)}${statutSrc ? ` <a href="${_esc(f.rcp)}" target="_blank" rel="noopener" class="text-muted">${_esc(statutSrc)}</a>` : ''}
+                ${_badgeStatut(ind.statut)}${statutSrc ? ` <a href="${_esc(ind.rcp || f.rcp)}" target="_blank" rel="noopener" class="text-muted">${_esc(statutSrc)}</a>` : ''}
                 <ul style="padding-left:1.1rem;margin:.25rem 0 0 0;list-style:disc;">${places}</ul>
                 ${ind.note ? `<div class="text-muted">${_esc(ind.note)}</div>` : ''}
                 ${cmp ? `<div data-comparaison-ligne="${_esc(cmp.niveau)}" style="color:${coulCmp};">${_esc(cmp.texte)}</div>` : ''}
