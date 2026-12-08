@@ -181,3 +181,7 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   pas du terrain. Pas de ligne « à éviter » de terrain (thiazidique et goutte, central chez le chuteur) :
   `comparerLigne` rendrait « éviter » pour tout patient, et l'analyse traite déjà ces terrains. Seule
   exception, l'alpha-bloquant dans l'HTA (STOPP p. 24), auquel la HAS ne donne aucune place.
+- **08/12/2026** — Indications, lot 2b-2 (6.34) : sans recommandation lipidique française en vigueur
+  ni tables ESC/EAS lisibles, la place d'un hypolipémiant hors maladie coronaire est celle que son RCP
+  écrit (« après une statine »), source `RCP`. Une indication que le RCP n'a pas (prévention secondaire
+  par atorvastatine/rosuvastatine) est « hors AMM » adossée à START et à la HAS.

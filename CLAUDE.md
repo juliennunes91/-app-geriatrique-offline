@@ -140,6 +140,21 @@ goutte…) restent à l'analyse : la grille parle de la place, pas du terrain. S
 `docs/plan_indications.md` : éprosartan (AMM abrogée), torasémide (aucune AMM française),
 chlortalidone seule, hydralazine orale, trazosine (aucune spécialité), cilazapril, moexipril.
 
+**Lot 2b-2 — antiagrégants et hypolipémiants (6.34)** : 20 fiches (aspirine, clopidogrel,
+prasugrel, ticagrélor, ticlopidine, dipyridamole, cinq statines, ézétimibe, alirocumab, évolocumab,
+inclisiran, acide bempédoïque, quatre fibrates). Source `HAS_SCC_2021` (guide du parcours de soins
+du syndrome coronarien chronique, texte intégral, p. 42-48) : aspirine 75-100 mg en 1re ligne,
+clopidogrel si intolérance (**hors AMM** selon le guide) ou préféré dans l'AOMI / après AVC, P2Y12 +
+aspirine dans l'année suivant l'infarctus, statine pour tous, ézétimibe puis anti-PCSK9 en 3e
+intention. STOPP : ticlopidine dans tous les cas, aspirine en prévention primaire, antiagrégant à la
+place de l'anticoagulant dans la FA (avec ESC FA Rec. Table 6, III A). **Atorvastatine et
+rosuvastatine n'ont pas la prévention secondaire au RCP** : indication hors AMM adossée à START p. 28
+et à la HAS. Hors maladie coronaire, aucune recommandation lipidique française en vigueur (fiche HAS
+2017 abrogée en 2018) et les tables ESC/EAS 2025 sont illisibles (images, accès refusé) : la place
+« après une statine » vient du RCP lui-même. Prasugrel : ligne « éviter » de terrain (≥ 75 ans,
+< 60 kg, AVC) gardée, comme l'α-bloquant — c'est le cas général en gériatrie. Statine en prévention
+primaire à ≥ 85 ans fragile : dit en `note`, laissé à l'analyse.
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour

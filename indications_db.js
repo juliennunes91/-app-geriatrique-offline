@@ -24,6 +24,8 @@
  * relève d'une autre spécialité de la même DCI (Cardensiel / Detensiel).
  * Lot 2b-1 (6.24) : HTA (fiche mémo HAS 2016, carnet STOPP/START) — diurétiques,
  * inhibiteurs calciques, IEC, ARA2, bêtabloquants, alpha-bloquants, antihypertenseurs centraux.
+ * Lot 2b-2 (6.34) : antiagrégants et hypolipémiants (guide HAS 2021 du syndrome coronarien
+ * chronique, carnet STOPP/START, ESC 2024 FA ; hors maladie coronaire, place tirée du RCP).
  * ============================================================================ */
 (function (root) {
     'use strict';
@@ -62,6 +64,11 @@
         HAS_HTA_2016: {
             court: 'HAS 2016 (HTA)',
             ref: 'HAS. Fiche mémo « Prise en charge de l\'hypertension artérielle de l\'adulte », septembre 2016 (actualisation 2016 avec la SFHTA) — p. 5-10 et tableau 1 p. 10',
+            lecture: 'texte intégral'
+        },
+        HAS_SCC_2021: {
+            court: 'HAS 2021 (syndrome coronarien chronique)',
+            ref: 'HAS. Guide du parcours de soins « Syndrome coronarien chronique », juillet 2021 — traitement médicamenteux p. 42-48',
             lecture: 'texte intégral'
         },
         ANSM_AAC_TRAZODONE: {
@@ -162,6 +169,20 @@
     const HTA_ANSE_STOPP = L(2, SA, SS, 'p. 11', 'STOPP : diurétique de l\'anse en 1re intention pour une HTA, ou pour une HTA avec incontinence urinaire.');
     const HBP_ALPHA = EVITER('patient à risque de chutes', SS, 'p. 24', 'STOPP : α-bloquant pour un prostatisme chez un patient à risque de chutes (sauf silodosine).');
     const FA_BB_AMM = (libelle) => ({ id: 'fa', libelle: libelle, statut: 'amm', lignes: [FA_FREQ_BB_DIG, START_FA_BB] });
+    // Maladie coronaire et lipides (lot 2b-2) — guide du parcours de soins HAS 2021 (SCC), carnet
+    // STOPP/START (p. 12-13, START p. 28), ESC 2024 FA (Rec. Table 6). Sans recommandation lipidique
+    // française en vigueur (fiche HAS 2017 abrogée en 2018) ni tables ESC/EAS lisibles, la place hors
+    // maladie coronaire vient du RCP lui-même (« après une statine », « si statine contre-indiquée »).
+    const SCC = 'HAS_SCC_2021';
+    const SCC_CTX = 'Syndrome coronarien chronique';
+    const START_ATHERO_AAP = L(1, 'Athérosclérose (coronaire, cérébrovasculaire ou périphérique)', SS, 'p. 28', 'START : antiagrégant plaquettaire — aspirine (75-100 mg/j), clopidogrel, prasugrel, ticagrelor.');
+    const START_ATHERO_STATINE = L(1, 'Athérosclérose, prévention secondaire', SS, 'p. 28', 'START : statine (atorvastatine, pravastatine, rosuvastatine, simvastatine 40 mg/j), sauf à ≥ 85 ans, fragile, avec une espérance de vie < 3 ans.');
+    const SCC_STATINE = L(1, SCC_CTX, SCC, 'p. 46', 'Statine recommandée chez tous les patients ; simvastatine, pravastatine et fluvastatine (après angioplastie) ont une indication fondée sur la morbi-mortalité en prévention secondaire. Non-contrôle : LDL-c ≥ 0,7 g/L (p. 47).');
+    const SCC_P2Y12_IDM = L(1, 'Dans l\'année suivant un infarctus, en association à l\'aspirine', SCC, 'p. 46', 'Associations autorisées : aspirine + clopidogrel 75 mg, + prasugrel 10 mg ou + ticagrelor 180 mg/j ; durée raccourcie, prolongée ou modifiée selon les risques ischémique et hémorragique. Après angioplastie : aspirine + clopidogrel 6 mois quel que soit le stent (3 mois si risque hémorragique élevé, 1 mois s\'il est très élevé).');
+    const AF_AAP_PAS_ALTERNATIVE = EVITER('Fibrillation atriale', AF, 'Rec. Table 6 p. 3342, III A', 'Un antiagrégant n\'est pas recommandé comme alternative à l\'anticoagulation pour prévenir l\'AVC dans la FA.');
+    const STOPP_AAP_FA = EVITER('Fibrillation atriale', SS, 'p. 12', 'STOPP : antiagrégant utilisé comme alternative à un anticoagulant pour traiter la FA.');
+    const RCP_APRES_STATINE = (rcpRef, texte) => L(2, 'Hypercholestérolémie primaire ou dyslipidémie mixte', 'RCP', rcpRef, texte);
+    const NOTE_STATINE_PRIMAIRE = 'STOPP (p. 13) : statine à éviter en prévention primaire à ≥ 85 ans, fragile, avec une espérance de vie < 3 ans — ce terrain est jugé par l\'analyse, pas par la grille.';
 
     const MEDICAMENTS = {
         // ---------------------------------------------------------------- ISRS
@@ -1077,7 +1098,195 @@
             indications: [
                 { id: 'hypotension_orthostatique', libelle: 'Hypotension orthostatique sévère avec dysautonomie avérée, notamment des maladies neurologiques dégénératives (Parkinson, atrophie multisystématisée…)', statut: 'amm', lignes: [] }
             ]
+        },
+
+        // ------------------------------------------------ Antiagrégants (lot 2b-2, 6.34)
+        'Acide acetylsalicylique': {
+            rcp: BDPM('64755969'),
+            indications: [
+                { id: 'athero', libelle: 'Prévention des complications cardiovasculaires et cérébrovasculaires de l\'athérosclérose (pathologie artérielle ischémique confirmée)', statut: 'amm', lignes: [
+                    L(1, SCC_CTX + ' (antécédent d\'infarctus ou de revascularisation)', SCC, 'p. 45', 'Aspirine à faible dose (75 à 100 mg/j) recommandée.'),
+                    START_ATHERO_AAP ] },
+                { id: 'pontage', libelle: 'Réduction de l\'occlusion des greffons après pontage aorto-coronaire', statut: 'amm', lignes: [] },
+                { id: 'fa', libelle: 'Prévention des AVC dans la fibrillation auriculaire quand un AVK est contre-indiqué ou non indiqué', statut: 'amm', lignes: [AF_AAP_PAS_ALTERNATIVE, STOPP_AAP_FA] },
+                { id: 'prevention_primaire', libelle: 'Prévention primaire des maladies cardiovasculaires', statut: 'hors_amm', lignes: [
+                    EVITER('Prévention primaire', SS, 'p. 13', 'STOPP : aspirine en prévention primaire des maladies cardiovasculaires.') ] }
+            ]
+        },
+        'Clopidogrel': {
+            rcp: EMA('plavix'),
+            indications: [
+                { id: 'athero', libelle: 'Prévention secondaire de l\'athérothrombose : infarctus récent (moins de 35 jours), AVC ischémique (7 jours à 6 mois) ou artériopathie des membres inférieurs établie', statut: 'amm', lignes: [
+                    L(1, 'Artériopathie des membres inférieurs ou antécédent d\'AVC ischémique / AIT', SCC, 'p. 45', 'Le clopidogrel pourrait être préféré à l\'aspirine.'),
+                    START_ATHERO_AAP ] },
+                { id: 'scc_intolerance_aspirine', libelle: 'Syndrome coronarien chronique, intolérance à l\'aspirine', statut: 'hors_amm', lignes: [
+                    L(2, SCC_CTX, SCC, 'p. 45', 'Alternative à l\'aspirine en cas d\'intolérance (le guide la dit hors AMM).') ] },
+                { id: 'sca', libelle: 'Syndrome coronarien aigu (avec ou sans sus-décalage de ST, avec ou sans stent), en association à l\'aspirine', statut: 'amm', lignes: [SCC_P2Y12_IDM] },
+                { id: 'ait_avc_mineur', libelle: 'AIT à risque modéré à élevé ou AVC ischémique mineur, en association à l\'aspirine dans les 24 heures', statut: 'amm', lignes: [] },
+                { id: 'fa', libelle: 'Fibrillation auriculaire, avec l\'aspirine, si un AVK est impossible et le risque hémorragique faible', statut: 'amm', lignes: [AF_AAP_PAS_ALTERNATIVE, STOPP_AAP_FA] }
+            ]
+        },
+        'Prasugrel': {
+            rcp: EMA('efient'),
+            indications: [
+                { id: 'sca', libelle: 'Syndrome coronarien aigu traité par angioplastie, en association à l\'aspirine', statut: 'amm', lignes: [
+                    SCC_P2Y12_IDM,
+                    EVITER('≥ 75 ans, < 60 kg ou antécédent d\'AVC', SCC, 'p. 46', 'Prasugrel déconseillé à 75 ans et plus, sous 60 kg ou après un AVC. RCP (4.2) : chez le sujet de 75 ans et plus, en général déconseillé ; s\'il est jugé nécessaire, dose d\'entretien de 5 mg.') ] }
+            ]
+        },
+        'Ticagrelor': {
+            rcp: EMA('brilique'),
+            indications: [
+                { id: 'sca', libelle: 'Syndrome coronarien aigu, en association à l\'aspirine (90 mg)', statut: 'amm', lignes: [SCC_P2Y12_IDM] },
+                { id: 'post_idm', libelle: 'Antécédent d\'infarctus à haut risque d\'événement athérothrombotique, en association à l\'aspirine (60 mg)', statut: 'amm', lignes: [
+                    L(2, SCC_CTX + ', risque ischémique élevé et risque hémorragique non élevé', SCC, 'p. 45', 'Un second antithrombotique associé à l\'aspirine doit être envisagé.') ] }
+            ]
+        },
+        'Ticlopidine': {
+            rcp: BDPM('66387722'),
+            indications: [
+                { id: 'avc', libelle: 'Prévention des complications thrombotiques artérielles après un premier AVC ischémique athéroscléreux', statut: 'amm', lignes: [EVITER('≥ 65 ans', SS, 'p. 12', 'STOPP : ticlopidine, dans tous les cas.')] },
+                { id: 'aomi', libelle: 'Prévention des accidents ischémiques majeurs, notamment coronariens, de l\'artériopathie des membres inférieurs au stade de claudication', statut: 'amm', lignes: [EVITER('≥ 65 ans', SS, 'p. 12', 'STOPP : ticlopidine, dans tous les cas.')] },
+                { id: 'fav', libelle: 'Prévention des thromboses itératives des abords artério-veineux d\'hémodialyse', statut: 'amm', lignes: [EVITER('≥ 65 ans', SS, 'p. 12', 'STOPP : ticlopidine, dans tous les cas.')] },
+                { id: 'stent', libelle: 'Prévention de la thrombose subaiguë sur endoprothèse coronaire', statut: 'amm', lignes: [EVITER('≥ 65 ans', SS, 'p. 12', 'STOPP : ticlopidine, dans tous les cas.')] }
+            ]
+        },
+        'Dipyridamole': {
+            rcp: BDPM('60021216'),
+            indications: [
+                { id: 'prothese_valvulaire', libelle: 'Prévention des accidents thrombo-emboliques chez le porteur de prothèse valvulaire, en association aux anticoagulants oraux', statut: 'amm',
+                  note: 'Aucune place publiée par les sources retenues.', lignes: [] }
+            ]
+        },
+
+        // ------------------------------------------------ Hypolipémiants (lot 2b-2, 6.34)
+        'Atorvastatine': {
+            rcp: BDPM('67143532'),
+            indications: [
+                { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie primaire (dont familiale hétérozygote), dyslipidémie, familiale homozygote en complément', statut: 'amm', lignes: [] },
+                { id: 'prevention_primaire', libelle: 'Prévention d\'un premier événement cardiovasculaire chez l\'adulte à risque élevé', statut: 'amm', note: NOTE_STATINE_PRIMAIRE, lignes: [] },
+                { id: 'prevention_secondaire', libelle: 'Prévention secondaire : maladie coronaire ou athérosclérose établie', statut: 'hors_amm',
+                  note: 'Le RCP ne porte que la prévention d\'un premier événement ; START et la HAS retiennent une statine en prévention secondaire.', lignes: [SCC_STATINE, START_ATHERO_STATINE] }
+            ]
+        },
+        'Rosuvastatine': {
+            rcp: BDPM('63191743'),
+            indications: [
+                { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie pure (IIa) ou dyslipidémie mixte (IIb), familiale homozygote en complément', statut: 'amm', lignes: [] },
+                { id: 'prevention_primaire', libelle: 'Prévention des événements cardiovasculaires majeurs chez le patient à haut risque de premier événement', statut: 'amm', note: NOTE_STATINE_PRIMAIRE, lignes: [] },
+                { id: 'prevention_secondaire', libelle: 'Prévention secondaire : maladie coronaire ou athérosclérose établie', statut: 'hors_amm',
+                  note: 'Le RCP ne porte que la prévention d\'un premier événement ; START et la HAS retiennent une statine en prévention secondaire.', lignes: [SCC_STATINE, START_ATHERO_STATINE] }
+            ]
+        },
+        'Simvastatine': {
+            rcp: BDPM('67037301'),
+            indications: [
+                { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie primaire ou dyslipidémie mixte, familiale homozygote en complément', statut: 'amm', lignes: [] },
+                { id: 'prevention_cv', libelle: 'Réduction de la morbi-mortalité cardiovasculaire : pathologie cardiovasculaire athéroscléreuse avérée ou diabète', statut: 'amm', note: NOTE_STATINE_PRIMAIRE, lignes: [SCC_STATINE, START_ATHERO_STATINE] }
+            ]
+        },
+        'Pravastatine': {
+            rcp: BDPM('69511004'),
+            indications: [
+                { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie primaire ou dyslipidémie mixte', statut: 'amm', lignes: [] },
+                { id: 'prevention_primaire', libelle: 'Prévention primaire : hypercholestérolémie modérée ou sévère à risque élevé de premier événement', statut: 'amm', note: NOTE_STATINE_PRIMAIRE, lignes: [] },
+                { id: 'prevention_secondaire', libelle: 'Prévention secondaire : antécédent d\'infarctus ou d\'angor instable', statut: 'amm', lignes: [SCC_STATINE, START_ATHERO_STATINE] },
+                { id: 'transplantation', libelle: 'Hyperlipidémie post-transplantation sous immunosuppresseur', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Fluvastatine': {
+            rcp: BDPM('60852004'),
+            indications: [
+                { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie primaire ou dyslipidémie mixte', statut: 'amm', lignes: [] },
+                { id: 'post_icp', libelle: 'Prévention secondaire des événements cardiaques majeurs après angioplastie coronaire', statut: 'amm', lignes: [SCC_STATINE] }
+            ]
+        },
+        'Ezetimibe': {
+            rcp: BDPM('60981789'),
+            indications: [
+                { id: 'hypercholesterolemie_association', libelle: 'Hypercholestérolémie primaire non contrôlée par une statine seule, en association à la statine', statut: 'amm', lignes: [
+                    RCP_APRES_STATINE('rubrique 4.1 (Ezetrol)', 'En association, chez le patient non contrôlé par une statine seule.') ] },
+                { id: 'hypercholesterolemie_monotherapie', libelle: 'Hypercholestérolémie primaire, en monothérapie si une statine est inappropriée ou mal tolérée', statut: 'amm', lignes: [
+                    RCP_APRES_STATINE('rubrique 4.1 (Ezetrol)', 'En monothérapie, quand une statine est inappropriée ou mal tolérée.') ] },
+                { id: 'post_sca', libelle: 'Réduction du risque cardiovasculaire après un syndrome coronarien aigu, avec une statine', statut: 'amm', lignes: [
+                    L(2, SCC_CTX, SCC, 'p. 47', 'En association si les objectifs ne sont pas atteints sous statine à la dose maximale tolérée ; remboursé après un SCA récent (< 10 jours) non contrôlé sous statine.') ] },
+                { id: 'hfho', libelle: 'Hypercholestérolémie familiale homozygote, avec une statine', statut: 'amm', lignes: [] },
+                { id: 'sitosterolemie', libelle: 'Sitostérolémie familiale homozygote', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Alirocumab': {
+            rcp: EMA('praluent'),
+            indications: [
+                { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie primaire ou dyslipidémie mixte : avec une statine si l\'objectif de LDL-c n\'est pas atteint à dose maximale tolérée, ou seul si statine intolérée ou contre-indiquée', statut: 'amm', lignes: [
+                    RCP_APRES_STATINE('rubrique 4.1 (Praluent)', 'Après une statine à la dose maximale tolérée, ou en cas d\'intolérance ou de contre-indication aux statines.') ] },
+                { id: 'mcv_etablie', libelle: 'Maladie cardiovasculaire athéroscléreuse établie : réduction du risque cardiovasculaire par la baisse du LDL-c', statut: 'amm', lignes: [
+                    L(3, SCC_CTX, SCC, 'p. 47', 'Après statine et ézétimibe ; 3e intention, SCA récent (≤ 1 an) et LDL-c ≥ 0,7 g/L (conditions de prise en charge).') ] }
+            ]
+        },
+        'Evolocumab': {
+            rcp: EMA('repatha'),
+            indications: [
+                { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie primaire ou dyslipidémie mixte : avec une statine si l\'objectif de LDL-c n\'est pas atteint à dose maximale tolérée, ou seul si statine intolérée ou contre-indiquée', statut: 'amm', lignes: [
+                    RCP_APRES_STATINE('rubrique 4.1 (Repatha)', 'Après une statine à la dose maximale tolérée, ou en cas d\'intolérance ou de contre-indication aux statines.') ] },
+                { id: 'hfho', libelle: 'Hypercholestérolémie familiale homozygote, avec d\'autres hypolipémiants', statut: 'amm', lignes: [] },
+                { id: 'mcv_etablie', libelle: 'Maladie cardiovasculaire athéroscléreuse établie ou à risque élevé : réduction du risque cardiovasculaire par la baisse du LDL-c', statut: 'amm', lignes: [
+                    L(3, SCC_CTX, SCC, 'p. 47', 'Après statine et ézétimibe ; 3e intention, très haut risque cardiovasculaire et LDL-c ≥ 0,7 g/L (conditions de prise en charge).') ] }
+            ]
+        },
+        'Inclisiran': {
+            rcp: EMA('leqvio'),
+            indications: [
+                { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie primaire ou dyslipidémie mixte : avec une statine si l\'objectif de LDL-c n\'est pas atteint à dose maximale tolérée, ou seul si statine intolérée ou contre-indiquée', statut: 'amm', lignes: [
+                    RCP_APRES_STATINE('rubrique 4.1 (Leqvio)', 'Après une statine à la dose maximale tolérée, ou en cas d\'intolérance ou de contre-indication aux statines.') ] }
+            ]
+        },
+        'Acide bempedoique': {
+            rcp: EMA('nilemdo'),
+            indications: [
+                { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie primaire ou dyslipidémie mixte : avec une statine si l\'objectif de LDL-c n\'est pas atteint à dose maximale tolérée, ou seul / avec l\'ézétimibe si statine intolérée ou contre-indiquée', statut: 'amm', lignes: [
+                    RCP_APRES_STATINE('rubrique 4.1 (Nilemdo)', 'Après une statine à la dose maximale tolérée, ou en cas d\'intolérance ou de contre-indication aux statines.') ] },
+                { id: 'mcv', libelle: 'Maladie cardiovasculaire athéroscléreuse avérée ou à risque élevé : réduction du risque cardiovasculaire', statut: 'amm', lignes: [
+                    L(2, 'Maladie cardiovasculaire athéroscléreuse ou risque élevé', 'RCP', 'rubrique 4.1 (Nilemdo)', 'Avec une statine à la dose maximale tolérée (± ézétimibe), ou seul / avec l\'ézétimibe si statine intolérée ou contre-indiquée.') ] }
+            ]
+        },
+        'Fenofibrate': {
+            rcp: BDPM('69612398'),
+            indications: [
+                { id: 'htg_severe', libelle: 'Hypertriglycéridémie sévère, avec ou sans HDL-c bas', statut: 'amm', lignes: [] },
+                { id: 'mixte_sans_statine', libelle: 'Hyperlipidémie mixte quand une statine est contre-indiquée ou non tolérée', statut: 'amm', lignes: [
+                    RCP_APRES_STATINE('rubrique 4.1 (Lipanthyl)', 'Seulement si une statine est contre-indiquée ou non tolérée.') ] },
+                { id: 'mixte_avec_statine', libelle: 'Hyperlipidémie mixte à risque cardiovasculaire élevé, avec une statine, si TG et HDL-c restent mal contrôlés', statut: 'amm', lignes: [
+                    RCP_APRES_STATINE('rubrique 4.1 (Lipanthyl)', 'En association, quand triglycérides et HDL-c restent mal contrôlés sous statine.') ] }
+            ]
+        },
+        'Ciprofibrate': {
+            rcp: BDPM('66475325'),
+            indications: [
+                { id: 'htg_severe', libelle: 'Hypertriglycéridémie sévère, avec ou sans HDL-c bas', statut: 'amm', lignes: [] },
+                { id: 'mixte_sans_statine', libelle: 'Hyperlipidémie mixte quand une statine est contre-indiquée ou non tolérée', statut: 'amm', lignes: [
+                    RCP_APRES_STATINE('rubrique 4.1 (Lipanor)', 'Seulement si une statine est contre-indiquée ou non tolérée.') ] }
+            ]
+        },
+        'Bezafibrate': {
+            rcp: BDPM('62119207'),
+            indications: [
+                { id: 'htg_severe', libelle: 'Hypertriglycéridémie sévère, avec ou sans HDL-c bas', statut: 'amm', lignes: [] },
+                { id: 'mixte_sans_statine', libelle: 'Hyperlipidémie mixte quand une statine est contre-indiquée ou non tolérée', statut: 'amm', lignes: [
+                    RCP_APRES_STATINE('rubrique 4.1 (Befizal LP)', 'Seulement si une statine est contre-indiquée ou non tolérée.') ] }
+            ]
+        },
+        'Gemfibrozil': {
+            rcp: BDPM('68696386'),
+            indications: [
+                { id: 'htg_severe', libelle: 'Hypertriglycéridémie sévère, avec ou sans HDL-c bas', statut: 'amm', lignes: [] },
+                { id: 'mixte_sans_statine', libelle: 'Hyperlipidémie mixte quand une statine est contre-indiquée ou non tolérée', statut: 'amm', lignes: [
+                    RCP_APRES_STATINE('rubrique 4.1 (Lipur)', 'Seulement si une statine est contre-indiquée ou non tolérée.') ] },
+                { id: 'hypercholesterolemie_sans_statine', libelle: 'Hypercholestérolémie primaire quand une statine est contre-indiquée ou non tolérée', statut: 'amm', lignes: [
+                    RCP_APRES_STATINE('rubrique 4.1 (Lipur)', 'Seulement si une statine est contre-indiquée ou non tolérée.') ] },
+                { id: 'prevention_primaire', libelle: 'Prévention primaire chez l\'homme à non-HDL cholestérol élevé', statut: 'amm', lignes: [] }
+            ]
         }
+
 
     };
 

@@ -4973,6 +4973,37 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.ok(/aucune place publiée/.test(ind('Aldactazine', 'hta').note));
         assert.strictEqual(IDB.SOURCES.HAS_HTA_2016.lecture, 'texte intégral');
     });
+    test('Antiagrégants et hypolipémiants (6.34) : HAS 2021 SCC, STOPP/START, RCP', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const niv = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l).niveau;
+        // Aspirine : 1re ligne du coronarien ; jamais une alternative à l'anticoagulation dans la FA ;
+        // à éviter en prévention primaire (STOPP p. 13).
+        assert.strictEqual(niv('Acide acetylsalicylique', 'athero', '1'), 'conforme');
+        const fa = IDB.comparerLigne(ind('Acide acetylsalicylique', 'fa'), '1');
+        assert.strictEqual(fa.niveau, 'eviter');
+        assert.ok(ind('Acide acetylsalicylique', 'fa').lignes.some(l => l.source === 'ESC_AF_2024' && /Table 6/.test(l.ref)));
+        assert.strictEqual(niv('Acide acetylsalicylique', 'prevention_primaire', '1'), 'eviter');
+        assert.strictEqual(niv('Clopidogrel', 'fa', '1'), 'eviter');
+        // Clopidogrel dans le SCC : alternative en cas d'intolérance à l'aspirine, hors AMM selon le guide.
+        assert.strictEqual(ind('Clopidogrel', 'scc_intolerance_aspirine').statut, 'hors_amm');
+        assert.strictEqual(niv('Clopidogrel', 'scc_intolerance_aspirine', '1'), 'avant');
+        // Prasugrel : déconseillé à 75 ans et plus ; ticlopidine : STOPP dans tous les cas.
+        assert.ok(/75 ans/.test(IDB.comparerLigne(ind('Prasugrel', 'sca'), '1').texte));
+        assert.strictEqual(niv('Ticlopidine', 'aomi', '1'), 'eviter');
+        // Statines : 1re ligne en prévention secondaire ; atorvastatine et rosuvastatine y sont hors AMM.
+        assert.strictEqual(ind('Atorvastatine', 'prevention_secondaire').statut, 'hors_amm');
+        assert.strictEqual(niv('Atorvastatine', 'prevention_secondaire', '1'), 'conforme');
+        assert.strictEqual(niv('Fluvastatine', 'post_icp', '1'), 'conforme');
+        // Ézétimibe et fibrates après la statine ; anti-PCSK9 en 3e intention dans le SCC.
+        assert.strictEqual(niv('Ezetimibe', 'post_sca', '1'), 'avant');
+        assert.strictEqual(niv('Fenofibrate', 'mixte_sans_statine', '1'), 'avant');
+        assert.strictEqual(niv('Evolocumab', 'mcv_etablie', '2'), 'avant');
+        assert.strictEqual(niv('Alirocumab', 'mcv_etablie', '3'), 'conforme');
+        // Prévention primaire par statine : le terrain (≥ 85 ans, fragile) est dit en note, pas en « éviter ».
+        assert.strictEqual(IDB.comparerLigne(ind('Atorvastatine', 'prevention_primaire'), '1'), null);
+        assert.ok(/85 ans/.test(ind('Atorvastatine', 'prevention_primaire').note));
+        assert.strictEqual(IDB.SOURCES.HAS_SCC_2021.lecture, 'texte intégral');
+    });
 })();
 
 // ============================================================================

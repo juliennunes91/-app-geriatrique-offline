@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 08/12/2026 — **version 6.24**, `BUILD_ID` `20261208-indications-hta`,
-cache `geriaassist-v196`.*
+*Dernière mise à jour : 08/12/2026 — **version 6.34**, `BUILD_ID` `20261208-indications-lipides-aap`,
+cache `geriaassist-v197`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -98,6 +98,10 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 ---
 
 ## 4. Historique des livraisons (récent → ancien)
+
+- **6.34** (08/12) — Avis pharma, lot 2b-2 : 20 fiches antiagrégants et hypolipémiants (RCP, guide
+  HAS 2021 du SCC, STOPP/START, ESC FA Table 6). Suivant : lot 2b-3 (angor, nitrés, vasodilatateurs,
+  quinidine/disopyramide, formes IV, cilazapril/moexipril).
 
 - **6.24** (08/12) — Avis pharma, lot 2b-1 (HTA) : 41 fiches ajoutées (thiazidiques, épargneurs
   de K, inhibiteurs calciques, IEC, ARA2, bêtabloquants, alpha-bloquants, centraux, midodrine,

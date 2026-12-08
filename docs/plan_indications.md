@@ -34,13 +34,21 @@ sans redemander le domaine.
   française) ; chlortalidone seule (seulement associée à l'aténolol) ; hydralazine (pas de forme
   orale en France, la dihydralazine est injectable) ; trazosine (aucune spécialité) ; cilazapril,
   moexipril (RCP non lus, à reprendre).
+- **Lot 2b-2 — antiagrégants et hypolipémiants** (6.34) : 20 fiches. Guide HAS 2021 du syndrome coronarien
+  chronique (texte intégral), STOPP/START, ESC FA Rec. Table 6. Tables de l'ESC/EAS 2025 (dyslipidémies)
+  non lisibles en ligne : le PDF permettrait de placer ézétimibe, acide bempédoïque, fibrates hors SCC.
 
 ## À faire (543 molécules, dans cet ordre)
 
 Répartition proposée automatiquement à partir du libellé de classe, puis corrigée à la main :
 une molécule mal rangée se déplace sans cérémonie (le noter ici).
 
-### Lot 2b — HTA, maladie coronaire, lipides, autres cardiovasculaires (77) — 2b-1 fait, 2b-2 à faire
+### Lot 2b — HTA, maladie coronaire, lipides, autres cardiovasculaires (77) — 2b-1 et 2b-2 faits, 2b-3 à faire
+
+Reste (2b-3) : Isosorbide, Naftidrofuryl, Nicergoline, Pentoxifylline, Quinidine, Disopyramide, Esmolol,
+Clevidipine, Cilazapril, Moexipril ; places angor / post-infarctus des bêtabloquants et inhibiteurs
+calciques (HAS SCC p. 43 : bêtabloquant et/ou inhibiteur calcique en 1re ligne, nitré d'action longue
+ou nicorandil en 2e).
 
 Acebutolol, Acide acetylsalicylique, Acide bempedoique, Aldactazine, Alirocumab, Altizide, Amiloride, Amlodipine, Atenolol, Atenolol + chlortalidone, Atorvastatine, Benazepril, Bezafibrate, Celiprolol, Chlortalidone, Cicletanine, Cilazapril, Ciprofibrate, Clevidipine, Clonidine, Clopidogrel, Dipyridamole, Disopyramide, Doxazosine, Eprosartan, Esmolol, Evolocumab, Ezetimibe, Felodipine, Fenofibrate, Fluvastatine, Fosinopril, Gemfibrozil, Hydralazine, Hydrochlorothiazide, Inclisiran, Indapamide, Irbesartan, Isosorbide, Isradipine, Labetalol, Lercanidipine, Manidipine, Methyldopa, Midodrine, Moexipril, Moxonidine, Nadolol, Naftidrofuryl, Nicardipine, Nicergoline, Nifedipine, Nimodipine, Nitrendipine, Olmesartan, Pentoxifylline, Pindolol, Piretanide, Prasugrel, Pravastatine, Prazosine, Propranolol, Quinapril, Quinidine, Rilmenidine, Rosuvastatine, Simvastatine, Telmisartan, Terazosine, Ticagrelor, Ticlopidine, Torasemide, Trandolapril, Trazosine, Triamterene, Urapidil, Zofenopril
 
