@@ -28,6 +28,8 @@
  * chronique, carnet STOPP/START, ESC 2024 FA ; hors maladie coronaire, place tirée du RCP).
  * Lot 2b-3 (6.44) : angor et post-infarctus (HAS 2021 SCC p. 43, 47 ; START p. 28), nitré,
  * vasodilatateurs, disopyramide, formes IV péri-opératoires.
+ * Lot 3 (6.54) : antithrombotiques hors FA (SPLF 2019 MTEV), ASE (KDIGO 2012, START p. 33),
+ * fer oral (HAS 2019, avis Ferinject), folates, vitamine B12, cilostazol (RCP harmonisé EMA).
  * ============================================================================ */
 (function (root) {
     'use strict';
@@ -71,6 +73,21 @@
         HAS_SCC_2021: {
             court: 'HAS 2021 (syndrome coronarien chronique)',
             ref: 'HAS. Guide du parcours de soins « Syndrome coronarien chronique », juillet 2021 — traitement médicamenteux p. 42-48',
+            lecture: 'texte intégral'
+        },
+        SPLF_MTEV_2019: {
+            court: 'SPLF 2019 (maladie veineuse thromboembolique)',
+            ref: 'Sanchez O, Benhamou Y, Bertoletti L et al. Recommandations de bonne pratique pour la prise en charge de la maladie veineuse thromboembolique chez l\'adulte. Version courte. Rev Mal Respir 2019;36:249-283 (doi 10.1016/j.rmr.2019.01.003) — R75-R90, R221-R222, R263-R268',
+            lecture: 'texte intégral de la version courte'
+        },
+        KDIGO_ANEMIE_2012: {
+            court: 'KDIGO 2012 (anémie de l\'IRC)',
+            ref: 'KDIGO Clinical Practice Guideline for Anemia in Chronic Kidney Disease. Kidney Int Suppl 2012;2:279-335 — chapitres 2 (fer) et 3 (ASE), p. 283-285',
+            lecture: 'texte intégral (chapitres de recommandations)'
+        },
+        HAS_CT_FERINJECT_2019: {
+            court: 'HAS 2019 (avis Ferinject, place du fer)',
+            ref: 'HAS, Commission de la transparence. Avis Ferinject (carboxymaltose ferrique), réévaluation, modifié le 19/03/2019 — place dans la stratégie thérapeutique p. 2, discussion p. 27',
             lecture: 'texte intégral'
         },
         ANSM_AAC_TRAZODONE: {
@@ -192,6 +209,16 @@
     const START_SCC_BB = L(1, 'Cardiopathie ischémique', SS, 'p. 28', 'START : IEC + bêtabloquant (bisoprolol, carvédilol, métoprolol, nébivolol, propranolol).');
     const SCC_IEC = L(1, SCC_CTX + ' (dysfonction systolique VG ou diabète)', SCC, 'p. 42 ; p. 47', 'IEC recommandé en prévention des événements cardiovasculaires ; IEC ou ARA2 en cas de dysfonction systolique VG ou de diabète.');
     const START_SCC_IEC = L(1, 'Cardiopathie ischémique', SS, 'p. 28', 'START : IEC + bêtabloquant.');
+    // Antithrombotiques hors FA, anémie (lot 3) — SPLF 2019 MTEV, KDIGO 2012, HAS 2019 (fer), START p. 33-34.
+    const SPLF = 'SPLF_MTEV_2019', KDIGO = 'KDIGO_ANEMIE_2012', HASFER = 'HAS_CT_FERINJECT_2019';
+    const MTEV_INITIAL = L(1, 'TVP proximale ou embolie pulmonaire, phase initiale', SPLF, 'R75, R78 (1+)', 'Anticoagulant immédiatement actif : HBPM ou fondaparinux, ou rivaroxaban / apixaban d\'emblée ; HBPM et fondaparinux préférés à l\'HNF. Pour les 3 premiers mois, rivaroxaban ou apixaban suggérés en 1re intention (R89, 2+). Clairance < 30 mL/min : HNF à privilégier ; HBPM non suggérées, sauf la tinzaparine jusqu\'à 20 mL/min (R268). Sujet âgé : mêmes modalités, pas de réduction de dose sur le seul âge (R263, R265).');
+    const MTEV_CANCER = L(1, 'Cancer actif, TVP proximale ou embolie pulmonaire', SPLF, 'R221 (1+)', 'HBPM sans relais par AVK pendant les six premiers mois ; si l\'HBPM n\'est pas tolérée, AOD plutôt qu\'AVK quand le risque hémorragique est faible, hors cancer digestif ou urologique (R222, 2+).');
+    const HNF_MTEV = L(null, 'TVP ou embolie pulmonaire', SPLF, 'R78, R79, R268', 'HBPM et fondaparinux préférés à l\'HNF (R78, 1+) ; HNF relayée par AVK à privilégier si clairance < 30 mL/min (R79, R268, 1+). Place selon la fonction rénale : non hiérarchisée ici.');
+    const ASE_KDIGO = L(2, 'Anémie de l\'insuffisance rénale chronique', KDIGO, '3.1 p. 284 ; 3.4.1-3.4.2 p. 285', 'Corriger d\'abord les causes curables, dont la carence martiale (3.1, non gradé). Non dialysé : ne pas initier si Hb ≥ 10 g/dL (2D), décision individualisée en dessous (2C). Ne pas viser une Hb > 11,5 g/dL (3.5.1, 2C).');
+    const ASE_START = L(2, 'DFG < 30 mL/min/1,73 m²', SS, 'p. 33', 'START : analogue de l\'érythropoïétine si anémie symptomatique non imputable à une carence en hématine ou en fer (Hb 10,0 à 12,0 g/dL).');
+    const FER_ORAL = L(1, 'Carence martiale', HASFER, 'p. 27 ; p. 2', 'Préparations orales de fer habituellement recommandées en 1re intention ; le fer injectable vient quand elles ne sont pas efficaces ou ne peuvent être utilisées. Rechercher et traiter la cause de la carence et toute inflammation curable.');
+    const NOTE_FER_ORAL = 'Insuffisance cardiaque à FE réduite : le fer oral n\'est pas recommandé (HAS, avis Ferinject p. 2) ; START p. 29 y propose le fer IV. STOPP p. 14 : fer élément > 200 mg/j par voie orale. Ce terrain est jugé par l\'analyse, pas par la grille.';
+    const ASE_AUTRES = 'Aucune place publiée par les sources retenues (KDIGO et START ne traitent que l\'IRC).';
     const NOTE_STATINE_PRIMAIRE = 'STOPP (p. 13) : statine à éviter en prévention primaire à ≥ 85 ans, fragile, avec une espérance de vie < 3 ans — ce terrain est jugé par l\'analyse, pas par la grille.';
 
     const MEDICAMENTS = {
@@ -1342,6 +1369,140 @@
             rcp: BDPM('64628249'),
             indications: [
                 { id: 'perioperatoire', libelle: 'Réduction rapide de la pression artérielle en période péri-opératoire', statut: 'amm', lignes: [] }
+            ]
+        },
+        // ------------------------------------------------ Antithrombotiques hors FA, anémie, hématologie (lot 3, 6.54)
+        'Enoxaparine': {
+            rcp: BDPM('60782303'),
+            indications: [
+                { id: 'mtev', libelle: 'Traitement des TVP et de l\'embolie pulmonaire (hors EP relevant d\'une thrombolyse ou d\'une chirurgie)', statut: 'amm', lignes: [MTEV_INITIAL] },
+                { id: 'mtev_cancer', libelle: 'Traitement prolongé de la TVP et de l\'EP et prévention des récidives chez le patient atteint d\'un cancer actif', statut: 'amm', lignes: [MTEV_CANCER] },
+                { id: 'prophylaxie_chir', libelle: 'Prophylaxie de la MTEV en chirurgie à risque modéré et élevé', statut: 'amm', lignes: [], note: 'Aucune place publiée par les sources retenues.' },
+                { id: 'prophylaxie_med', libelle: 'Prophylaxie de la MTEV chez le patient médical alité pour une affection aiguë, à risque accru', statut: 'amm', lignes: [], note: 'Aucune place publiée par les sources retenues.' },
+                { id: 'sca', libelle: 'Syndrome coronarien aigu (angor instable, infarctus sans et avec sus-décalage du ST)', statut: 'amm', lignes: [] },
+                { id: 'hemodialyse', libelle: 'Prévention de la coagulation du circuit extracorporel en hémodialyse', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Tinzaparine': {
+            rcp: BDPM('63252648'),
+            indications: [
+                { id: 'mtev', libelle: 'Traitement des thromboses veineuses et de la maladie thromboembolique, dont TVP et embolie pulmonaire', statut: 'amm', lignes: [MTEV_INITIAL], note: 'RCP : clairance < 30 mL/min non recommandée (dose non établie), possible sous surveillance anti-Xa ; pas d\'accumulation observée au-dessus de 20 mL/min (4.2).' },
+                { id: 'mtev_cancer', libelle: 'Traitement prolongé de la MTEV et prévention des récidives chez le patient atteint d\'un cancer actif', statut: 'amm', lignes: [MTEV_CANCER] }
+            ]
+        },
+        'Dalteparine': {
+            rcp: BDPM('66032251'),
+            indications: [
+                { id: 'prophylaxie_chir', libelle: 'Prophylaxie de la MTEV en chirurgie à risque modéré ou élevé et en chirurgie oncologique', statut: 'amm', lignes: [], note: 'Aucune place publiée par les sources retenues.' },
+                { id: 'prophylaxie_med', libelle: 'Prophylaxie des TVP chez le patient alité pour une affection médicale aiguë (IC NYHA III-IV, insuffisance respiratoire aiguë, infection ou affection rhumatologique aiguë) avec un autre facteur de risque', statut: 'amm', lignes: [], note: 'Aucune place publiée par les sources retenues.' },
+                { id: 'tvp', libelle: 'Traitement curatif des TVP constituées', statut: 'amm', rcp: BDPM('64905664'), lignes: [MTEV_INITIAL] },
+                { id: 'mtev_cancer', libelle: 'Traitement prolongé de la MTEV symptomatique et prévention des récidives chez le patient atteint de cancer', statut: 'amm', rcp: BDPM('60521926'), lignes: [MTEV_CANCER] },
+                { id: 'sca', libelle: 'Angor instable et infarctus sans onde Q à la phase aiguë, avec l\'aspirine', statut: 'amm', rcp: BDPM('64905664'), lignes: [] },
+                { id: 'hemodialyse', libelle: 'Prévention de la coagulation du circuit extracorporel en hémodialyse', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Fondaparinux': {
+            rcp: EMA('arixtra'),
+            indications: [
+                { id: 'mtev', libelle: 'Traitement des TVP et des EP aiguës de l\'adulte, hors instabilité hémodynamique, thrombolyse ou embolectomie (5, 7,5, 10 mg)', statut: 'amm', lignes: [MTEV_INITIAL] },
+                { id: 'tvs', libelle: 'Thrombose veineuse superficielle spontanée aiguë symptomatique des membres inférieurs, sans TVP associée (2,5 mg)', statut: 'amm', lignes: [], note: 'La version courte des recommandations SPLF 2019 lue ne traite pas du traitement de la TVS : aucune place publiée par les sources retenues.' },
+                { id: 'prophylaxie_chir', libelle: 'Prévention de la MTEV en chirurgie orthopédique majeure du membre inférieur et en chirurgie abdominale (2,5 mg)', statut: 'amm', lignes: [], note: 'Aucune place publiée par les sources retenues.' },
+                { id: 'prophylaxie_med', libelle: 'Prévention de la MTEV chez le patient médical à haut risque, alité pour une affection aiguë (2,5 mg)', statut: 'amm', lignes: [], note: 'Aucune place publiée par les sources retenues.' },
+                { id: 'sca', libelle: 'Angor instable, infarctus sans et avec sus-décalage du ST (2,5 mg)', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Heparine sodique': {
+            rcp: BDPM('65822577'),
+            indications: [
+                { id: 'mtev', libelle: 'Traitement des TVP constituées et de l\'embolie pulmonaire, à la phase aiguë', statut: 'amm', lignes: [HNF_MTEV] },
+                { id: 'sca', libelle: 'Infarctus du myocarde avec ou sans onde Q et angor instable, à la phase aiguë', statut: 'amm', lignes: [] },
+                { id: 'embolie_arterielle', libelle: 'Prévention des accidents thromboemboliques artériels (cardiopathie emboligène, chirurgie vasculaire)', statut: 'amm', lignes: [] },
+                { id: 'circuit', libelle: 'Prévention de la coagulation des circuits de circulation extracorporelle et d\'épuration extrarénale', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Cilostazol': {
+            rcp: 'https://www.ema.europa.eu/fr/documents/referral/cilostazol-containing-medicines-article-31-referral-annex-iii-cilostazol_fr.pdf',
+            indications: [
+                { id: 'claudication', libelle: 'Claudication intermittente sans douleur de repos ni nécrose (Fontaine II) : allonger la distance de marche', statut: 'amm', lignes: [L(2, 'Claudication intermittente', 'RCP', 'rubrique 4.1 (RCP harmonisé, arbitrage EMA art. 31)', 'Traitement de seconde intention, quand la modification du mode de vie (arrêt du tabac, exercice supervisé) et les autres interventions n\'ont pas suffi ; réévaluer à 3 mois en vue d\'un arrêt (4.2).')] }
+            ]
+        },
+        // ASE : RCP de l'EPAR (Aranesp, NeoRecormon, Mircera, Retacrit) ; Eprex est une AMM nationale.
+        'Darbepoetine alfa': {
+            rcp: EMA('aranesp'),
+            indications: [
+                { id: 'anemie_irc', libelle: 'Anémie symptomatique de l\'insuffisance rénale chronique', statut: 'amm', lignes: [ASE_KDIGO, ASE_START] },
+                { id: 'anemie_chimio', libelle: 'Anémie symptomatique sous chimiothérapie d\'une pathologie maligne non myéloïde', statut: 'amm', lignes: [], note: ASE_AUTRES }
+            ]
+        },
+        'Epoetine alfa': {
+            rcp: BDPM('69791271'),
+            indications: [
+                { id: 'anemie_irc', libelle: 'Anémie symptomatique de l\'insuffisance rénale chronique (dialysé ; non dialysé si anémie sévère symptomatique)', statut: 'amm', lignes: [ASE_KDIGO, ASE_START] },
+                { id: 'anemie_chimio', libelle: 'Anémie sous chimiothérapie (tumeur solide, lymphome, myélome) avec risque transfusionnel', statut: 'amm', lignes: [], note: ASE_AUTRES },
+                { id: 'smd', libelle: 'Anémie symptomatique (Hb ≤ 10 g/dL) d\'un syndrome myélodysplasique primitif de risque faible ou intermédiaire 1, EPO sérique < 200 mUI/mL', statut: 'amm', lignes: [], note: ASE_AUTRES },
+                { id: 'chirurgie', libelle: 'Chirurgie orthopédique majeure programmée (anémie modérée, sans carence martiale) ou programme de transfusion autologue', statut: 'amm', lignes: [], note: ASE_AUTRES }
+            ]
+        },
+        'Epoetine beta': {
+            rcp: EMA('neorecormon'),
+            indications: [
+                { id: 'anemie_irc', libelle: 'Anémie symptomatique de l\'insuffisance rénale chronique', statut: 'amm', lignes: [ASE_KDIGO, ASE_START] },
+                { id: 'anemie_chimio', libelle: 'Anémie symptomatique sous chimiothérapie d\'une tumeur maligne non myéloïde', statut: 'amm', lignes: [], note: ASE_AUTRES },
+                { id: 'chirurgie', libelle: 'Augmentation du volume des dons de sang autologue (programme de transfusion différée)', statut: 'amm', lignes: [], note: ASE_AUTRES }
+            ]
+        },
+        'Epoetine zeta': {
+            rcp: EMA('retacrit'),
+            indications: [
+                { id: 'anemie_irc', libelle: 'Anémie symptomatique de l\'insuffisance rénale chronique (dialysé ; non dialysé si anémie sévère symptomatique)', statut: 'amm', lignes: [ASE_KDIGO, ASE_START] },
+                { id: 'anemie_chimio', libelle: 'Anémie sous chimiothérapie (tumeur solide, lymphome, myélome) avec risque transfusionnel', statut: 'amm', lignes: [], note: ASE_AUTRES },
+                { id: 'smd', libelle: 'Anémie symptomatique (Hb ≤ 10 g/dL) d\'un syndrome myélodysplasique primitif de risque faible ou intermédiaire 1, EPO sérique < 200 mUI/mL', statut: 'amm', lignes: [], note: ASE_AUTRES },
+                { id: 'chirurgie', libelle: 'Chirurgie orthopédique majeure programmée (anémie modérée, sans carence martiale) ou programme de transfusion autologue', statut: 'amm', lignes: [], note: ASE_AUTRES }
+            ]
+        },
+        'Methoxy-polyethyleneglycol-epoetine beta': {
+            rcp: EMA('mircera'),
+            indications: [
+                { id: 'anemie_irc', libelle: 'Anémie symptomatique de l\'insuffisance rénale chronique', statut: 'amm', lignes: [ASE_KDIGO, ASE_START] }
+            ]
+        },
+        // Fer oral : RCP des spécialités de la base (Tardyferon, Fumafer, Ascofer).
+        'Sulfate ferreux': {
+            rcp: BDPM('68269288'),
+            indications: [
+                { id: 'carence_martiale', libelle: 'Traitement curatif de l\'anémie par carence martiale', statut: 'amm', lignes: [FER_ORAL], note: NOTE_FER_ORAL }
+            ]
+        },
+        'Fumarate ferreux': {
+            rcp: BDPM('64404201'),
+            indications: [
+                { id: 'carence_martiale', libelle: 'Anémie par carence martiale', statut: 'amm', lignes: [FER_ORAL], note: NOTE_FER_ORAL }
+            ]
+        },
+        'Ascorbate ferreux': {
+            rcp: BDPM('61521103'),
+            indications: [
+                { id: 'carence_martiale', libelle: 'Anémie par carence martiale', statut: 'amm', lignes: [FER_ORAL], note: NOTE_FER_ORAL }
+            ]
+        },
+        'Acide folique': {
+            rcp: BDPM('69630186'),
+            indications: [
+                { id: 'carence_folates', libelle: 'Anémie macrocytaire par carence en acide folique ; carence d\'apport (malnutrition, éthylisme) ; malabsorption intestinale chronique', statut: 'amm', lignes: [], note: 'Aucune place publiée par les sources retenues.' },
+                { id: 'methotrexate', libelle: 'Prévention de la toxicité du méthotrexate à faible dose hebdomadaire', statut: 'hors_amm', lignes: [L(1, 'Sous méthotrexate', SS, 'p. 34', 'START : acide folique en association au méthotrexate (le carnet indique « 4 mg/j »).')], note: 'Absente de la rubrique 4.1 de Speciafoldine ; l\'acide folinique (Lederfoline) n\'a l\'AMM que pour le méthotrexate des leucémies et tumeurs malignes.' }
+            ]
+        },
+        'Acide folinique': {
+            rcp: BDPM('68549952'),
+            indications: [
+                { id: 'methotrexate_onco', libelle: 'Prévention et correction de la toxicité du méthotrexate dans le traitement des leucémies et tumeurs malignes', statut: 'amm', lignes: [] },
+                { id: 'hematotoxicite', libelle: 'Hématotoxicité du triméthoprime, de la salazopyrine ou de la pyriméthamine au long cours ou à fortes doses', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Cyanocobalamine': {
+            rcp: BDPM('65647512'),
+            indications: [
+                { id: 'carence_b12', libelle: 'Carence en vitamine B12 par défaut d\'absorption (maladie de Biermer, gastrectomie totale, résection iléale terminale, maladie d\'Imerslund)', statut: 'amm', lignes: [], note: 'Aucune place publiée par les sources retenues. RCP (4.2) : la voie injectable est réservée aux carences par malabsorption digestive, ou à la carence d\'apport quand la voie orale est impossible.' }
             ]
         }
 

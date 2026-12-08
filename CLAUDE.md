@@ -162,7 +162,16 @@ post-infarctus : bêtabloquant (HAS p. 47 + START p. 28), IEC (HAS p. 42, 47). S
 (crise d'angor, HAS p. 48 ; formes LP plus commercialisées), naftidrofuryl, pentoxifylline,
 disopyramide, esmolol, clévidipine — indications du RCP **sans place publiée**, dit en note. Sans
 fiche : quinidine (aucune spécialité antiarythmique française), nicergoline (retirée en 2013),
-cilazapril, moexipril. Lot 2b terminé ; suivant : lot 3 (`docs/plan_indications.md`).
+cilazapril, moexipril. Lot 2b terminé ; lot 3 livré en 6.54 (`docs/plan_indications.md`).
+
+**Lot 3 — antithrombotiques hors FA, anémie, hématologie (6.54)** : 17 fiches. Sources
+`SPLF_MTEV_2019` (version courte, texte intégral : HBPM/fondaparinux en phase initiale R75-R78,
+HBPM six mois dans le cancer actif R221, HNF préférée si clairance < 30 R79/R268 — d'où une ligne
+**non hiérarchisée** pour l'HNF, sa place dépendant du rein), `KDIGO_ANEMIE_2012` (ASE en 2e ligne
+après correction de la carence martiale, avec START p. 33), `HAS_CT_FERINJECT_2019` (fer oral en
+1re intention, p. 27 ; IC à FE réduite dite en note). Acide folique sous méthotrexate : hors AMM
+(START p. 34). Cilostazol : 2e intention écrite dans le RCP harmonisé (arbitrage EMA). Dalteparine :
+chaque indication porte le `rcp` du dosage qui l'a (Fragmine 7 500 curatif, 18 000 cancer).
 
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait

@@ -45,15 +45,18 @@ sans redemander le domaine.
   **Sans fiche, avec motif** : quinidine (aucune spécialité antiarythmique en France ; Serecor est
   l'hydroquinidine, absente de la base) ; nicergoline (Sermion arrêté, lots retirés le 05/11/2013 après
   l'arbitrage EMA art. 31). **Lot 2b terminé.**
+- **Lot 3 — antithrombotiques hors FA, anémie, hématologie** (6.54) : 17 fiches. MTEV : recommandations
+  SPLF 2019 (version courte, texte intégral) — HBPM en phase initiale (R75, R78) et six premiers mois du
+  cancer actif (R221) ; HNF non hiérarchisée (préférée si clairance < 30, R79, R268) ; prophylaxie et TVS
+  sans place lue. ASE : KDIGO 2012 (3.1, 3.4) et START p. 33, 2e ligne après correction de la carence
+  martiale ; chimiothérapie, SMD, chirurgie sans place. Fer oral 1re intention (HAS, avis Ferinject 2019,
+  p. 27) ; IC à FE réduite en note. Acide folique sous méthotrexate : hors AMM, START p. 34. Cilostazol
+  2e intention (RCP harmonisé EMA). B12, folinate : RCP seul, sans place.
 
-## À faire (466 molécules, dans cet ordre)
+## À faire (449 molécules, dans cet ordre)
 
 Répartition proposée automatiquement à partir du libellé de classe, puis corrigée à la main :
 une molécule mal rangée se déplace sans cérémonie (le noter ici).
-
-### Lot 3 — Antithrombotiques (hors FA), anémie et hématologie (17) — à faire
-
-Acide folinique, Acide folique, Ascorbate ferreux, Cilostazol, Cyanocobalamine, Dalteparine, Darbepoetine alfa, Enoxaparine, Epoetine alfa, Epoetine beta, Epoetine zeta, Fondaparinux, Fumarate ferreux, Heparine sodique, Methoxy-polyethyleneglycol-epoetine beta, Sulfate ferreux, Tinzaparine
 
 ### Lot 4 — Diabète, thyroïde, corticoïdes systémiques, endocrinologie (48) — à faire
 

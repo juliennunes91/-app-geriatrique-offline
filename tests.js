@@ -5028,6 +5028,29 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.strictEqual(cmp('Disopyramide', 'tsv', '1'), null);
         assert.ok(IDB.indicationsDe('Esmolol').indications.every(i => i.statut === 'amm'));
     });
+
+    test('Antithrombotiques hors FA, ASE, fer, folates (6.54) : SPLF 2019, KDIGO 2012, HAS, START, RCP', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
+        // MTEV : HBPM en phase initiale (R75, R78) et 6 premiers mois du cancer actif (R221).
+        assert.strictEqual(cmp('Enoxaparine', 'mtev', '1').niveau, 'conforme');
+        assert.ok(ind('Tinzaparine', 'mtev_cancer').lignes.some(l => l.source === 'SPLF_MTEV_2019' && /R221/.test(l.ref)));
+        assert.strictEqual(cmp('Dalteparine', 'mtev_cancer', '1').niveau, 'conforme');
+        // HNF : la place dépend de la fonction rénale — non hiérarchisée, aucun constat inventé.
+        assert.strictEqual(cmp('Heparine sodique', 'mtev', '1'), null);
+        assert.ok(/R79/.test(ind('Heparine sodique', 'mtev').lignes[0].ref));
+        // ASE : après correction de la carence martiale (KDIGO 3.1, START p. 33).
+        assert.strictEqual(cmp('Darbepoetine alfa', 'anemie_irc', '1').niveau, 'avant');
+        assert.strictEqual(cmp('Methoxy-polyethyleneglycol-epoetine beta', 'anemie_irc', '2').niveau, 'conforme');
+        assert.strictEqual(cmp('Epoetine zeta', 'smd', '1'), null);
+        // Fer oral en 1re intention ; l'IC à FE réduite est dite en note, pas en « éviter ».
+        assert.strictEqual(cmp('Sulfate ferreux', 'carence_martiale', '1').niveau, 'conforme');
+        assert.ok(/fer oral n'est pas recommandé/.test(ind('Fumarate ferreux', 'carence_martiale').note));
+        // Cilostazol : seconde intention (RCP harmonisé) ; acide folique sous méthotrexate : hors AMM, START.
+        assert.strictEqual(cmp('Cilostazol', 'claudication', '1').niveau, 'avant');
+        assert.strictEqual(ind('Acide folique', 'methotrexate').statut, 'hors_amm');
+        assert.ok(ind('Acide folique', 'methotrexate').lignes.some(l => l.source === 'STOPP_START_2024' && l.ref === 'p. 34'));
+    });
 })();
 
 // ============================================================================

@@ -189,3 +189,7 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   (quinidine antiarythmique, nicergoline) n'a pas de fiche ; le motif est écrit dans le plan. Une
   indication du RCP sans place dans une recommandation lue (vasodilatateurs, disopyramide, formes IV)
   garde `lignes: []` et le dit en note, plutôt qu'un rang déduit.
+- **08/12/2026** — Indications, lot 3 (6.54) : quand une recommandation fait dépendre la place d'une
+  molécule d'un terrain que la grille ne connaît pas (HNF préférée si clairance < 30, sinon après
+  HBPM/fondaparinux), la ligne est `rang: null` — non hiérarchisée, texte complet, aucun constat —
+  plutôt que deux rangs contradictoires qui produiraient une « divergence » fictive.
