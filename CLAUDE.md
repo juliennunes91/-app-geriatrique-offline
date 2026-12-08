@@ -127,6 +127,19 @@ Pièges de statut : diltiazem et vérapamil oraux n'ont pas la FA au RCP frança
 métoprolol français = tartrate, sans AMM d'IC ; périndopril sans AMM d'IC ; fluindione limitée
 au renouvellement d'un traitement équilibré.
 
+**Lot 2b-1 — HTA (6.24)** : 41 fiches ajoutées (thiazidiques et apparentés, épargneurs de
+potassium, inhibiteurs calciques, IEC, ARA2, bêtabloquants, alpha-bloquants, centraux,
+midodrine, nimodipine) et la place dans l'HTA donnée aux molécules du lot 2a. Source
+`HAS_HTA_2016` (fiche mémo HAS/SFHTA, texte intégral) : thiazidique, inhibiteur calcique, IEC,
+ARA2 en 1re intention (p. 6) ; bêtabloquant en second choix, 1er chez le coronarien ou
+l'insuffisant cardiaque (tableau 1 p. 10) → « divergence » à la 1re ligne ; spironolactone en
+4e médicament (p. 9) ; anse seulement en IR sévère. STOPP/START : central après échec des autres
+classes (p. 10), α-bloquant à éviter chez le chuteur (p. 24, la HAS ne les cite pas), IEC puis
+ARA2 dans la néphropathie (START p. 33). Les contre-indications de terrain (thiazidique et
+goutte…) restent à l'analyse : la grille parle de la place, pas du terrain. Sans fiche, dits dans
+`docs/plan_indications.md` : éprosartan (AMM abrogée), torasémide (aucune AMM française),
+chlortalidone seule, hydralazine orale, trazosine (aucune spécialité), cilazapril, moexipril.
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour

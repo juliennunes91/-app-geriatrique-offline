@@ -22,6 +22,8 @@
  * Lot 2a (6.13) : insuffisance cardiaque et fibrillation atriale (ESC 2026 IC, ESC 2024
  * FA, carnet STOPP/START). Une indication peut porter son propre `rcp` quand elle
  * relève d'une autre spécialité de la même DCI (Cardensiel / Detensiel).
+ * Lot 2b-1 (6.24) : HTA (fiche mémo HAS 2016, carnet STOPP/START) — diurétiques,
+ * inhibiteurs calciques, IEC, ARA2, bêtabloquants, alpha-bloquants, antihypertenseurs centraux.
  * ============================================================================ */
 (function (root) {
     'use strict';
@@ -56,6 +58,11 @@
             court: 'ESC 2024 (fibrillation atriale)',
             ref: 'Van Gelder IC et al. 2024 ESC Guidelines for the management of atrial fibrillation. Eur Heart J 2024;45:3314-3414 (doi 10.1093/eurheartj/ehae176) — tables de recommandations 6 (p. 3342), 7 (p. 3344), 8 (p. 3346), 14 (p. 3351), 17 (p. 3356) et 18 (p. 3358), tableau 3 (nouvelles recommandations, p. 3322-3323) et figures de parcours AF-CARE (fig. 3 p. 3333, fig. 5 p. 3335, fig. 7 p. 3337)',
             lecture: 'texte intégral (PDF transmis par le prescripteur le 08/12/2026), tables de recommandations relues'
+        },
+        HAS_HTA_2016: {
+            court: 'HAS 2016 (HTA)',
+            ref: 'HAS. Fiche mémo « Prise en charge de l\'hypertension artérielle de l\'adulte », septembre 2016 (actualisation 2016 avec la SFHTA) — p. 5-10 et tableau 1 p. 10',
+            lecture: 'texte intégral'
         },
         ANSM_AAC_TRAZODONE: {
             court: 'ANSM — accès compassionnel trazodone',
@@ -136,6 +143,25 @@
     // Antiarythmiques de classe Ic.
     const IC1_FA = L(null, 'FA, contrôle du rythme au long cours, sans altération de la fonction systolique VG, HVG sévère ni maladie coronaire', AF, 'Rec. Table 18 p. 3358, I A', 'Un des antiarythmiques recommandés hors cardiopathie. Associer un bêtabloquant, le diltiazem ou le vérapamil pour prévenir une conduction 1:1 si le rythme passe en flutter (IIa C).');
     const IC1_EVITER_IC = EVITER(IC_R, HF, '§9.1', 'À éviter dans l\'IC à FE réduite.');
+    // HTA — fiche mémo HAS 2016 (avec la SFHTA) et carnet STOPP/START.
+    const HAS = 'HAS_HTA_2016';
+    const HTA_1 = L(1, 'HTA essentielle', HAS, 'p. 6 ; p. 8', 'Une des classes de 1re intention en monothérapie (diurétique thiazidique, inhibiteur calcique, IEC, ARA2). Bithérapie à 1 mois si l\'objectif n\'est pas atteint, puis trithérapie IEC ou ARA2 + inhibiteur calcique + thiazidique. À partir de 80 ans : PAS < 150 mmHg, en général pas plus de 3 antihypertenseurs (p. 5).');
+    const HTA_1_SRAA = L(1, 'HTA essentielle', HAS, 'p. 6 ; tableau 1 p. 10', 'Une des classes de 1re intention en monothérapie (thiazidique, inhibiteur calcique, IEC, ARA2) ; IEC ou ARA2 de préférence en cas de diabète (dès la microalbuminurie), d\'insuffisance rénale ou de protéinurie. Trithérapie : IEC ou ARA2 + inhibiteur calcique + thiazidique (p. 8). À partir de 80 ans : PAS < 150 mmHg, en général pas plus de 3 antihypertenseurs (p. 5).');
+    const START_HTA = L(1, SA, SS, 'p. 28', 'START : antihypertenseur à initier ou majorer si PAS ≥ 140 et/ou PAD ≥ 90 mmHg (≥ 150/90 si fragile) — IEC (captopril, lisinopril, périndopril) ou inhibiteur calcique (amlodipine, lercanidipine).');
+    const HTA_BB = [
+        L(2, 'HTA essentielle non compliquée', HAS, 'p. 6 ; algorithme p. 10', 'Bêtabloquant en second choix : moins protecteur que les autres classes vis-à-vis de l\'AVC.'),
+        L(1, 'HTA du patient coronarien ou insuffisant cardiaque', HAS, 'tableau 1 p. 10', 'Bêtabloquant recommandé dans ces situations (dans l\'IC : bêtabloquant ayant l\'AMM dans cette indication).'),
+        L(2, SA, SS, 'p. 10', 'STOPP : bêtabloquant en monothérapie pour une HTA non compliquée.')
+    ];
+    const HTA_SPIRO = L(4, 'HTA résistante (non contrôlée sous trithérapie), avant 80 ans', HAS, 'p. 8-9', 'Spironolactone 12,5 à 50 mg/j en 4e médicament, après élimination d\'une HTA secondaire ; contre-indiquée si DFG < 30 mL/min/1,73 m² (bêtabloquant en alternative).');
+    const HTA_CENTRAL = L(2, SA, SS, 'p. 10', 'STOPP : antihypertenseur central (méthyldopa, clonidine, moxonidine) sauf intolérance ou inefficacité des autres classes. La fiche HAS 2016 ne le cite pas.');
+    const HTA_ALPHA = EVITER('patient à risque de chutes', SS, 'p. 24', 'STOPP : α-bloquant prescrit pour une hypertension chez un patient à risque de chutes. La fiche HAS 2016 ne cite pas les α-bloquants.');
+    const NEPHRO_IEC = L(1, 'néphropathie diabétique ou IRC avec protéinurie (albuminurie > 300 mg/24 h), DFG ≥ 30', SS, 'p. 33', 'START : IEC (ARA2 si intolérance aux IEC).');
+    const NEPHRO_ARA2 = L(2, 'néphropathie diabétique ou IRC avec protéinurie (albuminurie > 300 mg/24 h), DFG ≥ 30', SS, 'p. 33', 'START : IEC d\'abord ; ARA2 si intolérance aux IEC.');
+    const HTA_ANSE_IRC = L(1, 'HTA avec insuffisance rénale sévère (stades 4-5)', HAS, 'p. 6 ; p. 9', 'Le diurétique de l\'anse remplace le thiazidique en cas d\'insuffisance rénale sévère.');
+    const HTA_ANSE_STOPP = L(2, SA, SS, 'p. 11', 'STOPP : diurétique de l\'anse en 1re intention pour une HTA, ou pour une HTA avec incontinence urinaire.');
+    const HBP_ALPHA = EVITER('patient à risque de chutes', SS, 'p. 24', 'STOPP : α-bloquant pour un prostatisme chez un patient à risque de chutes (sauf silodosine).');
+    const FA_BB_AMM = (libelle) => ({ id: 'fa', libelle: libelle, statut: 'amm', lignes: [FA_FREQ_BB_DIG, START_FA_BB] });
 
     const MEDICAMENTS = {
         // ---------------------------------------------------------------- ISRS
@@ -442,7 +468,7 @@
             rcp: BDPM('61804539'),
             indications: [
                 { id: 'ic', libelle: 'Insuffisance cardiaque chronique stable avec réduction de la fonction systolique ventriculaire gauche (Cardensiel)', statut: 'amm', lignes: [BB_IC, START_IC_BB] },
-                { id: 'hta', libelle: 'Hypertension artérielle (Detensiel)', statut: 'amm', rcp: BDPM('60747455'), lignes: [] },
+                { id: 'hta', libelle: 'Hypertension artérielle (Detensiel)', statut: 'amm', rcp: BDPM('60747455'), lignes: HTA_BB },
                 { id: 'angor', libelle: 'Prophylaxie des crises d\'angor d\'effort (Detensiel)', statut: 'amm', rcp: BDPM('60747455'), lignes: [] },
                 Object.assign({}, FA_FREQ_HORS_AMM, { lignes: [FA_FREQ_BB_DIG, START_FA_BB] })
             ]
@@ -457,7 +483,7 @@
         'Nebivolol': {
             rcp: BDPM('67113350'),
             indications: [
-                { id: 'hta', libelle: 'Hypertension artérielle essentielle', statut: 'amm', lignes: [] },
+                { id: 'hta', libelle: 'Hypertension artérielle essentielle', statut: 'amm', lignes: HTA_BB },
                 { id: 'ic', libelle: 'Insuffisance cardiaque chronique stable, légère et modérée, en association aux traitements conventionnels, à partir de 70 ans', statut: 'amm', lignes: [BB_IC, START_IC_BB] },
                 Object.assign({}, FA_FREQ_HORS_AMM, { lignes: [FA_FREQ_BB_DIG, START_FA_BB] })
             ]
@@ -465,7 +491,7 @@
         'Metoprolol': {
             rcp: BDPM('68179830'),
             indications: [
-                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [] },
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: HTA_BB },
                 { id: 'angor', libelle: 'Prophylaxie des crises d\'angor d\'effort', statut: 'amm', lignes: [] },
                 { id: 'post_idm', libelle: 'Traitement au long cours après infarctus du myocarde (Seloken 100 mg)', statut: 'amm', lignes: [] },
                 { id: 'fa', libelle: 'Troubles du rythme supraventriculaires, dont la fibrillation et le flutter auriculaires (Seloken 100 mg) — contrôle de la fréquence', statut: 'amm', lignes: [FA_FREQ_BB_DIG, START_FA_BB] },
@@ -479,9 +505,9 @@
         'Ramipril': {
             rcp: BDPM('69279730'),
             indications: [
-                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [] },
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [HTA_1_SRAA] },
                 { id: 'prevention_cv', libelle: 'Prévention cardiovasculaire : maladie athérothrombotique avérée, ou diabète avec au moins un autre facteur de risque', statut: 'amm', lignes: [] },
-                { id: 'nephropathie', libelle: 'Néphropathie diabétique (micro- ou macroprotéinurie) ou non diabétique avec protéinurie ≥ 3 g/j', statut: 'amm', lignes: [] },
+                { id: 'nephropathie', libelle: 'Néphropathie diabétique (micro- ou macroprotéinurie) ou non diabétique avec protéinurie ≥ 3 g/j', statut: 'amm', lignes: [NEPHRO_IEC] },
                 { id: 'ic', libelle: 'Insuffisance cardiaque symptomatique', statut: 'amm', lignes: IEC_IC },
                 { id: 'post_idm', libelle: 'Prévention secondaire après infarctus aigu avec signes d\'insuffisance cardiaque (instauration après 48 h)', statut: 'amm', lignes: [] }
             ]
@@ -489,7 +515,7 @@
         'Perindopril': {
             rcp: BDPM('68391071'),
             indications: [
-                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [] },
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [HTA_1_SRAA, START_HTA] },
                 { id: 'coronaire', libelle: 'Maladie coronaire stable : réduction des évènements cardiaques après infarctus et/ou revascularisation', statut: 'amm', lignes: [] },
                 { id: 'ic', libelle: 'Insuffisance cardiaque à FE réduite', statut: 'hors_amm',
                   note: 'Pas d\'indication d\'insuffisance cardiaque dans le RCP de Coversyl ; le carnet STOPP/START nomme le périndopril parmi les IEC à associer au bêtabloquant.',
@@ -499,7 +525,7 @@
         'Enalapril': {
             rcp: BDPM('64371242'),
             indications: [
-                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [] },
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [HTA_1_SRAA] },
                 { id: 'ic', libelle: 'Insuffisance cardiaque symptomatique', statut: 'amm', lignes: IEC_IC },
                 { id: 'dysfonction_vg', libelle: 'Prévention de l\'insuffisance cardiaque symptomatique en cas de dysfonction ventriculaire gauche asymptomatique (FE ≤ 35 %)', statut: 'amm', lignes: [] }
             ]
@@ -507,34 +533,34 @@
         'Lisinopril': {
             rcp: BDPM('66729161'),
             indications: [
-                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [] },
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [HTA_1_SRAA, START_HTA] },
                 { id: 'ic', libelle: 'Insuffisance cardiaque symptomatique', statut: 'amm', lignes: IEC_IC },
                 { id: 'idm_aigu', libelle: 'Infarctus du myocarde en phase aiguë, dans les 24 premières heures, patient stable (6 semaines)', statut: 'amm', lignes: [] },
-                { id: 'nephropathie', libelle: 'Atteinte rénale de l\'hypertendu diabétique de type 2 (néphropathie débutante)', statut: 'amm', lignes: [] }
+                { id: 'nephropathie', libelle: 'Atteinte rénale de l\'hypertendu diabétique de type 2 (néphropathie débutante)', statut: 'amm', lignes: [NEPHRO_IEC] }
             ]
         },
         'Captopril': {
             rcp: BDPM('67318234'),
             indications: [
-                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [] },
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [HTA_1_SRAA, START_HTA] },
                 { id: 'ic', libelle: 'Insuffisance cardiaque congestive', statut: 'amm', lignes: IEC_IC },
                 { id: 'idm_aigu', libelle: 'Infarctus du myocarde dans les 24 premières heures, patient stable', statut: 'amm', lignes: [] },
                 { id: 'post_idm', libelle: 'Post-infarctus avec dysfonction ventriculaire gauche (FE ≤ 40 %) sans signe clinique d\'insuffisance cardiaque', statut: 'amm', lignes: [] },
-                { id: 'nephropathie', libelle: 'Néphropathie diabétique macroprotéinurique du diabète insulinodépendant', statut: 'amm', lignes: [] }
+                { id: 'nephropathie', libelle: 'Néphropathie diabétique macroprotéinurique du diabète insulinodépendant', statut: 'amm', lignes: [NEPHRO_IEC] }
             ]
         },
         // ------------------------------------------------------------ ARA2 et ARNI
         'Candesartan': {
             rcp: BDPM('60323969'),
             indications: [
-                { id: 'hta', libelle: 'Hypertension artérielle essentielle', statut: 'amm', lignes: [] },
+                { id: 'hta', libelle: 'Hypertension artérielle essentielle', statut: 'amm', lignes: [HTA_1_SRAA] },
                 { id: 'ic', libelle: 'Insuffisance cardiaque avec FE ≤ 40 % : intolérance aux IEC, ou en complément d\'un IEC (intolérance aux antagonistes de l\'aldostérone)', statut: 'amm', lignes: [ARA2_IC] }
             ]
         },
         'Valsartan': {
             rcp: BDPM('61823653'),
             indications: [
-                { id: 'hta', libelle: 'Hypertension artérielle essentielle', statut: 'amm', lignes: [] },
+                { id: 'hta', libelle: 'Hypertension artérielle essentielle', statut: 'amm', lignes: [HTA_1_SRAA] },
                 { id: 'post_idm', libelle: 'Post-infarctus récent (12 h à 10 jours) avec insuffisance cardiaque ou dysfonction systolique VG, patient stable', statut: 'amm', lignes: [] },
                 { id: 'ic', libelle: 'Insuffisance cardiaque symptomatique : intolérance aux IEC ou aux bêtabloquants, ou en complément d\'un IEC si un ARM n\'est pas utilisable', statut: 'amm', lignes: [ARA2_IC] }
             ]
@@ -542,8 +568,8 @@
         'Losartan': {
             rcp: BDPM('69197614'),
             indications: [
-                { id: 'hta', libelle: 'Hypertension artérielle essentielle', statut: 'amm', lignes: [] },
-                { id: 'nephropathie', libelle: 'Atteinte rénale de l\'hypertendu diabétique de type 2 avec protéinurie ≥ 0,5 g/j', statut: 'amm', lignes: [] },
+                { id: 'hta', libelle: 'Hypertension artérielle essentielle', statut: 'amm', lignes: [HTA_1_SRAA] },
+                { id: 'nephropathie', libelle: 'Atteinte rénale de l\'hypertendu diabétique de type 2 avec protéinurie ≥ 0,5 g/j', statut: 'amm', lignes: [NEPHRO_ARA2] },
                 { id: 'ic', libelle: 'Insuffisance cardiaque chronique (FE ≤ 40 %) lorsqu\'un IEC est inadapté (intolérance, contre-indication) — ne remplace pas un IEC bien toléré', statut: 'amm', lignes: [ARA2_IC] },
                 { id: 'avc_hvg', libelle: 'Réduction du risque d\'AVC de l\'hypertendu avec hypertrophie ventriculaire gauche', statut: 'amm', lignes: [] }
             ]
@@ -564,7 +590,7 @@
                   note: 'Le RCP vise la classe III-IV avec FE ≤ 35 % ; l\'ESC 2026 recommande l\'ARM dans toute IC symptomatique.',
                   lignes: [ARM_IC_R, ARM_IC_P, START_IC_ARM] },
                 { id: 'oedemes', libelle: 'États œdémateux avec hyperaldostéronisme secondaire (œdème et ascite de l\'insuffisance cardiaque, syndrome néphrotique, ascite cirrhotique)', statut: 'amm', lignes: [] },
-                { id: 'hta', libelle: 'Hypertension artérielle essentielle', statut: 'amm', lignes: [] },
+                { id: 'hta', libelle: 'Hypertension artérielle essentielle', statut: 'amm', lignes: [HTA_SPIRO] },
                 { id: 'hyperaldosteronisme', libelle: 'Hyperaldostéronisme primaire, ou réactionnel à un diurétique', statut: 'amm', lignes: [] },
                 { id: 'autres', libelle: 'Myasthénie (adjuvant, capital potassique) ; hirsutisme', statut: 'amm', lignes: [] }
             ]
@@ -606,7 +632,7 @@
             indications: [
                 { id: 'oedemes_cardio_renaux', libelle: 'Œdèmes d\'origine cardiaque ou rénale', statut: 'amm', precision: { indication_diu: ['ic', 'irc', 'nephrotique'] }, lignes: [ANSE_IC] },
                 { id: 'oedemes_hepatiques', libelle: 'Œdèmes d\'origine hépatique (le plus souvent avec un épargneur de potassium)', statut: 'amm', precision: { indication_diu: 'cirrhose' }, lignes: [] },
-                { id: 'hta_irc', libelle: 'HTA de l\'insuffisant rénal chronique (clairance < 30 mL/min), si les thiazidiques sont contre-indiqués', statut: 'amm', precision: { indication_diu: 'hta' }, lignes: [] }
+                { id: 'hta_irc', libelle: 'HTA de l\'insuffisant rénal chronique (clairance < 30 mL/min), si les thiazidiques sont contre-indiqués', statut: 'amm', precision: { indication_diu: 'hta' }, lignes: [HTA_ANSE_IRC, HTA_ANSE_STOPP] }
             ]
         },
         'Bumetanide': {
@@ -730,7 +756,7 @@
             rcp: BDPM('62255584'),
             indications: [
                 { id: 'angor', libelle: 'Traitement préventif des crises d\'angor (dont angor spontané et de Prinzmetal pour la forme à libération immédiate)', statut: 'amm', rcp: BDPM('63692245'), lignes: [] },
-                { id: 'hta', libelle: 'Hypertension artérielle (formes LP)', statut: 'amm', lignes: [] },
+                { id: 'hta', libelle: 'Hypertension artérielle (formes LP)', statut: 'amm', lignes: [HTA_1] },
                 Object.assign({}, FA_FREQ_HORS_AMM, {
                     note: 'Pas d\'indication de FA dans les RCP français du diltiazem oral.',
                     lignes: [FA_FREQ_ICA, ICA_EVITER_IC, ICA_EVITER_STOPP] })
@@ -741,12 +767,315 @@
             indications: [
                 { id: 'angor', libelle: 'Angor sous toutes ses formes', statut: 'amm', lignes: [] },
                 { id: 'tsv', libelle: 'Traitement et prévention des tachycardies paroxystiques supraventriculaires', statut: 'amm', lignes: [] },
-                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [] },
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [HTA_1] },
                 { id: 'post_idm', libelle: 'Prévention secondaire de l\'infarctus si bêtabloquant contre-indiqué ou mal toléré, sans insuffisance cardiaque', statut: 'amm', lignes: [] },
                 { id: 'avf', libelle: 'Traitement prophylactique de l\'algie vasculaire de la face', statut: 'amm', lignes: [] },
                 Object.assign({}, FA_FREQ_HORS_AMM, {
                     note: 'Le RCP vise les tachycardies paroxystiques supraventriculaires ; la fibrillation atriale n\'y est pas nommée.',
                     lignes: [FA_FREQ_ICA, ICA_EVITER_IC, ICA_EVITER_STOPP] })
+            ]
+        },
+        // ============================================================ Lot 2b-1 — HTA (6.23)
+        // ------------------------------------------------------------ Diurétiques
+        'Hydrochlorothiazide': {
+            rcp: BDPM('66153192'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [HTA_1] },
+                { id: 'oedemes', libelle: 'Œdèmes d\'origine cardiaque ou rénale ; œdèmes d\'origine hépatique, en association à un diurétique épargneur de potassium', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Indapamide': {
+            rcp: BDPM('61631770'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle essentielle de l\'adulte', statut: 'amm', lignes: [HTA_1] }
+            ]
+        },
+        'Cicletanine': {
+            rcp: BDPM('64828545'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle de l\'adulte', statut: 'amm', note: 'La fiche HAS 2016 ne nomme pas la ciclétanine : pas de place publiée.', lignes: [] }
+            ]
+        },
+        'Aldactazine': {
+            rcp: BDPM('69724251'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', note: 'Association fixe d\'un thiazidique (classe de 1re intention, HAS p. 6) et de la spironolactone (4e médicament de l\'HTA résistante, HAS p. 9) : aucune place publiée pour l\'association elle-même.', lignes: [] },
+                { id: 'oedemes', libelle: 'Œdèmes d\'origine rénale, cardiaque et hépatique', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Altizide': {
+            rcp: BDPM('69724251'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle (Aldactazine, seule spécialité contenant l\'altizide)', statut: 'amm', note: 'Association fixe d\'un thiazidique (classe de 1re intention, HAS p. 6) et de la spironolactone (4e médicament de l\'HTA résistante, HAS p. 9) : aucune place publiée pour l\'association elle-même.', lignes: [] },
+                { id: 'oedemes', libelle: 'Œdèmes d\'origine rénale, cardiaque et hépatique (Aldactazine)', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Amiloride': {
+            rcp: BDPM('63371015'),
+            indications: [
+                { id: 'oedemes', libelle: 'Œdèmes d\'origine cardiaque, ascite et œdèmes des cirrhotiques — essentiellement en association à un thiazidique ou à un autre diurétique hypokaliémiant', statut: 'amm', lignes: [] },
+                { id: 'hta', libelle: 'Hypertension artérielle : adjuvant prévenant la déplétion potassique sous thiazidique ou autre diurétique antihypertenseur au long cours', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Triamterene': {
+            rcp: BDPM('63870751'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle en cas d\'échec d\'une monothérapie par diurétique à faible dose (Prestole : triamtérène + hydrochlorothiazide)', statut: 'amm',
+                  note: 'Isobar (triamtérène + méthyclothiazide) : arrêt de commercialisation déclaré le 31/03/2020.',
+                  lignes: [L(2, 'HTA essentielle', 'RCP', 'rubrique 4.1 (Prestole)', 'Après échec d\'une monothérapie par diurétique à faible dose.')] }
+            ]
+        },
+        'Piretanide': {
+            rcp: BDPM('62715965'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', note: 'Eurelix : arrêt de commercialisation déclaré le 30/01/2026.', lignes: [HTA_ANSE_IRC, HTA_ANSE_STOPP] }
+            ]
+        },
+        // ------------------------------------------------------------ Inhibiteurs calciques dihydropyridiniques
+        'Amlodipine': {
+            rcp: BDPM('61939921'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [HTA_1, START_HTA] },
+                { id: 'angor', libelle: 'Angor chronique stable', statut: 'amm', lignes: [] },
+                { id: 'angor_vasospastique', libelle: 'Angor vasospastique (de Prinzmetal)', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Lercanidipine': {
+            rcp: BDPM('67143411'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle de l\'adulte', statut: 'amm', lignes: [HTA_1, START_HTA] }
+            ]
+        },
+        'Felodipine': {
+            rcp: BDPM('69149683'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [HTA_1] },
+                { id: 'angor', libelle: 'Angor stable', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Isradipine': {
+            rcp: BDPM('65664910'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [HTA_1] }
+            ]
+        },
+        'Manidipine': {
+            rcp: BDPM('60456948'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle essentielle légère à modérée', statut: 'amm', lignes: [HTA_1] }
+            ]
+        },
+        'Nicardipine': {
+            rcp: BDPM('65984700'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle (Loxen 20 mg, comprimé)', statut: 'amm', lignes: [HTA_1] }
+            ]
+        },
+        'Nifedipine': {
+            rcp: BDPM('61636187'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle (formes LP)', statut: 'amm', lignes: [HTA_1] },
+                { id: 'angor', libelle: 'Traitement préventif de l\'angor stable, en association à un bêtabloquant (formes LP)', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Nitrendipine': {
+            rcp: BDPM('68126062'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', note: 'Baypress n\'est plus commercialisé (fin 2017) ; RCP lu sur le générique (Nitrendipine Viatris).', lignes: [HTA_1] }
+            ]
+        },
+        'Nimodipine': {
+            rcp: BDPM('65726536'),
+            indications: [
+                { id: 'hsa', libelle: 'Prévention des déficits neurologiques ischémiques sévères consécutifs à une hémorragie sous-arachnoïdienne anévrismale', statut: 'amm', lignes: [] }
+            ]
+        },
+        // ------------------------------------------------------------ IEC
+        'Benazepril': {
+            rcp: BDPM('66148697'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', note: 'Briem et Cibacène ne sont plus commercialisés ; RCP lu sur le générique (Bénazépril Arrow).', lignes: [HTA_1_SRAA] },
+                { id: 'nephropathie', libelle: 'Ralentissement de l\'insuffisance rénale d\'une néphropathie glomérulaire avec HTA et protéinurie, clairance 30-60 mL/min (10 mg)', statut: 'amm', lignes: [NEPHRO_IEC] }
+            ]
+        },
+        'Fosinopril': {
+            rcp: BDPM('62518708'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [HTA_1_SRAA] },
+                { id: 'ic', libelle: 'Insuffisance cardiaque congestive', statut: 'amm', lignes: IEC_IC }
+            ]
+        },
+        'Quinapril': {
+            rcp: BDPM('62206135'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', note: 'Acuitel archivé le 27/04/2025, plus disponible.', lignes: [HTA_1_SRAA] },
+                { id: 'ic', libelle: 'Insuffisance cardiaque congestive', statut: 'amm', lignes: IEC_IC }
+            ]
+        },
+        'Trandolapril': {
+            rcp: BDPM('68510337'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [HTA_1_SRAA] },
+                { id: 'post_idm', libelle: 'Prévention secondaire après infarctus avec dysfonction ventriculaire gauche (FE ≤ 35 %), avec ou sans signes d\'insuffisance cardiaque', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Zofenopril': {
+            rcp: BDPM('60780754'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle légère à modérée', statut: 'amm', lignes: [HTA_1_SRAA] },
+                { id: 'idm_aigu', libelle: 'Infarctus du myocarde en phase aiguë, instauré dans les 24 premières heures, patient stable non thrombolysé', statut: 'amm', lignes: [] }
+            ]
+        },
+        // ------------------------------------------------------------ ARA2
+        'Irbesartan': {
+            rcp: EMA('aprovel'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle essentielle de l\'adulte', statut: 'amm', lignes: [HTA_1_SRAA] },
+                { id: 'nephropathie', libelle: 'Atteinte rénale de l\'hypertendu diabétique de type 2', statut: 'amm', lignes: [NEPHRO_ARA2] }
+            ]
+        },
+        'Telmisartan': {
+            rcp: EMA('micardis'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle essentielle de l\'adulte', statut: 'amm', lignes: [HTA_1_SRAA] },
+                { id: 'prevention_cv', libelle: 'Réduction de la morbidité cardiovasculaire : maladie athérothrombotique connue, ou diabète de type 2 avec atteinte d\'organe cible', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Olmesartan': {
+            rcp: BDPM('67258011'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle essentielle', statut: 'amm', lignes: [HTA_1_SRAA] }
+            ]
+        },
+        // ------------------------------------------------------------ Bêtabloquants
+        'Atenolol': {
+            rcp: BDPM('66739636'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: HTA_BB },
+                { id: 'angor', libelle: 'Prophylaxie des crises d\'angor', statut: 'amm', lignes: [] },
+                { id: 'idm_aigu', libelle: 'Infarctus du myocarde aigu, en relais de la voie IV, avant la 12e heure', statut: 'amm', lignes: [] },
+                FA_BB_AMM('Arythmies supraventriculaires, dont FA et flutter (réponse insuffisante ou contre-indication aux digitaliques) — contrôle de la fréquence'),
+                { id: 'tv', libelle: 'Arythmies ventriculaires', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Atenolol + chlortalidone': {
+            rcp: BDPM('62980497'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle en cas d\'échec d\'une monothérapie par diurétique ou par bêtabloquant', statut: 'amm',
+                  lignes: [L(2, 'HTA essentielle', 'RCP', 'rubrique 4.1 (Ténorétic)', 'Association fixe, après échec d\'une monothérapie par diurétique ou par bêtabloquant.')] }
+            ]
+        },
+        'Propranolol': {
+            rcp: BDPM('63003440'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: HTA_BB },
+                { id: 'angor', libelle: 'Angor', statut: 'amm', lignes: [] },
+                { id: 'post_idm', libelle: 'Prévention de la récidive après infarctus du myocarde', statut: 'amm', lignes: [] },
+                { id: 'rythme', libelle: 'Troubles du rythme supraventriculaires et ventriculaires', statut: 'amm', lignes: [FA_FREQ_BB_DIG, START_FA_BB] },
+                { id: 'cmo', libelle: 'Cardiomyopathie obstructive', statut: 'amm', lignes: [] },
+                { id: 'tremblement', libelle: 'Tremblement essentiel', statut: 'amm', lignes: [] },
+                { id: 'migraine', libelle: 'Traitement de fond de la migraine', statut: 'amm', lignes: [] },
+                { id: 'hyperthyroidie', libelle: 'Manifestations cardiovasculaires des hyperthyroïdies', statut: 'amm', lignes: [] },
+                { id: 'htp', libelle: 'Prévention des hémorragies digestives de l\'hypertension portale', statut: 'amm', lignes: [] },
+                { id: 'pheochromocytome', libelle: 'Phéochromocytome, en association à un alpha-bloquant', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Celiprolol': {
+            rcp: BDPM('68220145'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: HTA_BB },
+                { id: 'angor', libelle: 'Angor d\'effort', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Acebutolol': {
+            rcp: BDPM('64000931'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: HTA_BB },
+                { id: 'angor', libelle: 'Angor d\'effort', statut: 'amm', lignes: [] },
+                FA_BB_AMM('Troubles du rythme supraventriculaires, dont la fibrillation auriculaire — contrôle de la fréquence'),
+                { id: 'tv', libelle: 'Troubles du rythme ventriculaires', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Labetalol': {
+            rcp: BDPM('65193337'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: HTA_BB }
+            ]
+        },
+        'Nadolol': {
+            rcp: BDPM('62092895'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: HTA_BB },
+                { id: 'angor', libelle: 'Angor d\'effort', statut: 'amm', lignes: [] },
+                { id: 'cmo', libelle: 'Cardiomyopathie obstructive', statut: 'amm', lignes: [] },
+                FA_BB_AMM('Troubles du rythme supraventriculaires, dont la fibrillation auriculaire — contrôle de la fréquence'),
+                { id: 'tv', libelle: 'Troubles du rythme ventriculaires', statut: 'amm', lignes: [] },
+                { id: 'hyperthyroidie', libelle: 'Manifestations cardiovasculaires des hyperthyroïdies', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Pindolol': {
+            rcp: BDPM('66057308'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: HTA_BB },
+                { id: 'angor', libelle: 'Angor d\'effort', statut: 'amm', lignes: [] }
+            ]
+        },
+        // ------------------------------------------------------------ Alpha-bloquants
+        'Doxazosine': {
+            rcp: BDPM('67970560'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension essentielle (Doxazosine Teva LP 4 mg)', statut: 'amm', note: 'Selon les génériques, la rubrique 4.1 ne retient que l\'hypertrophie bénigne de la prostate (Doxazosine Viatris LP, Doxazosine Substipharm LP).', lignes: [HTA_ALPHA] },
+                { id: 'hbp', libelle: 'Symptômes de l\'hypertrophie bénigne de la prostate', statut: 'amm', lignes: [HBP_ALPHA] }
+            ]
+        },
+        'Prazosine': {
+            rcp: BDPM('69537839'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', note: 'Alpress LP : arrêt de commercialisation déclaré le 01/09/2025.', lignes: [HTA_ALPHA] }
+            ]
+        },
+        'Urapidil': {
+            rcp: BDPM('68140336'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle (Eupressyl LP 30 mg)', statut: 'amm', lignes: [HTA_ALPHA] }
+            ]
+        },
+        'Terazosine': {
+            rcp: BDPM('66297890'),
+            indications: [
+                { id: 'hbp', libelle: 'Manifestations fonctionnelles de l\'hypertrophie bénigne de la prostate chez l\'homme (chirurgie retardée, poussées évolutives)', statut: 'amm', lignes: [HBP_ALPHA] }
+            ]
+        },
+        // ------------------------------------------------------------ Antihypertenseurs centraux
+        'Clonidine': {
+            rcp: BDPM('68678872'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [HTA_CENTRAL] }
+            ]
+        },
+        'Methyldopa': {
+            rcp: BDPM('60578560'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle modérée ou sévère', statut: 'amm', lignes: [HTA_CENTRAL] }
+            ]
+        },
+        'Moxonidine': {
+            rcp: BDPM('60993898'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [HTA_CENTRAL] }
+            ]
+        },
+        'Rilmenidine': {
+            rcp: BDPM('67541600'),
+            indications: [
+                { id: 'hta', libelle: 'Hypertension artérielle', statut: 'amm', lignes: [HTA_CENTRAL] }
+            ]
+        },
+        // ------------------------------------------------------------ Hypotension orthostatique
+        'Midodrine': {
+            rcp: BDPM('62232411'),
+            indications: [
+                { id: 'hypotension_orthostatique', libelle: 'Hypotension orthostatique sévère avec dysautonomie avérée, notamment des maladies neurologiques dégénératives (Parkinson, atrophie multisystématisée…)', statut: 'amm', lignes: [] }
             ]
         }
 

@@ -4942,6 +4942,37 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         // La source ne dit plus que des tables manquent.
         assert.ok(!/pas pu/.test(IDB.SOURCES.ESC_AF_2024.lecture));
     });
+
+    test('Indications de l\'HTA (6.24) : HAS 2016 et STOPP/START, une place par classe', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const niv = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l).niveau;
+        // Thiazidique, inhibiteur calcique, IEC, ARA2 : 1re intention (HAS p. 6).
+        ['Hydrochlorothiazide', 'Indapamide', 'Amlodipine', 'Lercanidipine', 'Ramipril', 'Irbesartan', 'Olmesartan']
+            .forEach(d => assert.strictEqual(niv(d, 'hta', '1'), 'conforme', d));
+        // Bêtabloquant : second choix dans l'HTA non compliquée, 1er dans le coronarien — les deux sont dits.
+        const bb = IDB.comparerLigne(ind('Atenolol', 'hta'), '1');
+        assert.strictEqual(bb.niveau, 'divergence');
+        assert.ok(/HAS 2016/.test(bb.texte));
+        assert.strictEqual(niv('Bisoprolol', 'hta', '2'), 'conforme');
+        // Antihypertenseur central : après les autres classes (STOPP p. 10) ; α-bloquant : chutes (STOPP p. 24).
+        assert.strictEqual(niv('Clonidine', 'hta', '1'), 'avant');
+        assert.strictEqual(niv('Rilmenidine', 'hta', '2'), 'conforme');
+        const alpha = IDB.comparerLigne(ind('Doxazosine', 'hta'), '1');
+        assert.strictEqual(alpha.niveau, 'eviter');
+        assert.ok(/chutes/.test(alpha.texte));
+        // Spironolactone : 4e médicament de l'HTA résistante (HAS p. 9).
+        assert.strictEqual(niv('Spironolactone', 'hta', '3'), 'avant');
+        assert.strictEqual(niv('Spironolactone', 'hta', '4'), 'conforme');
+        // Néphropathie : IEC d'abord, ARA2 si intolérance (START p. 33).
+        assert.strictEqual(niv('Irbesartan', 'nephropathie', '1'), 'avant');
+        assert.strictEqual(niv('Captopril', 'nephropathie', '1'), 'conforme');
+        // Diurétique de l'anse dans l'HTA : seulement en insuffisance rénale sévère, et STOPP le dit.
+        assert.strictEqual(niv('Furosemide', 'hta_irc', '1'), 'divergence');
+        // Une association fixe sans place publiée le dit, sans constat.
+        assert.strictEqual(IDB.comparerLigne(ind('Aldactazine', 'hta'), '1'), null);
+        assert.ok(/aucune place publiée/.test(ind('Aldactazine', 'hta').note));
+        assert.strictEqual(IDB.SOURCES.HAS_HTA_2016.lecture, 'texte intégral');
+    });
 })();
 
 // ============================================================================

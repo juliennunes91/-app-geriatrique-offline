@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 08/12/2026 — **version 6.14**, `BUILD_ID` `20261208-indications-esc-fa`,
-cache `geriaassist-v195`.*
+*Dernière mise à jour : 08/12/2026 — **version 6.24**, `BUILD_ID` `20261208-indications-hta`,
+cache `geriaassist-v196`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -98,6 +98,11 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 ---
 
 ## 4. Historique des livraisons (récent → ancien)
+
+- **6.24** (08/12) — Avis pharma, lot 2b-1 (HTA) : 41 fiches ajoutées (thiazidiques, épargneurs
+  de K, inhibiteurs calciques, IEC, ARA2, bêtabloquants, alpha-bloquants, centraux, midodrine,
+  nimodipine ; RCP 4.1 BDPM/EPAR) et place dans l'HTA des molécules du lot 2a. Sources : HAS/SFHTA
+  2016 (texte intégral), STOPP/START. Suivant : lot 2b-2 (coronaire, lipides, antiagrégants).
 
 - **6.14** (08/12) — ESC FA 2024 relue sur le PDF complet transmis par Julien : les lignes AOD,
   AVK, digoxine, diltiazem/vérapamil, antiarythmiques citent désormais les Rec. Tables 7, 14 et 18

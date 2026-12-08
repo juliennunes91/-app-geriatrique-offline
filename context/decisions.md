@@ -177,3 +177,7 @@ Format : date — décision — raison. Ajouter en fin de fichier.
 - **08/12/2026** — ESC FA 2024 relue (6.14) : PDF complet fourni par Julien. Une ligne de
   recommandation cite sa table (« Rec. Table n p. x, classe niveau ») plutôt qu'une figure de parcours :
   la table porte la classe et le niveau, la figure seulement l'ordre.
+- **08/12/2026** — Indications, lot 2b-1 HTA (6.24) : la grille parle de la PLACE d'une molécule,
+  pas du terrain. Pas de ligne « à éviter » de terrain (thiazidique et goutte, central chez le chuteur) :
+  `comparerLigne` rendrait « éviter » pour tout patient, et l'analyse traite déjà ces terrains. Seule
+  exception, l'alpha-bloquant dans l'HTA (STOPP p. 24), auquel la HAS ne donne aucune place.
