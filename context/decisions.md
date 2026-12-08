@@ -197,3 +197,9 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   quand elles divergent (ézétimibe d'emblée dans le SCA vs 2e ligne), les deux lignes restent et la
   grille dit « divergence ». Un document qui ne traite pas d'une molécule (fibrates) ne lui donne pas
   de place : on le dit plutôt que d'extrapoler depuis les tables 2019 non lues.
+- **08/12/2026** — Diabète (6.65) : la « ligne » du DT2 est le rang dans la stratégie HAS 2024 (metformine 1,
+  ajout 2, insuline basale 3, prandiale 4). L'ordre préférentiel *au sein* de la bithérapie (R.74) n'est
+  pas un rang : il est dit dans le texte. Les places conditionnées à un terrain que la grille ignore
+  (metformine contre-indiquée : R.60, R.101) sont écrites dans le texte ou non hiérarchisées, jamais en
+  second rang qui ferait diverger la HAS d'avec elle-même. Une spécialité retirée ou dont l'AMM est
+  suspendue en France (pioglitazone, exénatide, natéglinide) n'a pas de fiche.

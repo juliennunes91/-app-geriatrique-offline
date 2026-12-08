@@ -5057,6 +5057,31 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.strictEqual(ind('Acide folique', 'methotrexate').statut, 'hors_amm');
         assert.ok(ind('Acide folique', 'methotrexate').lignes.some(l => l.source === 'STOPP_START_2024' && l.ref === 'p. 34'));
     });
+    test('Diabète de type 2 (6.65) : HAS 2024, STOPP p. 15, RCP', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
+        // Metformine en 1re intention (R.59) ; un ajout de bithérapie en 1re ligne est « avant ».
+        assert.strictEqual(cmp('Metformine', 'dt2', '1').niveau, 'conforme');
+        assert.strictEqual(cmp('Empagliflozin', 'dt2', '2').niveau, 'conforme');
+        assert.strictEqual(cmp('Sitagliptine', 'dt2', '1').niveau, 'avant');
+        assert.ok(/R\.60/.test(ind('Canagliflozin', 'dt2').lignes[0].texte), 'la 1re intention si metformine contre-indiquée est dite');
+        // iDPP4 du sujet âgé (R.101) : place conditionnelle, non hiérarchisée — pas de divergence inventée.
+        assert.ok(ind('Linagliptine', 'dt2').lignes.some(l => l.rang === null && /R\.101/.test(l.ref)));
+        assert.strictEqual(cmp('Linagliptine', 'dt2', '2').niveau, 'conforme');
+        // Sulfamides à longue durée d'action : STOPP p. 15 ; glimépiride non nommé → précaution en note.
+        assert.strictEqual(cmp('Glibenclamide', 'dt2', '2').niveau, 'eviter');
+        assert.strictEqual(cmp('Gliclazide', 'dt2', '2').niveau, 'eviter');
+        assert.strictEqual(cmp('Glimepiride', 'dt2', '2').niveau, 'conforme');
+        assert.ok(/R\.102/.test(ind('Glimepiride', 'dt2').note));
+        // Insuline basale après échec des traitements non insuliniques, prandiale en intensification.
+        assert.strictEqual(cmp('Insuline glargine', 'diabete', '2').niveau, 'avant');
+        assert.strictEqual(cmp('Insuline glargine', 'diabete', '3').niveau, 'conforme');
+        assert.strictEqual(cmp('Insuline lispro', 'diabete', '3').niveau, 'avant');
+        // Tirzépatide : non cité par la HAS — aucune place inventée.
+        assert.strictEqual(cmp('Tirzepatide', 'dt2', '2'), null);
+        // Retirés ou sans AMM : pas de fiche.
+        ['Pioglitazone', 'Exenatide', 'Nateglinide', 'Mitiglitinide'].forEach(d => assert.ok(!IDB.indicationsDe(d), d));
+    });
 })();
 
 // ============================================================================

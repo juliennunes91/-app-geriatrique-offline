@@ -55,15 +55,24 @@ sans redemander le domaine.
   martiale ; chimiothérapie, SMD, chirurgie sans place. Fer oral 1re intention (HAS, avis Ferinject 2019,
   p. 27) ; IC à FE réduite en note. Acide folique sous méthotrexate : hors AMM, START p. 34. Cilostazol
   2e intention (RCP harmonisé EMA). B12, folinate : RCP seul, sans place.
+- **Lot 4a — diabète** (6.65) : 24 fiches (+ ligne DT2 de la dapagliflozine et de l'empagliflozine).
+  Source HAS 2024 « Stratégie thérapeutique du patient vivant avec un DT2 » (texte intégral des
+  recommandations) : metformine 1re (R.58-R.59, R.99) ; ajout en 2e ligne — iSGLT2/aGLP1 (R.64-R.66,
+  R.70-R.71, R.74), iDPP4 (R.74 ; sujet âgé R.101, non hiérarchisé), sulfamide (R.69, R.74), répaglinide,
+  acarbose (R.74), l'ordre préférentiel étant dit dans le texte ; insuline basale 3e (R.77, R.87),
+  prandiale 4e (R.88) ; sujet âgé R.100, R.102, R.104. STOPP p. 15 : glibenclamide, gliclazide LP à
+  éviter. Tirzépatide : non cité par la HAS, sans place. **Sans fiche** : pioglitazone (AMM suspendue en
+  France depuis le 09/06/2011, HAS), exénatide (Byetta et Bydureon retirés de l'UE au 01/01/2026, EMA),
+  natéglinide (Starlix retiré le 29/04/2022, EMA), mitiglinide (aucune AMM européenne).
 
-## À faire (449 molécules, dans cet ordre)
+## À faire (421 molécules, dans cet ordre)
 
 Répartition proposée automatiquement à partir du libellé de classe, puis corrigée à la main :
 une molécule mal rangée se déplace sans cérémonie (le noter ici).
 
-### Lot 4 — Diabète, thyroïde, corticoïdes systémiques, endocrinologie (48) — à faire
+### Lot 4b — Thyroïde, corticoïdes systémiques, endocrinologie (20) — à faire
 
-Acarbose, Alogliptine, Betamethasone, Bromocriptine, Canagliflozin, Carbimazole, Cinacalcet, Cortisone, Dexamethasone, Dulaglutide, Ertugliflozin, Estradiol, Estrogenes conjugues, Exenatide, Glibenclamide, Gliclazide, Glimepiride, Hydrocortisone, Insuline aspart, Insuline degludec, Insuline detemir, Insuline glargine, Insuline glulisine, Insuline humaine, Insuline lispro, Levothyroxine, Linagliptine, Liothyronine, Liotrix, Liraglutide, Metformine, Methylprednisolone, Mitiglitinide, Nateglinide, Pioglitazone, Prednisolone, Prednisone, Propylthiouracile, Repaglinide, Saxagliptine, Semaglutide, Sitagliptine, Testosterone, Thiamazole, Tiratricol, Tirzepatide, Triamcinolone, Vildagliptine
+Betamethasone, Bromocriptine, Carbimazole, Cinacalcet, Cortisone, Dexamethasone, Estradiol, Estrogenes conjugues, Hydrocortisone, Levothyroxine, Liothyronine, Liotrix, Methylprednisolone, Prednisolone, Prednisone, Propylthiouracile, Testosterone, Thiamazole, Tiratricol, Triamcinolone
 
 ### Lot 5 — Douleur, goutte, migraine, rhumatologie (62) — à faire
 

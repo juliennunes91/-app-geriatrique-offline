@@ -181,6 +181,19 @@ après correction de la carence martiale, avec START p. 33), `HAS_CT_FERINJECT_2
 (START p. 34). Cilostazol : 2e intention écrite dans le RCP harmonisé (arbitrage EMA). Dalteparine :
 chaque indication porte le `rcp` du dosage qui l'a (Fragmine 7 500 curatif, 18 000 cancer).
 
+**Lot 4a — diabète (6.65)** : 24 fiches, plus la ligne DT2 de la dapagliflozine et de l'empagliflozine.
+Source `HAS_DT2_2024` (recommandation « Stratégie thérapeutique du patient vivant avec un diabète de
+type 2 », mai 2024, texte intégral des recommandations, cité par numéro de recommandation) : metformine
+en 1re ligne (R.58-R.59, sujet âgé R.99) ; ajouts de bithérapie en **2e ligne**, l'ordre préférentiel
+de R.74 (iSGLT2/aGLP1 → iDPP4 → sulfamide → répaglinide → acarbose) étant écrit dans le texte et non
+en rangs ; insuline basale en 3e (R.77, R.87, analogue lent ou NPH sans hiérarchie), prandiale en 4e
+(R.88). Metformine contre-indiquée (R.60, R.61) : dit dans le texte ; iDPP4 du sujet âgé (R.101) en
+ligne **non hiérarchisée**. STOPP p. 15 : glibenclamide et gliclazide LP en « éviter » (la ligne du
+gliclazide dit qu'elle vise la forme LP). Glimépiride : précaution R.102 en note. Tirzépatide : non cité
+par la HAS, sans place. Sans fiche : pioglitazone (AMM suspendue en France en 2011), exénatide et
+natéglinide (retirés de l'UE), mitiglinide (aucune AMM européenne). Levemir et Victoza : arrêt de
+commercialisation au 31/12/2026, dit en note.
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour

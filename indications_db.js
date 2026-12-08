@@ -32,6 +32,7 @@
  * fer oral (HAS 2019, avis Ferinject), folates, vitamine B12, cilostazol (RCP harmonisé EMA).
  * 6.55 : ESC/EAS 2025 (mise à jour ciblée des dyslipidémies, PDF transmis) — non-statines si statine
  * impossible, acide bempédoïque, statine + ézétimibe d'emblée dans le SCA.
+ * Lot 4a (6.65) : diabète de type 2 (HAS 2024, R.58-R.105 ; STOPP p. 15 sulfamides à longue durée d'action).
  * ============================================================================ */
 (function (root) {
     'use strict';
@@ -96,6 +97,11 @@
             court: 'HAS 2019 (avis Ferinject, place du fer)',
             ref: 'HAS, Commission de la transparence. Avis Ferinject (carboxymaltose ferrique), réévaluation, modifié le 19/03/2019 — place dans la stratégie thérapeutique p. 2, discussion p. 27',
             lecture: 'texte intégral'
+        },
+        HAS_DT2_2024: {
+            court: 'HAS 2024 (diabète de type 2)',
+            ref: 'HAS. Recommandation de bonne pratique « Stratégie thérapeutique du patient vivant avec un diabète de type 2 », validée par le Collège le 30/05/2024 — R.58-R.89 (stratégie médicamenteuse, p. 20-27) et R.90-R.105 (sujet âgé, p. 28-30)',
+            lecture: 'texte intégral des recommandations (les dernières pages d\'annexes n\'ont pas été relues)'
         },
         ANSM_AAC_TRAZODONE: {
             court: 'ANSM — accès compassionnel trazodone',
@@ -235,6 +241,34 @@
     const ESC_BEMP_AJOUT = L(2, 'Haut ou très haut risque CV, objectif non atteint sous statine à dose maximale tolérée (± ézétimibe)', ESC_LIP, 'Rec. Table 2 p. 4369, IIa C', 'Ajout de l\'acide bempédoïque à considérer pour atteindre l\'objectif de LDL-c.');
     const ESC_SCA_EZE = L(1, 'Syndrome coronarien aigu, pendant l\'hospitalisation, patient sans hypolipémiant', ESC_LIP, 'Rec. Table 3 p. 4370, IIa B', 'Statine de forte intensité + ézétimibe d\'emblée si l\'objectif de LDL-c ne sera vraisemblablement pas atteint par la statine seule (IMPROVE-IT) ; patient déjà traité : intensifier pendant l\'hospitalisation (I C).');
     const NOTE_STATINE_PRIMAIRE = 'STOPP (p. 13) : statine à éviter en prévention primaire à ≥ 85 ans, fragile, avec une espérance de vie < 3 ans — ce terrain est jugé par l\'analyse, pas par la grille.';
+
+    // Diabète de type 2 (lot 4a, 6.65) — HAS 2024. La « ligne » est le rang dans la stratégie :
+    // metformine (1), ajout en bithérapie (2), insuline basale après échec des traitements non
+    // insuliniques (3), intensification prandiale (4). L'ordre préférentiel au sein de la bithérapie
+    // (R.74 : iSGLT2/aGLP1, puis iDPP4, sulfamide, répaglinide, acarbose) est dit dans le texte : ce
+    // n'est pas un rang de ligne. Metformine contre-indiquée : l'alternative vient en 1re intention (R.60,
+    // R.61), terrain que la grille ignore — dit dans le texte, sans seconde ligne qui ferait diverger
+    // la source d'avec elle-même (même doctrine que l'HNF, 6.54).
+    const DT2S = 'HAS_DT2_2024';
+    const DT2 = 'Diabète de type 2';
+    const DT2_AJOUT = 'Diabète de type 2, en ajout à la metformine';
+    const SA75 = 'sujet âgé (≥ 75 ans)';
+    const MET_DT2 = L(1, DT2, DT2S, 'R.58-R.59 (grade C)', 'Metformine en 1re intention (ancienneté, faible coût, tolérance, effet sur l\'HbA1c), en monothérapie initiale en l\'absence de syndrome cardinal ou d\'hyperglycémie sévère.');
+    const MET_SA = L(1, SA75, DT2S, 'R.99', 'Reste la 1re intention si la fonction rénale le permet, avec vigilance sur la tolérance digestive, le poids et la vitamine B12. STOPP (p. 24) : pas en dessous d\'un DFG de 30 mL/min/1,73 m².');
+    const ISGLT2_DT2 = L(2, DT2_AJOUT, DT2S, 'R.64-R.66 (grade A), R.70 (B), R.74 (AE)', 'Ajout de 1er choix : indépendamment de l\'HbA1c en cas d\'insuffisance cardiaque (R.65), de maladie cardiovasculaire avérée (R.64) ou de maladie rénale chronique (R.66) ; en prévention primaire à haut risque CV (R.70) ; 1er de l\'ordre préférentiel à risque CV modéré (R.74). En 1re intention si la metformine est contre-indiquée ou mal tolérée (R.60, grade C).');
+    const AGLP1_DT2 = L(2, DT2_AJOUT, DT2S, 'R.64 (grade A), R.70 (B), R.71 (C), R.74 (AE)', 'Ajout de 1er choix avec l\'iSGLT2 : maladie cardiovasculaire avérée (R.64), prévention primaire à haut risque CV (R.70), à privilégier si IMC ≥ 30 kg/m² (R.71) ; 1er de l\'ordre préférentiel à risque CV modéré (R.74). Ne pas associer à un iDPP4 (R.80).');
+    const ISGLT2_AGLP1_SA = L(2, SA75, DT2S, 'R.100', 'Mêmes indications que chez le sujet plus jeune, utilisés avec prudence (risque d\'hypovolémie et de perte de poids).');
+    const IDPP4_DT2 = L(2, DT2_AJOUT, DT2S, 'R.61, R.74 (AE), R.78 (C)', '2e de l\'ordre préférentiel, après l\'iSGLT2 ou l\'aGLP1 (« option la plus simple pour la pratique clinique »), en l\'absence d\'insuffisance cardiaque, de maladie cardiovasculaire avérée, de haut risque CV ou de maladie rénale (R.61). Ne pas associer à un aGLP1 (R.80).');
+    const IDPP4_SA = L(null, SA75 + ', metformine contre-indiquée ou mal tolérée', DT2S, 'R.101 (grade C)', 'Alternative à privilégier si l\'écart à l\'objectif est modéré, sans maladie cardiovasculaire, insuffisance cardiaque, haut risque CV ni maladie rénale chronique.');
+    const SU_DT2 = L(2, DT2_AJOUT, DT2S, 'R.69 (AE), R.74 (AE), R.78 (C)', 'N\'est plus la stratégie préférentielle de bithérapie (hypoglycémies sévères, R.69) ; 3e de l\'ordre préférentiel, après iSGLT2/aGLP1 puis iDPP4, en surveillant le poids et les hypoglycémies.');
+    const NOTE_SU_SA = 'Sujet âgé : sulfamides à utiliser avec précaution (hypoglycémies) ; ceux à longue durée d\'action ne sont pas recommandés chez les plus âgés quand une alternative existe (HAS 2024, R.102).';
+    const SU_LONG_STOPP = (forme) => EVITER(SA + (forme ? ' — ' + forme : ''), SS, 'p. 15', 'STOPP : sulfamide à longue durée d\'action (glibenclamide, gliclazide à libération prolongée) dans le diabète de type 2 — hypoglycémies prolongées. HAS 2024 (R.102) : non recommandé chez les plus âgés quand une alternative existe.');
+    const REPA_DT2 = L(2, DT2_AJOUT, DT2S, 'R.74 (AE), R.78 (C)', '4e de l\'ordre préférentiel, si la prise alimentaire est irrégulière, en surveillant les glycémies capillaires ; demi-vie courte, non contre-indiqué en cas de maladie rénale (R.78).');
+    const ACARB_DT2 = L(2, DT2_AJOUT, DT2S, 'R.61, R.74 (AE)', '5e et dernier de l\'ordre préférentiel (inhibiteur des alpha-glucosidases intestinales) ; « dernier recours » quand la metformine est contre-indiquée ou mal tolérée (R.61).');
+    const INS_BASALE = L(3, 'Diabète de type 2, après échec des traitements non insuliniques', DT2S, 'R.77, R.79, R.87 (AE)', 'Une injection quotidienne d\'insuline basale (analogue lent ou insuline intermédiaire, selon le risque d\'hypoglycémie nocturne ; la HAS ne hiérarchise pas les deux), environ 0,1 U/kg/24 h, adaptée tous les 3 jours ; avis endocrinologique dès qu\'une insuline est envisagée (R.79).');
+    const INS_PRANDIALE = L(4, 'Diabète de type 2, intensification d\'une insuline basale', DT2S, 'R.88 (AE)', 'Schéma basal-bolus de préférence, ou 1 à 2 injections d\'insuline prémélangée.');
+    const INS_SA = L(null, SA75, DT2S, 'R.104 (AE)', 'Insulinothérapie recommandée quand les traitements non insuliniques ne peuvent pas être utilisés ; anticiper le recours à une tierce personne.');
+    const NOTE_INS_DT1 = 'Diabète de type 1 : insuline indispensable ; la source retenue (HAS 2024) ne traite que du type 2.';
 
     const MEDICAMENTS = {
         // ---------------------------------------------------------------- ISRS
@@ -687,7 +721,7 @@
             rcp: EMA('forxiga'),
             indications: [
                 { id: 'ic', libelle: 'Insuffisance cardiaque chronique symptomatique', statut: 'amm', lignes: ISGLT2_IC },
-                { id: 'dt2', libelle: 'Diabète de type 2 insuffisamment contrôlé (monothérapie si metformine inadaptée, ou en association)', statut: 'amm', lignes: [] },
+                { id: 'dt2', libelle: 'Diabète de type 2 insuffisamment contrôlé (monothérapie si metformine inadaptée, ou en association)', statut: 'amm', lignes: [ISGLT2_DT2, ISGLT2_AGLP1_SA] },
                 { id: 'mrc', libelle: 'Maladie rénale chronique', statut: 'amm', lignes: [] }
             ]
         },
@@ -695,7 +729,7 @@
             rcp: EMA('jardiance'),
             indications: [
                 { id: 'ic', libelle: 'Insuffisance cardiaque chronique symptomatique', statut: 'amm', lignes: ISGLT2_IC },
-                { id: 'dt2', libelle: 'Diabète de type 2 insuffisamment contrôlé (monothérapie si metformine inadaptée, ou en association)', statut: 'amm', lignes: [] },
+                { id: 'dt2', libelle: 'Diabète de type 2 insuffisamment contrôlé (monothérapie si metformine inadaptée, ou en association)', statut: 'amm', lignes: [ISGLT2_DT2, ISGLT2_AGLP1_SA] },
                 { id: 'mrc', libelle: 'Maladie rénale chronique', statut: 'amm', lignes: [] }
             ]
         },
@@ -1520,6 +1554,153 @@
             rcp: BDPM('65647512'),
             indications: [
                 { id: 'carence_b12', libelle: 'Carence en vitamine B12 par défaut d\'absorption (maladie de Biermer, gastrectomie totale, résection iléale terminale, maladie d\'Imerslund)', statut: 'amm', lignes: [], note: 'Aucune place publiée par les sources retenues. RCP (4.2) : la voie injectable est réservée aux carences par malabsorption digestive, ou à la carence d\'apport quand la voie orale est impossible.' }
+            ]
+        },
+        // ------------------------------------------------ Diabète (lot 4a, 6.65)
+        'Metformine': {
+            rcp: BDPM('61052830'),
+            indications: [
+                { id: 'dt2', libelle: 'Diabète de type 2 (en particulier avec surcharge pondérale), après échec du régime et de l\'activité physique : seule ou associée aux autres antidiabétiques ou à l\'insuline', statut: 'amm', lignes: [MET_DT2, MET_SA] }
+            ]
+        },
+        'Canagliflozin': {
+            rcp: EMA('invokana'),
+            indications: [
+                { id: 'dt2', libelle: 'Diabète de type 2 insuffisamment contrôlé : monothérapie si la metformine est inappropriée (intolérance, contre-indication), ou en association', statut: 'amm', lignes: [ISGLT2_DT2, ISGLT2_AGLP1_SA] }
+            ]
+        },
+        'Ertugliflozin': {
+            rcp: EMA('steglatro'),
+            indications: [
+                { id: 'dt2', libelle: 'Diabète de type 2 insuffisamment contrôlé : monothérapie si la metformine est inappropriée (intolérance, contre-indication), ou en association', statut: 'amm', lignes: [ISGLT2_DT2, ISGLT2_AGLP1_SA] }
+            ]
+        },
+        'Dulaglutide': {
+            rcp: EMA('trulicity'),
+            indications: [
+                { id: 'dt2', libelle: 'Diabète de type 2 insuffisamment contrôlé : monothérapie si la metformine est inappropriée (intolérance, contre-indication), ou en association', statut: 'amm', lignes: [AGLP1_DT2, ISGLT2_AGLP1_SA] }
+            ]
+        },
+        'Liraglutide': {
+            rcp: EMA('victoza'),
+            indications: [
+                { id: 'dt2', libelle: 'Diabète de type 2 insuffisamment contrôlé : monothérapie si la metformine est inappropriée (intolérance, contre-indication), ou en association', statut: 'amm', note: 'Victoza : arrêt de commercialisation annoncé au 31/12/2026 (Novo Nordisk, toute l\'Europe).', lignes: [AGLP1_DT2, ISGLT2_AGLP1_SA] }
+            ]
+        },
+        'Semaglutide': {
+            rcp: EMA('ozempic'),
+            indications: [
+                { id: 'dt2', libelle: 'Diabète de type 2 insuffisamment contrôlé : monothérapie si la metformine est inappropriée (intolérance, contre-indication), ou en association', statut: 'amm', note: 'Forme orale (Rybelsus) : même indication (RCP 4.1).', lignes: [AGLP1_DT2, ISGLT2_AGLP1_SA] },
+                { id: 'poids', libelle: 'Contrôle du poids : IMC ≥ 30 kg/m², ou 27 à 30 kg/m² avec au moins une comorbidité liée au poids (Wegovy)', statut: 'amm', rcp: EMA('wegovy'), lignes: [], note: 'Aucune place publiée par les sources retenues.' }
+            ]
+        },
+        'Tirzepatide': {
+            rcp: EMA('mounjaro'),
+            indications: [
+                { id: 'dt2', libelle: 'Diabète de type 2 insuffisamment contrôlé : monothérapie si la metformine est inappropriée (intolérance, contre-indication), ou en association', statut: 'amm', note: 'Le tirzépatide (agoniste GIP/GLP-1) n\'est pas cité par la recommandation HAS 2024 : aucune place publiée par les sources retenues.', lignes: [] },
+                { id: 'poids', libelle: 'Contrôle du poids : IMC ≥ 30 kg/m², ou 27 à 30 kg/m² avec au moins une comorbidité liée au poids', statut: 'amm', lignes: [], note: 'Aucune place publiée par les sources retenues.' }
+            ]
+        },
+        'Alogliptine': {
+            rcp: EMA('vipidia'),
+            indications: [
+                { id: 'dt2', libelle: 'Diabète de type 2 de l\'adulte, en association aux autres antidiabétiques, insuline comprise, quand ils ne suffisent pas (pas de monothérapie au RCP)', statut: 'amm', lignes: [IDPP4_DT2, IDPP4_SA] }
+            ]
+        },
+        'Linagliptine': {
+            rcp: EMA('trajenta'),
+            indications: [
+                { id: 'dt2', libelle: 'Diabète de type 2 de l\'adulte : monothérapie si la metformine n\'est pas tolérée ou est contre-indiquée en raison d\'une insuffisance rénale, ou en association, insuline comprise', statut: 'amm', lignes: [IDPP4_DT2, IDPP4_SA] }
+            ]
+        },
+        'Saxagliptine': {
+            rcp: EMA('onglyza'),
+            indications: [
+                { id: 'dt2', libelle: 'Diabète de type 2 de l\'adulte : monothérapie si la metformine est inappropriée (intolérance, contre-indication), ou en association aux autres antidiabétiques, insuline comprise', statut: 'amm', lignes: [IDPP4_DT2, IDPP4_SA] }
+            ]
+        },
+        'Sitagliptine': {
+            rcp: EMA('januvia'),
+            indications: [
+                { id: 'dt2', libelle: 'Diabète de type 2 de l\'adulte : monothérapie si la metformine est contre-indiquée ou mal tolérée ; bithérapie ou trithérapie orale (metformine, sulfamide, glitazone) ; association à l\'insuline', statut: 'amm', lignes: [IDPP4_DT2, IDPP4_SA] }
+            ]
+        },
+        'Vildagliptine': {
+            rcp: EMA('galvus'),
+            indications: [
+                { id: 'dt2', libelle: 'Diabète de type 2 de l\'adulte : monothérapie si la metformine est inappropriée (intolérance, contre-indication), ou en association aux autres antidiabétiques, insuline comprise', statut: 'amm', lignes: [IDPP4_DT2, IDPP4_SA] }
+            ]
+        },
+        'Glibenclamide': {
+            rcp: BDPM('64823509'),
+            indications: [
+                { id: 'dt2', libelle: 'Diabète de type 2 de l\'adulte, quand le régime, l\'exercice physique et la réduction pondérale ne suffisent pas', statut: 'amm', lignes: [SU_DT2, SU_LONG_STOPP()] }
+            ]
+        },
+        'Gliclazide': {
+            rcp: BDPM('68831670'),
+            indications: [
+                { id: 'dt2', libelle: 'Diabète de type 2 de l\'adulte, quand le régime, l\'exercice physique et la réduction pondérale ne suffisent pas', statut: 'amm', note: 'La ligne « éviter » vise la forme à libération prolongée (Diamicron LP, la plus prescrite) ; le gliclazide à libération immédiate relève de la précaution générale des sulfamides chez le sujet âgé (HAS 2024, R.102).', lignes: [SU_DT2, SU_LONG_STOPP('forme à libération prolongée')] }
+            ]
+        },
+        'Glimepiride': {
+            rcp: BDPM('69506459'),
+            indications: [
+                { id: 'dt2', libelle: 'Diabète de type 2 de l\'adulte, quand le régime, l\'exercice physique et la réduction pondérale ne suffisent pas', statut: 'amm', note: NOTE_SU_SA, lignes: [SU_DT2] }
+            ]
+        },
+        'Repaglinide': {
+            rcp: EMA('novonorm'),
+            indications: [
+                { id: 'dt2', libelle: 'Diabète de type 2 de l\'adulte quand le régime, l\'exercice et la réduction pondérale ne suffisent plus ; aussi en association avec la metformine', statut: 'amm', lignes: [REPA_DT2] }
+            ]
+        },
+        'Acarbose': {
+            rcp: BDPM('63951114'),
+            indications: [
+                { id: 'dt2', libelle: 'Diabète de type 2, en complément du régime, en monothérapie ou en association aux autres antidiabétiques', statut: 'amm', lignes: [ACARB_DT2] }
+            ]
+        },
+        'Insuline glargine': {
+            rcp: EMA('lantus'),
+            indications: [
+                { id: 'diabete', libelle: 'Diabète nécessitant une insulinothérapie (type 1 ou type 2)', statut: 'amm', note: NOTE_INS_DT1, lignes: [INS_BASALE, INS_SA] }
+            ]
+        },
+        'Insuline degludec': {
+            rcp: EMA('tresiba'),
+            indications: [
+                { id: 'diabete', libelle: 'Diabète nécessitant une insulinothérapie (type 1 ou type 2)', statut: 'amm', note: NOTE_INS_DT1, lignes: [INS_BASALE, INS_SA] }
+            ]
+        },
+        'Insuline detemir': {
+            rcp: EMA('levemir'),
+            indications: [
+                { id: 'diabete', libelle: 'Diabète nécessitant une insulinothérapie (type 1 ou type 2)', statut: 'amm', note: NOTE_INS_DT1 + ' Levemir : arrêt de commercialisation de toute la gamme annoncé au 31/12/2026.', lignes: [INS_BASALE, INS_SA] }
+            ]
+        },
+        'Insuline humaine': {
+            rcp: BDPM('62619550'),
+            indications: [
+                { id: 'diabete', libelle: 'Diabète nécessitant une insulinothérapie (type 1 ou type 2)', statut: 'amm', note: NOTE_INS_DT1 + ' Insuline humaine rapide (Umuline Rapide, Actrapid) : intensification prandiale (HAS 2024, R.88) ; la ligne retenue est celle de l\'insuline intermédiaire (NPH : Umuline NPH, Insulatard).', lignes: [INS_BASALE, INS_SA] }
+            ]
+        },
+        'Insuline aspart': {
+            rcp: EMA('novorapid'),
+            indications: [
+                { id: 'diabete', libelle: 'Diabète nécessitant une insulinothérapie (type 1 ou type 2)', statut: 'amm', note: NOTE_INS_DT1, lignes: [INS_PRANDIALE, INS_SA] }
+            ]
+        },
+        'Insuline lispro': {
+            rcp: EMA('humalog'),
+            indications: [
+                { id: 'diabete', libelle: 'Diabète nécessitant une insulinothérapie (type 1 ou type 2)', statut: 'amm', note: NOTE_INS_DT1, lignes: [INS_PRANDIALE, INS_SA] }
+            ]
+        },
+        'Insuline glulisine': {
+            rcp: EMA('apidra'),
+            indications: [
+                { id: 'diabete', libelle: 'Diabète nécessitant une insulinothérapie (type 1 ou type 2)', statut: 'amm', note: NOTE_INS_DT1, lignes: [INS_PRANDIALE, INS_SA] }
             ]
         }
 
