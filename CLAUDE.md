@@ -114,8 +114,8 @@ recommandation lue, jamais de mémoire ; une indication sans place publiée le d
 diurétiques de l'anse, ivabradine, vériciguat, digoxine, AOD, AVK, antiarythmiques, diltiazem,
 vérapamil). Sources : **ESC 2026 IC** (clé `ESC_HF_2026` — reprise de la transcription de
 l'onglet guidelines PAT_002/PAT_003, faite sur le texte intégral), **ESC 2024 FA** (`ESC_AF_2024` —
-WebFetch plafonne à 120 000 caractères : lus le tableau 3 et les figures de parcours, pas les
-tables 7, 14 et 18 ; la référence le dit), **carnet STOPP/START** p. 10-12, 28-29. Les indications
+relue en 6.14 sur le PDF complet transmis par Julien : chaque ligne cite sa table de recommandations,
+7 anticoagulation, 14 fréquence, 18 antiarythmiques au long cours), **carnet STOPP/START** p. 10-12, 28-29. Les indications
 HTA, coronaires, rénales et MTEV sont listées depuis le RCP, **sans place** (lot suivant).
 Nouveautés de structure : une indication peut porter son propre `rcp` (Cardensiel / Detensiel) ;
 `precision` accepte une liste (`indication_diu: ['ic','irc','nephrotique']`) ; `ligne_avk`

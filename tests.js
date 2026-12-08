@@ -4924,6 +4924,24 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.deepStrictEqual(IDB.deduireDepuisPrecisions('Warfarine', { ligne_avk: 'aod_ci' }), {}, 'AOD contre-indiqué : valve ou DFG < 15 ? rien n\'est déduit');
         assert.deepStrictEqual(IDB.deduireDepuisPrecisions('Amiodarone', { ligne: 'premiere' }), { ligne: '1' });
     });
+
+    test('ESC FA 2024 relue dans ses tables de recommandations (6.14)', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const refsESC = ind => ind.lignes.filter(l => l.source === 'ESC_AF_2024').map(l => l.ref);
+        // Chaque ligne ESC FA cite une table de recommandations, plus une figure de parcours.
+        const lignesFa = [['Apixaban', 'fa'], ['Warfarine', 'fa'], ['Warfarine', 'valve'], ['Digoxine', 'fa'],
+            ['Diltiazem', 'fa_frequence'], ['Flecainide', 'tsv'], ['Amiodarone', 'fa'], ['Dronedarone', 'fa'], ['Sotalol', 'tsv']];
+        lignesFa.forEach(([d, id]) => {
+            const r = refsESC(ind(d, id));
+            assert.ok(r.length > 0, d + ' : une ligne ESC FA');
+            r.forEach(x => assert.ok(/Rec\. Table (7|14|18) p\. 33\d\d/.test(x), d + ' : ' + x));
+        });
+        // Table 18 : sotalol IIb A, amiodarone I A dans l'IC à FE réduite.
+        assert.ok(/IIb A/.test(refsESC(ind('Sotalol', 'tsv'))[0]));
+        assert.ok(/FE réduite/.test(ind('Amiodarone', 'fa').lignes.find(l => l.source === 'ESC_AF_2024').contexte));
+        // La source ne dit plus que des tables manquent.
+        assert.ok(!/pas pu/.test(IDB.SOURCES.ESC_AF_2024.lecture));
+    });
 })();
 
 // ============================================================================

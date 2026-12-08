@@ -174,3 +174,6 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   sans trancher. Un usage hors RCP français mais nommé par l'ESC ou START (diltiazem dans la FA,
   métoprolol dans l'IC) est « hors AMM », jamais promu AMM. Une source lue en partie le dit dans
   sa référence (ESC FA 2024 : tables de recommandations 7, 14, 18 non relues).
+- **08/12/2026** — ESC FA 2024 relue (6.14) : PDF complet fourni par Julien. Une ligne de
+  recommandation cite sa table (« Rec. Table n p. x, classe niveau ») plutôt qu'une figure de parcours :
+  la table porte la classe et le niveau, la figure seulement l'ordre.

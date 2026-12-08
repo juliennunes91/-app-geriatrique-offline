@@ -24,6 +24,9 @@ sans redemander le domaine.
 - **Lot 1 — psychotropes** (6.03) : 29 molécules.
 - **Lot 2a — insuffisance cardiaque et FA** (6.13) : 37 molécules. Indications HTA / coronaire /
   rénales / MTEV de ces molécules listées **sans place** : à compléter au lot 2b.
+- **ESC FA 2024 relue sur le PDF complet** (6.14) : lignes FA rattachées aux Rec. Tables 7, 14, 18.
+  Pour l'aspirine (lot 2b) : Rec. Table 6 p. 3342, III A — un antiagrégant n'est pas une alternative
+  à l'anticoagulation dans la FA ; Rec. Table 8 p. 3346, III B — ni un ajout pour prévenir l'AVC.
 
 ## À faire (543 molécules, dans cet ordre)
 

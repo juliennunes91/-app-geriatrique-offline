@@ -54,8 +54,8 @@
         },
         ESC_AF_2024: {
             court: 'ESC 2024 (fibrillation atriale)',
-            ref: 'Van Gelder IC et al. 2024 ESC Guidelines for the management of atrial fibrillation. Eur Heart J 2024;45:3314-3414 (doi 10.1093/eurheartj/ehae176) — tableau 3 (nouvelles recommandations, p. 3322-3323) et figures de parcours AF-CARE (fig. 3 p. 3333, fig. 5 p. 3335, fig. 7 p. 3337)',
-            lecture: 'texte intégral, p. 3314-3340 (les tables de recommandations 7, 14 et 18 n\'ont pas pu être relues)'
+            ref: 'Van Gelder IC et al. 2024 ESC Guidelines for the management of atrial fibrillation. Eur Heart J 2024;45:3314-3414 (doi 10.1093/eurheartj/ehae176) — tables de recommandations 6 (p. 3342), 7 (p. 3344), 8 (p. 3346), 14 (p. 3351), 17 (p. 3356) et 18 (p. 3358), tableau 3 (nouvelles recommandations, p. 3322-3323) et figures de parcours AF-CARE (fig. 3 p. 3333, fig. 5 p. 3335, fig. 7 p. 3337)',
+            lecture: 'texte intégral (PDF transmis par le prescripteur le 08/12/2026), tables de recommandations relues'
         },
         ANSM_AAC_TRAZODONE: {
             court: 'ANSM — accès compassionnel trazodone',
@@ -115,26 +115,26 @@
     const ANSE_IC = L(null, 'IC avec congestion (toute FEVG)', HF, 'Rec. Table 5, I A', 'Posologie dynamique, adaptée à l\'état volémique : un traitement symptomatique, pas un pilier.');
     // Fibrillation atriale — contrôle de la fréquence (figures de parcours AF-CARE).
     const FA_FREQ_HORS_AMM = { id: 'fa_frequence', libelle: 'Fibrillation atriale — contrôle de la fréquence', statut: 'hors_amm' };
-    const FA_FREQ_BB_DIG = L(1, 'FA, contrôle de la fréquence, toute FEVG', AF, 'fig. 7 p. 3337, classe I ; tableau 3 p. 3323, I B', 'Bêtabloquant ou digoxine en 1er choix si FEVG ≤ 40 % ; bêtabloquant, digoxine, diltiazem ou vérapamil si FEVG > 40 %.');
+    const FA_FREQ_BB_DIG = L(1, 'FA, contrôle de la fréquence, toute FEVG', AF, 'Rec. Table 14 p. 3351, I B', 'Bêtabloquant et/ou digoxine en 1er choix si FEVG ≤ 40 % ; bêtabloquant, diltiazem, vérapamil ou digoxine si FEVG > 40 %. Association de deux ralentisseurs si un seul ne suffit pas, en évitant la bradycardie (IIa C) ; cible initiale souple, FC de repos < 110/min (IIa B).');
     const START_FA_BB = L(1, SA, SS, 'p. 28', 'START : bêtabloquant si FA rapide non contrôlée.');
-    const FA_FREQ_ICA = L(1, 'FA, contrôle de la fréquence, FEVG > 40 %', AF, 'fig. 7 p. 3337, classe I ; tableau 3 p. 3323, I B', 'Bêtabloquant, digoxine, diltiazem ou vérapamil en 1er choix si FEVG > 40 % ; l\'association à un bêtabloquant seulement sur avis spécialisé (bradycardie).');
+    const FA_FREQ_ICA = L(1, 'FA, contrôle de la fréquence, FEVG > 40 %', AF, 'Rec. Table 14 p. 3351, I B', 'Bêtabloquant, diltiazem, vérapamil ou digoxine en 1er choix si FEVG > 40 %. Association de deux ralentisseurs si un seul ne suffit pas, en évitant la bradycardie (IIa C).');
     const ICA_EVITER_IC = EVITER(IC_R, HF, '§9.2-9.3', 'Contre-indiqué dans l\'IC à FE réduite (inotrope négatif).');
     const ICA_EVITER_STOPP = EVITER('IC décompensée de classe III ou IV', SS, 'p. 11', 'Prescription potentiellement inappropriée (péjoration possible d\'une IC à FE réduite).');
     // Anticoagulation de la FA.
     const AOD_FA = { id: 'fa', libelle: 'Prévention de l\'AVC et de l\'embolie systémique dans la FA non valvulaire avec au moins un facteur de risque', statut: 'amm', lignes: [
-        L(1, 'FA sans valve mécanique ni sténose mitrale modérée à sévère', AF, 'fig. 3 p. 3333, classe I', 'AOD en 1er choix de l\'anticoagulation orale.'),
+        L(1, 'FA sans valve mécanique ni sténose mitrale modérée à sévère', AF, 'Rec. Table 7 p. 3344, I A', 'AOD préféré à l\'AVK. Dose pleine : une dose réduite hors des critères propres à chaque AOD n\'est pas recommandée (III B). Ne pas y ajouter d\'antiagrégant pour prévenir l\'AVC (Rec. Table 8, III B).'),
         L(1, SA, SS, 'p. 12', 'L\'AVK en 1re ligne dans la FA est une prescription potentiellement inappropriée (sauf valve mécanique, sténose mitrale ou DFG < 15).')] };
     const AVK_INDICATIONS = note => [
         { id: 'fa', libelle: 'Fibrillation atriale, flutter, tachycardie atriale (cardiopathie emboligène)', statut: 'amm', note: note, lignes: [
-            L(2, 'FA sans valve mécanique ni sténose mitrale modérée à sévère', AF, 'fig. 3 p. 3333, classe I ; tableau 3 p. 3322, IIb B', 'AOD en 1er choix. Garder un AVK bien équilibré plutôt que passer à un AOD peut se discuter à partir de 75 ans en cas de polymédication.'),
+            L(2, 'FA sans valve mécanique ni sténose mitrale modérée à sévère', AF, 'Rec. Table 7 p. 3344, I A ; IIb B ; I B', 'AOD préféré à l\'AVK (I A). Garder un AVK stable et bien équilibré plutôt que passer à un AOD peut se discuter à partir de 75 ans en cas de polymédication (IIb B) ; passer à un AOD si le temps dans la zone thérapeutique reste < 70 % (I B).'),
             L(2, SA, SS, 'p. 12', 'AVK en 1re ligne pour une FA : prescription potentiellement inappropriée, sauf valve mécanique, sténose mitrale modérée à sévère ou DFG < 15.')] },
         { id: 'valve', libelle: 'Prothèse valvulaire ou valvulopathie mitrale (cardiopathie emboligène)', statut: 'amm', note: note, lignes: [
-            L(1, 'valve mécanique ou sténose mitrale modérée à sévère', AF, 'fig. 3 p. 3333, classe I', 'Les AOD n\'y sont pas recommandés ; INR cible 2,0-3,0 dans la FA.')] },
+            L(1, 'valve mécanique ou sténose mitrale modérée à sévère', AF, 'Rec. Table 7 p. 3344, I A ; I B', 'Exclues de la préférence pour les AOD (I A) ; INR cible 2,0-3,0 dans la FA (I B).')] },
         { id: 'idm_complique', libelle: 'Infarctus compliqué (thrombus mural, dysfonction VG sévère, dyskinésie emboligène), en relais de l\'héparine', statut: 'amm', note: note, lignes: [] },
         { id: 'mtev', libelle: 'Traitement de la TVP et de l\'EP, prévention de leurs récidives, en relais de l\'héparine', statut: 'amm', note: note, lignes: [] }
     ];
     // Antiarythmiques de classe Ic.
-    const IC1_FA = L(null, 'FA, contrôle du rythme, sans cardiopathie ou avec cardiopathie minime', AF, 'fig. 5 p. 3335, classe I', 'Un des antiarythmiques de 1er choix en l\'absence de cardiopathie significative.');
+    const IC1_FA = L(null, 'FA, contrôle du rythme au long cours, sans altération de la fonction systolique VG, HVG sévère ni maladie coronaire', AF, 'Rec. Table 18 p. 3358, I A', 'Un des antiarythmiques recommandés hors cardiopathie. Associer un bêtabloquant, le diltiazem ou le vérapamil pour prévenir une conduction 1:1 si le rythme passe en flutter (IIa C).');
     const IC1_EVITER_IC = EVITER(IC_R, HF, '§9.1', 'À éviter dans l\'IC à FE réduite.');
 
     const MEDICAMENTS = {
@@ -688,7 +688,7 @@
             indications: [
                 { id: 'fa', libelle: 'Tachycardies supraventriculaires : ralentissement ou réduction de la FA ou du flutter ; prévention des récidives si résistance ou contre-indication aux autres traitements', statut: 'amm', lignes: [
                     L(2, SA, SS, 'p. 10', 'Prescription potentiellement inappropriée en 1re intention pour une tachycardie supraventriculaire.'),
-                    L(null, 'FA, contrôle du rythme : IC à FEVG ≤ 40 %, IC à FEVG 41-49 % stable, maladie coronaire ou valvulaire', AF, 'fig. 5 p. 3335, classe I', 'Antiarythmique utilisable sur cardiopathie, y compris IC à FE réduite.')] },
+                    L(null, 'FA avec IC à FE réduite, contrôle du rythme au long cours', AF, 'Rec. Table 18 p. 3358, I A', 'Antiarythmique recommandé dans l\'IC à FE réduite, avec surveillance attentive de la toxicité extracardiaque.')] },
                 { id: 'tv', libelle: 'Prévention des récidives de tachycardie ventriculaire (menaçante, ou symptomatique et invalidante) et de fibrillation ventriculaire', statut: 'amm', lignes: [] }
             ]
         },
@@ -713,7 +713,7 @@
             indications: [
                 { id: 'fa', libelle: 'Maintien du rythme sinusal après cardioversion réussie, FA paroxystique ou persistante, patient stable — jamais en cas de dysfonction systolique VG ou d\'antécédent d\'insuffisance cardiaque', statut: 'amm', lignes: [
                     L(2, 'FA paroxystique ou persistante', 'RCP', 'rubrique 4.1', 'Ne doit être prescrite qu\'après avoir envisagé les alternatives thérapeutiques (profil de tolérance).'),
-                    L(null, 'FA, contrôle du rythme : sans cardiopathie significative, ou IC à FEVG 41-49 % stable, maladie coronaire ou valvulaire', AF, 'fig. 5 p. 3335, classe I', 'Un des antiarythmiques de 1er choix selon la cardiopathie.'),
+                    L(null, 'FA, contrôle du rythme au long cours, y compris IC à FE modérément réduite ou préservée, maladie coronaire ou valvulaire', AF, 'Rec. Table 18 p. 3358, I A', 'Antiarythmique recommandé, y compris sur ces cardiopathies.'),
                     EVITER(IC_R, HF, '§9.1', 'À éviter dans l\'IC à FE réduite.')] }
             ]
         },
@@ -721,7 +721,7 @@
             rcp: BDPM('62519799'),
             indications: [
                 { id: 'tsv', libelle: 'Prévention des récidives de tachycardies supraventriculaires documentées, en l\'absence d\'insuffisance cardiaque non contrôlée', statut: 'amm', lignes: [
-                    L(null, 'FA, contrôle du rythme', AF, 'fig. 5 p. 3335, classe IIb', 'Peut être envisagé ; non retenu parmi les choix de classe I.')] },
+                    L(null, 'FA, contrôle du rythme au long cours, FEVG normale ou maladie coronaire', AF, 'Rec. Table 18 p. 3358, IIb A', 'Peut être envisagé, sous surveillance étroite du QT, de la kaliémie et de la fonction rénale.')] },
                 { id: 'tv', libelle: 'Prévention des récidives de tachycardie ventriculaire (menaçante, ou symptomatique et invalidante)', statut: 'amm', lignes: [] }
             ]
         },
