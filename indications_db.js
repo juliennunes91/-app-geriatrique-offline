@@ -33,6 +33,7 @@
  * 6.55 : ESC/EAS 2025 (mise à jour ciblée des dyslipidémies, PDF transmis) — non-statines si statine
  * impossible, acide bempédoïque, statine + ézétimibe d'emblée dans le SCA.
  * Lot 4a (6.65) : diabète de type 2 (HAS 2024, R.58-R.105 ; STOPP p. 15 sulfamides à longue durée d'action).
+ * Lot 4b (6.75) : thyroïde (HAS 2022 hypo- et hyperthyroïdies), corticoïdes (STOPP p. 17, 22), THM (HAS 2025), endocrinologie.
  * ============================================================================ */
 (function (root) {
     'use strict';
@@ -102,6 +103,21 @@
             court: 'HAS 2024 (diabète de type 2)',
             ref: 'HAS. Recommandation de bonne pratique « Stratégie thérapeutique du patient vivant avec un diabète de type 2 », validée par le Collège le 30/05/2024 — R.58-R.89 (stratégie médicamenteuse, p. 20-27) et R.90-R.105 (sujet âgé, p. 28-30)',
             lecture: 'texte intégral des recommandations (les dernières pages d\'annexes n\'ont pas été relues)'
+        },
+        HAS_HYPOTHYRO_2022: {
+            court: 'HAS 2022 (hypothyroïdies de l\'adulte)',
+            ref: 'HAS. Recommandation de bonne pratique « Prise en charge des hypothyroïdies chez l\'adulte », validée le 15/12/2022 (publiée en mars 2023) — accord d\'experts (AE) ; § 4.2-4.5 p. 13-15, § 6 p. 17-18, § 9 p. 21-22',
+            lecture: 'texte intégral'
+        },
+        HAS_HYPERTHYRO_2022: {
+            court: 'HAS 2022 (hyperthyroïdies)',
+            ref: 'HAS. Recommandation de bonne pratique « Prise en charge des hyperthyroïdies en population générale », validée le 15/12/2022 — accord d\'experts (AE) ; § 4.1 p. 14-15, § 5.1-5.3 p. 16-17, § 6 p. 21-22',
+            lecture: 'texte intégral'
+        },
+        HAS_CT_THM_2025: {
+            court: 'HAS 2025 (réévaluation des THM)',
+            ref: 'HAS, Commission de la transparence. Réévaluation sur saisine ministérielle des spécialités indiquées dans le traitement hormonal de la ménopause, avis du 24/09/2025 (CT-21190) — place dans la stratégie p. 2-4',
+            lecture: 'texte intégral (les 20 000 derniers caractères, annexes, non relus)'
         },
         ANSM_AAC_TRAZODONE: {
             court: 'ANSM — accès compassionnel trazodone',
@@ -269,6 +285,30 @@
     const INS_PRANDIALE = L(4, 'Diabète de type 2, intensification d\'une insuline basale', DT2S, 'R.88 (AE)', 'Schéma basal-bolus de préférence, ou 1 à 2 injections d\'insuline prémélangée.');
     const INS_SA = L(null, SA75, DT2S, 'R.104 (AE)', 'Insulinothérapie recommandée quand les traitements non insuliniques ne peuvent pas être utilisés ; anticiper le recours à une tierce personne.');
     const NOTE_INS_DT1 = 'Diabète de type 1 : insuline indispensable ; la source retenue (HAS 2024) ne traite que du type 2.';
+
+    // Thyroïde, corticoïdes, endocrinologie (lot 4b, 6.75) — HAS 2022 hypo- et hyperthyroïdies (accord
+    // d'experts), HAS 2025 THM, STOPP p. 15, 17, 22. Les corticoïdes n'ont de place publiée lue dans
+    // aucune de leurs indications : seules les lignes « éviter » de STOPP (PR > 3 mois en monothérapie,
+    // traitement de fond de la BPCO) y figurent.
+    const HYPO = 'HAS_HYPOTHYRO_2022', HYPER = 'HAS_HYPERTHYRO_2022', THM = 'HAS_CT_THM_2025';
+    const LT4_1 = L(1, 'Hypothyroïdie primaire avérée', HYPO, '§ 4.2 p. 13 (AE)', 'Lévothyroxine en monothérapie = traitement de référence ; dose substitutive 1,6 µg/kg/j (§ 4.3).');
+    const LT4_SA = L(null, 'sujet âgé (> 65 ans)', HYPO, '§ 9.1-9.2 p. 21-22 (AE)', 'Limite haute de la TSH égale à la décennie d\'âge à partir de 60 ans ; traitement à discuter au cas par cas pour une TSH entre 10 et 20 mUI/L ; débuter bas (12,5 à 25 µg/j), surtout en cas de risque cardiovasculaire.');
+    const LT4_FRUSTE_STOPP = EVITER(SA + ' — TSH < 10 mUI/L', SS, 'p. 15', 'STOPP : lévothyroxine dans une hypothyroïdie subclinique avec TSH < 10 mUI/L (risque de thyrotoxicose).');
+    const LT3_EXCEPT = L(null, 'Hypothyroïdie, en association à la lévothyroxine', HYPO, '§ 4.4 p. 14-15 (AE)', 'La liothyronine seule n\'est pas recommandée ; l\'association LT4 + LT3 « pourrait être discutée exceptionnellement », contre-indiquée en cas de pathologie cardiovasculaire.');
+    const ATS_1 = L(1, 'Hyperthyroïdie', HYPER, '§ 5.2 p. 16 (AE)', 'Thiamazole ou carbimazole en 1re intention ; maladie de Basedow : 12 à 18 mois (§ 5.3) ; nodule toxique ou goitre multinodulaire : irathérapie de préférence, faibles doses d\'ATS au long cours dans des cas particuliers (§ 6.1).');
+    const PTU_2 = L(2, 'Hyperthyroïdie', HYPER, '§ 5.2 p. 16-17 (AE)', 'Non recommandé en contexte général ; réservé à des situations particulières, le thiamazole ou le carbimazole étant la 1re intention.');
+    const NOTE_HYPER_SA = 'Sujet de 65 ans ou plus : le traitement d\'une hyperthyroïdie fruste est recommandé si la TSH reste < 0,1 mUI/L, à discuter si elle est basse mais ≥ 0,1 (HAS 2022, § 4.1 p. 15).';
+    const CORT_PR_STOPP = EVITER(SA + ' — corticothérapie > 3 mois en monothérapie', SS, 'p. 17', 'STOPP : corticothérapie > 3 mois en monothérapie dans la polyarthrite rhumatoïde.');
+    const CORT_BPCO_STOPP = EVITER(SA + ' — traitement de fond', SS, 'p. 22', 'STOPP : corticoïde par voie systémique en traitement de fond d\'une BPCO modérée à sévère ; privilégier les corticoïdes inhalés.');
+    const CORTICO_ORAL = (rcpNom, extra) => [
+        { id: 'pr', libelle: 'Polyarthrite rhumatoïde et certaines polyarthrites', statut: 'amm', lignes: [CORT_PR_STOPP] },
+        { id: 'ppr_horton', libelle: 'Pseudopolyarthrite rhizomélique et maladie de Horton', statut: 'amm', lignes: [] },
+        { id: 'asthme', libelle: 'Asthme persistant (de préférence en cure courte, après échec des fortes doses inhalées) ; exacerbations d\'asthme, dont l\'asthme aigu grave', statut: 'amm', lignes: [] },
+        { id: 'bpco', libelle: 'BPCO, en évaluation de la réversibilité du syndrome obstructif', statut: 'amm', lignes: [CORT_BPCO_STOPP] },
+        { id: 'autres', libelle: 'Autres indications du RCP (' + rcpNom + ') : collagénoses et vascularites, dermatoses bulleuses auto-immunes, MICI en poussée, hépatites auto-immune et alcoolique sévère, hémopathies lymphoïdes (avec chimiothérapie), syndromes néphrotiques, myasthénie, sclérose en plaques en poussée, œdème cérébral tumoral, uvéites, indications ORL, sarcoïdose, fibroses pulmonaires, transplantation', statut: 'amm', lignes: [] }
+    ].concat(extra || []);
+    const THM_CLIMAT = L(1, 'Troubles du climatère altérant la qualité de vie', THM, 'p. 2-3', 'Aucun autre médicament remboursable indiqué ; dose minimale efficace, durée la plus courte possible, bénéfice/risque réévalué au moins chaque année.');
+    const THM_OSTEO = L(2, 'Prévention de l\'ostéoporose post-ménopausique', THM, 'p. 4', 'Femme à risque accru de fracture, en cas d\'intolérance ou de contre-indication aux autres traitements de prévention (aussi rubrique 4.1).');
 
     const MEDICAMENTS = {
         // ---------------------------------------------------------------- ISRS
@@ -1702,9 +1742,118 @@
             indications: [
                 { id: 'diabete', libelle: 'Diabète nécessitant une insulinothérapie (type 1 ou type 2)', statut: 'amm', note: NOTE_INS_DT1, lignes: [INS_PRANDIALE, INS_SA] }
             ]
+        },
+        // ------------------------------------------------ Thyroïde, corticoïdes, endocrinologie (lot 4b, 6.75)
+        'Levothyroxine': {
+            rcp: BDPM('68416845'),
+            indications: [
+                { id: 'hypothyroidie', libelle: 'Hypothyroïdies', statut: 'amm', lignes: [LT4_1, LT4_SA] },
+                { id: 'hypothyroidie_fruste', libelle: 'Hypothyroïdie fruste (TSH élevée, T4L normale) — comprise dans « hypothyroïdies » au RCP', statut: 'amm', note: 'HAS 2022 (§ 6.1 p. 17) : traitement à envisager si TSH entre 4 et 10 mUI/L, recommandé au-delà de 10 en population générale ; après 65 ans, au cas par cas entre 10 et 20 (§ 9.2 p. 22).', lignes: [LT4_FRUSTE_STOPP] },
+                { id: 'freinage_tsh', libelle: 'Circonstances, associées ou non à une hypothyroïdie, où il est nécessaire de freiner la TSH', statut: 'amm', note: 'Aucune place publiée par les sources retenues.', lignes: [] }
+            ]
+        },
+        'Liothyronine': {
+            rcp: 'https://ansm.sante.fr/uploads/2025/09/26/20250926-arret-commercialisation-cynomel-lettre-aux-pds.pdf',
+            indications: [
+                { id: 'conversion', libelle: 'Hypothyroïdie avec défaut, confirmé ou suspecté, de conversion de T4 en T3, généralement en association à la lévothyroxine', statut: 'amm', note: 'Cynomel arrêté le 31/10/2025 ; Thybon 20 Henning (20 µg) importé à titre dérogatoire, indications de son AMM allemande (lettre ANSM du 26/09/2025).', lignes: [LT3_EXCEPT] },
+                { id: 'transitoire', libelle: 'Traitement transitoire de l\'hypothyroïdie pendant un examen diagnostique ou la préparation d\'une irathérapie du carcinome thyroïdien ; test de freinage thyroïdien', statut: 'amm', note: 'Aucune place publiée par les sources retenues.', lignes: [] }
+            ]
+        },
+        'Liotrix': {
+            rcp: BDPM('69081937'),
+            indications: [
+                { id: 'hypothyroidie', libelle: 'Hypothyroïdies d\'origine centrale ou périphérique', statut: 'amm', lignes: [LT3_EXCEPT] },
+                { id: 'freinage_tsh', libelle: 'Freinage de la TSH, à l\'exclusion des cancers différenciés de la thyroïde', statut: 'amm', note: 'Aucune place publiée par les sources retenues.', lignes: [] }
+            ]
+        },
+        'Tiratricol': {
+            rcp: 'https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0206701.htm',
+            indications: [
+                { id: 'freinage_tsh', libelle: 'Freinage de la sécrétion de TSH, en particulier syndromes de résistance aux hormones thyroïdiennes et cancers thyroïdiens différenciés', statut: 'amm', note: 'Aucune place publiée par les sources retenues.', lignes: [] }
+            ]
+        },
+        'Carbimazole': {
+            rcp: BDPM('61451683'),
+            indications: [
+                { id: 'hyperthyroidie', libelle: 'Hyperthyroïdies', statut: 'amm', note: NOTE_HYPER_SA, lignes: [ATS_1] }
+            ]
+        },
+        'Thiamazole': {
+            rcp: BDPM('69969425'),
+            indications: [
+                { id: 'hyperthyroidie', libelle: 'Hyperthyroïdie : traitement médical, préparation à la chirurgie ou à l\'iode radioactif, traitement intermédiaire après iode radioactif', statut: 'amm', note: NOTE_HYPER_SA, lignes: [ATS_1] },
+                { id: 'prophylaxie_iode', libelle: 'Prévention chez l\'hyperthyroïdien subclinique (adénome autonome, antécédent d\'hyperthyroïdie) exposé à l\'iode (produit de contraste)', statut: 'amm', note: 'Aucune place publiée par les sources retenues.', lignes: [] }
+            ]
+        },
+        'Propylthiouracile': {
+            rcp: BDPM('61397883'),
+            indications: [
+                { id: 'hyperthyroidie', libelle: 'Hyperthyroïdies', statut: 'amm', lignes: [PTU_2] }
+            ]
+        },
+        'Prednisone': {
+            rcp: BDPM('62390849'),
+            indications: CORTICO_ORAL('Cortancyl')
+        },
+        'Prednisolone': {
+            rcp: BDPM('63226984'),
+            indications: CORTICO_ORAL('Solupred')
+        },
+        'Methylprednisolone': {
+            rcp: BDPM('64639548'),
+            indications: CORTICO_ORAL('Medrol')
+        },
+        'Betamethasone': {
+            rcp: BDPM('66171354'),
+            indications: CORTICO_ORAL('Célestène')
+        },
+        'Dexamethasone': {
+            rcp: BDPM('62817482'),
+            indications: CORTICO_ORAL('Dectancyl', [
+                { id: 'hcs', libelle: 'Hyperplasie congénitale des surrénales, en cas d\'échec de l\'hydrocortisone', statut: 'amm', lignes: [L(2, 'Hyperplasie congénitale des surrénales', 'RCP', 'rubrique 4.1 (Dectancyl)', 'Après échec de l\'hydrocortisone.')] }
+            ])
+        },
+        'Hydrocortisone': {
+            rcp: BDPM('64124103'),
+            indications: [
+                { id: 'insuffisance_surrenale', libelle: 'Traitement glucocorticoïde de substitution de l\'insuffisance surrénale (primitive, hypophysaire) et de l\'hyperplasie congénitale des surrénales', statut: 'amm', note: 'Aucune place publiée par les sources retenues ; l\'avis HAS de 2024 sur l\'hydrocortisone injectable ne parle de 1re intention que pour l\'insuffisance surrénale aiguë (CT-20590, p. 7).', lignes: [] }
+            ]
+        },
+        'Triamcinolone': {
+            rcp: BDPM('65061047'),
+            indications: [
+                { id: 'rhinite', libelle: 'Rhinite allergique saisonnière (voie intramusculaire), après échec des autres traitements', statut: 'amm', lignes: [L(2, 'Rhinite allergique saisonnière', 'RCP', 'rubrique 4.1 (Kenacort retard)', 'Après échec des autres traitements ; forme retard, non indiquée dans les situations aiguës.')] },
+                { id: 'intra_articulaire', libelle: 'Injections intra-articulaires : arthrites inflammatoires, arthrose en poussée', statut: 'amm', note: 'Aucune place publiée par les sources retenues. STOPP (p. 17) admet les injections intra-articulaires dans l\'arthrose, où il déconseille la voie orale.', lignes: [] },
+                { id: 'cheloides', libelle: 'Injections intralésionnelles : cicatrices chéloïdes', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Bromocriptine': {
+            rcp: BDPM('63369053'),
+            indications: [
+                { id: 'hyperprolactinemie', libelle: 'Conséquences cliniques de l\'hyperprolactinémie ; prolactinomes (traitement de fond, préparation ou échec de la chirurgie)', statut: 'amm', lignes: [] },
+                { id: 'parkinson', libelle: 'Maladie de Parkinson, seule ou associée à la lévodopa', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Cinacalcet': {
+            rcp: 'https://www.ema.europa.eu/fr/documents/overview/mimpara-epar-summary-public_fr.pdf',
+            indications: [
+                { id: 'hpt_secondaire', libelle: 'Hyperparathyroïdie secondaire de l\'insuffisant rénal dialysé', statut: 'amm', note: 'Indications lues dans le résumé EPAR de Mimpara (la notice complète n\'a pas pu être relue). Aucune place publiée par les sources retenues.', lignes: [] },
+                { id: 'hypercalcemie', libelle: 'Hypercalcémie du carcinome parathyroïdien ou de l\'hyperparathyroïdie primaire quand l\'exérèse des parathyroïdes n\'est pas possible', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Testosterone': {
+            rcp: BDPM('68178899'),
+            indications: [
+                { id: 'hypogonadisme', libelle: 'Traitement substitutif des hypogonadismes masculins, quand le déficit en testostérone est confirmé cliniquement et biologiquement', statut: 'amm', note: 'Libellé relu au RCP d\'Androtardyl (énantate) ; aucune place publiée par les sources retenues.', lignes: [] }
+            ]
+        },
+        'Estradiol': {
+            rcp: BDPM('65421374'),
+            indications: [
+                { id: 'climatere', libelle: 'Traitement hormonal des symptômes du déficit en estrogènes chez la femme ménopausée', statut: 'amm', note: 'Ne pas débuter un THM plus de 10 ans après la ménopause (CNGOF, cité par la HAS 2025 p. 18) ; RCP : expérience limitée après 65 ans. STOPP (p. 15) : antécédent de cancer du sein ou de MTEV, artériopathie — terrain jugé par l\'analyse.', lignes: [THM_CLIMAT] },
+                { id: 'osteoporose', libelle: 'Prévention de l\'ostéoporose post-ménopausique chez la femme à risque accru de fracture, intolérante ou en contre-indication aux autres traitements', statut: 'amm', lignes: [THM_OSTEO] }
+            ]
         }
-
-
     };
 
     const STATUTS_INDICATION = {

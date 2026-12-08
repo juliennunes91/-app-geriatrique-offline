@@ -194,6 +194,16 @@ par la HAS, sans place. Sans fiche : pioglitazone (AMM suspendue en France en 20
 natéglinide (retirés de l'UE), mitiglinide (aucune AMM européenne). Levemir et Victoza : arrêt de
 commercialisation au 31/12/2026, dit en note.
 
+**Lot 4b — thyroïde, corticoïdes, endocrinologie (6.75)** : 18 fiches. `HAS_HYPOTHYRO_2022` et
+`HAS_HYPERTHYRO_2022` (accord d'experts, texte intégral) : lévothyroxine 1re (§ 4.2), sujet âgé § 9 et
+LT3 « exceptionnellement » (§ 4.4) en lignes non hiérarchisées ; thiamazole/carbimazole 1re, PTU 2e
+(§ 5.2) ; STOPP p. 15 : lévothyroxine si TSH < 10 en « éviter » sur l'indication *hypothyroïdie fruste*,
+découpée de « hypothyroïdies ». Corticoïdes oraux : `CORTICO_ORAL()` groupe les indications du RCP pour
+que STOPP p. 17 (PR > 3 mois en monothérapie) et p. 22 (fond de BPCO) portent sur leur ligne ; aucune
+place lue ailleurs. `HAS_CT_THM_2025` (réévaluation des THM) : estradiol 1re dans le climatère, 2e dans la
+prévention de l'ostéoporose. Sans fiche : cortisone, estrogènes conjugués. Liothyronine : Cynomel arrêté,
+Thybon importé (AMM allemande, dit en note). Cinacalcet lu dans le résumé EPAR.
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour

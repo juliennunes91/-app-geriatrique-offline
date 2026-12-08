@@ -203,3 +203,8 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   (metformine contre-indiquée : R.60, R.101) sont écrites dans le texte ou non hiérarchisées, jamais en
   second rang qui ferait diverger la HAS d'avec elle-même. Une spécialité retirée ou dont l'AMM est
   suspendue en France (pioglitazone, exénatide, natéglinide) n'a pas de fiche.
+- **08/12/2026** — Corticoïdes (6.75) : la longue liste d'indications du RCP est groupée (PR, PPR/Horton,
+  asthme, BPCO, « autres »), pour que les deux critères STOPP liés à une indication (PR > 3 mois en
+  monothérapie, fond de BPCO) portent sur la bonne ligne ; les autres groupes restent sans place faute
+  de recommandation lue. Une importation dérogatoire (Thybon 20 Henning) garde le statut AMM, la note dit
+  qu'il s'agit de l'AMM étrangère.

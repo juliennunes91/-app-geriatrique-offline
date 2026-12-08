@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 08/12/2026 — **version 6.65**, `BUILD_ID` `20261208-indications-diabete`,
-cache `geriaassist-v201`.*
+*Dernière mise à jour : 08/12/2026 — **version 6.75**, `BUILD_ID` `20261208-indications-endocrino`,
+cache `geriaassist-v202`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -99,6 +99,9 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 
 ## 4. Historique des livraisons (récent → ancien)
 
+- **6.75** (08/12) — Avis pharma, lot 4b : thyroïde (HAS 2022 hypo/hyper, AE), corticoïdes (indications RCP,
+  STOPP PR > 3 mois et fond de BPCO), estradiol (HAS 2025 THM), endocrinologie (RCP seul). 18 fiches ;
+  cortisone et estrogènes conjugués sans fiche. Lot 4 terminé ; suite : lot 5 (douleur, goutte, rhumato).
 - **6.65** (08/12) — Avis pharma, lot 4a diabète : 24 fiches + ligne DT2 des deux iSGLT2 déjà en base.
   HAS 2024 (stratégie DT2, texte intégral des recommandations) : metformine 1re, ajouts en 2e (ordre
   préférentiel R.74 dit dans le texte), insuline basale 3e, prandiale 4e ; STOPP p. 15 (glibenclamide,

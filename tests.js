@@ -5082,6 +5082,30 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         // Retirés ou sans AMM : pas de fiche.
         ['Pioglitazone', 'Exenatide', 'Nateglinide', 'Mitiglitinide'].forEach(d => assert.ok(!IDB.indicationsDe(d), d));
     });
+    test('Thyroïde, corticoïdes, endocrinologie (6.75) : HAS 2022, HAS 2025 THM, STOPP, RCP', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
+        // Lévothyroxine 1re ; hypothyroïdie fruste à TSH < 10 : STOPP p. 15.
+        assert.strictEqual(cmp('Levothyroxine', 'hypothyroidie', '1').niveau, 'conforme');
+        assert.strictEqual(cmp('Levothyroxine', 'hypothyroidie_fruste', '1').niveau, 'eviter');
+        // LT3 : « exceptionnellement » — non hiérarchisé, aucun constat inventé.
+        assert.strictEqual(cmp('Liothyronine', 'conversion', '1'), null);
+        // ATS : thiamazole/carbimazole 1re, PTU après.
+        assert.strictEqual(cmp('Carbimazole', 'hyperthyroidie', '1').niveau, 'conforme');
+        assert.strictEqual(cmp('Propylthiouracile', 'hyperthyroidie', '1').niveau, 'avant');
+        // Corticoïdes : STOPP sur la PR > 3 mois et le fond de la BPCO, rien d'inventé ailleurs.
+        ['Prednisone', 'Prednisolone', 'Methylprednisolone', 'Betamethasone', 'Dexamethasone'].forEach(d => {
+            assert.strictEqual(cmp(d, 'pr', '1').niveau, 'eviter', d);
+            assert.strictEqual(cmp(d, 'bpco', '1').niveau, 'eviter', d);
+            assert.strictEqual(cmp(d, 'ppr_horton', '1'), null, d);
+        });
+        assert.strictEqual(cmp('Dexamethasone', 'hcs', '1').niveau, 'avant');
+        // THM : climatère 1re ; prévention de l'ostéoporose après les autres traitements.
+        assert.strictEqual(cmp('Estradiol', 'climatere', '1').niveau, 'conforme');
+        assert.strictEqual(cmp('Estradiol', 'osteoporose', '1').niveau, 'avant');
+        // Sans spécialité française : pas de fiche.
+        ['Cortisone', 'Estrogenes conjugues'].forEach(d => assert.ok(!IDB.indicationsDe(d), d));
+    });
 })();
 
 // ============================================================================

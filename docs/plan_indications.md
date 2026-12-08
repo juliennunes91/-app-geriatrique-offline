@@ -64,15 +64,20 @@ sans redemander le domaine.
   éviter. Tirzépatide : non cité par la HAS, sans place. **Sans fiche** : pioglitazone (AMM suspendue en
   France depuis le 09/06/2011, HAS), exénatide (Byetta et Bydureon retirés de l'UE au 01/01/2026, EMA),
   natéglinide (Starlix retiré le 29/04/2022, EMA), mitiglinide (aucune AMM européenne).
+- **Lot 4b — thyroïde, corticoïdes, endocrinologie** (6.75) : 18 fiches. HAS 2022 hypothyroïdies (AE) :
+  lévothyroxine 1re (§ 4.2), sujet âgé § 9 (non hiérarchisé), LT3 « exceptionnellement » (§ 4.4, non
+  hiérarchisé) ; STOPP p. 15 lévothyroxine si TSH < 10. HAS 2022 hyperthyroïdies : thiamazole/carbimazole
+  1re (§ 5.2), PTU 2e. Corticoïdes oraux : indications du RCP groupées, sans place lue ; STOPP p. 17 (PR
+  > 3 mois en monothérapie) et p. 22 (fond de BPCO) en « éviter ». Dexaméthasone 2e dans l'HCS (RCP).
+  Estradiol : HAS 2025 (réévaluation des THM) — climatère 1re, prévention de l'ostéoporose 2e. Hydrocortisone,
+  bromocriptine, cinacalcet (résumé EPAR), testostérone, tiratricol : RCP sans place. **Sans fiche** :
+  cortisone (aucune spécialité française retrouvée), estrogènes conjugués (« non utilisés en France »,
+  HAS 2025 p. 12). **Lot 4 terminé.**
 
-## À faire (421 molécules, dans cet ordre)
+## À faire (401 molécules, dans cet ordre)
 
 Répartition proposée automatiquement à partir du libellé de classe, puis corrigée à la main :
 une molécule mal rangée se déplace sans cérémonie (le noter ici).
-
-### Lot 4b — Thyroïde, corticoïdes systémiques, endocrinologie (20) — à faire
-
-Betamethasone, Bromocriptine, Carbimazole, Cinacalcet, Cortisone, Dexamethasone, Estradiol, Estrogenes conjugues, Hydrocortisone, Levothyroxine, Liothyronine, Liotrix, Methylprednisolone, Prednisolone, Prednisone, Propylthiouracile, Testosterone, Thiamazole, Tiratricol, Triamcinolone
 
 ### Lot 5 — Douleur, goutte, migraine, rhumatologie (62) — à faire
 
