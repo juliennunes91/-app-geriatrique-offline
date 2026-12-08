@@ -4995,7 +4995,13 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.strictEqual(niv('Atorvastatine', 'prevention_secondaire', '1'), 'conforme');
         assert.strictEqual(niv('Fluvastatine', 'post_icp', '1'), 'conforme');
         // Ézétimibe et fibrates après la statine ; anti-PCSK9 en 3e intention dans le SCC.
-        assert.strictEqual(niv('Ezetimibe', 'post_sca', '1'), 'avant');
+        // ESC/EAS 2025 Rec. Table 3 (IIa B) : statine + ézétimibe d'emblée dans le SCA ; la HAS le place
+        // en 2e ligne — la grille dit la divergence au lieu de trancher.
+        assert.strictEqual(niv('Ezetimibe', 'post_sca', '1'), 'divergence');
+        assert.ok(ind('Ezetimibe', 'post_sca').lignes.some(l => l.source === 'ESC_EAS_LIPIDES_2025' && /Rec\. Table 3 p\. 4370/.test(l.ref)));
+        assert.ok(ind('Acide bempedoique', 'hypercholesterolemie').lignes.some(l => /Table 2 p\. 4369, I B/.test(l.ref)));
+        assert.ok(ind('Alirocumab', 'hypercholesterolemie').lignes.some(l => l.source === 'ESC_EAS_LIPIDES_2025'));
+        assert.ok(/note c/.test(ind('Inclisiran', 'hypercholesterolemie').note));
         assert.strictEqual(niv('Fenofibrate', 'mixte_sans_statine', '1'), 'avant');
         assert.strictEqual(niv('Evolocumab', 'mcv_etablie', '2'), 'avant');
         assert.strictEqual(niv('Alirocumab', 'mcv_etablie', '3'), 'conforme');

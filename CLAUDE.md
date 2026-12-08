@@ -154,6 +154,14 @@ et à la HAS. Hors maladie coronaire, aucune recommandation lipidique française
 « après une statine » vient du RCP lui-même. Prasugrel : ligne « éviter » de terrain (≥ 75 ans,
 < 60 kg, AVC) gardée, comme l'α-bloquant — c'est le cas général en gériatrie. Statine en prévention
 primaire à ≥ 85 ans fragile : dit en `note`, laissé à l'analyse.
+**ESC/EAS 2025 lipides (6.55)** — PDF de la *mise à jour ciblée* transmis par Julien (clé
+`ESC_EAS_LIPIDES_2025`, texte intégral, 20 pages) : Rec. Table 2 p. 4369 (non-statines au bénéfice
+démontré — ézétimibe, anti-PCSK9, acide bempédoïque — si statine impossible, I A ; acide bempédoïque
+I B, et en ajout IIa C), Rec. Table 3 p. 4370 (statine + ézétimibe d'emblée dans le SCA, IIa B → la
+grille rend « divergence » avec la HAS, qui place l'ézétimibe en 2e ligne). L'inclisiran n'est **pas**
+compté parmi les traitements au bénéfice démontré (note c) : dit en note. Ce document **ne traite pas
+des fibrates** ni de l'ordre statine → ézétimibe hors SCA (tables 2019, non transmises) : leur place
+reste celle du RCP.
 
 **Lot 2b-3 — angor, post-infarctus, nitrés, vasodilatateurs (6.44)** : les indications angor des
 bêtabloquants et inhibiteurs calciques reçoivent la 1re ligne (HAS SCC p. 43 ; vérapamil/diltiazem

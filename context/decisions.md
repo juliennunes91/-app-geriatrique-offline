@@ -193,3 +193,7 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   molécule d'un terrain que la grille ne connaît pas (HNF préférée si clairance < 30, sinon après
   HBPM/fondaparinux), la ligne est `rang: null` — non hiérarchisée, texte complet, aucun constat —
   plutôt que deux rangs contradictoires qui produiraient une « divergence » fictive.
+- **08/12/2026** — Lipides (6.55) : la mise à jour ciblée ESC/EAS 2025 n'efface pas la HAS 2021 ;
+  quand elles divergent (ézétimibe d'emblée dans le SCA vs 2e ligne), les deux lignes restent et la
+  grille dit « divergence ». Un document qui ne traite pas d'une molécule (fibrates) ne lui donne pas
+  de place : on le dit plutôt que d'extrapoler depuis les tables 2019 non lues.

@@ -30,6 +30,8 @@
  * vasodilatateurs, disopyramide, formes IV péri-opératoires.
  * Lot 3 (6.54) : antithrombotiques hors FA (SPLF 2019 MTEV), ASE (KDIGO 2012, START p. 33),
  * fer oral (HAS 2019, avis Ferinject), folates, vitamine B12, cilostazol (RCP harmonisé EMA).
+ * 6.55 : ESC/EAS 2025 (mise à jour ciblée des dyslipidémies, PDF transmis) — non-statines si statine
+ * impossible, acide bempédoïque, statine + ézétimibe d'emblée dans le SCA.
  * ============================================================================ */
 (function (root) {
     'use strict';
@@ -74,6 +76,11 @@
             court: 'HAS 2021 (syndrome coronarien chronique)',
             ref: 'HAS. Guide du parcours de soins « Syndrome coronarien chronique », juillet 2021 — traitement médicamenteux p. 42-48',
             lecture: 'texte intégral'
+        },
+        ESC_EAS_LIPIDES_2025: {
+            court: 'ESC/EAS 2025 (dyslipidémies, mise à jour)',
+            ref: 'Mach F, Koskinas KC, Roeters van Lennep JE et al. 2025 Focused Update of the 2019 ESC/EAS Guidelines for the management of dyslipidaemias. Eur Heart J 2025;46:4359-4378 (doi 10.1093/eurheartj/ehaf190) — tables de recommandations 2 (p. 4369), 3 (p. 4370) et 5 (p. 4373)',
+            lecture: 'texte intégral (PDF transmis par le prescripteur le 08/12/2026)'
         },
         SPLF_MTEV_2019: {
             court: 'SPLF 2019 (maladie veineuse thromboembolique)',
@@ -190,8 +197,9 @@
     const FA_BB_AMM = (libelle) => ({ id: 'fa', libelle: libelle, statut: 'amm', lignes: [FA_FREQ_BB_DIG, START_FA_BB] });
     // Maladie coronaire et lipides (lot 2b-2) — guide du parcours de soins HAS 2021 (SCC), carnet
     // STOPP/START (p. 12-13, START p. 28), ESC 2024 FA (Rec. Table 6). Sans recommandation lipidique
-    // française en vigueur (fiche HAS 2017 abrogée en 2018) ni tables ESC/EAS lisibles, la place hors
-    // maladie coronaire vient du RCP lui-même (« après une statine », « si statine contre-indiquée »).
+    // française en vigueur (fiche HAS 2017 abrogée en 2018), la place hors maladie coronaire vient du RCP
+    // lui-même (« après une statine », « si statine contre-indiquée ») ; la mise à jour ESC/EAS 2025 (6.55)
+    // y ajoute ses tables 2 et 3, mais ne traite ni des fibrates ni de l'ordre statine → ézétimibe.
     const SCC = 'HAS_SCC_2021';
     const SCC_CTX = 'Syndrome coronarien chronique';
     const START_ATHERO_AAP = L(1, 'Athérosclérose (coronaire, cérébrovasculaire ou périphérique)', SS, 'p. 28', 'START : antiagrégant plaquettaire — aspirine (75-100 mg/j), clopidogrel, prasugrel, ticagrelor.');
@@ -219,6 +227,13 @@
     const FER_ORAL = L(1, 'Carence martiale', HASFER, 'p. 27 ; p. 2', 'Préparations orales de fer habituellement recommandées en 1re intention ; le fer injectable vient quand elles ne sont pas efficaces ou ne peuvent être utilisées. Rechercher et traiter la cause de la carence et toute inflammation curable.');
     const NOTE_FER_ORAL = 'Insuffisance cardiaque à FE réduite : le fer oral n\'est pas recommandé (HAS, avis Ferinject p. 2) ; START p. 29 y propose le fer IV. STOPP p. 14 : fer élément > 200 mg/j par voie orale. Ce terrain est jugé par l\'analyse, pas par la grille.';
     const ASE_AUTRES = 'Aucune place publiée par les sources retenues (KDIGO et START ne traitent que l\'IRC).';
+    // ESC/EAS 2025 (mise à jour ciblée) — seules ses tables de recommandations sont citées. Elle ne
+    // traite ni des fibrates ni de l'ordre statine → ézétimibe hors SCA (tables 2019, non transmises).
+    const ESC_LIP = 'ESC_EAS_LIPIDES_2025';
+    const ESC_NON_STATINE = L(2, 'Statine impossible (intolérance ou contre-indication)', ESC_LIP, 'Rec. Table 2 p. 4369, I A', 'Traitements non-statine au bénéfice cardiovasculaire démontré (ézétimibe, anticorps anti-PCSK9, acide bempédoïque), seuls ou associés, pour baisser le LDL-c et le risque CV ; choix selon la baisse supplémentaire nécessaire.');
+    const ESC_BEMP_SANS_STATINE = L(2, 'Statine impossible (intolérance ou contre-indication)', ESC_LIP, 'Rec. Table 2 p. 4369, I B', 'Acide bempédoïque recommandé quand la statine est impossible, pour atteindre l\'objectif de LDL-c.');
+    const ESC_BEMP_AJOUT = L(2, 'Haut ou très haut risque CV, objectif non atteint sous statine à dose maximale tolérée (± ézétimibe)', ESC_LIP, 'Rec. Table 2 p. 4369, IIa C', 'Ajout de l\'acide bempédoïque à considérer pour atteindre l\'objectif de LDL-c.');
+    const ESC_SCA_EZE = L(1, 'Syndrome coronarien aigu, pendant l\'hospitalisation, patient sans hypolipémiant', ESC_LIP, 'Rec. Table 3 p. 4370, IIa B', 'Statine de forte intensité + ézétimibe d\'emblée si l\'objectif de LDL-c ne sera vraisemblablement pas atteint par la statine seule (IMPROVE-IT) ; patient déjà traité : intensifier pendant l\'hospitalisation (I C).');
     const NOTE_STATINE_PRIMAIRE = 'STOPP (p. 13) : statine à éviter en prévention primaire à ≥ 85 ans, fragile, avec une espérance de vie < 3 ans — ce terrain est jugé par l\'analyse, pas par la grille.';
 
     const MEDICAMENTS = {
@@ -1244,9 +1259,10 @@
                 { id: 'hypercholesterolemie_association', libelle: 'Hypercholestérolémie primaire non contrôlée par une statine seule, en association à la statine', statut: 'amm', lignes: [
                     RCP_APRES_STATINE('rubrique 4.1 (Ezetrol)', 'En association, chez le patient non contrôlé par une statine seule.') ] },
                 { id: 'hypercholesterolemie_monotherapie', libelle: 'Hypercholestérolémie primaire, en monothérapie si une statine est inappropriée ou mal tolérée', statut: 'amm', lignes: [
-                    RCP_APRES_STATINE('rubrique 4.1 (Ezetrol)', 'En monothérapie, quand une statine est inappropriée ou mal tolérée.') ] },
+                    RCP_APRES_STATINE('rubrique 4.1 (Ezetrol)', 'En monothérapie, quand une statine est inappropriée ou mal tolérée.'), ESC_NON_STATINE ],
+                    note: 'ESC/EAS 2025 (p. 4369, texte) : bénéfice de l\'ézétimibe sans statine chez des personnes de 75 ans et plus sans maladie coronaire (EWTOPIA 75, essai ouvert).' },
                 { id: 'post_sca', libelle: 'Réduction du risque cardiovasculaire après un syndrome coronarien aigu, avec une statine', statut: 'amm', lignes: [
-                    L(2, SCC_CTX, SCC, 'p. 47', 'En association si les objectifs ne sont pas atteints sous statine à la dose maximale tolérée ; remboursé après un SCA récent (< 10 jours) non contrôlé sous statine.') ] },
+                    L(2, SCC_CTX, SCC, 'p. 47', 'En association si les objectifs ne sont pas atteints sous statine à la dose maximale tolérée ; remboursé après un SCA récent (< 10 jours) non contrôlé sous statine.'), ESC_SCA_EZE ] },
                 { id: 'hfho', libelle: 'Hypercholestérolémie familiale homozygote, avec une statine', statut: 'amm', lignes: [] },
                 { id: 'sitosterolemie', libelle: 'Sitostérolémie familiale homozygote', statut: 'amm', lignes: [] }
             ]
@@ -1255,7 +1271,7 @@
             rcp: EMA('praluent'),
             indications: [
                 { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie primaire ou dyslipidémie mixte : avec une statine si l\'objectif de LDL-c n\'est pas atteint à dose maximale tolérée, ou seul si statine intolérée ou contre-indiquée', statut: 'amm', lignes: [
-                    RCP_APRES_STATINE('rubrique 4.1 (Praluent)', 'Après une statine à la dose maximale tolérée, ou en cas d\'intolérance ou de contre-indication aux statines.') ] },
+                    RCP_APRES_STATINE('rubrique 4.1 (Praluent)', 'Après une statine à la dose maximale tolérée, ou en cas d\'intolérance ou de contre-indication aux statines.'), ESC_NON_STATINE ] },
                 { id: 'mcv_etablie', libelle: 'Maladie cardiovasculaire athéroscléreuse établie : réduction du risque cardiovasculaire par la baisse du LDL-c', statut: 'amm', lignes: [
                     L(3, SCC_CTX, SCC, 'p. 47', 'Après statine et ézétimibe ; 3e intention, SCA récent (≤ 1 an) et LDL-c ≥ 0,7 g/L (conditions de prise en charge).') ] }
             ]
@@ -1264,7 +1280,7 @@
             rcp: EMA('repatha'),
             indications: [
                 { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie primaire ou dyslipidémie mixte : avec une statine si l\'objectif de LDL-c n\'est pas atteint à dose maximale tolérée, ou seul si statine intolérée ou contre-indiquée', statut: 'amm', lignes: [
-                    RCP_APRES_STATINE('rubrique 4.1 (Repatha)', 'Après une statine à la dose maximale tolérée, ou en cas d\'intolérance ou de contre-indication aux statines.') ] },
+                    RCP_APRES_STATINE('rubrique 4.1 (Repatha)', 'Après une statine à la dose maximale tolérée, ou en cas d\'intolérance ou de contre-indication aux statines.'), ESC_NON_STATINE ] },
                 { id: 'hfho', libelle: 'Hypercholestérolémie familiale homozygote, avec d\'autres hypolipémiants', statut: 'amm', lignes: [] },
                 { id: 'mcv_etablie', libelle: 'Maladie cardiovasculaire athéroscléreuse établie ou à risque élevé : réduction du risque cardiovasculaire par la baisse du LDL-c', statut: 'amm', lignes: [
                     L(3, SCC_CTX, SCC, 'p. 47', 'Après statine et ézétimibe ; 3e intention, très haut risque cardiovasculaire et LDL-c ≥ 0,7 g/L (conditions de prise en charge).') ] }
@@ -1274,16 +1290,17 @@
             rcp: EMA('leqvio'),
             indications: [
                 { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie primaire ou dyslipidémie mixte : avec une statine si l\'objectif de LDL-c n\'est pas atteint à dose maximale tolérée, ou seul si statine intolérée ou contre-indiquée', statut: 'amm', lignes: [
-                    RCP_APRES_STATINE('rubrique 4.1 (Leqvio)', 'Après une statine à la dose maximale tolérée, ou en cas d\'intolérance ou de contre-indication aux statines.') ] }
+                    RCP_APRES_STATINE('rubrique 4.1 (Leqvio)', 'Après une statine à la dose maximale tolérée, ou en cas d\'intolérance ou de contre-indication aux statines.') ],
+                    note: 'ESC/EAS 2025 : l\'inclisiran ne figure pas parmi les traitements non-statine au bénéfice cardiovasculaire démontré (Rec. Table 2, note c) ; « alternative possible » aux anticorps anti-PCSK9, essais de morbi-mortalité attendus en 2026-2027 (p. 4368, texte).' }
             ]
         },
         'Acide bempedoique': {
             rcp: EMA('nilemdo'),
             indications: [
                 { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie primaire ou dyslipidémie mixte : avec une statine si l\'objectif de LDL-c n\'est pas atteint à dose maximale tolérée, ou seul / avec l\'ézétimibe si statine intolérée ou contre-indiquée', statut: 'amm', lignes: [
-                    RCP_APRES_STATINE('rubrique 4.1 (Nilemdo)', 'Après une statine à la dose maximale tolérée, ou en cas d\'intolérance ou de contre-indication aux statines.') ] },
+                    RCP_APRES_STATINE('rubrique 4.1 (Nilemdo)', 'Après une statine à la dose maximale tolérée, ou en cas d\'intolérance ou de contre-indication aux statines.'), ESC_BEMP_SANS_STATINE, ESC_BEMP_AJOUT ] },
                 { id: 'mcv', libelle: 'Maladie cardiovasculaire athéroscléreuse avérée ou à risque élevé : réduction du risque cardiovasculaire', statut: 'amm', lignes: [
-                    L(2, 'Maladie cardiovasculaire athéroscléreuse ou risque élevé', 'RCP', 'rubrique 4.1 (Nilemdo)', 'Avec une statine à la dose maximale tolérée (± ézétimibe), ou seul / avec l\'ézétimibe si statine intolérée ou contre-indiquée.') ] }
+                    L(2, 'Maladie cardiovasculaire athéroscléreuse ou risque élevé', 'RCP', 'rubrique 4.1 (Nilemdo)', 'Avec une statine à la dose maximale tolérée (± ézétimibe), ou seul / avec l\'ézétimibe si statine intolérée ou contre-indiquée.'), ESC_BEMP_SANS_STATINE, ESC_BEMP_AJOUT ] }
             ]
         },
         'Fenofibrate': {

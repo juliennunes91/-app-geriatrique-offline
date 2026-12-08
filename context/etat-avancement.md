@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 08/12/2026 — **version 6.54**, `BUILD_ID` `20261208-indications-hemato`,
-cache `geriaassist-v199`.*
+*Dernière mise à jour : 08/12/2026 — **version 6.55**, `BUILD_ID` `20261208-indications-esc-lipides`,
+cache `geriaassist-v200`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -99,6 +99,9 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 
 ## 4. Historique des livraisons (récent → ancien)
 
+- **6.55** (08/12) — Avis pharma, lipides : mise à jour ciblée ESC/EAS 2025 (PDF transmis par Julien,
+  tables 2 et 3) — non-statines si statine impossible, acide bempédoïque, ézétimibe d'emblée dans le
+  SCA (« divergence » avec la HAS). Fibrates non traités par ce document : place RCP inchangée.
 - **6.54** (08/12) — Avis pharma, lot 3 : 17 fiches (HBPM, HNF, fondaparinux, ASE, fer oral, folates,
   B12, cilostazol). SPLF 2019 MTEV, KDIGO 2012 anémie, HAS avis Ferinject 2019, START p. 33-34.
   Suivant : lot 4 (diabète, thyroïde, corticoïdes, endocrinologie).
