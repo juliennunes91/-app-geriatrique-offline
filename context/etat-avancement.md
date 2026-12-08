@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 08/12/2026 — **version 6.34**, `BUILD_ID` `20261208-indications-lipides-aap`,
-cache `geriaassist-v197`.*
+*Dernière mise à jour : 08/12/2026 — **version 6.44**, `BUILD_ID` `20261208-indications-angor`,
+cache `geriaassist-v198`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -99,6 +99,10 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 
 ## 4. Historique des livraisons (récent → ancien)
 
+- **6.44** (08/12) — Avis pharma, lot 2b-3 : places angor (HAS SCC p. 43) et post-infarctus (p. 47,
+  START p. 28), ivabradine en 2e ligne ; 6 fiches (isosorbide, naftidrofuryl, pentoxifylline,
+  disopyramide, esmolol, clévidipine). Lot 2b terminé ; suivant : lot 3 (antithrombotiques hors FA,
+  anémie, hématologie).
 - **6.34** (08/12) — Avis pharma, lot 2b-2 : 20 fiches antiagrégants et hypolipémiants (RCP, guide
   HAS 2021 du SCC, STOPP/START, ESC FA Table 6). Suivant : lot 2b-3 (angor, nitrés, vasodilatateurs,
   quinidine/disopyramide, formes IV, cilazapril/moexipril).

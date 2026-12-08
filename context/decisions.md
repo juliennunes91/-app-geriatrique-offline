@@ -185,3 +185,7 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   ni tables ESC/EAS lisibles, la place d'un hypolipémiant hors maladie coronaire est celle que son RCP
   écrit (« après une statine »), source `RCP`. Une indication que le RCP n'a pas (prévention secondaire
   par atorvastatine/rosuvastatine) est « hors AMM » adossée à START et à la HAS.
+- **08/12/2026** — Indications, lot 2b-3 (6.44) : une molécule sans spécialité française en vigueur
+  (quinidine antiarythmique, nicergoline) n'a pas de fiche ; le motif est écrit dans le plan. Une
+  indication du RCP sans place dans une recommandation lue (vasodilatateurs, disopyramide, formes IV)
+  garde `lignes: []` et le dit en note, plutôt qu'un rang déduit.

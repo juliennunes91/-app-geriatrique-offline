@@ -32,25 +32,24 @@ sans redemander le domaine.
   fiches restent sans place : lot 2b-2.
   **Sans fiche, avec motif** : éprosartan (AMM abrogée, arrêt 2020) ; torasémide (aucune AMM
   française) ; chlortalidone seule (seulement associée à l'aténolol) ; hydralazine (pas de forme
-  orale en France, la dihydralazine est injectable) ; trazosine (aucune spécialité) ; cilazapril,
-  moexipril (RCP non lus, à reprendre).
+  orale en France, la dihydralazine est injectable) ; trazosine (aucune spécialité) ; cilazapril
+  (Justor : arrêt de commercialisation) ; moexipril (absent de la BDPM, seul un avis HAS de 2015).
 - **Lot 2b-2 — antiagrégants et hypolipémiants** (6.34) : 20 fiches. Guide HAS 2021 du syndrome coronarien
   chronique (texte intégral), STOPP/START, ESC FA Rec. Table 6. Tables de l'ESC/EAS 2025 (dyslipidémies)
   non lisibles en ligne : le PDF permettrait de placer ézétimibe, acide bempédoïque, fibrates hors SCC.
+- **Lot 2b-3 — angor, post-infarctus, nitrés, vasodilatateurs, antiarythmique Ia, formes IV** (6.44) :
+  places angor des bêtabloquants et inhibiteurs calciques (HAS SCC p. 43 : 1re ligne), ivabradine après
+  eux (RCP Procoralan 4.1), post-infarctus des bêtabloquants (HAS p. 47 + START p. 28) et des IEC /
+  valsartan (HAS p. 42, 47) ; 6 fiches : isosorbide (crise d'angor, HAS p. 48 ; IV), naftidrofuryl,
+  pentoxifylline, disopyramide, esmolol, clévidipine — sans place publiée, dit en note.
+  **Sans fiche, avec motif** : quinidine (aucune spécialité antiarythmique en France ; Serecor est
+  l'hydroquinidine, absente de la base) ; nicergoline (Sermion arrêté, lots retirés le 05/11/2013 après
+  l'arbitrage EMA art. 31). **Lot 2b terminé.**
 
-## À faire (543 molécules, dans cet ordre)
+## À faire (466 molécules, dans cet ordre)
 
 Répartition proposée automatiquement à partir du libellé de classe, puis corrigée à la main :
 une molécule mal rangée se déplace sans cérémonie (le noter ici).
-
-### Lot 2b — HTA, maladie coronaire, lipides, autres cardiovasculaires (77) — 2b-1 et 2b-2 faits, 2b-3 à faire
-
-Reste (2b-3) : Isosorbide, Naftidrofuryl, Nicergoline, Pentoxifylline, Quinidine, Disopyramide, Esmolol,
-Clevidipine, Cilazapril, Moexipril ; places angor / post-infarctus des bêtabloquants et inhibiteurs
-calciques (HAS SCC p. 43 : bêtabloquant et/ou inhibiteur calcique en 1re ligne, nitré d'action longue
-ou nicorandil en 2e).
-
-Acebutolol, Acide acetylsalicylique, Acide bempedoique, Aldactazine, Alirocumab, Altizide, Amiloride, Amlodipine, Atenolol, Atenolol + chlortalidone, Atorvastatine, Benazepril, Bezafibrate, Celiprolol, Chlortalidone, Cicletanine, Cilazapril, Ciprofibrate, Clevidipine, Clonidine, Clopidogrel, Dipyridamole, Disopyramide, Doxazosine, Eprosartan, Esmolol, Evolocumab, Ezetimibe, Felodipine, Fenofibrate, Fluvastatine, Fosinopril, Gemfibrozil, Hydralazine, Hydrochlorothiazide, Inclisiran, Indapamide, Irbesartan, Isosorbide, Isradipine, Labetalol, Lercanidipine, Manidipine, Methyldopa, Midodrine, Moexipril, Moxonidine, Nadolol, Naftidrofuryl, Nicardipine, Nicergoline, Nifedipine, Nimodipine, Nitrendipine, Olmesartan, Pentoxifylline, Pindolol, Piretanide, Prasugrel, Pravastatine, Prazosine, Propranolol, Quinapril, Quinidine, Rilmenidine, Rosuvastatine, Simvastatine, Telmisartan, Terazosine, Ticagrelor, Ticlopidine, Torasemide, Trandolapril, Trazosine, Triamterene, Urapidil, Zofenopril
 
 ### Lot 3 — Antithrombotiques (hors FA), anémie et hématologie (17) — à faire
 

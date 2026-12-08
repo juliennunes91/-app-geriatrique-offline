@@ -5004,6 +5004,30 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.ok(/85 ans/.test(ind('Atorvastatine', 'prevention_primaire').note));
         assert.strictEqual(IDB.SOURCES.HAS_SCC_2021.lecture, 'texte intégral');
     });
+
+    test('Angor, post-infarctus, nitrés et vasodilatateurs (6.44) : HAS 2021 SCC, START, RCP', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
+        // Angor : bêtabloquant et/ou inhibiteur calcique en 1re ligne (HAS SCC p. 43) ;
+        // l'ivabradine vient après (RCP Procoralan 4.1).
+        assert.strictEqual(cmp('Bisoprolol', 'angor', '1').niveau, 'conforme');
+        assert.strictEqual(cmp('Amlodipine', 'angor', '1').niveau, 'conforme');
+        assert.strictEqual(cmp('Diltiazem', 'angor', '1').niveau, 'conforme');
+        assert.strictEqual(cmp('Ivabradine', 'angor', '1').niveau, 'avant');
+        assert.strictEqual(cmp('Ivabradine', 'angor', '2').niveau, 'conforme');
+        // Post-infarctus : bêtabloquant (HAS p. 47 + START p. 28) et IEC.
+        assert.ok(ind('Metoprolol', 'post_idm').lignes.some(l => l.source === 'HAS_SCC_2021' && l.ref === 'p. 47'));
+        assert.ok(ind('Metoprolol', 'post_idm').lignes.some(l => l.source === 'STOPP_START_2024'));
+        assert.strictEqual(cmp('Ramipril', 'post_idm', '1').niveau, 'conforme');
+        assert.strictEqual(cmp('Valsartan', 'post_idm', '1').niveau, 'conforme');
+        // Nitré d'action rapide : traitement de la crise.
+        assert.strictEqual(cmp('Isosorbide', 'crise_angor', '1').niveau, 'conforme');
+        // Vasodilatateurs et antiarythmique Ia : indication listée, place non publiée — dit, pas inventé.
+        assert.strictEqual(cmp('Naftidrofuryl', 'claudication', '1'), null);
+        assert.ok(/Aucune place publiée/.test(ind('Naftidrofuryl', 'claudication').note));
+        assert.strictEqual(cmp('Disopyramide', 'tsv', '1'), null);
+        assert.ok(IDB.indicationsDe('Esmolol').indications.every(i => i.statut === 'amm'));
+    });
 })();
 
 // ============================================================================

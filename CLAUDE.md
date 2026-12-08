@@ -155,6 +155,15 @@ et à la HAS. Hors maladie coronaire, aucune recommandation lipidique française
 < 60 kg, AVC) gardée, comme l'α-bloquant — c'est le cas général en gériatrie. Statine en prévention
 primaire à ≥ 85 ans fragile : dit en `note`, laissé à l'analyse.
 
+**Lot 2b-3 — angor, post-infarctus, nitrés, vasodilatateurs (6.44)** : les indications angor des
+bêtabloquants et inhibiteurs calciques reçoivent la 1re ligne (HAS SCC p. 43 ; vérapamil/diltiazem
+avec la mise en garde bêtabloquant et IC à FE altérée), l'ivabradine la 2e (RCP Procoralan 4.1) ;
+post-infarctus : bêtabloquant (HAS p. 47 + START p. 28), IEC (HAS p. 42, 47). Six fiches : isosorbide
+(crise d'angor, HAS p. 48 ; formes LP plus commercialisées), naftidrofuryl, pentoxifylline,
+disopyramide, esmolol, clévidipine — indications du RCP **sans place publiée**, dit en note. Sans
+fiche : quinidine (aucune spécialité antiarythmique française), nicergoline (retirée en 2013),
+cilazapril, moexipril. Lot 2b terminé ; suivant : lot 3 (`docs/plan_indications.md`).
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour
