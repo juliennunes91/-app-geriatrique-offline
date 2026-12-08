@@ -50,6 +50,12 @@
             statut: o.statut || 'maintien',
             substitutVers: o.substitutVers || '',  // médicament de remplacement (statut « substitution »)
             commentaire: o.commentaire || '',
+            // Indication retenue chez CE patient (id de indications_db.js, ou 'autre' +
+            // texte libre) et ligne de traitement déclarée — 6.03.
+            indication: o.indication || '',
+            indicationLibre: o.indicationLibre || '',
+            ligne: o.ligne || '',
+            preRempli: !!o.preRempli,
             auto: !!o.auto
         };
     }
@@ -74,7 +80,20 @@
     // Appelée à chaque analyse et par le bouton « Actualiser depuis l'ordonnance ».
     const _norm = s => String(s || '').trim().toLowerCase();
     function _intacte(l) {
-        return l.auto && l.statut === 'maintien' && !l.posologie && !l.commentaire && !l.substitutVers;
+        // Une indication ou une ligne reprise de la fenêtre de précision (preRempli) ne
+        // rend pas la ligne « travaillée » : c'est l'ordonnance qui l'a dite, pas le pharmacien.
+        return l.auto && l.statut === 'maintien' && !l.posologie && !l.commentaire && !l.substitutVers
+            && (l.preRempli || (!l.indication && !l.indicationLibre && !l.ligne));
+    }
+    // Indication / ligne déduites des précisions saisies à l'ajout du médicament
+    // (indication du tricyclique, ligne de traitement) : une donnée saisie une fois.
+    function _preRemplir(l, med) {
+        if (!med || typeof INDICATIONS_DB === 'undefined') return;
+        const d = INDICATIONS_DB.deduireDepuisPrecisions(med.dci || med.label, med.precisions);
+        let fait = false;
+        if (d.indication && !l.indication) { l.indication = d.indication; fait = true; }
+        if (d.ligne && !l.ligne) { l.ligne = d.ligne; fait = true; }
+        if (fait && (l.preRempli || l.auto)) l.preRempli = true;
     }
     function conciliationAutofill() {
         const d = window.conciliationData;
@@ -90,12 +109,15 @@
             if (_intacte(l) && !suspendus.has(ref)) { d.lignes.splice(i, 1); continue; }
             l.horsOrdonnance = suspendus.has(ref) ? 'suspendu' : 'retire';
         }
+        const parNom = new Map(activeMeds.map(m => [_norm(m.dci || m.label), m]));
+        d.lignes.forEach(l => { const m = parNom.get(l.origine || _norm(l.medicament)); if (m) _preRemplir(l, m); });
         const present = new Set(d.lignes.map(l => l.origine || _norm(l.medicament)));
         activeMeds.forEach(m => {
             const nom = m.dci || m.label || '';
             if (!nom || present.has(_norm(nom))) return;
             const l = _newLine({ medicament: nom, statut: 'maintien', auto: true });
             l.origine = _norm(nom);
+            _preRemplir(l, m);
             d.lignes.push(l);
             present.add(_norm(nom));
         });
@@ -113,6 +135,68 @@
     function _statutSelect(line) {
         const opts = STATUTS.map(s => `<option value="${s.v}" ${line.statut === s.v ? 'selected' : ''}>${s.lbl}</option>`).join('');
         return `<select class="form-select form-select-sm" aria-label="Statut" onchange="window.conciliationSetLine(${line.id},'statut',this.value)">${opts}</select>`;
+    }
+
+    // ---- 4 bis. Indications et ligne de traitement (indications_db.js) ------
+    // Pour chaque médicament : indications de l'AMM, accès compassionnel, usages hors AMM
+    // retenus par une recommandation — et la place que la source donne à la molécule.
+    // Le clinicien choisit l'indication du patient et la ligne réelle ; l'écran rapproche
+    // les deux. Un constat, jamais une alerte : ces données ne touchent pas l'analyse.
+    const _IDB = () => (typeof INDICATIONS_DB !== 'undefined' ? INDICATIONS_DB : null);
+    const _COUL_STATUT = { amm: '#0f5132;background:#d1e7dd;border:1px solid #a3cfbb', aac: '#664d03;background:#fff3cd;border:1px solid #ffe69c', hors_amm: '#842029;background:#f8d7da;border:1px solid #f1aeb5' };
+    function _badgeStatut(statut) {
+        const db = _IDB(); if (!db || !db.STATUTS_INDICATION[statut]) return '';
+        const st = db.STATUTS_INDICATION[statut];
+        return `<span class="badge" data-statut-indication="${_esc(statut)}" style="color:${_COUL_STATUT[statut]};font-weight:600;" title="${_esc(st.long)}">${_esc(st.court)}</span>`;
+    }
+    function _ficheDe(l) { const db = _IDB(); return db ? db.indicationsDe(l.origine || l.medicament) : null; }
+    function _indicationChoisie(l) {
+        const f = _ficheDe(l);
+        return (f && l.indication && l.indication !== 'autre') ? f.indications.find(i => i.id === l.indication) || null : null;
+    }
+    function _texteLigne(x) {
+        const db = _IDB(); const src = (db.SOURCES[x.source] || {}).court || x.source;
+        return `${db.libelleRang(x)} — ${x.contexte} : ${x.texte} (${src}, ${x.ref})`;
+    }
+    function _blocIndication(l) {
+        const db = _IDB();
+        if (!db) return '';
+        const f = _ficheDe(l);
+        const optsLigne = db.LIGNES_PATIENT.map(([v, t]) => `<option value="${v}" ${String(l.ligne) === v ? 'selected' : ''}>${t}</option>`).join('');
+        const selLigne = `<select class="form-select form-select-sm" style="max-width:170px;" aria-label="Ligne de traitement chez ce patient" onchange="window.conciliationSetLine(${l.id},'ligne',this.value)">${optsLigne}</select>`;
+        let selInd;
+        if (f) {
+            const groupe = st => f.indications.filter(i => i.statut === st)
+                .map(i => `<option value="${_esc(i.id)}" ${l.indication === i.id ? 'selected' : ''}>${_esc(i.libelle)}</option>`).join('');
+            selInd = `<select class="form-select form-select-sm" aria-label="Indication chez ce patient" onchange="window.conciliationSetLine(${l.id},'indication',this.value)">
+                <option value="">Indication chez ce patient : non précisée</option>
+                ${['amm', 'aac', 'hors_amm'].map(st => { const o = groupe(st); return o ? `<optgroup label="${_esc(db.STATUTS_INDICATION[st].long)}">${o}</optgroup>` : ''; }).join('')}
+                <option value="autre" ${l.indication === 'autre' ? 'selected' : ''}>Autre (saisie libre — non répertoriée)</option></select>`;
+        } else {
+            selInd = `<span class="small text-muted" data-indications-absentes>Indications non encore répertoriées pour ce médicament.</span>`;
+        }
+        const libre = (!f || l.indication === 'autre')
+            ? `<input type="text" class="form-control form-control-sm mt-1" placeholder="Indication (saisie libre)" value="${_esc(l.indicationLibre)}" oninput="window.conciliationSetLine(${l.id},'indicationLibre',this.value)">` : '';
+        let detail = '';
+        const ind = _indicationChoisie(l);
+        if (ind) {
+            const places = ind.lignes.length
+                ? ind.lignes.map(x => `<li>${_esc(_texteLigne(x))}</li>`).join('')
+                : '<li class="text-muted">Place dans la stratégie non précisée par les sources retenues.</li>';
+            const cmp = db.comparerLigne(ind, l.ligne);
+            const coulCmp = cmp && cmp.niveau !== 'conforme' ? '#92400e' : '#0f5132';
+            const statutSrc = ind.statut === 'aac' ? ((db.SOURCES[ind.source_statut] || {}).court || 'ANSM') : (ind.statut === 'amm' ? 'RCP, rubrique 4.1' : '');
+            detail = `<div class="small mt-1" data-indication-detail style="line-height:1.45;">
+                ${_badgeStatut(ind.statut)}${statutSrc ? ` <a href="${_esc(f.rcp)}" target="_blank" rel="noopener" class="text-muted">${_esc(statutSrc)}</a>` : ''}
+                <ul style="padding-left:1.1rem;margin:.25rem 0 0 0;list-style:disc;">${places}</ul>
+                ${ind.note ? `<div class="text-muted">${_esc(ind.note)}</div>` : ''}
+                ${cmp ? `<div data-comparaison-ligne="${_esc(cmp.niveau)}" style="color:${coulCmp};">${_esc(cmp.texte)}</div>` : ''}
+            </div>`;
+        } else if (f && !l.indication) {
+            const resume = ['amm', 'aac', 'hors_amm'].map(st => { const n = f.indications.filter(i => i.statut === st).length; return n ? `${_badgeStatut(st)} ${n}` : ''; }).filter(Boolean).join(' ');
+            detail = `<div class="small text-muted mt-1">${resume} — choisir l'indication pour voir la place du médicament dans la stratégie.</div>`;
+        }
+        return `<div class="d-flex flex-wrap gap-2 align-items-start"><div style="flex:1 1 320px;">${selInd}${libre}</div>${selLigne}</div>${detail}`;
     }
 
     // ---- 5. Rendu de l'onglet ----------------------------------------------
@@ -161,7 +245,7 @@
                 <td>${_statutSelect(l)}${l.statut === 'substitution' ? `<input type="text" class="form-control form-control-sm mt-1" placeholder="→ remplacé par…" value="${_esc(l.substitutVers || '')}" oninput="window.conciliationSetLine(${l.id},'substitutVers',this.value)">` : ''}</td>
                 <td><input type="text" class="form-control form-control-sm" placeholder="justification / précision" value="${_esc(l.commentaire)}" oninput="window.conciliationSetLine(${l.id},'commentaire',this.value)"></td>
                 <td><button type="button" class="btn btn-outline-danger btn-sm" title="Supprimer la ligne" onclick="window.conciliationDeleteLine(${l.id})">×</button></td>
-            </tr>`;
+            </tr>${_IDB() ? `<tr data-ligne-indication="${l.id}"><td></td><td colspan="5" style="border-top:0;padding-top:0;"><div class="small fw-bold text-muted mb-1">Indication et ligne de traitement</div>${_blocIndication(l)}</td></tr>` : ''}`;
         });
         html += `</tbody></table></div>
             <button type="button" class="btn btn-outline-secondary btn-sm" onclick="window.conciliationAddLine()">+ Ajouter une ligne</button>
@@ -190,7 +274,8 @@
         const l = (window.conciliationData.lignes || []).find(x => x.id === id);
         if (!l) return;
         l[field] = value;
-        if (field === 'statut') { renderConciliationTab(); }  // met à jour les compteurs
+        if (field === 'indication' || field === 'ligne') { l.preRempli = false; renderConciliationTab(); }
+        else if (field === 'statut') { renderConciliationTab(); }  // met à jour les compteurs
         else { l.auto = false; }                              // champ texte : pas de re-render (focus)
     };
     window.conciliationAddLine = function () {
@@ -215,13 +300,30 @@
         if (Array.isArray(saved.lignes)) {
             base.lignes = saved.lignes.map(l => _newLine({
                 medicament: l.medicament, posologie: l.posologie, statut: l.statut,
-                substitutVers: l.substitutVers, commentaire: l.commentaire, auto: l.auto
+                substitutVers: l.substitutVers, commentaire: l.commentaire, auto: l.auto,
+                indication: l.indication, indicationLibre: l.indicationLibre, ligne: l.ligne, preRempli: l.preRempli
             }));
         }
         window.conciliationData = base;
         const wrap = document.getElementById('conciliation-container');
         if (wrap) renderConciliationTab();
     };
+
+    // Texte de l'indication pour le rapport : libellé, statut réglementaire, ligne chez le
+    // patient et place publiée — ce qu'un tiers doit pouvoir relire sans l'application.
+    function _indicationPdf(l) {
+        const db = _IDB(); if (!db) return '';
+        const ind = _indicationChoisie(l);
+        const lp = db.LIGNES_PATIENT.find(([v]) => v === String(l.ligne || ''));
+        const lignePat = l.ligne && lp ? ` — chez ce patient : ${_esc(lp[1])}` : '';
+        if (ind) {
+            const st = db.STATUTS_INDICATION[ind.statut].court;
+            const places = ind.lignes.map(x => `${_esc(db.libelleRang(x))} (${_esc(x.contexte)} ; ${_esc((db.SOURCES[x.source] || {}).court || x.source)}, ${_esc(x.ref)})`).join(' ; ');
+            return `<strong>${_esc(st)}</strong> · ${_esc(ind.libelle)}${lignePat}${places ? `<br><span style="color:#5a636c;">Place publiée : ${places}</span>` : ''}`;
+        }
+        if (l.indicationLibre) return `${_esc(l.indicationLibre)} <em style="color:#5a636c;">(non répertoriée)</em>${lignePat}`;
+        return lignePat ? lignePat.replace(/^ — /, '') : '';
+    }
 
     // ---- 8. Construction du HTML PDF ---------------------------------------
     function _buildConciliationPdfHtml(opts) {
@@ -250,17 +352,19 @@
                 <thead><tr style="background:#e7f1ff;">
                     <th style="border:1px solid #999;padding:3px 4px;text-align:left;width:28px;">N°</th>
                     <th style="border:1px solid #999;padding:3px 4px;text-align:left;">Médicament</th>
-                    <th style="border:1px solid #999;padding:3px 4px;text-align:left;width:20%;">Posologie</th>
+                    <th style="border:1px solid #999;padding:3px 4px;text-align:left;width:26%;">Indication · ligne</th>
+                    <th style="border:1px solid #999;padding:3px 4px;text-align:left;width:14%;">Posologie</th>
                     <th style="border:1px solid #999;padding:3px 4px;text-align:left;width:80px;">Proposition</th>
                     <th style="border:1px solid #999;padding:3px 4px;text-align:left;">Commentaire</th>
                 </tr></thead><tbody>`;
         if (!d.lignes.length) {
-            html += `<tr><td colspan="5" style="border:1px solid #999;padding:6px;text-align:center;color:#777;">Aucune ligne renseignée</td></tr>`;
+            html += `<tr><td colspan="6" style="border:1px solid #999;padding:6px;text-align:center;color:#777;">Aucune ligne renseignée</td></tr>`;
         }
         d.lignes.forEach((l, i) => {
             html += `<tr>
                 <td style="border:1px solid #999;padding:3px 4px;">${i + 1}</td>
                 <td style="border:1px solid #999;padding:3px 4px;">${_esc(l.medicament)}${l.statut === 'substitution' && l.substitutVers ? ' <strong>&rarr;</strong> ' + _esc(l.substitutVers) : ''}</td>
+                <td style="border:1px solid #999;padding:3px 4px;">${_indicationPdf(l)}</td>
                 <td style="border:1px solid #999;padding:3px 4px;">${_esc(l.posologie)}</td>
                 <td style="border:1px solid #999;padding:3px 4px;font-weight:700;">${_esc(statutLbl(l.statut))}</td>
                 <td style="border:1px solid #999;padding:3px 4px;color:#555;">${_esc(l.commentaire)}</td>
@@ -300,6 +404,7 @@
         const rows = d.lignes.map((l, i) => `<tr>
             <td style="${_td}">${i + 1}</td>
             <td style="${_td}">${_esc(l.medicament)}${l.horsOrdonnance ? ' <em style="color:#92400e;">(' + (l.horsOrdonnance === 'suspendu' ? 'suspendu' : 'retiré de l’ordonnance') + ')</em>' : ''}${l.statut === 'substitution' && l.substitutVers ? ' <strong>&rarr;</strong> ' + _esc(l.substitutVers) : ''}</td>
+            <td style="${_td}">${_indicationPdf(l)}</td>
             <td style="${_td}">${_esc(l.posologie)}</td>
             <td style="${_td}font-weight:700;">${_esc(statutLbl(l.statut))}</td>
             <td style="${_td}color:#5a636c;">${_esc(l.commentaire)}</td>
@@ -313,7 +418,8 @@
                 <thead><tr style="background:#e7f1ff;">
                     <th style="${_th}width:24px;">N°</th>
                     <th style="${_th}">Médicament</th>
-                    <th style="${_th}width:20%;">Posologie</th>
+                    <th style="${_th}width:28%;">Indication · ligne</th>
+                    <th style="${_th}width:14%;">Posologie</th>
                     <th style="${_th}width:80px;">Proposition</th>
                     <th style="${_th}">Commentaire</th>
                 </tr></thead><tbody>${rows}</tbody>

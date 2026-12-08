@@ -96,6 +96,20 @@ La grille entre dans le hash de mémoïsation. `removeMed()` relance l'analyse s
 est déjà affichée (`_reanalyserSiAffichee`), comme `toggleSuspend()`. Couvert par Playwright,
 validé par mutation.
 
+**Indications et ligne de traitement (6.03)** — `indications_db.js` (chargé avant
+`app_conciliation.js`, aussi dans `sw.js`). Pour chaque médicament : indications **AMM** (rubrique
+4.1 du RCP relue dans la BDPM ou l'EPAR, URL dans `rcp`), **AAC** (critères ANSM) et **hors AMM**
+(seulement si une recommandation les nomme), chacune avec ses `lignes` : `rang` 1-4 ou `null`
+(non hiérarchisé), `avis: 'eviter'`, `contexte` (sujet âgé, TNC…), `source` + `ref` (item, page).
+La grille propose l'indication du patient et sa ligne réelle (pré-remplies depuis les précisions
+`ligne` / `indication_tca`, `deduireDepuisPrecisions`), affiche la place publiée et un **constat**
+(`comparerLigne` : « avant », « conforme », « éviter ») — jamais une alerte, l'analyse n'est pas
+touchée. Colonne « Indication · ligne » dans les deux PDF ; sérialisé avec la grille. Une
+indication pré-remplie (`preRempli`) ne rend pas la ligne « travaillée ». Lot 1 : 29 psychotropes
+(consensus SFGG/SF3PA/SFPC 2026, SFGG 2024 SPC, STOPP D21). Pour étendre : RCP relu + une
+recommandation lue, jamais de mémoire ; une indication sans place publiée le dit. Tests Node
+(intégrité, hors AMM sourcé) et Playwright, validé par mutation.
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour

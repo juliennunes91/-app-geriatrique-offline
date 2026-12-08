@@ -163,3 +163,9 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   (NICE CG113, lu par copies secondaires : formulaire EPUT 2024, GPnotebook 2024 ; site NICE
   injoignable). Pas de champ `ligne` séparé : la ligne est une option de l'indication, pour ne pas
   poser la question dans la douleur neuropathique où la prégabaline est de 1ère ligne.
+- **08/12/2026** — Indications et nième ligne dans l'Avis pharma (6.03) : base déclarée
+  `indications_db.js`, jamais de mémoire. AMM = RCP 4.1 relu (URL par fiche) ; hors AMM seulement
+  si une recommandation le nomme (test) ; ligne = recommandation lue au texte intégral, avec son
+  contexte (sujet âgé / TNC) et sa référence. Le rapprochement ligne déclarée ↔ place publiée est
+  un constat dans la grille, pas une alerte : l'analyse n'est pas touchée. Démarrage par les
+  psychotropes (sources complètes déjà disponibles), extension par domaines.

@@ -4852,6 +4852,52 @@ require('./tests_audit_extended').runDdiIntegrityAudit(test, assert);
 require('./tests_audit_extended').runPosologyCompletenessAudit(test, assert);
 
 // ============================================================================
+// INDICATIONS ET LIGNE DE TRAITEMENT (indications_db.js, onglet Avis pharma — 6.03)
+// ============================================================================
+console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
+(function () {
+    const IDB = require('./indications_db.js');
+    const { sandbox } = require('./oracle_harness').loadApp();
+    const dcis = new Set(require('vm').runInContext('MASTER_DB.MEDICAMENTS.map(m => m.dci)', sandbox));
+    test('Indications : chaque fiche désigne un médicament de la base et cite son RCP', () => {
+        Object.entries(IDB.MEDICAMENTS).forEach(([dci, f]) => {
+            assert.ok(dcis.has(dci), dci + ' : DCI absente de MASTER_DB (la fiche ne serait jamais trouvée)');
+            assert.ok(/^https:\/\//.test(f.rcp || ''), dci + ' : URL du RCP (ou de l\'ANSM) manquante');
+            assert.ok(f.indications.length > 0, dci + ' : aucune indication');
+        });
+    });
+    test('Indications : statut connu, hors AMM toujours adossé à une recommandation, références nommées', () => {
+        Object.entries(IDB.MEDICAMENTS).forEach(([dci, f]) => {
+            const ids = new Set();
+            f.indications.forEach(i => {
+                assert.ok(!ids.has(i.id), dci + ' : indication « ' + i.id + ' » déclarée deux fois'); ids.add(i.id);
+                assert.ok(IDB.STATUTS_INDICATION[i.statut], dci + '/' + i.id + ' : statut inconnu ' + i.statut);
+                assert.ok(Array.isArray(i.lignes), dci + '/' + i.id + ' : lignes absentes');
+                // Un usage hors AMM sans recommandation qui le nomme n'a rien à faire ici.
+                if (i.statut === 'hors_amm') assert.ok(i.lignes.some(l => l.source !== 'RCP'), dci + '/' + i.id + ' : hors AMM sans recommandation');
+                if (i.statut === 'aac') assert.ok(IDB.SOURCES[i.source_statut], dci + '/' + i.id + ' : accès compassionnel sans source ANSM');
+                i.lignes.forEach(l => {
+                    assert.ok(IDB.SOURCES[l.source], dci + '/' + i.id + ' : source inconnue ' + l.source);
+                    assert.ok(l.ref && l.contexte && l.texte, dci + '/' + i.id + ' : référence, contexte ou texte manquant');
+                    assert.ok(l.avis === 'eviter' ? l.rang === null : (l.rang === null || [1, 2, 3, 4].includes(l.rang)), dci + '/' + i.id + ' : rang invalide');
+                });
+            });
+        });
+    });
+    test('Indications : la ligne déclarée est rapprochée de la place publiée, sans inventer', () => {
+        const venla = IDB.indicationsDe('venlafaxine').indications.find(i => i.id === 'edm');
+        assert.strictEqual(IDB.comparerLigne(venla, '1').niveau, 'avant', 'IRSN en 1re ligne : avant la place publiée (item 13)');
+        assert.strictEqual(IDB.comparerLigne(venla, '2').niveau, 'conforme');
+        assert.strictEqual(IDB.comparerLigne(venla, ''), null, 'ligne non précisée : aucun constat');
+        const sansPlace = IDB.indicationsDe('Agomelatine').indications[0];
+        assert.strictEqual(IDB.comparerLigne(sansPlace, '1'), null, 'pas de place publiée : aucun constat');
+        assert.strictEqual(IDB.comparerLigne(IDB.indicationsDe('Paroxetine').indications[0], '1').niveau, 'eviter');
+        assert.deepStrictEqual(IDB.deduireDepuisPrecisions('Clomipramine', { indication_tca: 'douleur', ligne: 'apres_echec' }), { ligne: '2', indication: 'douleur_neuro' });
+        assert.strictEqual(IDB.indicationsDe('Furosemide'), null, 'médicament non renseigné : null, pas une fiche vide');
+    });
+})();
+
+// ============================================================================
 // LINTER D'INVARIANTS DU CORPUS DE RÈGLES (cross-check moteur/dictionnaires/rendu)
 // ============================================================================
 require('./tests_rules_invariants').runRuleInvariantTests(test, assert);

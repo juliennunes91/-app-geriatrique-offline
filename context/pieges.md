@@ -117,3 +117,6 @@ Bug → solution. Le détail est dans la section correspondante de `CLAUDE.md`.
   fenêtre de précision produit bien un contexte lu par une règle.
 - Une règle membre d'un groupe `merge_display` n'expose plus son identifiant dans le HTML :
   la tester par son message, et lui donner un patient de couverture où elle est la plus grave.
+- **Avis pharma (6.03)** : l'interface moderne n'a pas Bootstrap — une liste `<ul>` y perd ses
+  puces (preflight Tailwind) et `ps-3`/`mb-0` n'existent pas dans son shim : styles en ligne. La
+  BDPM se lit par WebFetch (pas par curl, réseau du shell fermé) ; l'Abilify renvoie à l'EPAR EMA.

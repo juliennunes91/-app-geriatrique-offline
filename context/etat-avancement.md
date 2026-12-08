@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 29/11/2026 — **version 5.93**, `BUILD_ID` `20261129-pregabaline-tag`,
-cache `geriaassist-v192`.*
+*Dernière mise à jour : 08/12/2026 — **version 6.03**, `BUILD_ID` `20261208-indications-ligne`,
+cache `geriaassist-v193`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -98,6 +98,13 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 ---
 
 ## 4. Historique des livraisons (récent → ancien)
+
+- **6.03** (08/12) — Avis pharma : indication (AMM / AAC / hors AMM) et ligne de traitement par
+  médicament (`indications_db.js`). Lot 1 = 29 psychotropes : RCP 4.1 relus dans la BDPM/EPAR,
+  places tirées du consensus SFGG/SF3PA/SFPC 2026, des recos SPC SFGG 2024 et de STOPP D21.
+  **Suite proposée à Julien** : étendre par domaines (cardio, antalgiques, diabète…) — chaque lot
+  = RCP relus + une recommandation lue au texte intégral par domaine. Méthylphénidate absent de
+  la base (apathie de la MA, hors AMM SFGG 2024) : à ajouter par la procédure médicament.
 
 - **5.92** (29/11) — Antihypertenseur central : famille `antihypertenseur_central` (champ `ligne`) →
   `antihypertenseur_central_apres_echec` fait taire `EV_B11` (carnet STOPP/START p. 9 : « sauf

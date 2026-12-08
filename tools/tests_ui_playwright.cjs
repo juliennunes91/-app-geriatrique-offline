@@ -457,6 +457,54 @@ const MOTIF = 'Seconde ligne après échec de la rispéridone.';
             ok(!/Furosemide/i.test(lot.synthese), 'la synthèse relancée ne nomme plus le médicament retiré');
         });
 
+        // Avis pharma (6.03) : indication AMM / hors AMM et ligne de traitement par médicament,
+        // pré-remplies depuis la fenêtre de précision, rapprochées de la place publiée.
+        const indic = await page.evaluate(() => {
+            const r = {};
+            resetPatient();
+            if (typeof geriaPrefs === 'object' && geriaPrefs) geriaPrefs.skipPrecisionsModal = true;
+            document.getElementById('patientAge').value = 84;
+            document.getElementById('patientDFG').value = 55;
+            ['venlafaxine', 'sertraline', 'furosemide'].forEach(k => selectMed(unifiedMedsMap.get(k)));
+            if (typeof closeMedPrecisionModal === 'function') closeMedPrecisionModal({ tout: true });
+            activeMeds.find(m => /venlafaxine/i.test(m.dci)).precisions = { ligne: 'premiere' };
+            _lastAnalysisHash = null; analyserPrescription();
+            const L = re => window.conciliationData.lignes.find(l => re.test(l.medicament));
+            const venla = L(/venlafaxine/i), sert = L(/sertraline/i), furo = L(/furosemide/i);
+            r.lignePre = venla.ligne;
+            window.conciliationSetLine(venla.id, 'indication', 'edm');
+            window.conciliationSetLine(sert.id, 'indication', 'agitation_tnc');
+            const c = document.getElementById('conciliation-container');
+            const bloc = id => (c.querySelector(`[data-ligne-indication="${id}"]`) || {}).textContent || '';
+            r.venla = bloc(venla.id);
+            r.cmpVenla = (c.querySelector(`[data-ligne-indication="${venla.id}"] [data-comparaison-ligne]`) || {}).getAttribute
+                ? c.querySelector(`[data-ligne-indication="${venla.id}"] [data-comparaison-ligne]`).getAttribute('data-comparaison-ligne') : null;
+            r.sert = bloc(sert.id);
+            r.optgroups = [...c.querySelectorAll(`[data-ligne-indication="${sert.id}"] optgroup`)].map(o => o.label);
+            r.furo = bloc(furo.id);
+            r.rapport = window.buildConciliationReportBlock();
+            const sauve = window.conciliationSerialize();
+            window.conciliationReset();
+            window.conciliationRestore(sauve);
+            const v2 = window.conciliationData.lignes.find(l => /venlafaxine/i.test(l.medicament));
+            r.retour = v2 ? [v2.indication, v2.ligne] : null;
+            return r;
+        });
+        test('Avis pharma : la ligne déclarée à l\'ajout est reprise, et rapprochée de la place publiée', () => {
+            ok(indic.lignePre === '1', `ligne reprise de la précision : ${indic.lignePre}`);
+            ok(indic.cmpVenla === 'avant', `venlafaxine en 1re ligne : la source la situe en 2e (${indic.cmpVenla})`);
+            ok(/item 13/.test(indic.venla) && /Consensus SFGG\/SF3PA\/SFPC 2026/.test(indic.venla), 'la référence précise est citée');
+        });
+        test('Avis pharma : AMM et hors AMM sont distingués, l\'absence de donnée est dite', () => {
+            ok(indic.optgroups.some(g => /AMM \(RCP\)/.test(g)) && indic.optgroups.some(g => /^Hors AMM/.test(g)), `groupes : ${indic.optgroups.join(' | ')}`);
+            ok(/Hors AMM/.test(indic.sert) && /1re ligne/.test(indic.sert), `sertraline dans l'agitation d'un TNC : ${indic.sert.slice(0, 300)}`);
+            ok(/non encore répertoriées/.test(indic.furo), 'un médicament non renseigné le dit');
+        });
+        test('Avis pharma : l\'indication et la ligne parviennent au rapport et survivent à l\'export JSON', () => {
+            ok(/Indication · ligne/.test(indic.rapport) && /chez ce patient : 1re ligne/.test(indic.rapport) && /Place publiée/.test(indic.rapport), 'colonne du rapport renseignée');
+            ok(indic.retour && indic.retour[0] === 'edm' && indic.retour[1] === '1', `aller-retour : ${JSON.stringify(indic.retour)}`);
+        });
+
         // Douleur : le statut déclaré parvient au rapport, et « Nouveau » l'efface.
         const doul = await page.evaluate(() => {
             resetPatient();
