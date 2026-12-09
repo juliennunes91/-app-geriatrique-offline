@@ -155,6 +155,16 @@ sans redemander le domaine.
   SPC (p. 41), en note. Pimavansérine : AAC (Parkinson, MCL) après échec des traitements disponibles. Nicotine : sans place.
   **Sans fiche** : fluphénazine (Modecate arrêté en 2019, forme orale non retrouvée), thioridazine (Melleril retiré en 2005),
   perphénazine, trifluopérazine (aucune spécialité française trouvée). Lot 6b terminé.
+- **Lot 7a — Antisécrétoires, pansements, rifaximine (7.75)** : 11 fiches. `HAS_CT_IPP_2020` (réévaluation des IPP, synthèse
+  p. 9-13) : antisécrétoire (IPP ou anti-H2) pleine dose 4 semaines en 1re ligne de l'ulcère (p. 9), IPP + antibiotiques
+  pour H. pylori (p. 10, avec START p. 30), IPP sous AINS seulement chez le patient à risque (p. 10, avec START p. 31),
+  Zollinger-Ellison (p. 11) ; RGO symptomatique : antiacide, alginate, anti-H2 ou IPP **sans hiérarchie** (p. 11, ligne
+  `rang: null`) ; entretien justifié seulement en œsophagite C/D, Barrett, RGO non érosif documenté. START p. 30 : IPP 1re
+  dans le RGO sévère / l'œsophagite. IPP sous aspirine faible dose avec antécédent d'ulcère : hors AMM (START p. 31). STOPP
+  p. 14 (dose maximale > 8 semaines ; aluminium et constipation chronique) en **note** — un « éviter » de terrain marquerait
+  toute prescription. Rifaximine 2e ligne, en ajout au lactulose après le 2e épisode (AASLD/EASL 2014 rec. 26 ; EASL 2022
+  non lue). Sucralfate : sans place. **Sans fiche** : ranitidine (retirée en 2020, NDMA). **Déplacés** : carbonate et
+  pidolate de calcium → lot 10 ; ambrisentan → lot 12 ; flavoxate → lot 9.
 
 ## À faire (373 molécules, dans cet ordre)
 
@@ -173,9 +183,9 @@ Amantadine, Benserazide, Benztropine, Betahistine, Biperidene, Brivaracetam, Car
 
 Amisulpride, Amitriptyline, Amoxapine, Asenapine, Bromazepam, Bupropion, Buspirone, Chlordiazepoxide, Chlorpromazine, Clobazam, Clonazepam, Clorazepate, Clotiazepam, Daridorexant, Desipramine, Desvenlafaxine, Diphenhydramine, Dosulepine, Doxepine, Doxylamine, Estazolam, Flupentixol, Fluphenazine, Fluvoxamine, Hydroxyzine, Imipramine, Iproniazide, Levomepromazine, Loprazolam, Lormetazepam, Loxapine, Maprotiline, Mélatonine, Meprobamate, Midazolam, Millepertuis, Moclobemide, Nicotine, Nitrazepam, Nordazepam, Nortriptyline, Paliperidone, Perphenazine, Pimavansérine, Pimozide, Pipamperone, Pipotiazine, Prazepam, Propericiazine, Sulpiride, Thioridazine, Trifluoperazine, Trimipramine, Zaleplon, Zuclopenthixol, Diazepam, Esketamine, Tianeptine (venus du lot 5)
 
-### Lot 7 — Digestif (40) — à faire
+### Lot 7 — Digestif (40) — en cours (7a antisécrétoires 7.75)
 
-Alginate de sodium / bicarbonate, Alverine, Ambrisentan, Anetholtrithione, Aprepitant, Bisacodyl, Carbonate de calcium, Casopitant, Cimetidine, Clidinium, Dicyclomine, Domperidone, Esomeprazole, Famotidine, Flavoxate, Fosaprepitant, Ispaghul, Lactitol, Lactulose, Lansoprazole, Macrogol, Mebeverine, Metoclopramide, Omeprazole, Ondansetron, Pantoprazole, Paraffine, Phloroglucinol, Phosphate d'aluminium, Pidolate de calcium, Propantheline, Rabeprazole, Ranitidine, Rifaximine, Scopolamine, Sennosides, Sorbitol, Sterculia, Sucralfate, Tiemonium, Loperamide, Trimebutine (venus du lot 5)
+Alginate de sodium / bicarbonate, Alverine, Anetholtrithione, Aprepitant, Bisacodyl, Casopitant, Cimetidine, Clidinium, Dicyclomine, Domperidone, Esomeprazole, Famotidine, Fosaprepitant, Ispaghul, Lactitol, Lactulose, Lansoprazole, Macrogol, Mebeverine, Metoclopramide, Omeprazole, Ondansetron, Pantoprazole, Paraffine, Phloroglucinol, Phosphate d'aluminium, Propantheline, Rabeprazole, Ranitidine, Rifaximine, Scopolamine, Sennosides, Sorbitol, Sterculia, Sucralfate, Tiemonium, Loperamide, Trimebutine (venus du lot 5)
 
 ### Lot 8 — Respiratoire et allergie (40) — à faire
 
@@ -183,11 +193,11 @@ Alimemazine, Aminophylline, Beclometasone, Brompheniramine, Budesonide, Carbinox
 
 ### Lot 9 — Urologie et néphrologie (20) — à faire
 
-Alfuzosine, Bicarbonate de sodium, Cyclosilicate de zirconium sodique, Darifenacin, Desmopressine, Dutastéride, Fesoterodine, Finastéride, Mirabegron, Oxybutynine, Polystyrene sulfonate de sodium, Potassium, Propiverine, Sildenafil, Silodosine, Solifenacine, Tadalafil, Tamsulosine, Toltérodine, Trospium
+Alfuzosine, Bicarbonate de sodium, Cyclosilicate de zirconium sodique, Darifenacin, Desmopressine, Dutastéride, Fesoterodine, Finastéride, Mirabegron, Oxybutynine, Polystyrene sulfonate de sodium, Potassium, Propiverine, Sildenafil, Silodosine, Solifenacine, Tadalafil, Tamsulosine, Toltérodine, Trospium, Flavoxate (venu du lot 7)
 
 ### Lot 10 — Os, vitamine D, calcium, vitamines (14) — à faire
 
-Acide zoledronique, Alendronate, Alfacalcidol, Calcifediol, Calcitriol, Cholecalciferol, Denosumab, Ergocalciferol, Ibandronate, Raloxifene, Risedronate, Romosozumab, Teriparatide, Thiamine
+Acide zoledronique, Alendronate, Alfacalcidol, Calcifediol, Calcitriol, Cholecalciferol, Denosumab, Ergocalciferol, Ibandronate, Raloxifene, Risedronate, Romosozumab, Teriparatide, Thiamine, Carbonate de calcium, Pidolate de calcium (venus du lot 7)
 
 ### Lot 11a — Antibiotiques (82) — à faire
 
@@ -199,5 +209,5 @@ Albendazole, Amphotericine B, Asunaprevir, Atazanavir, Boceprevir, Cobicistat, D
 
 ### Lot 12 — Ophtalmologie, immunosuppresseurs, oncologie et divers (26) — à faire
 
-Abiratérone, Apraclonidine, Atropine, Azathioprine, Belladonna, Betaxolol, Bimatoprost, Bosentan, Brimonidine, Brinzolamide, Carteolol, Ciclosporine, Dorzolamide, Hyoscyamine, Latanoprost, Megestrol, Mycophenolate, Mycophenolate mofetil, Pilocarpine, Pseudoephedrine, Somatropine, Tacrolimus, Tafluprost, Tamoxifene, Timolol, Travoprost
+Abiratérone, Apraclonidine, Atropine, Azathioprine, Belladonna, Betaxolol, Bimatoprost, Bosentan, Brimonidine, Brinzolamide, Carteolol, Ciclosporine, Dorzolamide, Hyoscyamine, Latanoprost, Megestrol, Mycophenolate, Mycophenolate mofetil, Pilocarpine, Pseudoephedrine, Somatropine, Tacrolimus, Tafluprost, Tamoxifene, Timolol, Travoprost, Ambrisentan (venu du lot 7)
 

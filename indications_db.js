@@ -210,6 +210,16 @@
             ref: 'American Geriatrics Society 2023 updated AGS Beers Criteria. J Am Geriatr Soc 2023;71:2052-2081 — tableau 2 p. 2057 (antihistaminiques de 1re génération, dont dimenhydrinate et méclizine : éviter, qualité modérée, recommandation forte)',
             lecture: 'texte intégral'
         },
+        HAS_CT_IPP_2020: {
+            court: 'HAS 2020 (réévaluation des IPP)',
+            ref: 'HAS, Commission de la transparence. Rapport de réévaluation des inhibiteurs de la pompe à protons chez l\'adulte et l\'enfant, avis définitif adopté le 23/09/2020 (CT-EVAL 493) — synthèse 01.3-01.4 p. 9-13 (ulcères p. 9-10, AINS p. 10, Zollinger-Ellison et RGO p. 11)',
+            lecture: 'texte intégral des pages 1 à 97 (synthèse, comparateurs) ; la section 09 « place dans la stratégie » (p. 97-109) n\'a pas été relue'
+        },
+        AASLD_EASL_EH_2014: {
+            court: 'AASLD/EASL 2014 (encéphalopathie hépatique)',
+            ref: 'Vilstrup H et al. Hepatic Encephalopathy in Chronic Liver Disease: 2014 Practice Guideline by AASLD and EASL. Hepatology 2014;60:715-735 — recommandations 25 (lactulose après le 1er épisode, GRADE II-1, A, 1) et 26 (rifaximine en ajout au lactulose après le 2e épisode, GRADE I, A, 1), p. 31-32',
+            lecture: 'texte intégral ; la mise à jour EASL 2022 (J Hepatol 2022;77:807) n\'a pas pu être lue'
+        },
         ANSM_AAC_PIMAVANSERINE: {
             court: 'ANSM — accès compassionnel pimavansérine',
             ref: 'ANSM, tableau des accès dérogatoires : Nuplazid (pimavansérine), critères d\'octroi mis à jour le 22/04/2026',
@@ -269,6 +279,20 @@
     const SPC_FOND_AP1 = (ref, texte) => ({ id: 'spc_fond', libelle: 'Traitement de fond des SPC d\'un trouble neurocognitif', statut: 'hors_amm', lignes: [
         EVITER(TNC, SPC, ref || 'p. 42', texte || 'Antipsychotique classique ou de 1re génération : non recommandé dans les SPC des maladies neurocognitives.')] });
     const NOTE_AP_RETARD = 'SFGG 2024 (p. 41) : antipsychotiques retard non recommandés dans les SPC (risque iatrogène élevé, aucune étude).';
+    // Lot 7a : antisécrétoires (HAS CT 2020 + STOPP/START p. 14, 30-31).
+    const IPP_RGO = L(null, 'RGO symptomatique, après échec des mesures hygiéno-diététiques', 'HAS_CT_IPP_2020', 'p. 11', 'Antiacide, alginate, anti-H2 ou IPP, sans hiérarchie entre eux ; IPP 4 semaines au plus, puis réévaluation et dose minimale efficace.');
+    const IPP_OESO = L(1, 'RGO sévère, œsophagite, sténose peptique', 'STOPP_START_2024', 'START p. 30', 'IPP.');
+    const IPP_ENTRETIEN = L(null, 'traitement prolongé', 'HAS_CT_IPP_2020', 'p. 11', 'Justifié seulement en œsophagite de grade C ou D (Los Angeles), endobrachyœsophage ou RGO non érosif documenté répondant aux IPP ; dose minimale efficace (demi-dose le plus souvent).');
+    const ANTISEC_UGD = L(1, 'ulcère sans Helicobacter pylori', 'HAS_CT_IPP_2020', 'p. 9', 'Antisécrétoire (IPP ou anti-H2) à pleine dose pendant 4 semaines.');
+    const IPP_HP = [L(1, 'ulcère à Helicobacter pylori', 'HAS_CT_IPP_2020', 'p. 10', 'IPP associé à l\'antibiothérapie d\'éradication.'),
+        L(1, 'ulcère à Helicobacter pylori', 'STOPP_START_2024', 'START p. 30', 'Traitement d\'éradication : IPP + antibiotiques, 10 jours.')];
+    const IPP_AINS_PREV = [L(1, 'AINS chez le patient à risque (≥ 65 ans, antécédent d\'ulcère, antiagrégant, anticoagulant ou corticoïde associé)', 'HAS_CT_IPP_2020', 'p. 10', 'Pas d\'IPP systématique sous AINS ; arrêt avec l\'AINS.'),
+        L(1, SA, 'STOPP_START_2024', 'START p. 31', 'IPP sous AINS, à court ou long terme.')];
+    const IPP_AINS_CICAT = L(1, 'ulcère sous AINS', 'HAS_CT_IPP_2020', 'p. 10', 'IPP à pleine dose 4 à 8 semaines.');
+    const IPP_ZE = L(1, 'syndrome de Zollinger-Ellison', 'HAS_CT_IPP_2020', 'p. 11', 'Traitement de 1re intention.');
+    const NOTE_IPP = 'STOPP p. 14 : IPP à dose maximale au-delà de 8 semaines dans une œsophagite peptique ou un ulcère non compliqués — réduire ou arrêter. HAS 2020 (p. 9, 13) : mésusage fréquent chez le sujet âgé polymédiqué ; dose minimale efficace, durée la plus courte.';
+    const IPP_ASPIRINE = { id: 'prevention_aspirine', libelle: 'Prévention de l\'ulcère sous aspirine à faible dose, en cas d\'antécédent d\'ulcère peptique ou d\'œsophagite de reflux', statut: 'hors_amm', lignes: [
+        L(1, SA, 'STOPP_START_2024', 'START p. 31', 'IPP.')] };
     const EDM_TNC_IRSN = L(2, TNC, SPC, 'p. 44 et tableau p. 46', 'Seconde intention, en cas de résistance au traitement de 1re ligne (sertraline, mirtazapine).');
 
     // ---------------------------------------------------------------- Cardiovasculaire
@@ -3101,6 +3125,117 @@
             rcp: BDPM('69005619'),
             indications: [
                 { id: 'sevrage_tabagique', libelle: 'Dépendance tabagique : soulager les symptômes du sevrage chez le fumeur désireux d\'arrêter', statut: 'amm', note: 'RCP 5.2 : pas d\'adaptation chez le sujet âgé. Place dans le sevrage tabagique non relue dans ce lot.', lignes: [] }
+            ]
+        },
+        // ------------------------------------------------ Lot 7a : antisécrétoires, pansements, rifaximine
+        'Omeprazole': {
+            rcp: BDPM('67995040'),
+            indications: [
+                { id: 'ugd', libelle: 'Ulcères gastriques et duodénaux : traitement et prévention des récidives', statut: 'amm', note: NOTE_IPP, lignes: [ANTISEC_UGD] },
+                { id: 'eradication_hp', libelle: 'Éradication d\'Helicobacter pylori dans la maladie ulcéreuse gastroduodénale, avec des antibiotiques', statut: 'amm', lignes: IPP_HP },
+                { id: 'ulcere_ains', libelle: 'Traitement des ulcères gastriques et duodénaux associés aux AINS', statut: 'amm', lignes: [IPP_AINS_CICAT] },
+                { id: 'prevention_ains', libelle: 'Prévention des ulcères gastriques et duodénaux associés aux AINS chez les patients à risque', statut: 'amm', lignes: IPP_AINS_PREV },
+                { id: 'oesophagite', libelle: 'Œsophagite par reflux', statut: 'amm', note: NOTE_IPP, lignes: [IPP_OESO] },
+                { id: 'oesophagite_entretien', libelle: 'Traitement d\'entretien après cicatrisation d\'une œsophagite par reflux', statut: 'amm', lignes: [IPP_ENTRETIEN] },
+                { id: 'rgo_symptomatique', libelle: 'Reflux gastro-œsophagien symptomatique', statut: 'amm', lignes: [IPP_RGO] },
+                { id: 'zollinger_ellison', libelle: 'Syndrome de Zollinger-Ellison', statut: 'amm', lignes: [IPP_ZE] },
+                IPP_ASPIRINE
+            ]
+        },
+        'Esomeprazole': {
+            rcp: BDPM('65021832'),
+            indications: [
+                { id: 'oesophagite', libelle: 'Œsophagite érosive par reflux', statut: 'amm', note: NOTE_IPP, lignes: [IPP_OESO] },
+                { id: 'oesophagite_entretien', libelle: 'Traitement d\'entretien et prévention des récidives après cicatrisation d\'une œsophagite par reflux', statut: 'amm', lignes: [IPP_ENTRETIEN] },
+                { id: 'rgo_symptomatique', libelle: 'Traitement symptomatique du reflux gastro-œsophagien', statut: 'amm', lignes: [IPP_RGO] },
+                { id: 'eradication_hp', libelle: 'Éradication d\'Helicobacter pylori (cicatrisation de l\'ulcère duodénal, prévention de la récidive), avec des antibiotiques', statut: 'amm', lignes: IPP_HP },
+                { id: 'ulcere_ains', libelle: 'Cicatrisation des ulcères gastriques associés aux AINS, AINS poursuivi', statut: 'amm', lignes: [IPP_AINS_CICAT] },
+                { id: 'prevention_ains', libelle: 'Prévention des ulcères gastroduodénaux associés aux AINS chez les patients à risque', statut: 'amm', lignes: IPP_AINS_PREV },
+                { id: 'relais_hemorragie', libelle: 'Poursuite du traitement après prévention par voie IV des récidives hémorragiques d\'ulcère gastroduodénal', statut: 'amm', note: 'Aucune recommandation lue ne la hiérarchise.', lignes: [] },
+                { id: 'zollinger_ellison', libelle: 'Syndrome de Zollinger-Ellison', statut: 'amm', lignes: [IPP_ZE] },
+                IPP_ASPIRINE
+            ]
+        },
+        'Lansoprazole': {
+            rcp: BDPM('60793029'),
+            indications: [
+                { id: 'ugd', libelle: 'Ulcères duodénaux et gastriques', statut: 'amm', note: NOTE_IPP, lignes: [ANTISEC_UGD] },
+                { id: 'oesophagite', libelle: 'Œsophagite par reflux', statut: 'amm', note: NOTE_IPP, lignes: [IPP_OESO] },
+                { id: 'oesophagite_entretien', libelle: 'Prévention de l\'œsophagite par reflux', statut: 'amm', lignes: [IPP_ENTRETIEN] },
+                { id: 'eradication_hp', libelle: 'Éradication d\'Helicobacter pylori (ulcères associés), avec des antibiotiques', statut: 'amm', lignes: IPP_HP },
+                { id: 'ulcere_ains', libelle: 'Ulcères gastriques et duodénaux bénins induits par les AINS, AINS poursuivi', statut: 'amm', lignes: [IPP_AINS_CICAT] },
+                { id: 'prevention_ains', libelle: 'Prévention des ulcères induits par les AINS chez les patients à risque nécessitant un AINS au long cours', statut: 'amm', lignes: IPP_AINS_PREV },
+                { id: 'rgo_symptomatique', libelle: 'Reflux gastro-œsophagien symptomatique', statut: 'amm', lignes: [IPP_RGO] },
+                { id: 'zollinger_ellison', libelle: 'Syndrome de Zollinger-Ellison', statut: 'amm', lignes: [IPP_ZE] },
+                IPP_ASPIRINE
+            ]
+        },
+        'Pantoprazole': {
+            rcp: BDPM('68538895'),
+            indications: [
+                { id: 'eradication_hp', libelle: 'Éradication d\'Helicobacter pylori et prévention de la rechute des ulcères associés, avec deux antibiotiques (40 mg)', statut: 'amm', lignes: IPP_HP },
+                { id: 'ugd', libelle: 'Ulcères duodénaux et gastriques (40 mg)', statut: 'amm', note: NOTE_IPP, lignes: [ANTISEC_UGD] },
+                { id: 'oesophagite', libelle: 'Formes modérées et sévères d\'œsophagite par reflux (40 mg)', statut: 'amm', note: NOTE_IPP, lignes: [IPP_OESO] },
+                { id: 'zollinger_ellison', libelle: 'Syndrome de Zollinger-Ellison et hypersécrétions acides pathologiques (40 mg)', statut: 'amm', lignes: [IPP_ZE] },
+                { id: 'rgo_symptomatique', libelle: 'Reflux gastro-œsophagien symptomatique (20 mg)', statut: 'amm', rcp: BDPM('60670457'), lignes: [IPP_RGO] },
+                { id: 'oesophagite_entretien', libelle: 'Traitement à long terme et prévention des récidives d\'œsophagite par reflux (20 mg)', statut: 'amm', rcp: BDPM('60670457'), lignes: [IPP_ENTRETIEN] },
+                { id: 'prevention_ains', libelle: 'Prévention des ulcères induits par les AINS non sélectifs chez les patients à risque sous AINS continu (20 mg)', statut: 'amm', rcp: BDPM('60670457'), lignes: IPP_AINS_PREV },
+                IPP_ASPIRINE
+            ]
+        },
+        'Rabeprazole': {
+            rcp: BDPM('62909137'),
+            indications: [
+                { id: 'ugd', libelle: 'Ulcère duodénal évolutif, ulcère gastrique évolutif bénin', statut: 'amm', note: NOTE_IPP, lignes: [ANTISEC_UGD] },
+                { id: 'oesophagite', libelle: 'Œsophagite érosive ou ulcérative symptomatique par reflux', statut: 'amm', note: NOTE_IPP, lignes: [IPP_OESO] },
+                { id: 'oesophagite_entretien', libelle: 'Traitement d\'entretien des œsophagites par reflux', statut: 'amm', lignes: [IPP_ENTRETIEN] },
+                { id: 'rgo_symptomatique', libelle: 'Traitement symptomatique du reflux gastro-œsophagien modéré à très sévère', statut: 'amm', lignes: [IPP_RGO] },
+                { id: 'zollinger_ellison', libelle: 'Syndrome de Zollinger-Ellison', statut: 'amm', lignes: [IPP_ZE] },
+                { id: 'eradication_hp', libelle: 'Éradication d\'Helicobacter pylori dans la maladie ulcéreuse gastroduodénale, avec des antibiotiques', statut: 'amm', lignes: IPP_HP },
+                IPP_ASPIRINE
+            ]
+        },
+        'Famotidine': {
+            rcp: BDPM('60005856'),
+            indications: [
+                { id: 'ugd', libelle: 'Ulcère duodénal, ulcère gastrique bénin', statut: 'amm', lignes: [ANTISEC_UGD] },
+                { id: 'prevention_recidive_ud', libelle: 'Prévention des récidives de l\'ulcère duodénal', statut: 'amm', note: 'Aucune recommandation lue ne la hiérarchise.', lignes: [] },
+                { id: 'zollinger_ellison', libelle: 'Syndrome de Zollinger-Ellison', statut: 'amm', note: 'HAS 2020 (p. 11) : les IPP sont le traitement de 1re intention ; aucun rang n\'est donné aux anti-H2.', lignes: [] },
+                { id: 'rgo_symptomatique', libelle: 'Traitement symptomatique de l\'œsophagite par reflux de faible intensité', statut: 'amm', lignes: [IPP_RGO] }
+            ]
+        },
+        'Cimetidine': {
+            rcp: BDPM('68053454'),
+            indications: [
+                { id: 'rgo_symptomatique', libelle: 'Traitement symptomatique du reflux gastro-œsophagien', statut: 'amm', note: 'Inhibiteur enzymatique (CYP) : interactions à vérifier.', lignes: [IPP_RGO] },
+                { id: 'mendelson', libelle: 'Alcalinisation du liquide gastrique pour prévenir un syndrome de Mendelson (anesthésie obstétricale)', statut: 'amm', lignes: [] },
+                { id: 'ugd_ir_ih', libelle: 'Ulcère gastroduodénal et œsophagite par reflux, en cas d\'insuffisance rénale ou hépatique sévère', statut: 'amm', note: 'Aucune recommandation lue ne la hiérarchise.', lignes: [] }
+            ]
+        },
+        'Sucralfate': {
+            rcp: BDPM('64577534'),
+            indications: [
+                { id: 'ugd', libelle: 'Ulcères gastriques et duodénaux évolutifs', statut: 'amm', note: 'HAS 2020 (p. 9) place les antisécrétoires (IPP ou anti-H2) en traitement de l\'ulcère ; le sucralfate n\'y est pas hiérarchisé. Sel d\'aluminium : constipation, chélation (espacer les prises).', lignes: [] },
+                { id: 'entretien_ud', libelle: 'Traitement d\'entretien des ulcères duodénaux sans Helicobacter pylori ou après échec de l\'éradication', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Alginate de sodium / bicarbonate': {
+            rcp: BDPM('66116589'),
+            indications: [
+                { id: 'rgo_symptomatique', libelle: 'Traitement symptomatique du reflux gastro-œsophagien', statut: 'amm', note: 'Apport sodé (bicarbonate) à considérer dans l\'insuffisance cardiaque ou l\'HTA.', lignes: [IPP_RGO] }
+            ]
+        },
+        "Phosphate d'aluminium": {
+            rcp: BDPM('61421786'),
+            indications: [
+                { id: 'douleurs_oeso_gastro', libelle: 'Traitement symptomatique des manifestations douloureuses des affections œso-gastro-duodénales', statut: 'amm', note: 'STOPP p. 14 : antiacide à base d\'aluminium à éviter en cas de constipation chronique lorsque des alternatives existent (laissé à l\'analyse, qui connaît le terrain).', lignes: [IPP_RGO] }
+            ]
+        },
+        'Rifaximine': {
+            rcp: BDPM('63467355'),
+            indications: [
+                { id: 'prevention_eh', libelle: 'Prévention des rechutes d\'encéphalopathie hépatique clinique (adulte)', statut: 'amm', note: 'RCP 5.1 : 91 % des patients de l\'essai pivot recevaient du lactulose.', lignes: [
+                    L(2, 'après le 2e épisode', 'AASLD_EASL_EH_2014', 'recommandation 26', 'En ajout au lactulose, qui est la 1re ligne dès le 1er épisode (recommandation 25).')] }
             ]
         },
         'Tropatepine': {

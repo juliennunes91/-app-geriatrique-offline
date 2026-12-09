@@ -269,6 +269,13 @@ zaleplon.
 (indication hors AMM « fond des SPC » en « éviter », SFGG p. 38/42), `NOTE_AP_RETARD` (p. 41). Amisulpride 1re dans la
 schizophrénie tardive (p. 41) ; pimavansérine en AAC (`ANSM_AAC_PIMAVANSERINE`). Lot 6b terminé.
 
+**Lot 7a — antisécrétoires, pansements, rifaximine (7.75)** : 11 fiches. `HAS_CT_IPP_2020` (synthèse p. 9-13, section 09 non
+relue) : constantes `ANTISEC_UGD` (IPP ou anti-H2 1re, p. 9), `IPP_HP`, `IPP_AINS_PREV` (patient à risque, avec START p. 31),
+`IPP_AINS_CICAT`, `IPP_ZE`, `IPP_RGO` (antiacide/alginate/anti-H2/IPP **sans rang**, p. 11), `IPP_ENTRETIEN` (sans rang),
+`IPP_OESO` (START p. 30, 1re) ; `IPP_ASPIRINE` hors AMM (START p. 31) ; STOPP p. 14 dans `NOTE_IPP`. Rifaximine 2e
+(`AASLD_EASL_EH_2014` rec. 26, en ajout au lactulose). Pantoprazole : les indications du 20 mg portent leur `rcp`. Sans fiche :
+ranitidine (retirée).
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour

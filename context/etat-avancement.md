@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 09/12/2026 — **version 7.65**, `BUILD_ID` `20261209-indications-antipsychotiques`,
-cache `geriaassist-v212`.*
+*Dernière mise à jour : 09/12/2026 — **version 7.75**, `BUILD_ID` `20261209-indications-antisecretoires`,
+cache `geriaassist-v213`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -99,6 +99,9 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 
 ## 4. Historique des livraisons (récent → ancien)
 
+- **7.75** (09/12) — Avis pharma, lot 7a : IPP, anti-H2, sucralfate, alginate, phosphate d'aluminium, rifaximine, 11 fiches
+  (HAS CT réévaluation des IPP 2020, START p. 30-31, STOPP p. 14 en note, AASLD/EASL 2014). Suivant : lot 7b (laxatifs,
+  antiémétiques, antispasmodiques, antidiarrhéiques).
 - **7.65** (09/12) — Avis pharma, lot 6b-3 : antipsychotiques restants et nicotine, 16 fiches (STOPP D21, SFGG 2024 SPC
   p. 38, 41-42, AAC pimavansérine). Lot 6b terminé. Suivant : lot 7 (voir `docs/plan_indications.md`).
 - **7.55** (09/12) — Avis pharma, lot 6b-2 : benzodiazépines, hypnotiques, anxiolytiques, 20 fiches (SFGG 2024 SPC p. 51-52,

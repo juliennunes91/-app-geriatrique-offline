@@ -5301,6 +5301,23 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.strictEqual(ind('Midazolam', 'crise_comportementale_tnc').statut, 'hors_amm');
         assert.strictEqual(IDB.indicationsDe('Bromazepam').indications[0].lignes.length, 0);
     });
+    test('Antisécrétoires et rifaximine (7.75) : HAS 2020 IPP, START p. 30-31, AASLD/EASL 2014', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
+        ['Omeprazole', 'Esomeprazole', 'Lansoprazole', 'Pantoprazole', 'Rabeprazole'].forEach(d => {
+            assert.strictEqual(cmp(d, 'oesophagite', '1').niveau, 'conforme', d);
+            assert.strictEqual(ind(d, 'prevention_aspirine').statut, 'hors_amm', d);
+            assert.ok(/8 semaines/.test(ind(d, 'oesophagite').note), d);
+        });
+        // RGO symptomatique : antiacide, alginate, anti-H2 ou IPP, sans hiérarchie (HAS p. 11).
+        ['Omeprazole', 'Famotidine', 'Cimetidine', 'Alginate de sodium / bicarbonate'].forEach(d =>
+            assert.strictEqual(ind(d, 'rgo_symptomatique').lignes[0].rang, null, d));
+        assert.strictEqual(cmp('Pantoprazole', 'prevention_ains', '1').niveau, 'conforme');
+        assert.strictEqual(cmp('Famotidine', 'ugd', '1').niveau, 'conforme');
+        // Rifaximine : en ajout au lactulose, après le 2e épisode.
+        assert.strictEqual(cmp('Rifaximine', 'prevention_eh', '1').niveau, 'avant');
+        assert.strictEqual(IDB.indicationsDe('Ranitidine'), null);
+    });
     test('Antipsychotiques restants (7.65) : STOPP D21, SFGG 2024 SPC, AAC pimavansérine', () => {
         const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
         const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);

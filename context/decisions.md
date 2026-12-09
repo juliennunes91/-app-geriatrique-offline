@@ -260,3 +260,8 @@ Format : date — décision — raison. Ajouter en fin de fichier.
 - **09/12/2026 — Lot 6b-3 antipsychotiques (7.65)** : le « non recommandé dans les SPC » de la SFGG porte sur une
   indication hors AMM `spc_fond` (comme pour la cyamémazine au lot 1), pas sur l'indication psychiatrique de l'AMM, que la
   SFGG ne juge pas.
+
+- **09/12/2026 — Lot 7a antisécrétoires (7.75)** : les critères STOPP de terrain ou de durée (IPP à dose maximale
+  > 8 semaines, antiacide aluminique et constipation chronique) vont en note : une ligne « éviter » marquerait toute
+  prescription, alors que la grille ne connaît ni la dose ni la durée ; l'analyse garde ces critères. RGO symptomatique :
+  la HAS 2020 cite antiacide, alginate, anti-H2 et IPP sans ordre → lignes non hiérarchisées.
