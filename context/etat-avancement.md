@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 09/12/2026 — **version 6.76**, `BUILD_ID` `20261209-indications-lipides-esc2019`,
-cache `geriaassist-v203`.*
+*Dernière mise à jour : 09/12/2026 — **version 6.85**, `BUILD_ID` `20261209-indications-goutte-rhumato`,
+cache `geriaassist-v204`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -99,6 +99,9 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 
 ## 4. Historique des livraisons (récent → ancien)
 
+- **6.85** (09/12) — Avis pharma, lot 5a : goutte (ACR 2020), PR (EULAR 2022), lupus (EULAR 2023), AINS (RCP,
+  STOPP p. 16), myorelaxants, paracétamol, néfopam. 28 fiches ; cyclobenzaprine sans fiche. Suite : lot 5b
+  (opioïdes, migraine, douleur neuropathique, divers).
 - **6.76** (09/12) — Avis pharma, lipides : recommandations ESC/EAS 2019 (PDF transmis par Julien) —
   statine 1re, ézétimibe 2e, anti-PCSK9 3e, place des fibrates, statine du sujet âgé. Suite : lot 5.
 - **6.75** (08/12) — Avis pharma, lot 4b : thyroïde (HAS 2022 hypo/hyper, AE), corticoïdes (indications RCP,

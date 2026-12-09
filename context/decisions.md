@@ -212,3 +212,7 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   (non-statines si statine impossible), seule 2025 est citée, pour ne pas fabriquer une divergence entre
   deux versions d'un même texte. Une association que l'ESC envisage mais que le RCP français déconseille
   (bézafibrate + statine) ne devient pas une indication hors AMM : dit en note.
+- **09/12/2026** — Lot 5a (6.85) : quand un critère STOPP ne vise qu'un usage d'une indication RCP
+  (colchicine seule au long cours, AINS au long cours dans l'arthrose), l'indication est découpée pour que
+  « éviter » ne porte pas sur l'usage recommandé (prophylaxie à l'instauration, poussée de courte durée).
+  Un déconseil du RCP lui-même chez le sujet âgé (néfopam, 4.4) vaut ligne « éviter » de source RCP.

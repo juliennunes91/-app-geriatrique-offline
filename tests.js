@@ -4894,7 +4894,7 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.strictEqual(IDB.comparerLigne(sansPlace, '1'), null, 'pas de place publiée : aucun constat');
         assert.strictEqual(IDB.comparerLigne(IDB.indicationsDe('Paroxetine').indications[0], '1').niveau, 'eviter');
         assert.deepStrictEqual(IDB.deduireDepuisPrecisions('Clomipramine', { indication_tca: 'douleur', ligne: 'apres_echec' }), { ligne: '2', indication: 'douleur_neuro' });
-        assert.strictEqual(IDB.indicationsDe('Paracetamol'), null, 'médicament non renseigné : null, pas une fiche vide');
+        assert.strictEqual(IDB.indicationsDe('Cyclobenzaprine'), null, 'médicament non renseigné (pas de spécialité française) : null, pas une fiche vide');
     });
     test('Indications cardiovasculaires (6.13) : IC et FA, sources ESC 2026 / ESC 2024 / STOPP-START', () => {
         const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
@@ -5127,6 +5127,41 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         // Sujet âgé : lignes non hiérarchisées, aucune 1re ligne inventée en prévention primaire.
         assert.strictEqual(cmp('Atorvastatine', 'prevention_primaire', '1'), null);
         assert.ok(ind('Atorvastatine', 'prevention_primaire').lignes.some(l => l.source === 'ESC_EAS_LIPIDES_2019' && /IIb B/.test(l.ref)));
+    });
+    test('Goutte, rhumatologie, AINS, myorelaxants (6.85) : ACR 2020, EULAR 2022-2023, STOPP, RCP', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
+        // Goutte : allopurinol 1re, fébuxostat après, benzbromarone en AAC après les deux.
+        assert.strictEqual(cmp('Allopurinol', 'goutte', '1').niveau, 'conforme');
+        assert.strictEqual(cmp('Febuxostat', 'goutte', '1').niveau, 'avant');
+        assert.strictEqual(cmp('Febuxostat', 'goutte', '2').niveau, 'conforme');
+        assert.strictEqual(ind('Benzbromarone', 'goutte_severe').statut, 'aac');
+        assert.strictEqual(cmp('Benzbromarone', 'goutte_severe', '2').niveau, 'avant');
+        // Colchicine : crise et prophylaxie d'instauration en 1re ; fond seul > 3 mois : STOPP p. 17.
+        assert.strictEqual(cmp('Colchicine', 'acces_goutte', '1').niveau, 'conforme');
+        assert.strictEqual(cmp('Colchicine', 'prophylaxie_instauration', '1').niveau, 'conforme');
+        assert.strictEqual(cmp('Colchicine', 'fond_sans_ixo', '1').niveau, 'eviter');
+        // AINS : 1re dans l'accès goutteux, à éviter au long cours dans l'arthrose (STOPP p. 16) ;
+        // la poussée d'arthrose de courte durée n'est pas visée.
+        ['Diclofenac', 'Ibuprofene', 'Ketoprofene', 'Indometacine'].forEach(d => {
+            assert.strictEqual(cmp(d, 'arthrite_microcristalline', '1').niveau, 'conforme', d);
+            assert.strictEqual(cmp(d, 'arthrose_long_cours', '1').niveau, 'eviter', d);
+            assert.strictEqual(cmp(d, 'arthrose_poussee', '1'), null, d);
+        });
+        assert.strictEqual(cmp('Celecoxib', 'arthrose', '1').niveau, 'eviter');
+        // Piroxicam : pas en 1re intention (RCP).
+        assert.strictEqual(cmp('Piroxicam', 'rhumatisme_inflammatoire', '1').niveau, 'avant');
+        // PR : méthotrexate 1re (EULAR rec. 4) ; hydroxychloroquine non hiérarchisée ; lupus : HCQ 1re.
+        assert.strictEqual(cmp('Methotrexate', 'pr', '1').niveau, 'conforme');
+        assert.strictEqual(cmp('Hydroxychloroquine', 'pr', '1'), null);
+        assert.strictEqual(cmp('Hydroxychloroquine', 'lupus_systemique', '1').niveau, 'conforme');
+        assert.deepStrictEqual(IDB.deduireDepuisPrecisions('Methotrexate', { mtx_schema: 'haute' }), { indication: 'lal' });
+        // Néfopam déconseillé chez le sujet âgé (RCP 4.4) ; méthocarbamol et tizanidine après échec.
+        assert.strictEqual(cmp('Nefopam', 'douleur_aigue', '1').niveau, 'eviter');
+        assert.strictEqual(cmp('Methocarbamol', 'contractures', '1').niveau, 'avant');
+        assert.strictEqual(cmp('Tizanidine', 'spasticite', '1').niveau, 'avant');
+        // Sans spécialité française : pas de fiche.
+        assert.ok(!IDB.indicationsDe('Cyclobenzaprine'));
     });
 })();
 

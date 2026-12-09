@@ -211,6 +211,18 @@ place lue ailleurs. `HAS_CT_THM_2025` (réévaluation des THM) : estradiol 1re d
 prévention de l'ostéoporose. Sans fiche : cortisone, estrogènes conjugués. Liothyronine : Cynomel arrêté,
 Thybon importé (AMM allemande, dit en note). Cinacalcet lu dans le résumé EPAR.
 
+**Lot 5a — goutte, rhumatologie, AINS, myorelaxants (6.85)** : 28 fiches. `ACR_GOUTTE_2020` (texte intégral,
+cité par question PICO — le texte ne numérote pas ses recommandations) : allopurinol 1re (PICO 10), fébuxostat
+2e (PICO 10, 24 ; maladie CV sévère en note), colchicine/AINS/corticoïde 1re dans l'accès (PICO 32). STOPP
+p. 17 vise la colchicine **seule** au long cours : l'indication RCP « prophylaxie » est découpée
+(`prophylaxie_instauration` 1re, ACR PICO 9 ; `fond_sans_ixo` « éviter »). `EULAR_PR_2022` (tableau 2) :
+méthotrexate 1re (rec. 4), léflunomide 1re **si méthotrexate impossible** (rec. 5 ; rec. 7 dite dans le texte,
+pas en second rang), hydroxychloroquine non hiérarchisée ; `EULAR_LUPUS_2023` : hydroxychloroquine 1re. AINS :
+`AINS_RCP()` groupe les indications pour que STOPP p. 16 (1re intention au long cours dans l'arthrose) ne
+porte que sur `arthrose_long_cours`. AAC : benzbromarone (Desuric, 3e), tizanidine (Sirdalud, 2e). Néfopam :
+« éviter » tiré du RCP (4.4, sujet âgé). Le test « médicament non renseigné » vise désormais la
+cyclobenzaprine (sans spécialité française), le paracétamol ayant sa fiche.
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour

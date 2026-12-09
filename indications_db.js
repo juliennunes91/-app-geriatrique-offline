@@ -35,6 +35,7 @@
  * impossible, acide bempédoïque, statine + ézétimibe d'emblée dans le SCA.
  * Lot 4a (6.65) : diabète de type 2 (HAS 2024, R.58-R.105 ; STOPP p. 15 sulfamides à longue durée d'action).
  * Lot 4b (6.75) : thyroïde (HAS 2022 hypo- et hyperthyroïdies), corticoïdes (STOPP p. 17, 22), THM (HAS 2025), endocrinologie.
+ * Lot 5a (6.85) : goutte (ACR 2020), polyarthrite rhumatoïde (EULAR 2022), lupus (EULAR 2023), AINS (RCP, STOPP p. 16), myorelaxants.
  * ============================================================================ */
 (function (root) {
     'use strict';
@@ -124,6 +125,31 @@
             court: 'HAS 2025 (réévaluation des THM)',
             ref: 'HAS, Commission de la transparence. Réévaluation sur saisine ministérielle des spécialités indiquées dans le traitement hormonal de la ménopause, avis du 24/09/2025 (CT-21190) — place dans la stratégie p. 2-4',
             lecture: 'texte intégral (les 20 000 derniers caractères, annexes, non relus)'
+        },
+        ACR_GOUTTE_2020: {
+            court: 'ACR 2020 (goutte)',
+            ref: 'FitzGerald JD, Dalbeth N, Mikuls T et al. 2020 American College of Rheumatology Guideline for the Management of Gout. Arthritis Care Res 2020;72:744-760 (doi 10.1002/acr.24180) — recommandations citées par question PICO (le texte ne les numérote pas)',
+            lecture: 'texte intégral (PMC10563586), les 20 000 derniers caractères (références) non relus'
+        },
+        EULAR_PR_2022: {
+            court: 'EULAR 2022 (polyarthrite rhumatoïde)',
+            ref: 'Smolen JS, Landewé RBM, Bergstra SA et al. EULAR recommendations for the management of rheumatoid arthritis with synthetic and biological disease-modifying antirheumatic drugs: 2022 update. Ann Rheum Dis 2023;82:3-18 (doi 10.1136/ard-2022-223356) — tableau 2 (principes et recommandations 1-11)',
+            lecture: 'texte intégral (les 20 000 derniers caractères non relus)'
+        },
+        EULAR_LUPUS_2023: {
+            court: 'EULAR 2023 (lupus systémique)',
+            ref: 'Fanouriakis A, Kostopoulou M, Andersen J et al. EULAR recommendations for the management of systemic lupus erythematosus: 2023 update. Ann Rheum Dis 2024;83:15-29 — tableau 1 p. 17',
+            lecture: 'tableau des recommandations et texte jusqu\'aux références'
+        },
+        ANSM_AAC_DESURIC: {
+            court: 'ANSM — accès compassionnel benzbromarone',
+            ref: 'ANSM, tableau des accès dérogatoires : Desuric 100 mg (benzbromarone), AAC en cours, mise à jour du 11/04/2023',
+            lecture: 'texte intégral'
+        },
+        ANSM_AAC_SIRDALUD: {
+            court: 'ANSM — accès compassionnel tizanidine',
+            ref: 'ANSM, tableau des accès dérogatoires : Sirdalud (tizanidine), AAC en cours, mise à jour du 07/02/2025',
+            lecture: 'texte intégral'
         },
         ANSM_AAC_TRAZODONE: {
             court: 'ANSM — accès compassionnel trazodone',
@@ -327,6 +353,26 @@
     ].concat(extra || []);
     const THM_CLIMAT = L(1, 'Troubles du climatère altérant la qualité de vie', THM, 'p. 2-3', 'Aucun autre médicament remboursable indiqué ; dose minimale efficace, durée la plus courte possible, bénéfice/risque réévalué au moins chaque année.');
     const THM_OSTEO = L(2, 'Prévention de l\'ostéoporose post-ménopausique', THM, 'p. 4', 'Femme à risque accru de fracture, en cas d\'intolérance ou de contre-indication aux autres traitements de prévention (aussi rubrique 4.1).');
+    // Goutte, AINS, rhumatologie, myorelaxants (lot 5a, 6.85) — ACR 2020 goutte, EULAR 2022 PR, EULAR 2023
+    // lupus, carnet STOPP/START (p. 16, 17, 24, 26, 34, 41), RCP. Les AINS n'ont de place publiée lue que dans
+    // l'accès de goutte ; dans l'arthrose, STOPP déconseille leur usage prolongé en 1re intention.
+    const ACR = 'ACR_GOUTTE_2020', PR22 = 'EULAR_PR_2022', LUP23 = 'EULAR_LUPUS_2023';
+    const GOUTTE_CRISE = L(1, 'Accès goutteux', ACR, 'PICO 32 (forte)', 'Colchicine orale, AINS ou corticoïde en 1re intention, plutôt qu\'un inhibiteur de l\'IL-1 (2e intention si les autres sont inefficaces, mal tolérés ou contre-indiqués, PICO 33) ; colchicine à faible dose plutôt qu\'à forte dose.');
+    const GOUTTE_IXO_1 = L(1, 'Goutte : traitement hypo-uricémiant', ACR, 'PICO 10 (forte)', 'Allopurinol préféré à tout autre hypo-uricémiant en 1re intention, y compris dans la maladie rénale chronique de stade ≥ 3 ; débuter à faible dose et titrer jusqu\'à la cible (PICO 7, forte).');
+    const START_GOUTTE = L(1, 'Goutte clinique récurrente', SS, 'p. 34', 'START : inhibiteur de la xanthine oxydase (allopurinol).');
+    const AINS_ARTHROSE_STOPP = EVITER(SA + ' — douleur arthrosique > 3 mois, en 1re intention', SS, 'p. 16', 'STOPP : AINS en traitement de 1re intention d\'une douleur arthrosique de plus de 3 mois. Autres critères (ulcère sans IPP, HTA sévère, IC sous diurétique de l\'anse, corticoïde, anticoagulant, artériopathie, DFG < 50) : jugés par l\'analyse.');
+    const NOTE_AINS = 'STOPP p. 16, 24 : ulcère ou saignement digestif sans IPP, HTA sévère, insuffisance cardiaque sous diurétique de l\'anse, association à un corticoïde ou à un anticoagulant oral, artériopathie, DFG < 50 mL/min — ce terrain est jugé par l\'analyse, pas par la grille ; traitement de fond de la goutte > 3 mois à éviter sauf contre-indication à l\'allopurinol.';
+    const AINS_RCP = (rcpNom, extra) => {
+        const ind = [
+            { id: 'rhumatisme_inflammatoire', libelle: 'Rhumatismes inflammatoires chroniques (polyarthrite rhumatoïde, spondylarthrite ankylosante…) : traitement symptomatique au long cours', statut: 'amm', note: NOTE_AINS, lignes: [] },
+            { id: 'arthrose_long_cours', libelle: 'Arthroses douloureuses et invalidantes : traitement symptomatique au long cours', statut: 'amm', note: NOTE_AINS, lignes: [AINS_ARTHROSE_STOPP] },
+            { id: 'arthrose_poussee', libelle: 'Poussée aiguë d\'arthrose : traitement de courte durée', statut: 'amm', lignes: [] }
+        ];
+        return ind.concat(extra || []);
+    };
+    const AINS_MICROCRIST = { id: 'arthrite_microcristalline', libelle: 'Arthrites microcristallines (accès goutteux…) : traitement de courte durée', statut: 'amm', note: 'STOPP p. 16 : AINS en traitement de fond d\'une goutte plus de 3 mois, sauf contre-indication à l\'allopurinol, à éviter.', lignes: [GOUTTE_CRISE] };
+    const AINS_ABARTICULAIRE = { id: 'abarticulaire_rachis', libelle: 'Poussées aiguës de rhumatismes abarticulaires (tendinites, bursites…), lombalgies, radiculalgies : traitement de courte durée', statut: 'amm', lignes: [] };
+    const NOTE_COX2 = 'La décision de prescrire un inhibiteur sélectif de la COX-2 repose sur l\'évaluation des risques propres au patient (rubrique 4.1). ' + NOTE_AINS;
 
     const MEDICAMENTS = {
         // ---------------------------------------------------------------- ISRS
@@ -1870,6 +1916,211 @@
             indications: [
                 { id: 'climatere', libelle: 'Traitement hormonal des symptômes du déficit en estrogènes chez la femme ménopausée', statut: 'amm', note: 'Ne pas débuter un THM plus de 10 ans après la ménopause (CNGOF, cité par la HAS 2025 p. 18) ; RCP : expérience limitée après 65 ans. STOPP (p. 15) : antécédent de cancer du sein ou de MTEV, artériopathie — terrain jugé par l\'analyse.', lignes: [THM_CLIMAT] },
                 { id: 'osteoporose', libelle: 'Prévention de l\'ostéoporose post-ménopausique chez la femme à risque accru de fracture, intolérante ou en contre-indication aux autres traitements', statut: 'amm', lignes: [THM_OSTEO] }
+            ]
+        },
+        // ------------------------------------------------ Goutte, rhumatologie, AINS, myorelaxants (lot 5a, 6.85)
+        'Colchicine': {
+            rcp: BDPM('68066715'),
+            indications: [
+                { id: 'acces_goutte', libelle: 'Accès aigu de goutte', statut: 'amm', note: 'RCP : extrême prudence chez le sujet âgé, posologie réduite en cas d\'insuffisance rénale (0,5 mg un jour sur deux si modérée) ; STOPP p. 24 : DFG < 10 mL/min.', lignes: [GOUTTE_CRISE] },
+                { id: 'prophylaxie_instauration', libelle: 'Prophylaxie des accès goutteux à l\'instauration du traitement hypo-uricémiant', statut: 'amm', lignes: [
+                    L(1, 'Instauration d\'un hypo-uricémiant', ACR, 'PICO 9 (forte)', 'Prophylaxie anti-inflammatoire concomitante (colchicine, AINS ou prednisone/prednisolone) recommandée, poursuivie 3 à 6 mois plutôt que moins de 3 mois.')] },
+                { id: 'fond_sans_ixo', libelle: 'Prophylaxie au long cours chez le goutteux chronique, sans hypo-uricémiant', statut: 'amm', lignes: [
+                    EVITER(SA + ' — plus de 3 mois, sans inhibiteur de la xanthine oxydase', SS, 'p. 17', 'STOPP : colchicine en traitement de fond d\'une goutte plus de 3 mois, sauf contre-indication à un inhibiteur de la xanthine oxydase (allopurinol).')] },
+                { id: 'microcristallin_autre', libelle: 'Autres accès microcristallins : chondrocalcinose, rhumatisme à hydroxyapatite', statut: 'amm', lignes: [] },
+                { id: 'maladie_periodique', libelle: 'Maladie périodique (fièvre méditerranéenne familiale)', statut: 'amm', lignes: [] },
+                { id: 'behcet', libelle: 'Maladie de Behçet', statut: 'amm', lignes: [] },
+                { id: 'pericardite', libelle: 'Péricardite aiguë idiopathique (premier épisode ou récidive), en association aux AINS ou corticoïdes', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Allopurinol': {
+            rcp: BDPM('64148136'),
+            indications: [
+                { id: 'goutte', libelle: 'Goutte : goutte tophacée, crises récidivantes, arthropathie uratique, y compris avec lithiase ou insuffisance rénale', statut: 'amm',
+                  note: 'ACR 2020 : hypo-uricémiant fortement recommandé si tophus, atteinte radiographique ou au moins 2 crises par an (PICO 1-3) ; pas après une première crise isolée, sauf MRC de stade ≥ 3, uricémie > 9 mg/dL ou lithiase (PICO 5).', lignes: [GOUTTE_IXO_1, START_GOUTTE] },
+                { id: 'hyperuricemie', libelle: 'Hyperuricémies symptomatiques primitives ou secondaires (hémopathies, néphropathies, iatrogènes)', statut: 'amm', note: 'Hyperuricémie asymptomatique (sans crise ni tophus) : ACR 2020 déconseille tout hypo-uricémiant (PICO 57, conditionnelle).', lignes: [] },
+                { id: 'lithiase', libelle: 'Hyperuricuries, traitement et prévention de la lithiase urique ; prévention des récidives de lithiase calcique chez l\'hyperuricémique ou l\'hyperuricurique', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Febuxostat': {
+            rcp: EMA('adenuric'),
+            indications: [
+                { id: 'goutte', libelle: 'Hyperuricémie chronique avec dépôts d\'urate (tophus, arthrite goutteuse actuelle ou passée)', statut: 'amm',
+                  note: 'RCP (4.4) et ACR 2020 (PICO 22) : maladie cardiovasculaire sévère préexistante — prudence ; passer à un autre hypo-uricémiant si possible (CARES).', lignes: [
+                    L(2, 'Goutte : traitement hypo-uricémiant', ACR, 'PICO 10, 24', 'Allopurinol préféré en 1re intention (forte) ; en cas d\'échec du premier inhibiteur de la xanthine oxydase, passer à l\'autre plutôt qu\'ajouter un uricosurique (conditionnelle).')] },
+                { id: 'lyse_tumorale', libelle: 'Prévention et traitement de l\'hyperuricémie sous chimiothérapie des hémopathies malignes (120 mg)', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Benzbromarone': {
+            rcp: 'https://ansm.sante.fr/tableau-acces-derogatoire/desuric',
+            indications: [
+                { id: 'goutte_severe', libelle: 'Renouvellement de traitement : goutte sévère, récidivante à court terme ou tophacée, en cas d\'inefficacité ou de contre-indication à l\'allopurinol, au probénécide et au fébuxostat', statut: 'aac', source_statut: 'ANSM_AAC_DESURIC', lignes: [
+                    L(3, 'Goutte sévère', 'ANSM_AAC_DESURIC', 'critères d\'octroi', 'Après l\'allopurinol et le fébuxostat (inefficacité ou contre-indication) ; renouvellement de traitement seulement.')] }
+            ]
+        },
+        'Methotrexate': {
+            rcp: BDPM('67791835'),
+            indications: [
+                { id: 'pr', libelle: 'Polyarthrite rhumatoïde active de l\'adulte', statut: 'amm', note: 'START p. 34 : acide folique sous méthotrexate. STOPP p. 24 : DFG < 30 mL/min.', lignes: [
+                    L(1, 'Polyarthrite rhumatoïde', PR22, 'tableau 2, rec. 4 (1a, A)', 'Le méthotrexate doit faire partie de la première stratégie thérapeutique ; corticoïde de courte durée à l\'instauration, arrêté dès que possible (rec. 6).')] },
+                { id: 'psoriasis', libelle: 'Psoriasis sévère invalidant ne répondant pas à la photothérapie, à la PUVAthérapie ou aux rétinoïdes ; rhumatisme psoriasique sévère de l\'adulte', statut: 'amm', lignes: [
+                    L(2, 'Psoriasis sévère', 'RCP', 'rubrique 4.1 (Imeth)', 'Après échec de la photothérapie, de la PUVAthérapie ou des rétinoïdes.')] },
+                { id: 'lal', libelle: 'Traitement d\'entretien des leucémies aiguës lymphoblastiques', statut: 'amm', precision: { mtx_schema: 'haute' }, lignes: [] }
+            ]
+        },
+        'Leflunomide': {
+            rcp: EMA('arava'),
+            indications: [
+                { id: 'pr', libelle: 'Polyarthrite rhumatoïde active, traitement de fond', statut: 'amm', lignes: [
+                    L(1, 'Polyarthrite rhumatoïde, méthotrexate contre-indiqué ou intolérance précoce', PR22, 'tableau 2, rec. 5 (1a, A)', 'Léflunomide ou sulfasalazine dans la première stratégie quand le méthotrexate est impossible ; en cas d\'échec de la première stratégie sans facteur de mauvais pronostic, un autre csDMARD peut être envisagé (rec. 7, D).')] },
+                { id: 'rhumatisme_psoriasique', libelle: 'Rhumatisme psoriasique actif', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Hydroxychloroquine': {
+            rcp: BDPM('67767535'),
+            indications: [
+                { id: 'pr', libelle: 'Traitement symptomatique d\'action lente de la polyarthrite rhumatoïde', statut: 'amm', lignes: [
+                    L(null, 'Polyarthrite rhumatoïde débutante peu active, sans facteur de mauvais pronostic', PR22, 'texte des rec. 4-5', 'Peut être utilisée dans la forme débutante peu active ; ne remplace pas le méthotrexate et ne vise pas à freiner la progression structurale.')] },
+                { id: 'lupus_systemique', libelle: 'Traitement d\'appoint ou prévention des rechutes des lupus systémiques', statut: 'amm', lignes: [
+                    L(1, 'Lupus systémique', LUP23, 'tableau 1 p. 17, rec. 1 (1b, A)', 'Recommandée chez tous les patients sauf contre-indication ; dose cible 5 mg/kg de poids réel par jour, individualisée selon le risque de poussée et de toxicité rétinienne (2b, B).')] },
+                { id: 'lupus_cutane', libelle: 'Lupus érythémateux discoïde ou subaigu', statut: 'amm', lignes: [] },
+                { id: 'lucite', libelle: 'Prévention des lucites', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Chloroquine': {
+            rcp: BDPM('65130778'),
+            indications: [
+                { id: 'paludisme', libelle: 'Traitement curatif et préventif du paludisme (selon les recommandations sur les chimiorésistances)', statut: 'amm', lignes: [] },
+                { id: 'pr', libelle: 'Traitement symptomatique d\'action lente de la polyarthrite rhumatoïde', statut: 'amm', note: 'Aucune place publiée par les sources retenues (EULAR 2022 ne cite que l\'hydroxychloroquine).', lignes: [] },
+                { id: 'lupus', libelle: 'Lupus érythémateux discoïde, subaigu ; appoint ou prévention des rechutes des lupus systémiques', statut: 'amm', note: 'EULAR 2023 recommande l\'hydroxychloroquine, pas la chloroquine.', lignes: [] },
+                { id: 'lucite', libelle: 'Prévention des lucites', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Diclofenac': {
+            rcp: BDPM('62431527'),
+            indications: AINS_RCP('Voltarène', [AINS_MICROCRIST, AINS_ABARTICULAIRE,
+                { id: 'dysmenorrhee', libelle: 'Dysménorrhée primaire après bilan étiologique', statut: 'amm', lignes: [] }])
+        },
+        'Ibuprofene': {
+            rcp: BDPM('65573720'),
+            indications: AINS_RCP('Brufen 400', [AINS_MICROCRIST, AINS_ABARTICULAIRE,
+                { id: 'douleur_fievre', libelle: 'Affections douloureuses d\'intensité légère à modérée, états fébriles', statut: 'amm', lignes: [] },
+                { id: 'dysmenorrhee', libelle: 'Dysménorrhée après recherche étiologique', statut: 'amm', lignes: [] }])
+        },
+        'Ketoprofene': {
+            rcp: BDPM('61165486'),
+            indications: AINS_RCP('Bi-Profénid LP', [AINS_MICROCRIST, AINS_ABARTICULAIRE,
+                { id: 'post_traumatique', libelle: 'Affections aiguës post-traumatiques bénignes de l\'appareil locomoteur', statut: 'amm', lignes: [] }])
+        },
+        'Naproxene': {
+            rcp: BDPM('63738842'),
+            indications: AINS_RCP('Apranax', [AINS_ABARTICULAIRE,
+                { id: 'stomatologie', libelle: 'Douleur des manifestations inflammatoires en stomatologie (courte durée)', statut: 'amm', lignes: [] },
+                { id: 'dysmenorrhee', libelle: 'Dysménorrhée après recherche étiologique', statut: 'amm', lignes: [] }])
+        },
+        'Indometacine': {
+            rcp: BDPM('66664685'),
+            indications: AINS_RCP('Indocid', [AINS_MICROCRIST, AINS_ABARTICULAIRE])
+        },
+        'Acide tiaprofenique': {
+            rcp: BDPM('61184134'),
+            indications: AINS_RCP('Surgam', [
+                { id: 'lombalgie', libelle: 'Lombalgies, affections aiguës post-traumatiques bénignes de l\'appareil locomoteur (courte durée)', statut: 'amm', lignes: [] },
+                { id: 'orl_stomato', libelle: 'Douleur des manifestations inflammatoires ORL et stomatologiques', statut: 'amm', lignes: [] },
+                { id: 'dysmenorrhee', libelle: 'Dysménorrhée après recherche étiologique', statut: 'amm', lignes: [] }])
+        },
+        'Nabumetone': {
+            rcp: BDPM('60774655'),
+            indications: AINS_RCP('Nabucom')
+        },
+        'Sulindac': {
+            rcp: BDPM('65862059'),
+            // La BDPM indique qu'Arthrocine « n'est ou ne sera bientôt plus disponible » : dit dans chaque note.
+            indications: AINS_RCP('Arthrocine', [AINS_ABARTICULAIRE]).map(i => Object.assign({}, i, { note: (i.note ? i.note + ' ' : '') + 'Arthrocine : la BDPM indique que la spécialité « n\'est ou ne sera bientôt plus disponible ».' }))
+        },
+        'Meloxicam': {
+            rcp: BDPM('67044235'),
+            indications: [
+                { id: 'arthrose_poussee', libelle: 'Poussées aiguës d\'arthrose : traitement de courte durée', statut: 'amm', lignes: [] },
+                { id: 'rhumatisme_inflammatoire', libelle: 'Polyarthrite rhumatoïde, spondylarthrite ankylosante : traitement symptomatique au long cours', statut: 'amm', note: NOTE_AINS, lignes: [] }
+            ]
+        },
+        'Aceclofenac': {
+            rcp: BDPM('66300735'),
+            indications: [
+                { id: 'arthrose', libelle: 'Douleur et inflammation de l\'arthrose', statut: 'amm', note: NOTE_AINS, lignes: [AINS_ARTHROSE_STOPP] },
+                { id: 'rhumatisme_inflammatoire', libelle: 'Douleur et inflammation de la polyarthrite rhumatoïde et de la spondylarthrite ankylosante', statut: 'amm', note: NOTE_AINS, lignes: [] }
+            ]
+        },
+        'Celecoxib': {
+            rcp: BDPM('68765423'),
+            indications: [
+                { id: 'arthrose', libelle: 'Soulagement des symptômes de l\'arthrose', statut: 'amm', note: NOTE_COX2, lignes: [AINS_ARTHROSE_STOPP] },
+                { id: 'rhumatisme_inflammatoire', libelle: 'Soulagement des symptômes de la polyarthrite rhumatoïde et de la spondylarthrite ankylosante', statut: 'amm', note: NOTE_COX2, lignes: [] }
+            ]
+        },
+        'Etoricoxib': {
+            rcp: BDPM('63964446'),
+            indications: [
+                { id: 'arthrose', libelle: 'Traitement symptomatique de l\'arthrose (60 mg)', statut: 'amm', note: NOTE_COX2 + ' Les autres indications des dosages supérieurs n\'ont pas été relues.', lignes: [AINS_ARTHROSE_STOPP] }
+            ]
+        },
+        'Piroxicam': {
+            rcp: BDPM('67214342'),
+            indications: [
+                { id: 'arthrose', libelle: 'Traitement symptomatique de l\'arthrose', statut: 'amm', note: NOTE_AINS, lignes: [
+                    L(2, 'Arthrose, polyarthrite rhumatoïde, spondylarthrite ankylosante', 'RCP', 'rubrique 4.1 (Feldene)', 'En raison de son profil de tolérance, pas en 1re intention lorsqu\'un AINS est indiqué.'), AINS_ARTHROSE_STOPP] },
+                { id: 'rhumatisme_inflammatoire', libelle: 'Traitement symptomatique de la polyarthrite rhumatoïde et de la spondylarthrite ankylosante', statut: 'amm', note: NOTE_AINS, lignes: [
+                    L(2, 'Arthrose, polyarthrite rhumatoïde, spondylarthrite ankylosante', 'RCP', 'rubrique 4.1 (Feldene)', 'En raison de son profil de tolérance, pas en 1re intention lorsqu\'un AINS est indiqué.')] }
+            ]
+        },
+        'Nimesulide': {
+            rcp: 'https://www.vidal.fr/actualites/3394-nexen-et-generiques-restriction-des-indications.html',
+            indications: [
+                { id: 'douleur_aigue', libelle: 'Douleur aiguë, dysménorrhée primaire : en seconde intention, 15 jours maximum', statut: 'amm',
+                  note: 'Libellé lu dans l\'information Vidal du 15/06/2012 sur la restriction d\'AMM (ANSM), le RCP n\'ayant pas pu être relu ; ne plus prescrire dans l\'arthrose douloureuse. Commercialisation actuelle non vérifiée.', lignes: [
+                    L(2, 'Douleur aiguë', 'RCP', 'restriction d\'AMM de 2012', 'En seconde intention, traitement de courte durée (15 jours maximum).')] }
+            ]
+        },
+        'Paracetamol': {
+            rcp: BDPM('60234100'),
+            indications: [
+                { id: 'douleur_fievre', libelle: 'Douleurs légères à modérées et/ou fièvre', statut: 'amm',
+                  note: 'STOPP p. 26 : plus de 3 g/24 h en cas de mauvais état nutritionnel (IMC < 18) ou d\'hépatopathie chronique — ce terrain est jugé par l\'analyse, pas par la grille.', lignes: [
+                    L(1, 'Douleur non arthrosique modérée à sévère', SS, 'p. 41', 'START : opioïde fort seulement après inefficacité du paracétamol, des AINS et des opioïdes faibles.')] }
+            ]
+        },
+        'Nefopam': {
+            rcp: BDPM('62580656'),
+            indications: [
+                { id: 'douleur_aigue', libelle: 'Affections douloureuses aiguës, notamment douleurs postopératoires', statut: 'amm', lignes: [
+                    EVITER(SA, 'RCP', 'rubrique 4.4 (Acupan)', 'En raison de ses effets anticholinergiques, le néfopam est déconseillé chez le sujet âgé.')] }
+            ]
+        },
+        'Baclofene': {
+            rcp: BDPM('60304050'),
+            indications: [
+                { id: 'spasticite', libelle: 'Contractures spastiques de la sclérose en plaques, des affections médullaires et d\'origine cérébrale', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Tizanidine': {
+            rcp: 'https://ansm.sante.fr/tableau-acces-derogatoire/sirdalud',
+            indications: [
+                { id: 'spasticite', libelle: 'Spasticité d\'origine cérébrale ou médullaire, en cas d\'échec ou d\'intolérance aux autres antispastiques', statut: 'aac', source_statut: 'ANSM_AAC_SIRDALUD', lignes: [
+                    L(2, 'Spasticité', 'ANSM_AAC_SIRDALUD', 'critères d\'octroi', 'Après échec ou intolérance des autres traitements antispastiques.')] }
+            ]
+        },
+        'Methocarbamol': {
+            rcp: BDPM('67212035'),
+            indications: [
+                { id: 'contractures', libelle: 'Contractures musculaires douloureuses, après échec des mesures non médicamenteuses et des traitements de 1re intention', statut: 'amm', lignes: [
+                    L(2, 'Contractures musculaires douloureuses', 'RCP', 'rubrique 4.1 (Lumirelax)', 'Quand les mesures non médicamenteuses et les traitements médicamenteux de 1re intention n\'ont pas suffi.')] }
+            ]
+        },
+        'Thiocolchicoside': {
+            rcp: BDPM('65617572'),
+            indications: [
+                { id: 'contractures_rachis', libelle: 'Traitement d\'appoint des contractures musculaires douloureuses en pathologie rachidienne aiguë (à partir de 16 ans)', statut: 'amm', lignes: [] }
             ]
         }
     };

@@ -74,13 +74,24 @@ sans redemander le domaine.
   bromocriptine, cinacalcet (résumé EPAR), testostérone, tiratricol : RCP sans place. **Sans fiche** :
   cortisone (aucune spécialité française retrouvée), estrogènes conjugués (« non utilisés en France »,
   HAS 2025 p. 12). **Lot 4 terminé.**
+- **Lot 5a — goutte, rhumatologie, AINS, myorelaxants** (6.85) : 28 fiches. ACR 2020 goutte (texte intégral,
+  cité par PICO) : allopurinol 1re (PICO 10, aussi START p. 34), fébuxostat 2e, colchicine/AINS/corticoïde 1re
+  dans l'accès (PICO 32), prophylaxie à l'instauration (PICO 9) ; STOPP p. 17 : colchicine seule > 3 mois en
+  « éviter » (indication découpée). Benzbromarone : AAC ANSM, 3e. EULAR 2022 PR (tableau 2) : méthotrexate 1re
+  (rec. 4), léflunomide 1re si méthotrexate impossible (rec. 5), hydroxychloroquine non hiérarchisée (texte).
+  EULAR 2023 lupus : hydroxychloroquine 1re (rec. 1). AINS : indications du RCP groupées (`AINS_RCP`), STOPP p. 16
+  « éviter » sur l'arthrose au long cours en 1re intention, ACR 1re dans l'arthrite microcristalline ;
+  piroxicam 2e (RCP), nimésulide 2e (restriction d'AMM 2012 lue par Vidal, RCP non relu). Paracétamol : START
+  p. 41 (avant l'opioïde fort). Néfopam : « déconseillé chez le sujet âgé » (RCP 4.4) en « éviter ».
+  Méthocarbamol 2e (RCP), tizanidine en AAC 2e. **Sans fiche** : cyclobenzaprine (aucune spécialité française).
+  Reportés au lot 5b : diazépam, gabapentine, prégabaline, tianeptine.
 
-## À faire (401 molécules, dans cet ordre)
+## À faire (373 molécules, dans cet ordre)
 
 Répartition proposée automatiquement à partir du libellé de classe, puis corrigée à la main :
 une molécule mal rangée se déplace sans cérémonie (le noter ici).
 
-### Lot 5 — Douleur, goutte, migraine, rhumatologie (62) — à faire
+### Lot 5 — Douleur, goutte, migraine, rhumatologie (62) — 5a fait (6.85), 5b à faire (opioïdes, migraine, douleur neuropathique, divers)
 
 Aceclofenac, Acide tiaprofenique, Allopurinol, Baclofene, Benzbromarone, Buprenorphine, Celecoxib, Chloroquine, Codeine, Colchicine, Cyclobenzaprine, Diazepam, Diclofenac, Dihydrocodeine, Eletriptan, Esketamine, Etoricoxib, Febuxostat, Fentanyl, Frovatriptan, Gabapentine, Hydromorphone, Hydroxychloroquine, Ibuprofene, Indometacine, Ketamine, Ketoprofene, Leflunomide, Loperamide, Meloxicam, Meperidine, Methadone, Methocarbamol, Methotrexate, Methylnaltrexone, Morphine, Nabumetone, Nalbuphine, Naloxegol, Naloxone, Naproxene, Naratriptan, Nefopam, Nimesulide, Oxycodone, Paracetamol, Pethidine, Piribedil, Piroxicam, Poudre d'opium, Pregabaline, Ropinirole, Rotigotine, Sulindac, Sumatriptan, Tapentadol, Thiocolchicoside, Tianeptine, Tizanidine, Tramadol, Trimebutine, Zolmitriptan
 
