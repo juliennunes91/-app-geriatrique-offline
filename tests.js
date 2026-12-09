@@ -5264,6 +5264,20 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.deepStrictEqual(ind('Metopimazine', 'nausees_vomissements').lignes, []);
         assert.ok(IDB.SOURCES.AAO_HNS_MENIERE_2020 && IDB.SOURCES.BEERS_2023);
     });
+    test('Antidépresseurs restants (7.45) : tricycliques, IMAO, eskétamine', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
+        // Tricycliques dans la dépression : STOPP p. 18 et consensus 2026 items 9, 14 → « éviter ».
+        ['Amitriptyline', 'Imipramine', 'Trimipramine', 'Doxepine', 'Dosulepine'].forEach(d =>
+            assert.strictEqual(cmp(d, 'edm', '2').niveau, 'eviter', d));
+        // Dans la douleur neuropathique, la place SFETD reste (1re ligne).
+        assert.strictEqual(cmp('Amitriptyline', 'douleur_neuro', '1').niveau, 'conforme');
+        assert.strictEqual(cmp('Fluvoxamine', 'edm', '1').niveau, 'conforme');
+        assert.strictEqual(cmp('Iproniazide', 'edm', '1').niveau, 'avant');
+        assert.strictEqual(cmp('Esketamine', 'edm_resistant', '2').niveau, 'avant');
+        assert.ok(/nitrosamines/.test(ind('Maprotiline', 'edm').note));
+        assert.strictEqual(IDB.deduireDepuisPrecisions('Amitriptyline', { indication_tca: 'douleur' }).indication, 'douleur_neuro');
+    });
 })();
 
 // ============================================================================

@@ -247,3 +247,7 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   reçoivent une ligne « éviter » Beers 2023 sur chacune de leurs indications : c'est le cas général du sujet âgé, comme le
   prasugrel ou l'α-bloquant. La place AAO-HNS (cure courte en crise de Ménière) est gardée à côté, non hiérarchisée. Une
   recommandation non relue (VPPB 2017) n'est pas citée.
+
+- **09/12/2026 — Lot 6b-1 antidépresseurs (7.45)** : un tricyclique dans la dépression reçoit « éviter » (consensus 2026
+  items 9, 14) en plus du rang 2 STOPP ; la clomipramine garde son rang 4 explicite (item 55). Les IMAO ne reçoivent pas de
+  rang du consensus (la phrase « dernier recours » est dans la discussion, pas dans un item) : dit en note.

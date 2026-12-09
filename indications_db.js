@@ -242,6 +242,16 @@
     });
     const EDM_SA_ISRS = ref => L(1, SA, C26, ref, 'ISRS en 1re intention dans l\'épisode dépressif caractérisé du sujet âgé.');
     const EDM_SA_IRSN = L(2, SA, C26, 'item 13', 'Après échec d\'un ISRS ou de la mirtazapine, en l\'absence d\'HTA mal contrôlée (contre-indication des IRSN).');
+    // Lot 6b-1 : tricycliques et autres antidépresseurs (consensus 2026, carnet STOPP p. 18).
+    const TCA_EDM = [
+        L(2, SA, 'STOPP_START_2024', 'p. 18', 'STOPP : tricyclique en 1re intention pour une dépression majeure.'),
+        EVITER(SA, C26, 'items 9, 14 et 40', 'Jamais en 1re ligne ; antidépresseurs à charge anticholinergique élevée à éviter chez le sujet âgé.')
+    ];
+    const TCA_DN = [
+        L(1, 'Douleur neuropathique', 'SFETD_DN_2020', 'tableau 1, p. 3-4', 'Tricycliques en 1re intention, comme la gabapentine et les IRSN.'),
+        L(null, SA, 'SFETD_DN_2020', 'p. 3 et 10', 'Chez le sujet âgé, tricycliques en 2e intention (accord d\'experts) ; non recommandés après 70 ans aux doses étudiées (p. 3).')
+    ];
+    const NOTE_IMAO = 'Consensus 2026 (discussion, p. 9) : comme la clomipramine, les IMAO sont réservés au dernier recours, après avis spécialisé, idéalement à l\'hôpital. Jamais associés à un ISRS, un IRSN ou un tricyclique (item 50).';
     const EDM_TNC_IRSN = L(2, TNC, SPC, 'p. 44 et tableau p. 46', 'Seconde intention, en cas de résistance au traitement de 1re ligne (sertraline, mirtazapine).');
 
     // ---------------------------------------------------------------- Cardiovasculaire
@@ -2742,6 +2752,94 @@
             rcp: BDPM('69503737'),
             indications: [
                 { id: 'nausees_vomissements', libelle: 'Traitement symptomatique des nausées et vomissements', statut: 'amm', note: 'Aucune recommandation lue ne la hiérarchise. RCP 4.4 : sédation et hypotension chez le sujet âgé. Pourvoyeur de parkinsonisme iatrogène (STOPP D23).', lignes: [] }
+            ]
+        },
+        // ------------------------------------------------ Lot 6b-1 : antidépresseurs restants
+        'Amitriptyline': {
+            rcp: BDPM('62633436'),
+            indications: [
+                { id: 'edm', libelle: 'Épisodes dépressifs majeurs de l\'adulte', statut: 'amm', precision: { indication_tca: 'depression' }, note: 'RCP 4.2 : après 65 ans, débuter à 10-25 mg/j, prudence au-delà de 100 mg/j.', lignes: TCA_EDM },
+                { id: 'douleur_neuro', libelle: 'Douleurs neuropathiques périphériques de l\'adulte', statut: 'amm', precision: { indication_tca: 'douleur' }, note: 'RCP 4.2 : débuter à 10-25 mg le soir, prudence au-delà de 75 mg/j.', lignes: TCA_DN },
+                { id: 'cephalees_tension', libelle: 'Traitement prophylactique des céphalées de tension de l\'adulte', statut: 'amm', lignes: [] },
+                { id: 'migraine_prophylaxie', libelle: 'Traitement de fond de la migraine de l\'adulte', statut: 'amm', note: 'Place dans la prophylaxie non relue dans ce lot.', lignes: [] }
+            ]
+        },
+        'Imipramine': {
+            rcp: BDPM('67117128'),
+            indications: [
+                { id: 'edm', libelle: 'Épisodes dépressifs majeurs', statut: 'amm', precision: { indication_tca: 'depression' }, note: 'RCP 4.2 : chez le sujet âgé, débuter à la moitié de la posologie minimale.', lignes: TCA_EDM },
+                { id: 'douleur_neuro', libelle: 'Douleurs neuropathiques de l\'adulte', statut: 'amm', precision: { indication_tca: 'douleur' }, lignes: TCA_DN }
+            ]
+        },
+        'Trimipramine': {
+            rcp: BDPM('63344192'),
+            indications: [
+                { id: 'edm', libelle: 'Épisodes dépressifs majeurs', statut: 'amm', note: 'RCP 4.2 : chez le sujet âgé, débuter à la moitié de la posologie minimale (chutes, confusion).', lignes: TCA_EDM }
+            ]
+        },
+        'Doxepine': {
+            rcp: BDPM('63940790'),
+            indications: [
+                { id: 'edm', libelle: 'Épisodes dépressifs majeurs', statut: 'amm', note: 'RCP 4.4 : sensibilité accrue du sujet âgé à l\'hypotension orthostatique et à la sédation.', lignes: TCA_EDM }
+            ]
+        },
+        'Dosulepine': {
+            rcp: BDPM('69699339'),
+            indications: [
+                { id: 'edm', libelle: 'Épisodes dépressifs majeurs', statut: 'amm', note: 'RCP 4.2 : chez le sujet âgé, débuter à la moitié de la posologie minimale (chutes, confusion).', lignes: TCA_EDM }
+            ]
+        },
+        'Maprotiline': {
+            rcp: BDPM('67798274'),
+            indications: [
+                { id: 'edm', libelle: 'Épisodes dépressifs majeurs', statut: 'amm', note: 'Indisponible : lots rappelés et production suspendue (nitrosamines), ne plus initier (ANSM, 29/07/2025). Imipraminique : iléus paralytique chez le sujet âgé ou alité (RCP 4.4). Non nommé par le carnet STOPP ni par le consensus 2026.', lignes: [] }
+            ]
+        },
+        'Fluvoxamine': {
+            rcp: BDPM('65470567'),
+            indications: [
+                { id: 'edm', libelle: 'Épisode dépressif majeur', statut: 'amm', note: 'Le consensus privilégie la sertraline parmi les ISRS (item 11). Inhibiteur puissant du CYP1A2 : interactions à rechercher (item 41). RCP 4.4 : augmentation posologique plus lente chez le sujet âgé.', lignes: [
+                    EDM_SA_ISRS('item 11')] },
+                { id: 'toc', libelle: 'Troubles obsessionnels compulsifs', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Iproniazide': {
+            rcp: BDPM('61561635'),
+            indications: [
+                { id: 'edm', libelle: 'Épisodes dépressifs majeurs de l\'adulte', statut: 'amm', note: NOTE_IMAO + ' RCP 4.4 : risque chez les sujets âgés ou débilités.', lignes: [
+                    L(2, 'Épisode dépressif majeur', 'RCP', 'rubrique 4.1', 'Les IMAO ne sont habituellement pas prescrits en 1re intention, en raison de l\'intervalle à respecter avant de passer à un autre antidépresseur.')] }
+            ]
+        },
+        'Moclobemide': {
+            rcp: BDPM('62439997'),
+            indications: [
+                { id: 'edm', libelle: 'Épisodes dépressifs majeurs', statut: 'amm', note: NOTE_IMAO, lignes: [] }
+            ]
+        },
+        'Tianeptine': {
+            rcp: BDPM('65411280'),
+            indications: [
+                { id: 'edm', libelle: 'Épisodes dépressifs majeurs', statut: 'amm', note: 'Écartée par le consensus 2026 (discussion, p. 10) : risque élevé de dépendance, cadre de prescription spécifique (ordonnance sécurisée, 28 jours). RCP : 2 comprimés/j au plus chez le sujet âgé fragile de moins de 55 kg ; hyponatrémies surtout chez le sujet âgé.', lignes: [] }
+            ]
+        },
+        'Esketamine': {
+            rcp: EMA('spravato'),
+            indications: [
+                { id: 'edm_resistant', libelle: 'Épisode dépressif caractérisé résistant, modéré à sévère, en association à un ISRS ou un IRSN', statut: 'amm', note: 'Pas de consensus chez le sujet âgé (consensus 2026, discussion p. 10). RCP 4.2 : dose initiale de 28 mg chez le sujet âgé.', lignes: [
+                    L(3, 'Épisode dépressif caractérisé résistant', 'RCP', 'rubrique 4.1', 'Après échec d\'au moins deux antidépresseurs différents au cours de l\'épisode actuel.')] },
+                { id: 'urgence_psychiatrique', libelle: 'Épisode dépressif caractérisé modéré à sévère constituant une urgence psychiatrique, traitement aigu à court terme, avec un antidépresseur oral', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Bupropion': {
+            rcp: BDPM('64556383'),
+            indications: [
+                { id: 'sevrage_tabagique', libelle: 'Aide au sevrage tabagique avec soutien de la motivation, en cas de dépendance à la nicotine', statut: 'amm', note: 'Seule indication française (Zyban LP). RCP 4.2 : 150 mg/j en une prise chez le sujet âgé. Place dans le sevrage tabagique non relue dans ce lot.', lignes: [] }
+            ]
+        },
+        'Millepertuis': {
+            rcp: BDPM('60448702'),
+            indications: [
+                { id: 'symptomes_depressifs_legers', libelle: 'Traitement à court terme des symptômes dépressifs légers', statut: 'amm', note: 'Inducteur puissant (CYP3A4, CYP2C9, CYP2C19, P-gp) : contre-indiqué avec AVK, digoxine, vérapamil, anticonvulsivants, immunosuppresseurs… (RCP 4.5). Aucune recommandation lue ne lui donne de place.', lignes: [] }
             ]
         },
         'Tropatepine': {
