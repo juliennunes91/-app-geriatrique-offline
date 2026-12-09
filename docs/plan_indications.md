@@ -203,7 +203,7 @@ sans redemander le domaine.
 - **Lot 9 — urologie et néphrologie (8.25)** : 20 fiches. HBP (`EAU_MLUTS_2026`) : α1-bloquant 1re (5.2.1) ; tamsulosine et
   alfuzosine gardent `HBP_ALPHA` (STOPP p. 25, chuteur, « éviter »), la silodosine en est exceptée ; finastéride et dutastéride
   non hiérarchisés (EAU 5.2.2 et START p. 39). Hyperactivité vésicale : anticholinergique ou mirabégron 1re après la rééducation
-  (`EAU_FLUTS_2026`), non hiérarchisés chez l'homme ; anticholinergique « éviter » chez le chuteur (STOPP p. 25), STOPP p. 23 et
+  (`EAU_FLUTS_2026`), non hiérarchisés chez l'homme ; anticholinergique chez le chuteur (STOPP p. 25) en note depuis 8.26 (jugé trop strict par Julien), STOPP p. 23 et
   Beers en note. Desmopressine : nycturie « éviter » (RCP 4.3 dès 65 ans, Beers p. 2062). Sildénafil et tadalafil : dysfonction
   érectile 1re (START p. 39), HTAP sans place (ESC/ERS non relue), tadalafil 5 mg non hiérarchisé dans l'HBP. Bicarbonate :
   KDIGO 2024 PP 3.10.1 (bicarbonate < 18) sans rang ; Kayexalate, Lokelma, potassium, flavoxate : sans place. **Sans fiche** :

@@ -300,8 +300,8 @@ Sans fiche : carbinoxamine, clémastine, bromphéniramine. Lot 8 terminé.
 
 **Lot 9 — urologie et néphrologie (8.25)** : 20 fiches. `HBP_A1_EAU` (EAU 2026 homme 5.2.1, 1re) + `HBP_ALPHA` (STOPP p. 25,
 « éviter » chez le chuteur, sauf silodosine) ; `HBP_5ARI` sans rang (EAU 5.2.2, START p. 39). `HAV_ANTIM` : 1re après rééducation
-chez la femme (EAU 2026 femme 4.1.4.b.1.d), sans rang chez l'homme, « éviter » chez le chuteur (STOPP p. 25) ; `NOTE_ANTIM`
-(STOPP p. 23, Beers tableau 3). Desmopressine : nycturie « éviter » (RCP 4.3 ≥ 65 ans, Beers p. 2062). `PDE5_DE` (START p. 39).
+chez la femme (EAU 2026 femme 4.1.4.b.1.d), sans rang chez l'homme ; le chuteur (STOPP p. 25) est dit dans `NOTE_ANTIM` (8.26 : « éviter » jugé trop
+strict), avec STOPP p. 23 et Beers tableau 3. Desmopressine : nycturie « éviter » (RCP 4.3 ≥ 65 ans, Beers p. 2062). `PDE5_DE` (START p. 39).
 Bicarbonate : `KDIGO_CKD_2024` PP 3.10.1, sans rang. Le carnet place le critère « α-bloquant chez le chuteur » p. 25 (pas p. 24).
 
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs

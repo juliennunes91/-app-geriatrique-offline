@@ -5308,10 +5308,12 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.strictEqual(cmp('Silodosine', 'hbp', '1').niveau, 'conforme');
         ['Tamsulosine', 'Alfuzosine'].forEach(d => assert.strictEqual(cmp(d, 'hbp', '1').niveau, 'eviter', d));
         ['Finastéride', 'Dutastéride'].forEach(d => assert.ok(ind(d, 'hbp').lignes.every(l => l.rang === null), d));
-        // Hyperactivité vésicale : anticholinergique ou β3 après la rééducation ; anticholinergique chez le chuteur : éviter.
+        // Hyperactivité vésicale : anticholinergique ou β3 après la rééducation ; le chuteur (STOPP p. 25) est en note (8.26).
         assert.strictEqual(cmp('Mirabegron', 'hav', '1').niveau, 'conforme');
-        ['Oxybutynine', 'Solifenacine', 'Toltérodine', 'Trospium', 'Fesoterodine', 'Darifenacin'].forEach(d =>
-            assert.strictEqual(cmp(d, 'hav', '1').niveau, 'eviter', d));
+        ['Oxybutynine', 'Solifenacine', 'Toltérodine', 'Trospium', 'Fesoterodine', 'Darifenacin'].forEach(d => {
+            assert.strictEqual(cmp(d, 'hav', '1').niveau, 'conforme', d);
+            assert.ok(/p\. 25/.test(ind(d, 'hav').note), d);
+        });
         // Desmopressine : nycturie contre-indiquée à partir de 65 ans (RCP 4.3, Beers).
         assert.strictEqual(cmp('Desmopressine', 'nycturie', '').niveau, 'eviter');
         assert.strictEqual(ind('Desmopressine', 'diabete_insipide').lignes.length, 0);

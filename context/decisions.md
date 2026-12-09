@@ -278,3 +278,5 @@ Format : date — décision — raison. Ajouter en fin de fichier.
 - **09/12/2026 — Lot 9 (8.25)** : le critère STOPP p. 25 « chez le patient à risque de chutes » reste une ligne « éviter » (comme
   `HBP_ALPHA` du lot 2b-1) pour les α-bloquants de l'HBP et les anticholinergiques de l'hyperactivité vésicale : la chute est le
   cas général en gériatrie. Les critères de terrain précis (STOPP p. 23 démence, glaucome, résidu ; mirabégron et HTA) vont en note.
+- **09/12/2026 — 8.26** : Julien juge « un peu trop strict » le « éviter » des anticholinergiques de l'hyperactivité vésicale
+  chez le chuteur : le critère STOPP p. 25 passe en note (`NOTE_ANTIM`). `HBP_ALPHA` (α-bloquant de l'HBP chez le chuteur) reste « éviter ».
