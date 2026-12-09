@@ -181,6 +181,15 @@ sans redemander le domaine.
   Dompéridone (QT, > 60 ans au RCP), tiémonium, phloroglucinol, trimébutine, mébévérine, alvérine, anétholtrithione : sans
   place. **Sans fiche** : casopitant (jamais commercialisé), dicyclomine et propanthéline (aucune spécialité française
   trouvée). Lot 7 terminé.
+- **Lot 8a — BPCO et asthme (8.05)** : 19 fiches. BPCO : critères GOLD 2023 du carnet (p. 37-38, figures lues) — un
+  bronchodilatateur de longue durée en 1re dans le groupe A, LABA + LAMA en 1re dans les groupes B et E, trithérapie en
+  **2e** (exacerbations, éosinophiles ≥ 100 ; d'emblée si ≥ 300 dans le groupe E, dit dans le texte), roflumilast en 3e.
+  Corticoïde + LABA sans LAMA dans la BPCO : indication de l'AMM **sans place**, en note. Exacerbation : β2-mimétique ±
+  anticholinergique de courte durée (GOLD 2026 guide de poche p. 41 ; ses figures, en images, n'ont pas pu être lues).
+  Asthme (GINA 2026, guide de synthèse) : corticoïde-formotérol 1re (voie 1) ; corticoïde seul, corticoïde + LABA,
+  β2-mimétique de secours, LAMA au palier 5, montélukast : lignes **non hiérarchisées** (voie 2 ou option) ; théophylline
+  orale « éviter » (p. 27). Aminophylline 2e par son RCP. La précision `composition` (seul / LAMA + LABA / corticoïde + LABA /
+  trithérapie) choisit l'indication ; chaque association porte le `rcp` de sa spécialité (EPAR ou BDPM).
 
 ## À faire (373 molécules, dans cet ordre)
 
@@ -203,7 +212,7 @@ Amisulpride, Amitriptyline, Amoxapine, Asenapine, Bromazepam, Bupropion, Buspiro
 
 Alginate de sodium / bicarbonate, Alverine, Anetholtrithione, Aprepitant, Bisacodyl, Casopitant, Cimetidine, Clidinium, Dicyclomine, Domperidone, Esomeprazole, Famotidine, Fosaprepitant, Ispaghul, Lactitol, Lactulose, Lansoprazole, Macrogol, Mebeverine, Metoclopramide, Omeprazole, Ondansetron, Pantoprazole, Paraffine, Phloroglucinol, Phosphate d'aluminium, Propantheline, Rabeprazole, Ranitidine, Rifaximine, Scopolamine, Sennosides, Sorbitol, Sterculia, Sucralfate, Tiemonium, Loperamide, Trimebutine (venus du lot 5)
 
-### Lot 8 — Respiratoire et allergie (40) — à faire
+### Lot 8 — Respiratoire et allergie (40) — en cours (8a BPCO et asthme 8.05)
 
 Alimemazine, Aminophylline, Beclometasone, Brompheniramine, Budesonide, Carbinoxamine, Cetirizine, Chlorpheniramine, Ciclesonide, Clemastine, Cyproheptadine, Delamanide, Desloratadine, Dexchlorpheniramine, Dextromethorphane, Ephedrine, Fexofenadine, Fluticasone, Formoterol, Glycopyrronium, Guaifenesine, Indacaterol, Ipratropium, Levocetirizine, Loratadine, Mequitazine, Mometasone, Montelukast, Olodaterol, Pheniramine, Promethazine, Roflumilast, Salbutamol, Salmeterol, Terbutaline, Theophylline, Tiotropium, Triprolidine, Umeclidinium, Varenicline
 

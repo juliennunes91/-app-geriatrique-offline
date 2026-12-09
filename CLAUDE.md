@@ -286,6 +286,12 @@ Sterculia sous opioïde : START p. 41 en note seulement (alerte d'obstruction de
 métoclopramide (indication symptomatique seulement — l'oncologie garde la MASCC, Beers en note), scopolamine (mal des
 transports), clidinium. Sans fiche : casopitant, dicyclomine, propanthéline. Lot 7 terminé.
 
+**Lot 8a — BPCO et asthme (8.05)** : 19 fiches. Indications découpées par la précision `composition` (`seul`, `laba`, `ics_laba`,
+`triple`) ; chaque association porte son `rcp`. BPCO : `BPCO_BD1`, `BPCO_DOUBLE` (1re), `BPCO_TRIPLE` (2e), `BPCO_ROFLU` (3e) —
+carnet GOLD 2023 p. 37-38 (source `STOPP_START_2024`) ; `BPCO_EXAC_BD` (`GOLD_2026` p. 41). Corticoïde + LABA dans la BPCO :
+`NOTE_ICS_LABA_BPCO`, sans ligne. Asthme (`GINA_2026`) : `ASTHME_ICS_FORMO` 1re, les autres sans rang ; théophylline « éviter ».
+Piège : les constantes posées avant `EDM_TNC_IRSN` ne peuvent pas employer `SS`, déclaré plus bas — écrire `'STOPP_START_2024'`.
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour

@@ -5301,6 +5301,25 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.strictEqual(ind('Midazolam', 'crise_comportementale_tnc').statut, 'hors_amm');
         assert.strictEqual(IDB.indicationsDe('Bromazepam').indications[0].lignes.length, 0);
     });
+    test('BPCO et asthme (8.05) : carnet GOLD 2023 p. 37-38, GOLD 2026, GINA 2026', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
+        // BPCO : un bronchodilatateur ou LABA + LAMA d'emblée, trithérapie en 2e, roflumilast en 3e.
+        ['Tiotropium', 'Umeclidinium', 'Glycopyrronium', 'Indacaterol', 'Olodaterol'].forEach(d =>
+            assert.strictEqual(cmp(d, 'bpco_laba', '1').niveau, 'conforme', d));
+        ['Umeclidinium', 'Glycopyrronium', 'Budesonide', 'Beclometasone', 'Fluticasone'].forEach(d =>
+            assert.strictEqual(cmp(d, 'bpco_triple', '1').niveau, 'avant', d));
+        assert.strictEqual(cmp('Roflumilast', 'bpco_severe', '2').niveau, 'avant');
+        // Corticoïde + LABA sans LAMA dans la BPCO : aucune place, dit en note.
+        ['Budesonide', 'Beclometasone', 'Fluticasone', 'Salmeterol', 'Formoterol'].forEach(d =>
+            assert.ok(ind(d, 'bpco_ics_laba').lignes.length === 0 && /trithérapie/.test(ind(d, 'bpco_ics_laba').note), d));
+        // Asthme : voie 1 corticoïde-formotérol, théophylline orale non recommandée.
+        assert.strictEqual(cmp('Budesonide', 'asthme_ics_laba', '1').niveau, 'conforme');
+        assert.strictEqual(cmp('Theophylline', 'asthme', '').niveau, 'eviter');
+        // La composition du dispositif choisit l'indication.
+        assert.strictEqual(IDB.deduireDepuisPrecisions('Umeclidinium', { composition: 'triple' }).indication, 'bpco_triple');
+        assert.strictEqual(IDB.deduireDepuisPrecisions('Tiotropium', { composition: 'laba' }).indication, 'bpco_laba');
+    });
     test('Antiémétiques et antispasmodiques (7.95) : MASCC/ESMO 2023, Beers 2023 p. 2062', () => {
         const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
         const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);

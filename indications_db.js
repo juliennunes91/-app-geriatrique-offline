@@ -225,6 +225,16 @@
             ref: 'Herrstedt J et al. 2023 MASCC and ESMO guideline update for the prevention of chemotherapy- and radiotherapy-induced nausea and vomiting. ESMO Open 2024;9(2):102195 — risque élevé (NK1 + 5-HT3 + dexaméthasone + olanzapine, I A), carboplatine AUC ≥ 5 (NK1 + 5-HT3 + dexaméthasone, I A), risque modéré (5-HT3 + dexaméthasone, II C), risque faible (un seul antiémétique : dexaméthasone, 5-HT3 ou antidopaminergique comme le métoclopramide, II B)',
             lecture: 'texte intégral (les 20 000 derniers caractères, radiothérapie comprise, non relus)'
         },
+        GINA_2026: {
+            court: 'GINA 2026 (asthme)',
+            ref: 'Global Initiative for Asthma. Summary Guide for Asthma Management and Prevention, 2026 (d\'après la Global Strategy 2026) — p. 15 (pas de β2-mimétique de courte durée seul), p. 23-26 (paliers, voie 1 corticoïde-formotérol, voie 2), p. 27 (antileucotriènes, théophylline orale non recommandée)',
+            lecture: 'texte intégral du guide de synthèse (les 20 000 derniers caractères non relus)'
+        },
+        GOLD_2026: {
+            court: 'GOLD 2026 (BPCO, guide de poche)',
+            ref: 'Global Initiative for Chronic Obstructive Lung Disease. Pocket Guide to COPD Diagnosis, Management, and Prevention, 2026 — p. 41 (exacerbations : β2-mimétique de courte durée ± anticholinergique de courte durée en premier ; méthylxanthines non recommandées)',
+            lecture: 'texte du guide de poche ; les figures de traitement (images) n\'ont pas pu être lues — la stratégie de fond vient du carnet STOPP/START (GOLD 2023, p. 37-38)'
+        },
         ANSM_AAC_PIMAVANSERINE: {
             court: 'ANSM — accès compassionnel pimavansérine',
             ref: 'ANSM, tableau des accès dérogatoires : Nuplazid (pimavansérine), critères d\'octroi mis à jour le 22/04/2026',
@@ -306,6 +316,20 @@
     // Lot 7b-2 : antiémétiques, antispasmodiques.
     const CINV_NK1 = L(1, 'chimiothérapie hautement émétisante, ou carboplatine AUC ≥ 5', 'MASCC_ESMO_2023', 'risque élevé et carboplatine (I A)', 'En association : anti-NK1 + sétron + dexaméthasone (+ olanzapine si risque élevé), avant la chimiothérapie.');
     const NOTE_SPASMO = 'Aucune recommandation lue ne hiérarchise les antispasmodiques musculotropes.';
+    // Lot 8a : BPCO (carnet STOPP/START p. 22, 37-38 — GOLD 2023 ; GOLD 2026 p. 41) et asthme (GINA 2026).
+    const G23 = 'p. 37 (critères GOLD 2023)', G23S = 'p. 38 (critères GOLD 2023)';
+    const BPCO_BD1 = L(1, 'BPCO, groupe A (0 ou 1 exacerbation modérée)', 'STOPP_START_2024', G23, 'Un bronchodilatateur de longue durée d\'action (LABA ou LAMA).');
+    const BPCO_DOUBLE = L(1, 'BPCO, groupes B et E', 'STOPP_START_2024', G23, 'LABA + LAMA, en un seul inhalateur de préférence.');
+    const BPCO_TRIPLE = L(2, 'BPCO : exacerbations sous LABA + LAMA, éosinophiles ≥ 100/µL', 'STOPP_START_2024', G23S, 'Ajout du corticoïde inhalé ; envisageable d\'emblée dans le groupe E si éosinophiles ≥ 300/µL (p. 37).');
+    const BPCO_ROFLU = L(3, 'BPCO : VEMS < 50 % et bronchite chronique, exacerbations sous LABA + LAMA (± corticoïde inhalé)', 'STOPP_START_2024', G23S, 'Roflumilast en ajout.');
+    const BPCO_EXAC_BD = L(1, 'exacerbation de BPCO', 'GOLD_2026', 'p. 41', 'β2-mimétique de courte durée, avec ou sans anticholinergique de courte durée, en bronchodilatateur initial.');
+    const NOTE_ICS_LABA_BPCO = 'Le carnet (GOLD 2023, p. 37-38) ne fait pas de place à l\'association corticoïde inhalé + LABA sans LAMA dans la BPCO : le corticoïde y entre en trithérapie, chez le patient qui s\'aggrave avec des éosinophiles élevés.';
+    const ASTHME_ICS_FORMO = L(1, 'asthme, voie 1 de GINA (paliers 1 à 4)', 'GINA_2026', 'p. 23-24', 'Corticoïde + formotérol à faible dose à la demande (paliers 1-2), puis en traitement de fond et de secours (paliers 3-4).');
+    const ASTHME_ICS = L(null, 'asthme, voie 2 de GINA (palier 2)', 'GINA_2026', 'p. 23, 25', 'Corticoïde inhalé à faible dose en traitement de fond ; GINA préfère la voie 1 (corticoïde-formotérol).');
+    const ASTHME_ICS_LABA = L(null, 'asthme, voie 2 de GINA (paliers 3-4)', 'GINA_2026', 'p. 23, 25', 'Corticoïde + LABA en traitement de fond, avec un bronchodilatateur de secours.');
+    const ASTHME_TRIPLE = L(null, 'asthme non contrôlé sous corticoïde + LABA (palier 5)', 'GINA_2026', 'p. 23, 26', 'LAMA en ajout, après évaluation spécialisée.');
+    const ASTHME_SABA = L(null, 'asthme, voie 2 de GINA (secours)', 'GINA_2026', 'p. 15, 23, 25', 'Secours ; jamais seul : un corticoïde inhalé l\'accompagne.');
+    const NOTE_LABA_SEUL = 'Un LABA ne se prescrit jamais sans corticoïde inhalé dans l\'asthme (RCP 4.1 : « en association avec un traitement anti-inflammatoire continu »).';
     const EDM_TNC_IRSN = L(2, TNC, SPC, 'p. 44 et tableau p. 46', 'Seconde intention, en cas de résistance au traitement de 1re ligne (sertraline, mirtazapine).');
 
     // ---------------------------------------------------------------- Cardiovasculaire
@@ -3414,6 +3438,159 @@
             rcp: BDPM('69980699'),
             indications: [
                 { id: 'hyposialie', libelle: 'Traitement d\'appoint des hyposialies (médicamenteuses, post-radiothérapiques, de la sénescence) et des insuffisances de sécrétion lacrymale', statut: 'amm', note: 'Devant une bouche sèche, rechercher d\'abord un médicament anticholinergique en cause. Aucune recommandation lue ne la hiérarchise.', lignes: [] }
+            ]
+        },
+        // ------------------------------------------------ Lot 8a : BPCO et asthme
+        'Tiotropium': {
+            rcp: BDPM('62828920'),
+            indications: [
+                { id: 'bpco', libelle: 'BPCO : traitement bronchodilatateur continu (seul)', statut: 'amm', precision: { composition: 'seul' }, note: 'STOPP p. 22 : LAMA à éviter en cas de glaucome à angle fermé ou d\'obstacle à la vidange vésicale.', lignes: [BPCO_BD1] },
+                { id: 'bpco_laba', libelle: 'BPCO : traitement bronchodilatateur continu, associé à l\'olodatérol (Spiolto)', statut: 'amm', rcp: BDPM('63620349'), precision: { composition: 'laba' }, lignes: [BPCO_DOUBLE] },
+                { id: 'asthme_severe', libelle: 'Asthme sévère avec exacerbation dans l\'année : traitement additionnel continu (Respimat)', statut: 'amm', lignes: [ASTHME_TRIPLE] }
+            ]
+        },
+        'Umeclidinium': {
+            rcp: EMA('incruse-ellipta'),
+            indications: [
+                { id: 'bpco', libelle: 'BPCO : traitement bronchodilatateur continu (Incruse)', statut: 'amm', precision: { composition: 'seul' }, note: 'STOPP p. 22 : glaucome à angle fermé, obstacle à la vidange vésicale.', lignes: [BPCO_BD1] },
+                { id: 'bpco_laba', libelle: 'BPCO : traitement bronchodilatateur continu, associé au vilantérol (Anoro)', statut: 'amm', rcp: EMA('anoro-ellipta'), precision: { composition: 'laba' }, lignes: [BPCO_DOUBLE] },
+                { id: 'bpco_triple', libelle: 'BPCO modérée à sévère insuffisamment traitée par corticoïde + LABA : trithérapie (Trelegy)', statut: 'amm', rcp: EMA('trelegy-ellipta'), precision: { composition: 'triple' }, lignes: [BPCO_TRIPLE] }
+            ]
+        },
+        'Glycopyrronium': {
+            rcp: EMA('seebri-breezhaler'),
+            indications: [
+                { id: 'bpco', libelle: 'BPCO : traitement bronchodilatateur continu (Seebri)', statut: 'amm', precision: { composition: 'seul' }, note: 'STOPP p. 22 : glaucome à angle fermé, obstacle à la vidange vésicale.', lignes: [BPCO_BD1] },
+                { id: 'bpco_laba', libelle: 'BPCO : traitement bronchodilatateur continu, associé à l\'indacatérol (Ultibro)', statut: 'amm', rcp: EMA('ultibro-breezhaler'), precision: { composition: 'laba' }, lignes: [BPCO_DOUBLE] },
+                { id: 'bpco_triple', libelle: 'BPCO modérée à sévère insuffisamment traitée par corticoïde + LABA ou LABA + LAMA : trithérapie (Trimbow, Trixeo)', statut: 'amm', rcp: EMA('trimbow'), precision: { composition: 'triple' }, lignes: [BPCO_TRIPLE] }
+            ]
+        },
+        'Indacaterol': {
+            rcp: EMA('onbrez-breezhaler'),
+            indications: [
+                { id: 'bpco', libelle: 'BPCO : traitement bronchodilatateur continu (Onbrez)', statut: 'amm', precision: { composition: 'seul' }, lignes: [BPCO_BD1] },
+                { id: 'bpco_laba', libelle: 'BPCO : associé au glycopyrronium (Ultibro)', statut: 'amm', rcp: EMA('ultibro-breezhaler'), precision: { composition: 'laba' }, lignes: [BPCO_DOUBLE] },
+                { id: 'asthme_ics_laba', libelle: 'Asthme insuffisamment contrôlé par corticoïde inhalé et β2-mimétique de courte durée : associé à la mométasone (Atectura)', statut: 'amm', rcp: EMA('atectura-breezhaler'), precision: { composition: 'ics_laba' }, lignes: [ASTHME_ICS_LABA] },
+                { id: 'asthme_triple', libelle: 'Asthme non contrôlé sous LABA + corticoïde à forte dose avec exacerbation : trithérapie (Enerzair)', statut: 'amm', rcp: EMA('enerzair-breezhaler'), precision: { composition: 'triple' }, lignes: [ASTHME_TRIPLE] }
+            ]
+        },
+        'Olodaterol': {
+            rcp: BDPM('64559568'),
+            indications: [
+                { id: 'bpco', libelle: 'BPCO : traitement bronchodilatateur continu (Striverdi)', statut: 'amm', precision: { composition: 'seul' }, lignes: [BPCO_BD1] },
+                { id: 'bpco_laba', libelle: 'BPCO : associé au tiotropium (Spiolto)', statut: 'amm', rcp: BDPM('63620349'), precision: { composition: 'laba' }, lignes: [BPCO_DOUBLE] }
+            ]
+        },
+        'Formoterol': {
+            rcp: BDPM('66732677'),
+            indications: [
+                { id: 'asthme', libelle: 'Asthme : traitement symptomatique continu, associé à un corticoïde inhalé ; asthme d\'effort (Foradil)', statut: 'amm', precision: { composition: 'seul' }, note: NOTE_LABA_SEUL, lignes: [] },
+                { id: 'bpco', libelle: 'BPCO : obstruction bronchique (Foradil)', statut: 'amm', precision: { composition: 'seul' }, lignes: [BPCO_BD1] },
+                { id: 'asthme_ics_laba', libelle: 'Asthme : associé au budésonide ou à la béclométasone, en traitement de fond et de secours (DuoResp, Symbicort, Innovair)', statut: 'amm', rcp: EMA('duoresp-spiromax'), precision: { composition: 'ics_laba' }, lignes: [ASTHME_ICS_FORMO] },
+                { id: 'bpco_ics_laba', libelle: 'BPCO avec VEMS < 70 % et exacerbations malgré un bronchodilatateur de longue durée : associé au budésonide (DuoResp)', statut: 'amm', rcp: EMA('duoresp-spiromax'), note: NOTE_ICS_LABA_BPCO, lignes: [] },
+                { id: 'bpco_triple', libelle: 'BPCO modérée à sévère : trithérapie (Trimbow, Trixeo)', statut: 'amm', rcp: EMA('trimbow'), precision: { composition: 'triple' }, lignes: [BPCO_TRIPLE] }
+            ]
+        },
+        'Salmeterol': {
+            rcp: BDPM('69163238'),
+            indications: [
+                { id: 'asthme', libelle: 'Asthme : traitement symptomatique continu, associé à un corticoïde inhalé ; asthme d\'effort (Serevent)', statut: 'amm', precision: { composition: 'seul' }, note: NOTE_LABA_SEUL, lignes: [] },
+                { id: 'bpco', libelle: 'BPCO : traitement symptomatique (Serevent)', statut: 'amm', precision: { composition: 'seul' }, lignes: [BPCO_BD1] },
+                { id: 'asthme_ics_laba', libelle: 'Asthme : associé à la fluticasone en traitement continu (Seretide)', statut: 'amm', rcp: BDPM('60569419'), precision: { composition: 'ics_laba' }, lignes: [ASTHME_ICS_LABA] },
+                { id: 'bpco_ics_laba', libelle: 'BPCO avec VEMS < 60 %, exacerbations répétées et symptômes malgré un bronchodilatateur continu (Seretide)', statut: 'amm', rcp: BDPM('60569419'), note: NOTE_ICS_LABA_BPCO, lignes: [] }
+            ]
+        },
+        'Budesonide': {
+            rcp: BDPM('68441909'),
+            indications: [
+                { id: 'asthme', libelle: 'Asthme persistant : traitement continu anti-inflammatoire (Pulmicort)', statut: 'amm', precision: { composition: 'seul' }, lignes: [ASTHME_ICS] },
+                { id: 'asthme_ics_laba', libelle: 'Asthme : associé au formotérol, en traitement de fond et de secours (DuoResp, Symbicort)', statut: 'amm', rcp: EMA('duoresp-spiromax'), precision: { composition: 'ics_laba' }, lignes: [ASTHME_ICS_FORMO] },
+                { id: 'bpco_ics_laba', libelle: 'BPCO avec VEMS < 70 % et exacerbations malgré un bronchodilatateur de longue durée : associé au formotérol', statut: 'amm', rcp: EMA('duoresp-spiromax'), note: NOTE_ICS_LABA_BPCO, lignes: [] },
+                { id: 'bpco_triple', libelle: 'BPCO modérée à sévère : trithérapie (Trixeo)', statut: 'amm', rcp: EMA('trixeo-aerosphere'), precision: { composition: 'triple' }, lignes: [BPCO_TRIPLE] }
+            ]
+        },
+        'Beclometasone': {
+            rcp: BDPM('67089369'),
+            indications: [
+                { id: 'asthme', libelle: 'Asthme persistant : traitement continu anti-inflammatoire (Qvar)', statut: 'amm', precision: { composition: 'seul' }, lignes: [ASTHME_ICS] },
+                { id: 'asthme_ics_laba', libelle: 'Asthme : associé au formotérol (Innovair)', statut: 'amm', rcp: BDPM('60701778'), precision: { composition: 'ics_laba' }, lignes: [ASTHME_ICS_FORMO] },
+                { id: 'bpco_ics_laba', libelle: 'BPCO sévère (VEMS < 50 %) avec exacerbations répétées malgré un bronchodilatateur de longue durée : associé au formotérol (Innovair)', statut: 'amm', rcp: BDPM('60701778'), note: NOTE_ICS_LABA_BPCO, lignes: [] },
+                { id: 'bpco_triple', libelle: 'BPCO modérée à sévère : trithérapie (Trimbow)', statut: 'amm', rcp: EMA('trimbow'), precision: { composition: 'triple' }, lignes: [BPCO_TRIPLE] },
+                { id: 'asthme_triple', libelle: 'Asthme non contrôlé sous LABA + corticoïde avec exacerbation : trithérapie (Trimbow)', statut: 'amm', rcp: EMA('trimbow'), lignes: [ASTHME_TRIPLE] }
+            ]
+        },
+        'Fluticasone': {
+            rcp: BDPM('64115257'),
+            indications: [
+                { id: 'asthme', libelle: 'Asthme persistant : traitement continu anti-inflammatoire (Flixotide)', statut: 'amm', precision: { composition: 'seul' }, lignes: [ASTHME_ICS] },
+                { id: 'asthme_ics_laba', libelle: 'Asthme : associé au salmétérol ou au vilantérol (Seretide, Relvar)', statut: 'amm', rcp: BDPM('60569419'), precision: { composition: 'ics_laba' }, lignes: [ASTHME_ICS_LABA] },
+                { id: 'bpco_ics_laba', libelle: 'BPCO avec exacerbations malgré un bronchodilatateur (Seretide, Relvar)', statut: 'amm', rcp: EMA('relvar-ellipta'), note: NOTE_ICS_LABA_BPCO, lignes: [] },
+                { id: 'bpco_triple', libelle: 'BPCO modérée à sévère : trithérapie (Trelegy)', statut: 'amm', rcp: EMA('trelegy-ellipta'), precision: { composition: 'triple' }, lignes: [BPCO_TRIPLE] }
+            ]
+        },
+        'Mometasone': {
+            rcp: BDPM('60268519'),
+            indications: [
+                { id: 'asthme', libelle: 'Asthme persistant : traitement continu (Asmanex)', statut: 'amm', precision: { composition: 'seul' }, lignes: [ASTHME_ICS] },
+                { id: 'asthme_ics_laba', libelle: 'Asthme : associée à l\'indacatérol (Atectura)', statut: 'amm', rcp: EMA('atectura-breezhaler'), precision: { composition: 'ics_laba' }, lignes: [ASTHME_ICS_LABA] },
+                { id: 'asthme_triple', libelle: 'Asthme : trithérapie (Enerzair)', statut: 'amm', rcp: EMA('enerzair-breezhaler'), precision: { composition: 'triple' }, lignes: [ASTHME_TRIPLE] }
+            ]
+        },
+        'Ciclesonide': {
+            rcp: BDPM('66052179'),
+            indications: [
+                { id: 'asthme', libelle: 'Asthme persistant : traitement continu (adulte, adolescent)', statut: 'amm', lignes: [ASTHME_ICS] }
+            ]
+        },
+        'Salbutamol': {
+            rcp: 'https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0440104.htm',
+            indications: [
+                { id: 'crise_asthme', libelle: 'Crise et exacerbation d\'asthme', statut: 'amm', lignes: [ASTHME_SABA] },
+                { id: 'exacerbation_bpco', libelle: 'Exacerbation de bronchite chronique obstructive', statut: 'amm', lignes: [BPCO_EXAC_BD] },
+                { id: 'asthme_effort', libelle: 'Prévention de l\'asthme d\'effort', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Terbutaline': {
+            rcp: BDPM('68242177'),
+            indications: [
+                { id: 'asthme_aigu_grave', libelle: 'Asthme aigu grave (nébulisation)', statut: 'amm', lignes: [] },
+                { id: 'exacerbation_bpco', libelle: 'Poussée aiguë de BPCO de l\'adulte (nébulisation)', statut: 'amm', lignes: [BPCO_EXAC_BD] }
+            ]
+        },
+        'Ipratropium': {
+            rcp: BDPM('61267669'),
+            indications: [
+                { id: 'exacerbation_bpco', libelle: 'Poussée aiguë de BPCO, avec un β2-mimétique d\'action rapide (nébulisation)', statut: 'amm', lignes: [BPCO_EXAC_BD] },
+                { id: 'asthme_aigu_grave', libelle: 'Asthme aigu grave, avec un β2-mimétique d\'action rapide (nébulisation)', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Montelukast': {
+            rcp: BDPM('69863646'),
+            indications: [
+                { id: 'asthme', libelle: 'Asthme persistant léger à modéré insuffisamment contrôlé par corticoïde inhalé : traitement additif', statut: 'amm', note: 'RCP 4.4 : événements neuropsychiatriques (dépression, comportements suicidaires) — arrêter s\'ils surviennent.', lignes: [
+                    L(null, 'asthme', 'GINA_2026', 'p. 27', 'Autre option de fond, moins efficace que le corticoïde inhalé, surtout contre les exacerbations.')] },
+                { id: 'asthme_effort', libelle: 'Prévention de l\'asthme induit par l\'effort', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Roflumilast': {
+            rcp: EMA('daxas'),
+            indications: [
+                { id: 'bpco_severe', libelle: 'BPCO sévère (VEMS < 50 %) avec bronchite chronique et exacerbations fréquentes, en ajout aux bronchodilatateurs', statut: 'amm', note: 'Amaigrissement, troubles digestifs et psychiatriques : surveillance du poids chez le sujet âgé (RCP 4.4).', lignes: [BPCO_ROFLU] }
+            ]
+        },
+        'Theophylline': {
+            rcp: BDPM('64447761'),
+            indications: [
+                { id: 'asthme', libelle: 'Asthme persistant : traitement symptomatique continu', statut: 'amm', lignes: [
+                    EVITER('asthme', 'GINA_2026', 'p. 27', 'Théophylline orale non recommandée.')] },
+                { id: 'bpco', libelle: 'Autres bronchopneumopathies chroniques obstructives : traitement symptomatique continu', statut: 'amm', note: 'STOPP p. 22 : à éviter en monothérapie dans la BPCO. Marge thérapeutique étroite, nombreuses interactions (CYP1A2), théophyllinémie.', lignes: [] }
+            ]
+        },
+        'Aminophylline': {
+            rcp: BDPM('69586398'),
+            indications: [
+                { id: 'asthme_aigu_grave', libelle: 'Asthme aigu grave insuffisamment contrôlé par un β2-mimétique nébulisé ou intraveineux', statut: 'amm', lignes: [
+                    L(2, 'asthme aigu grave', 'RCP', 'rubrique 4.1', 'Seulement en cas de contrôle insuffisant par le β2-mimétique (± anticholinergique inhalé).')] }
             ]
         },
         'Tropatepine': {

@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 09/12/2026 — **version 7.95**, `BUILD_ID` `20261209-indications-antiemetiques`,
-cache `geriaassist-v215`.*
+*Dernière mise à jour : 09/12/2026 — **version 8.05**, `BUILD_ID` `20261209-indications-bpco-asthme`,
+cache `geriaassist-v216`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -99,6 +99,8 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 
 ## 4. Historique des livraisons (récent → ancien)
 
+- **8.05** (09/12) — Avis pharma, lot 8a : BPCO et asthme, 19 fiches (carnet GOLD 2023 p. 37-38, STOPP p. 22, GOLD 2026
+  p. 41, GINA 2026). Suivant : lot 8b (antihistaminiques, antitussifs, varénicline…).
 - **7.95** (09/12) — Avis pharma, lot 7b-2 : antiémétiques, prokinétiques, antispasmodiques, 13 fiches (MASCC/ESMO 2023,
   Beers 2023 p. 2062). Lot 7 terminé. Suivant : lot 8 (respiratoire et allergie).
 - **7.85** (09/12) — Avis pharma, lot 7b-1 : laxatifs et lopéramide, 10 fiches (START p. 30 et 41, protocole de la
