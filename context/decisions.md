@@ -235,3 +235,10 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   « éviter » l'emporterait sur toutes les autres dans le constat ; le prescripteur avait déjà retiré START D3 de
   l'analyse pour le déremboursement, sans contester la molécule chez le patient qui la reçoit. La place affichée est
   celle de NICE/START, l'avis HAS est écrit sous l'indication.
+
+- **09/12/2026 — Épilepsie : rangs de NICE NG217, HAS 2020 en note.** La HAS (R68) refuse de prioriser une molécule
+  dans les crises focales et ne nomme aucune molécule chez le sujet âgé ; NICE donne un ordre. Une association de
+  1re intention après échec de la monothérapie compte pour une 2e ligne, la 2e association pour une 3e. L'indication
+  RCP est découpée focale / généralisée quand les rangs diffèrent (lamotrigine : l'id `epilepsie` devient
+  `epilepsie_focale` et `epilepsie_generalisee`). Pour les crises généralisées, la ligne vise l'homme ou la femme
+  sans possibilité de grossesse (valproate 1re, NICE 5.1.1).

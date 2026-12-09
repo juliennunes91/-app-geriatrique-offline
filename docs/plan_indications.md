@@ -115,6 +115,16 @@ sans redemander le domaine.
   « plus de place dans la stratégie », déremboursés 08/2018) est dit en note, pas en ligne « éviter ». Ginkgo et
   piracétam : AMM sans place ; hors AMM « démence » en « éviter » (STOPP p. 20, NICE). **Déplacé** : donépézil,
   du lot 6b au 6a-2.
+- **Lot 6a-3 — Épilepsie (7.25)** : 14 fiches (lévétiracétam, carbamazépine, oxcarbazépine, zonisamide, lacosamide,
+  topiramate, brivaracétam, pérampanel, valproate, divalproate, valpromide, phénobarbital, phénytoïne, primidone) et la
+  lamotrigine découpée en crises focales / généralisées. `NICE_NG217` (PDF à jour, 5.1-5.2, texte intégral) : focales —
+  lamotrigine, lévétiracétam 1re ; carbamazépine, oxcarbazépine, zonisamide 2e ; association de 1re intention (lacosamide,
+  topiramate) 2e ; brivaracétam, pérampanel, valproate, prégabaline 3e ; phénobarbital, phénytoïne 4e. Tonico-cloniques
+  généralisées (homme, femme sans possibilité de grossesse) : valproate 1re, lamotrigine / lévétiracétam 2e ; topiramate,
+  pérampanel 2e (association) ; lacosamide, phénobarbital, primidone 3e. `HAS_EPILEPSIE_2020` en note (R68 : aucune
+  molécule privilégiée dans les focales ; R191-R192 sujet âgé). Divalproate, valpromide : manie après le lithium (RCP).
+  Sans place : névralgies (carbamazépine, phénytoïne), topiramate en prophylaxie migraineuse, gabapentine épilepsie
+  (absente de NICE).
 
 ## À faire (373 molécules, dans cet ordre)
 
@@ -125,7 +135,7 @@ une molécule mal rangée se déplace sans cérémonie (le noter ici).
 
 Aceclofenac, Acide tiaprofenique, Allopurinol, Baclofene, Benzbromarone, Buprenorphine, Celecoxib, Chloroquine, Codeine, Colchicine, Cyclobenzaprine, Diazepam, Diclofenac, Dihydrocodeine, Eletriptan, Esketamine, Etoricoxib, Febuxostat, Fentanyl, Frovatriptan, Gabapentine, Hydromorphone, Hydroxychloroquine, Ibuprofene, Indometacine, Ketamine, Ketoprofene, Leflunomide, Loperamide, Meloxicam, Meperidine, Methadone, Methocarbamol, Methotrexate, Methylnaltrexone, Morphine, Nabumetone, Nalbuphine, Naloxegol, Naloxone, Naproxene, Naratriptan, Nefopam, Nimesulide, Oxycodone, Paracetamol, Pethidine, Piribedil, Piroxicam, Poudre d'opium, Pregabaline, Ropinirole, Rotigotine, Sulindac, Sumatriptan, Tapentadol, Thiocolchicoside, Tianeptine, Tizanidine, Tramadol, Trimebutine, Zolmitriptan
 
-### Lot 6a — Neurologie (épilepsie, Parkinson, démences, vertiges) (41) — Parkinson (6a-1, 7.05) et démences (6a-2, 7.15) faits ; restent épilepsie (6a-3), vertiges/antiémétiques (6a-4)
+### Lot 6a — Neurologie (épilepsie, Parkinson, démences, vertiges) (41) — Parkinson (6a-1, 7.05) démences (6a-2, 7.15) et épilepsie (6a-3, 7.25) faits ; reste vertiges/antiémétiques (6a-4)
 
 Amantadine, Benserazide, Benztropine, Betahistine, Biperidene, Brivaracetam, Carbamazepine, Carbidopa, Cinnarizine, Dimenhydrinate, Divalproate de sodium, Entacapone, Flunarizine, Galantamine, Ginkgo biloba, Lacosamide, Levetiracetam, Levodopa, Meclozine, Memantine, Metopimazine, Opicapone, Orphenadrine, Oxcarbazepine, Perampanel, Phenobarbital, Phenytoine, Piracetam, Pramipexole, Primidone, Prochlorperazine, Rasagiline, Rivastigmine, Safinamide, Selegiline, Topiramate, Trihexyphenidyle, Tropatepine, Valproate, Valpromide, Zonisamide, Piribedil, Ropinirole, Rotigotine (venus du lot 5)
 

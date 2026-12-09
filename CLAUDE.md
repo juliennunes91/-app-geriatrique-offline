@@ -245,6 +245,12 @@ dans la forme modérée ; DCL et démence parkinsonienne (NG71 1.5) en hors AMM 
 `NOOTROPE_DEMENCE` (STOPP p. 20) sur une indication hors AMM « démence ». La clé d'une fiche est la DCI **exacte** de
 `MASTER_DB` (« Donépézil », accentué).
 
+**Lot 6a-3 — épilepsie (7.25)** : 14 fiches. `NICE_NG217` (PDF à jour, 5.1-5.2) : constantes `EPI_FOC_1` (1re),
+`EPI_FOC_2MONO` / `EPI_FOC_ADD1` (2e), `EPI_FOC_ADD2` (3e), `EPI_FOC_ADD3` (4e), `EPI_TCG_*` pour les tonico-cloniques
+(valproate 1re chez l'homme et la femme sans possibilité de grossesse). `HAS_EPILEPSIE_2020` dans `NOTE_EPI` (R68 ne
+hiérarchise pas). Indications découpées `epilepsie_focale` / `epilepsie_generalisee` (lamotrigine comprise) ; celle
+des gabapentinoïdes garde l'id `epilepsie` (précision `indication_gaba`).
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour

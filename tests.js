@@ -5230,6 +5230,26 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
             assert.strictEqual(cmp(d, 'demence', '1').niveau, 'eviter', d));
         assert.ok(IDB.SOURCES.NICE_NG97_2018 && IDB.SOURCES.HAS_CT_ALZHEIMER_2016);
     });
+    test('Épilepsie (7.25) : NICE NG217 5.1-5.2, HAS 2020 en note', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
+        // Crises focales : lamotrigine / lévétiracétam 1re, carbamazépine, oxcarbazépine, zonisamide 2e,
+        // brivaracétam, pérampanel, valproate, prégabaline 3e, phénobarbital et phénytoïne 4e.
+        ['Lamotrigine', 'Levetiracetam'].forEach(d => assert.strictEqual(cmp(d, 'epilepsie_focale', '1').niveau, 'conforme', d));
+        ['Carbamazepine', 'Oxcarbazepine', 'Zonisamide', 'Lacosamide', 'Topiramate'].forEach(d =>
+            assert.strictEqual(cmp(d, 'epilepsie_focale', '1').niveau, 'avant', d));
+        assert.strictEqual(cmp('Brivaracetam', 'epilepsie_focale', '3').niveau, 'conforme');
+        assert.strictEqual(cmp('Pregabaline', 'epilepsie', '2').niveau, 'avant');
+        assert.strictEqual(cmp('Phenytoine', 'epilepsie_focale', '3').niveau, 'avant');
+        // Crises tonico-cloniques généralisées du sujet âgé : valproate 1re, lamotrigine / lévétiracétam après.
+        assert.strictEqual(cmp('Valproate', 'epilepsie_generalisee', '1').niveau, 'conforme');
+        assert.strictEqual(cmp('Levetiracetam', 'epilepsie_generalisee', '1').niveau, 'avant');
+        assert.strictEqual(cmp('Primidone', 'epilepsie_generalisee', '2').niveau, 'avant');
+        // Divalproate / valpromide : manie, après le lithium (RCP).
+        assert.strictEqual(cmp('Divalproate de sodium', 'manie', '1').niveau, 'avant');
+        assert.ok(/R68/.test(ind('Levetiracetam', 'epilepsie_focale').note));
+        assert.ok(IDB.SOURCES.NICE_NG217 && IDB.SOURCES.HAS_EPILEPSIE_2020);
+    });
 })();
 
 // ============================================================================

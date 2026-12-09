@@ -39,6 +39,7 @@
  * Lot 5b (6.95) : opioïdes (RCP, START p. 41, STOPP p. 17, 25, 26), migraine (SFEMC 2021), douleur neuropathique (SFETD 2020).
  * Lot 6a-1 (7.05) : Parkinson (HAS 2016 annexes 5-6, NICE NG71 2017, DGN 2024, START p. 35, STOPP p. 19, 21).
  * Lot 6a-2 (7.15) : démences (NICE NG97 2018, NICE NG71 1.5, HAS CT 2016, START p. 35, STOPP p. 20).
+ * Lot 6a-3 (7.25) : épilepsie (NICE NG217 2022 mis à jour, HAS 2020, STOPP p. 25).
  * ============================================================================ */
 (function (root) {
     'use strict';
@@ -188,6 +189,16 @@
             court: 'HAS CT 2016 (médicaments d\'Alzheimer)',
             ref: 'HAS, Commission de la transparence. Médicaments de la maladie d\'Alzheimer : un intérêt médical insuffisant pour justifier leur prise en charge par la solidarité nationale, communiqué du 21/10/2016 (avis du 25/01/2017) — SMR insuffisant pour Aricept, Reminyl, Exelon, Ebixa',
             lecture: 'communiqué lu en ligne ; avis détaillés non relus. Déremboursement au 01/08/2018'
+        },
+        NICE_NG217: {
+            court: 'NICE NG217 (épilepsies)',
+            ref: 'NICE guideline NG217. Epilepsies in children, young people and adults, 2022, version PDF à jour (© NICE 2024) — 4.1.2 (sujet âgé), 5.1 (crises tonico-cloniques généralisées : 5.1.1-5.1.8), 5.2 (crises focales : 5.2.1-5.2.6)',
+            lecture: 'texte intégral des recommandations 5.1 et 5.2 (PDF lu en ligne)'
+        },
+        HAS_EPILEPSIE_2020: {
+            court: 'HAS 2020 (épilepsies)',
+            ref: 'HAS. Épilepsies : prise en charge des enfants et des adultes, recommandation de bonne pratique, octobre 2020 — R68 (crises focales), R73 (épilepsies généralisées idiopathiques), R191-R192 (personne âgée)',
+            lecture: 'texte intégral des recommandations'
         },
         ANSM_AAC_TRAZODONE: {
             court: 'ANSM — accès compassionnel trazodone',
@@ -441,6 +452,22 @@
     const DCL_IACHE = L(1, 'Démence à corps de Lewy légère à modérée', NG97, '1.5 (démence à corps de Lewy)', 'Proposer le donépézil ou la rivastigmine ; les envisager aussi au stade sévère.');
     const PDD_IACHE = L(1, 'Démence parkinsonienne légère ou modérée', NG71, '1.5 (démence parkinsonienne)', 'Proposer un inhibiteur de la cholinestérase ; l\'envisager au stade sévère.');
     const NOOTROPE_DEMENCE = EVITER('Démence', SS, 'p. 20', 'STOPP : nootropiques (ginkgo biloba, piracétam…) prescrits pour une démence — pas de preuve d\'efficacité. NICE NG97 1.5 : pas de préparation à base de plantes pour traiter une démence.');
+    // Épilepsie (lot 6a-3, 7.25) — NICE NG217 (version à jour : rangs de 5.1 et 5.2) ; la HAS 2020 ne hiérarchise pas
+    // les crises focales (R68) et ne nomme aucune molécule chez le sujet âgé (R191-R192) : dit en note. Un traitement
+    // d'association de 1re intention, après échec de la monothérapie, compte pour une 2e ligne.
+    const NG217 = 'NICE_NG217';
+    const FOC = 'Crises focales (partielles), avec ou sans généralisation', TCG = 'Crises tonico-cloniques généralisées';
+    const NOTE_EPI = 'HAS 2020 : aucune molécule privilégiée dans les crises focales (R68) ; chez la personne âgée, choix sur l\'efficacité et la tolérance, vigilance cognitive et comportementale (R191-R192). NICE 4.1.2 : interactions, dose de départ basse et titration lente. STOPP p. 25 : antiépileptique chez le chuteur récurrent (laissé à l\'analyse).';
+    const NOTE_AGGRAVE = 'NICE 5.1.8 : peut aggraver les absences et les crises myocloniques.';
+    const EPI_FOC_1 = L(1, FOC, NG217, '5.2.1', 'Lamotrigine ou lévétiracétam en monothérapie de 1re intention ; l\'autre si le premier échoue.');
+    const EPI_FOC_2MONO = L(2, FOC, NG217, '5.2.2 et 5.2.4', 'Carbamazépine, oxcarbazépine ou zonisamide en monothérapie de 2e intention ; aussi parmi les associations de 1re intention après échec de la monothérapie.');
+    const EPI_FOC_ADD1 = L(2, FOC, NG217, '5.2.4', 'Association de 1re intention après échec de la monothérapie (carbamazépine, lacosamide, lamotrigine, lévétiracétam, oxcarbazépine, topiramate, zonisamide).');
+    const EPI_FOC_ADD2 = L(3, FOC, NG217, '5.2.5', 'Association de 2e intention : brivaracétam, cénobamate, eslicarbazépine, pérampanel, prégabaline, valproate de sodium.');
+    const EPI_FOC_ADD3 = L(4, FOC, NG217, '5.2.6', 'Association de 3e intention : phénobarbital, phénytoïne, tiagabine, vigabatrin.');
+    const EPI_TCG_ADD1 = L(2, TCG, NG217, '5.1.5', 'Association de 1re intention après échec de la monothérapie : clobazam, lamotrigine, lévétiracétam, pérampanel, valproate de sodium, topiramate.');
+    const EPI_TCG_ADD2 = L(3, TCG, NG217, '5.1.6', 'Association de 2e intention : brivaracétam, lacosamide, phénobarbital, primidone, zonisamide.');
+    const EPI_TCG_LTG_LEV = L(2, TCG + ' (homme, femme sans possibilité de grossesse)', NG217, '5.1.1 et 5.1.3', 'Après échec du valproate de sodium, qui est la 1re intention dans cette population ; lamotrigine ou lévétiracétam en 1re intention chez la femme en âge de procréer (5.1.2).');
+    const VPA_MANIE = L(2, 'Épisode maniaque du trouble bipolaire', 'RCP', 'rubrique 4.1', 'En cas de contre-indication ou d\'intolérance au lithium.');
     const START_PARK = L(1, 'Maladie de Parkinson avec déficience fonctionnelle et handicap', SS, 'p. 35', 'START : L-DOPA ou agoniste dopaminergique.');
     const PARK_ADJ1 = [
         L(2, FLUCT, PARK, 'annexe 6, p. 79 et figure 2', 'Après optimisation de la lévodopa (fractionnement, horaires), 1re intention des adjuvants : agoniste dopaminergique non ergoté, ICOMT ou IMAO-B.'),
@@ -762,7 +789,8 @@
         'Lamotrigine': {
             rcp: BDPM('68080063'),
             indications: [
-                { id: 'epilepsie', libelle: 'Épilepsies partielles et généralisées', statut: 'amm', lignes: [] },
+                { id: 'epilepsie_focale', libelle: 'Épilepsie : crises partielles, avec ou sans généralisation secondaire', statut: 'amm', note: NOTE_EPI, lignes: [EPI_FOC_1] },
+                { id: 'epilepsie_generalisee', libelle: 'Épilepsie : crises généralisées (dont tonico-cloniques)', statut: 'amm', note: 'NICE 5.1.8 : peut aggraver les crises myocloniques.', lignes: [EPI_TCG_LTG_LEV] },
                 { id: 'prevention_bipolaire', libelle: 'Prévention des épisodes dépressifs du trouble bipolaire de type I', statut: 'amm', lignes: [] },
                 { id: 'depression_resistante', libelle: 'Dépression résistante (doute sur un trouble bipolaire atténué)', statut: 'hors_amm', lignes: [
                     L(3, SA, C26, 'item 54', 'En 3e ou 4e ligne, après échec ou contre-indication du lithium ou de l\'aripiprazole ; titration de 25 mg par semaine (toxicité cutanée).')] }
@@ -2350,7 +2378,7 @@
             indications: [
                 { id: 'douleur_neuro', libelle: 'Douleurs neuropathiques périphériques (neuropathie diabétique, névralgie post-zostérienne…)', statut: 'amm', precision: { indication_gaba: 'neuropathique' }, note: NOTE_DN_SA + ' STOPP p. 26 : gabapentinoïde en dehors d\'une douleur neuropathique.', lignes: [
                     L(1, 'Douleur neuropathique', DN, 'tableau 1, p. 3-4, 6', 'Gabapentine en 1re intention, comme les IRSN et les tricycliques ; chez le sujet âgé aussi (accord d\'experts, p. 10).')] },
-                { id: 'epilepsie', libelle: 'Épilepsies partielles avec ou sans généralisation secondaire (association ; monothérapie dès 12 ans)', statut: 'amm', precision: { indication_gaba: 'epilepsie' }, lignes: [] }
+                { id: 'epilepsie', libelle: 'Épilepsies partielles avec ou sans généralisation secondaire (association ; monothérapie dès 12 ans)', statut: 'amm', precision: { indication_gaba: 'epilepsie' }, note: 'Non citée par NICE NG217 dans les crises focales ; 5.1.8 : peut aggraver absences et myoclonies.', lignes: [] }
             ]
         },
         'Pregabaline': {
@@ -2359,7 +2387,7 @@
                 { id: 'douleur_neuro', libelle: 'Douleurs neuropathiques périphériques et centrales', statut: 'amm', precision: { indication_gaba: 'neuropathique' }, note: 'STOPP p. 26 : gabapentinoïde en dehors d\'une douleur neuropathique.', lignes: [
                     L(2, 'Douleur neuropathique', DN, 'tableau 1, p. 4 et 8', 'Prégabaline en 2e intention dans le tableau (la discussion, p. 8, la place en 3e).'),
                     L(null, SA, DN, 'p. 10 (accord d\'experts)', 'Chez le sujet âgé, les gabapentinoïdes sont retenus en 1re intention avec les emplâtres de lidocaïne et la duloxétine.')] },
-                { id: 'epilepsie', libelle: 'Crises épileptiques partielles, en association', statut: 'amm', precision: { indication_gaba: 'epilepsie' }, lignes: [] },
+                { id: 'epilepsie', libelle: 'Crises épileptiques partielles, en association', statut: 'amm', precision: { indication_gaba: 'epilepsie' }, note: NOTE_EPI, lignes: [EPI_FOC_ADD2] },
                 { id: 'tag', libelle: 'Trouble anxieux généralisé', statut: 'amm', precision: { indication_gaba: ['tag', 'tag_apres_echec'] }, note: 'Aucune place relue au texte intégral d\'une recommandation (la ligne NICE de l\'analyse vient d\'une source secondaire).', lignes: [] }
             ]
         },
@@ -2559,6 +2587,108 @@
                 { id: 'vertiges', libelle: 'Vertiges, amélioration symptomatique', statut: 'amm', note: 'Place à voir avec les antivertigineux (lot 6a-4).', lignes: [] },
                 { id: 'myoclonies', libelle: 'Myoclonies d\'origine corticale', statut: 'amm', lignes: [] },
                 { id: 'demence', libelle: 'Démence', statut: 'hors_amm', note: 'Exclue de l\'AMM (RCP 4.1).', lignes: [NOOTROPE_DEMENCE] }
+            ]
+        },
+        // ------------------------------------------------ Lot 6a-3 : épilepsie
+        'Levetiracetam': {
+            rcp: EMA('keppra'),
+            indications: [
+                { id: 'epilepsie_focale', libelle: 'Épilepsie : crises partielles avec ou sans généralisation secondaire (monothérapie si nouvellement diagnostiquée, ou association)', statut: 'amm', note: NOTE_EPI + ' RCP 4.2 : adapter la dose à la fonction rénale chez le sujet âgé.', lignes: [EPI_FOC_1] },
+                { id: 'epilepsie_generalisee', libelle: 'Épilepsie généralisée idiopathique : crises tonico-cloniques primaires (association)', statut: 'amm', lignes: [EPI_TCG_LTG_LEV] },
+                { id: 'myoclonies', libelle: 'Épilepsie myoclonique juvénile : crises myocloniques (association)', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Carbamazepine': {
+            rcp: BDPM('63045724'),
+            indications: [
+                { id: 'epilepsie_focale', libelle: 'Épilepsies partielles, avec ou sans généralisation secondaire', statut: 'amm', note: NOTE_EPI, lignes: [EPI_FOC_2MONO] },
+                { id: 'epilepsie_generalisee', libelle: 'Épilepsies généralisées de type tonico-clonique', statut: 'amm', note: 'Non citée par NICE dans les crises tonico-cloniques généralisées. ' + NOTE_AGGRAVE, lignes: [] },
+                { id: 'prevention_bipolaire', libelle: 'Prévention des rechutes des troubles bipolaires (notamment en cas de résistance relative, de contre-indication ou d\'intolérance au lithium)', statut: 'amm', lignes: [] },
+                { id: 'manie', libelle: 'Épisodes maniaques ou hypomaniaques', statut: 'amm', lignes: [] },
+                { id: 'nevralgie', libelle: 'Névralgies du trijumeau et du glossopharyngien', statut: 'amm', note: 'Recommandation non lue dans ce lot.', lignes: [] },
+                { id: 'douleur_neuro', libelle: 'Douleurs neuropathiques périphériques de l\'adulte', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Oxcarbazepine': {
+            rcp: BDPM('61556061'),
+            indications: [
+                { id: 'epilepsie_focale', libelle: 'Crises épileptiques partielles avec ou sans généralisation secondaire (monothérapie ou association)', statut: 'amm', note: NOTE_EPI + ' Hyponatrémie fréquente chez le sujet âgé (natrémie à surveiller).', lignes: [EPI_FOC_2MONO] }
+            ]
+        },
+        'Zonisamide': {
+            rcp: EMA('zonegran'),
+            indications: [
+                { id: 'epilepsie_focale', libelle: 'Épilepsie partielle avec ou sans généralisation secondaire (monothérapie si nouvellement diagnostiquée, ou association)', statut: 'amm', note: NOTE_EPI, lignes: [EPI_FOC_2MONO] }
+            ]
+        },
+        'Lacosamide': {
+            rcp: EMA('vimpat'),
+            indications: [
+                { id: 'epilepsie_focale', libelle: 'Crises partielles avec ou sans généralisation secondaire (monothérapie ou association)', statut: 'amm', note: NOTE_EPI + ' NICE 5.2.3 : en monothérapie, 3e intention seulement.', lignes: [EPI_FOC_ADD1] },
+                { id: 'epilepsie_generalisee', libelle: 'Épilepsie généralisée idiopathique : crises tonico-cloniques primaires (association)', statut: 'amm', lignes: [EPI_TCG_ADD2] }
+            ]
+        },
+        'Topiramate': {
+            rcp: BDPM('65109823'),
+            indications: [
+                { id: 'epilepsie_focale', libelle: 'Épilepsie partielle avec ou sans généralisation secondaire (monothérapie ou association)', statut: 'amm', note: NOTE_EPI, lignes: [EPI_FOC_ADD1] },
+                { id: 'epilepsie_generalisee', libelle: 'Crises tonico-cloniques généralisées (monothérapie ou association)', statut: 'amm', lignes: [EPI_TCG_ADD1] },
+                { id: 'migraine_prophylaxie', libelle: 'Traitement prophylactique de la migraine de l\'adulte, après évaluation des alternatives', statut: 'amm', note: 'Place dans la prophylaxie non relue dans ce lot.', lignes: [] }
+            ]
+        },
+        'Brivaracetam': {
+            rcp: EMA('briviact'),
+            indications: [
+                { id: 'epilepsie_focale', libelle: 'Crises partielles avec ou sans généralisation secondaire (association)', statut: 'amm', note: NOTE_EPI, lignes: [EPI_FOC_ADD2] }
+            ]
+        },
+        'Perampanel': {
+            rcp: EMA('fycompa'),
+            indications: [
+                { id: 'epilepsie_focale', libelle: 'Crises partielles avec ou sans généralisation secondaire (association)', statut: 'amm', note: NOTE_EPI, lignes: [EPI_FOC_ADD2] },
+                { id: 'epilepsie_generalisee', libelle: 'Épilepsie généralisée idiopathique : crises tonico-cloniques primaires (association)', statut: 'amm', lignes: [EPI_TCG_ADD1] }
+            ]
+        },
+        'Valproate': {
+            rcp: BDPM('60184188'),
+            indications: [
+                { id: 'epilepsie_generalisee', libelle: 'Épilepsies généralisées (crises cloniques, toniques, tonico-cloniques, absences, myoclonies, crises atoniques ; syndrome de Lennox-Gastaut)', statut: 'amm', note: 'Contre-indiqué en 1re intention chez la femme en âge de procréer (HAS 2020 R66, NICE 5.1.4).', lignes: [
+                    L(1, TCG + ' (homme, femme sans possibilité de grossesse)', NG217, '5.1.1', 'Valproate de sodium en monothérapie de 1re intention.')] },
+                { id: 'epilepsie_focale', libelle: 'Épilepsies partielles, avec ou sans généralisation secondaire', statut: 'amm', note: NOTE_EPI, lignes: [EPI_FOC_ADD2] }
+            ]
+        },
+        'Divalproate de sodium': {
+            rcp: BDPM('60797287'),
+            indications: [
+                { id: 'manie', libelle: 'Épisodes maniaques du trouble bipolaire, en cas de contre-indication ou d\'intolérance au lithium', statut: 'amm', lignes: [VPA_MANIE] }
+            ]
+        },
+        'Valpromide': {
+            rcp: BDPM('63737879'),
+            indications: [
+                { id: 'manie', libelle: 'Épisodes maniaques du trouble bipolaire, en cas de contre-indication ou d\'intolérance au lithium', statut: 'amm', lignes: [VPA_MANIE] }
+            ]
+        },
+        'Phenobarbital': {
+            rcp: BDPM('65391080'),
+            indications: [
+                { id: 'epilepsie_focale', libelle: 'Épilepsies partielles : crises partielles avec ou sans généralisation secondaire', statut: 'amm', note: NOTE_EPI, lignes: [EPI_FOC_ADD3] },
+                { id: 'epilepsie_generalisee', libelle: 'Épilepsies généralisées : crises cloniques, toniques, tonico-cloniques', statut: 'amm', lignes: [EPI_TCG_ADD2] }
+            ]
+        },
+        'Phenytoine': {
+            rcp: BDPM('66303560'),
+            indications: [
+                { id: 'epilepsie_focale', libelle: 'Épilepsies partielles : crises partielles avec ou sans généralisation secondaire', statut: 'amm', note: NOTE_EPI, lignes: [EPI_FOC_ADD3] },
+                { id: 'epilepsie_generalisee', libelle: 'Épilepsies généralisées : crises tonico-cloniques', statut: 'amm', note: 'Non citée par NICE dans les crises tonico-cloniques généralisées. ' + NOTE_AGGRAVE, lignes: [] },
+                { id: 'nevralgie', libelle: 'Névralgie du trijumeau', statut: 'amm', note: 'Recommandation non lue dans ce lot.', lignes: [] }
+            ]
+        },
+        'Primidone': {
+            rcp: BDPM('65201684'),
+            indications: [
+                { id: 'epilepsie_generalisee', libelle: 'Épilepsies généralisées : crises cloniques, toniques, tonico-cloniques', statut: 'amm', lignes: [EPI_TCG_ADD2] },
+                { id: 'epilepsie_focale', libelle: 'Épilepsies partielles avec ou sans généralisation secondaire', statut: 'amm', note: 'Non citée par NICE dans les crises focales.', lignes: [] }
             ]
         },
         'Tropatepine': {
