@@ -200,6 +200,16 @@
             ref: 'HAS. Épilepsies : prise en charge des enfants et des adultes, recommandation de bonne pratique, octobre 2020 — R68 (crises focales), R73 (épilepsies généralisées idiopathiques), R191-R192 (personne âgée)',
             lecture: 'texte intégral des recommandations'
         },
+        AAO_HNS_MENIERE_2020: {
+            court: 'AAO-HNS 2020 (maladie de Ménière)',
+            ref: 'Basura GJ et al. Clinical Practice Guideline: Ménière\'s Disease. Otolaryngol Head Neck Surg 2020;162(2S):S1-S55 — KAS 7 (suppresseurs vestibulaires, cure courte limitée aux crises, recommandation), KAS 9 (diurétiques et/ou bétahistine en traitement d\'entretien, option)',
+            lecture: 'énoncés des recommandations lus (résumé du guideline publié par l\'AAO-HNS) ; texte intégral non relu'
+        },
+        BEERS_2023: {
+            court: 'Beers 2023',
+            ref: 'American Geriatrics Society 2023 updated AGS Beers Criteria. J Am Geriatr Soc 2023;71:2052-2081 — tableau 2 p. 2057 (antihistaminiques de 1re génération, dont dimenhydrinate et méclizine : éviter, qualité modérée, recommandation forte)',
+            lecture: 'texte intégral'
+        },
         ANSM_AAC_TRAZODONE: {
             court: 'ANSM — accès compassionnel trazodone',
             ref: 'ANSM, tableau des accès dérogatoires : Trazolan / Trittico (trazodone), mise à jour du 06/05/2026',
@@ -2584,7 +2594,7 @@
             rcp: BDPM('63426508'),
             indications: [
                 { id: 'deficit_cognitif_sa', libelle: 'Déficit pathologique cognitif et neurosensoriel chronique du sujet âgé, traitement d\'appoint (maladie d\'Alzheimer et autres démences exclues)', statut: 'amm', note: 'Aucune recommandation lue ne lui donne de place. RCP 4.2 : adapter la dose à la clairance de la créatinine.', lignes: [] },
-                { id: 'vertiges', libelle: 'Vertiges, amélioration symptomatique', statut: 'amm', note: 'Place à voir avec les antivertigineux (lot 6a-4).', lignes: [] },
+                { id: 'vertiges', libelle: 'Vertiges, amélioration symptomatique', statut: 'amm', note: 'Aucune recommandation lue ne lui donne de place dans les vertiges (lot 6a-4).', lignes: [] },
                 { id: 'myoclonies', libelle: 'Myoclonies d\'origine corticale', statut: 'amm', lignes: [] },
                 { id: 'demence', libelle: 'Démence', statut: 'hors_amm', note: 'Exclue de l\'AMM (RCP 4.1).', lignes: [NOOTROPE_DEMENCE] }
             ]
@@ -2689,6 +2699,49 @@
             indications: [
                 { id: 'epilepsie_generalisee', libelle: 'Épilepsies généralisées : crises cloniques, toniques, tonico-cloniques', statut: 'amm', lignes: [EPI_TCG_ADD2] },
                 { id: 'epilepsie_focale', libelle: 'Épilepsies partielles avec ou sans généralisation secondaire', statut: 'amm', note: 'Non citée par NICE dans les crises focales.', lignes: [] }
+            ]
+        },
+        // ------------------------------------------------ Lot 6a-4 : vertiges, antiémétiques
+        'Betahistine': {
+            rcp: BDPM('61965574'),
+            indications: [
+                { id: 'meniere', libelle: 'Syndrome de Ménière (vertiges, acouphènes, perte auditive)', statut: 'amm', note: 'Option de l\'AAO-HNS, sans hiérarchie avec les diurétiques. Aucune place publiée dans les autres vertiges.', lignes: [
+                    L(null, 'Traitement d\'entretien de la maladie de Ménière', 'AAO_HNS_MENIERE_2020', 'KAS 9 (option)', 'Diurétiques et/ou bétahistine peuvent être proposés en traitement d\'entretien pour réduire les symptômes ou prévenir les crises.')
+                ] }
+            ]
+        },
+        'Meclozine': {
+            rcp: BDPM('60456535'),
+            indications: [
+                { id: 'crise_vertigineuse', libelle: 'Traitement symptomatique de la crise vertigineuse', statut: 'amm', note: 'RCP 4.4 : effets anticholinergiques chez le sujet âgé. AAO-HNS : suppresseur vestibulaire en cure courte, pendant la crise seulement.', lignes: [
+                    L(null, 'Crise de la maladie de Ménière', 'AAO_HNS_MENIERE_2020', 'KAS 7', 'Cure limitée de suppresseurs vestibulaires, pour le seul vertige et pendant les crises.'),
+                    EVITER('Sujet âgé (antihistaminique H1 de 1re génération)', 'BEERS_2023', 'tableau 2 p. 2057', 'Méclizine : éviter (fortement anticholinergique, confusion, constipation, sécheresse buccale).')
+                ] },
+                { id: 'mal_transports', libelle: 'Prévention et traitement du mal des transports', statut: 'amm', lignes: [
+                    EVITER('Sujet âgé (antihistaminique H1 de 1re génération)', 'BEERS_2023', 'tableau 2 p. 2057', 'Méclizine : éviter.')
+                ] }
+            ]
+        },
+        'Dimenhydrinate': {
+            rcp: BDPM('68461541'),
+            indications: [
+                { id: 'mal_transports', libelle: 'Prévention et traitement du mal des transports', statut: 'amm', lignes: [
+                    EVITER('Sujet âgé (antihistaminique H1 de 1re génération)', 'BEERS_2023', 'tableau 2 p. 2057', 'Dimenhydrinate : éviter (fortement anticholinergique).')
+                ] }
+            ]
+        },
+        'Flunarizine': {
+            rcp: BDPM('61247136'),
+            indications: [
+                { id: 'migraine_prophylaxie', libelle: 'Traitement de fond de la migraine, lorsque les autres thérapeutiques sont inefficaces ou mal tolérées', statut: 'amm', note: 'RCP : 5 mg/j après 65 ans, 6 mois au plus ; arrêt en cas de dépression ou de signes extrapyramidaux (4.4). Spécialité dont la commercialisation cesse (BDPM). Cause de parkinsonisme iatrogène (STOPP D23).', lignes: [
+                    L(2, 'Traitement de fond de la migraine', 'RCP', 'rubrique 4.1', 'Après échec ou intolérance des autres traitements de fond.')
+                ] }
+            ]
+        },
+        'Metopimazine': {
+            rcp: BDPM('69503737'),
+            indications: [
+                { id: 'nausees_vomissements', libelle: 'Traitement symptomatique des nausées et vomissements', statut: 'amm', note: 'Aucune recommandation lue ne la hiérarchise. RCP 4.4 : sédation et hypotension chez le sujet âgé. Pourvoyeur de parkinsonisme iatrogène (STOPP D23).', lignes: [] }
             ]
         },
         'Tropatepine': {

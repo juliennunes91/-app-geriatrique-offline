@@ -5250,6 +5250,20 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.ok(/R68/.test(ind('Levetiracetam', 'epilepsie_focale').note));
         assert.ok(IDB.SOURCES.NICE_NG217 && IDB.SOURCES.HAS_EPILEPSIE_2020);
     });
+    test('Vertiges et antiémétiques (7.35) : AAO-HNS Ménière 2020, Beers 2023', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
+        // Bétahistine : option d'entretien sans hiérarchie (pas de constat).
+        assert.strictEqual(cmp('Betahistine', 'meniere', '1'), null);
+        // Antihistaminiques H1 de 1re génération : Beers « éviter » chez le sujet âgé.
+        assert.strictEqual(cmp('Meclozine', 'crise_vertigineuse', '1').niveau, 'eviter');
+        assert.strictEqual(cmp('Dimenhydrinate', 'mal_transports', '').niveau, 'eviter');
+        // Flunarizine : 2e ligne écrite dans son RCP.
+        assert.strictEqual(cmp('Flunarizine', 'migraine_prophylaxie', '1').niveau, 'avant');
+        assert.strictEqual(cmp('Flunarizine', 'migraine_prophylaxie', '2').niveau, 'conforme');
+        assert.deepStrictEqual(ind('Metopimazine', 'nausees_vomissements').lignes, []);
+        assert.ok(IDB.SOURCES.AAO_HNS_MENIERE_2020 && IDB.SOURCES.BEERS_2023);
+    });
 })();
 
 // ============================================================================

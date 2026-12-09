@@ -125,6 +125,13 @@ sans redemander le domaine.
   molécule privilégiée dans les focales ; R191-R192 sujet âgé). Divalproate, valpromide : manie après le lithium (RCP).
   Sans place : névralgies (carbamazépine, phénytoïne), topiramate en prophylaxie migraineuse, gabapentine épilepsie
   (absente de NICE).
+- **Lot 6a-4 — Vertiges, antiémétiques (7.35)** : 5 fiches. `AAO_HNS_MENIERE_2020` (énoncés lus) : bétahistine en
+  entretien de la maladie de Ménière, option non hiérarchisée (KAS 9) ; méclozine en cure courte pendant la crise (KAS 7).
+  `BEERS_2023` (tableau 2 p. 2057, texte intégral) : méclozine et dimenhydrinate, antihistaminiques H1 de 1re génération,
+  « éviter » chez le sujet âgé. Flunarizine : 2e ligne écrite dans le RCP (traitement de fond de la migraine après échec),
+  5 mg après 65 ans, arrêt de commercialisation. Métopimazine : AMM sans place publiée. Piracétam (vertiges) : sans place.
+  **Sans fiche** : cinnarizine (aucune spécialité française), prochlorpérazine (aucune spécialité française). Les
+  recommandations VPPB (AAO-HNS 2017, pas de suppresseur vestibulaire en routine) n'ont pas été relues : non citées.
 
 ## À faire (373 molécules, dans cet ordre)
 
@@ -135,7 +142,7 @@ une molécule mal rangée se déplace sans cérémonie (le noter ici).
 
 Aceclofenac, Acide tiaprofenique, Allopurinol, Baclofene, Benzbromarone, Buprenorphine, Celecoxib, Chloroquine, Codeine, Colchicine, Cyclobenzaprine, Diazepam, Diclofenac, Dihydrocodeine, Eletriptan, Esketamine, Etoricoxib, Febuxostat, Fentanyl, Frovatriptan, Gabapentine, Hydromorphone, Hydroxychloroquine, Ibuprofene, Indometacine, Ketamine, Ketoprofene, Leflunomide, Loperamide, Meloxicam, Meperidine, Methadone, Methocarbamol, Methotrexate, Methylnaltrexone, Morphine, Nabumetone, Nalbuphine, Naloxegol, Naloxone, Naproxene, Naratriptan, Nefopam, Nimesulide, Oxycodone, Paracetamol, Pethidine, Piribedil, Piroxicam, Poudre d'opium, Pregabaline, Ropinirole, Rotigotine, Sulindac, Sumatriptan, Tapentadol, Thiocolchicoside, Tianeptine, Tizanidine, Tramadol, Trimebutine, Zolmitriptan
 
-### Lot 6a — Neurologie (épilepsie, Parkinson, démences, vertiges) (41) — Parkinson (6a-1, 7.05) démences (6a-2, 7.15) et épilepsie (6a-3, 7.25) faits ; reste vertiges/antiémétiques (6a-4)
+### Lot 6a — Neurologie (épilepsie, Parkinson, démences, vertiges) (41) — fait (6a-1 Parkinson 7.05, 6a-2 démences 7.15, 6a-3 épilepsie 7.25, 6a-4 vertiges 7.35)
 
 Amantadine, Benserazide, Benztropine, Betahistine, Biperidene, Brivaracetam, Carbamazepine, Carbidopa, Cinnarizine, Dimenhydrinate, Divalproate de sodium, Entacapone, Flunarizine, Galantamine, Ginkgo biloba, Lacosamide, Levetiracetam, Levodopa, Meclozine, Memantine, Metopimazine, Opicapone, Orphenadrine, Oxcarbazepine, Perampanel, Phenobarbital, Phenytoine, Piracetam, Pramipexole, Primidone, Prochlorperazine, Rasagiline, Rivastigmine, Safinamide, Selegiline, Topiramate, Trihexyphenidyle, Tropatepine, Valproate, Valpromide, Zonisamide, Piribedil, Ropinirole, Rotigotine (venus du lot 5)
 

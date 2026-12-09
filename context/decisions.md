@@ -242,3 +242,8 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   RCP est découpée focale / généralisée quand les rangs diffèrent (lamotrigine : l'id `epilepsie` devient
   `epilepsie_focale` et `epilepsie_generalisee`). Pour les crises généralisées, la ligne vise l'homme ou la femme
   sans possibilité de grossesse (valproate 1re, NICE 5.1.1).
+
+- **09/12/2026 — Lot 6a-4 vertiges (7.35)** : les antihistaminiques H1 de 1re génération (méclozine, dimenhydrinate)
+  reçoivent une ligne « éviter » Beers 2023 sur chacune de leurs indications : c'est le cas général du sujet âgé, comme le
+  prasugrel ou l'α-bloquant. La place AAO-HNS (cure courte en crise de Ménière) est gardée à côté, non hiérarchisée. Une
+  recommandation non relue (VPPB 2017) n'est pas citée.

@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 09/12/2026 — **version 7.25**, `BUILD_ID` `20261209-indications-epilepsie`,
-cache `geriaassist-v208`.*
+*Dernière mise à jour : 09/12/2026 — **version 7.35**, `BUILD_ID` `20261209-indications-vertiges`,
+cache `geriaassist-v209`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -99,6 +99,8 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 
 ## 4. Historique des livraisons (récent → ancien)
 
+- **7.35** (09/12) — Avis pharma, lot 6a-4 : vertiges et antiémétiques, 5 fiches (AAO-HNS Ménière 2020 KAS 7 et 9,
+  Beers 2023 tableau 2, RCP). Lot 6a terminé. Suivant : lot 6b (psychotropes restants).
 - **7.25** (09/12) — Avis pharma, lot 6a-3 : épilepsie, 14 fiches + lamotrigine découpée (NICE NG217 5.1-5.2 ; HAS 2020
   en note, elle ne hiérarchise pas les crises focales). Suivant : lot 6a-4 (vertiges, antiémétiques).
 - **7.15** (09/12) — Avis pharma, lot 6a-2 : démences, 6 fiches (NICE NG97, NG71 1.5, START p. 35, STOPP p. 20) ;

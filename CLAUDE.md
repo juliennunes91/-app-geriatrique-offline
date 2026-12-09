@@ -251,6 +251,11 @@ dans la forme modérée ; DCL et démence parkinsonienne (NG71 1.5) en hors AMM 
 hiérarchise pas). Indications découpées `epilepsie_focale` / `epilepsie_generalisee` (lamotrigine comprise) ; celle
 des gabapentinoïdes garde l'id `epilepsie` (précision `indication_gaba`).
 
+**Lot 6a-4 — vertiges, antiémétiques (7.35)** : 5 fiches. `AAO_HNS_MENIERE_2020` (énoncés KAS) : bétahistine KAS 9
+(entretien, option, `rang: null`), méclozine KAS 7 (cure courte en crise). `BEERS_2023` (tableau 2 p. 2057) : méclozine et
+dimenhydrinate « éviter ». Flunarizine 2e ligne par son RCP ; métopimazine sans place. Sans fiche : cinnarizine,
+prochlorpérazine (aucune spécialité française). Lot 6a terminé.
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour
