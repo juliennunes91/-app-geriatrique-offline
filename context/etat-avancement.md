@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 09/12/2026 — **version 8.26**, `BUILD_ID` `20261209-indications-antichol-note`,
-cache `geriaassist-v219`.*
+*Dernière mise à jour : 09/12/2026 — **version 8.35**, `BUILD_ID` `20261209-indications-os`,
+cache `geriaassist-v220`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -99,6 +99,8 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 
 ## 4. Historique des livraisons (récent → ancien)
 
+- **8.35** (09/12) — Avis pharma, lot 10 : os, vitamine D, calcium, thiamine, 15 fiches (SFR/GRIO 2018, HAS CT 2026
+  romosozumab, EFNS 2010, START p. 33-34). Suivant : lot 11a (antibiotiques).
 - **8.26** (09/12) — Avis pharma : l'anticholinergique de l'hyperactivité vésicale chez le chuteur (STOPP p. 25) passe
   de « éviter » à la note (`NOTE_ANTIM`), à la demande de Julien (« un peu trop strict »). `HBP_ALPHA` inchangé.
 - **8.25** (09/12) — Avis pharma, lot 9 : urologie et néphrologie, 20 fiches (EAU 2026 homme et femme, KDIGO 2024 MRC,

@@ -304,6 +304,13 @@ chez la femme (EAU 2026 femme 4.1.4.b.1.d), sans rang chez l'homme ; le chuteur 
 strict), avec STOPP p. 23 et Beers tableau 3. Desmopressine : nycturie « éviter » (RCP 4.3 ≥ 65 ans, Beers p. 2062). `PDE5_DE` (START p. 39).
 Bicarbonate : `KDIGO_CKD_2024` PP 3.10.1, sans rang. Le carnet place le critère « α-bloquant chez le chuteur » p. 25 (pas p. 24).
 
+**Lot 10 — os, vitamine D, calcium, vitamines (8.35)** : 15 fiches. `OPM_BP` (`SFR_GRIO_OPM_2018` encadré 3, 1re sans hiérarchie :
+alendronate, risédronate, acide zolédronique, dénosumab) + `OPM_START` (START p. 34, sans rang) ; acide zolédronique 1re après
+fracture de hanche, tériparatide 1re si ≥ 2 fractures vertébrales ; raloxifène et romosozumab (`HAS_CT_EVENITY_2026`) sans rang.
+L'ostéoporose cortico-induite n'est une indication que là où le RCP relu la porte (`NOTE_BP_CORTICO` sinon). `VITD_CARENCE`
+(SFR p. 8, 1re ; START p. 34), `CA_APPOINT` (sans rang), `NOTE_ANALOGUE_D` (alfacalcidol, calcitriol ; START p. 33 pour le
+calcitriol). Thiamine orale 2e (`EFNS_WERNICKE_2010` rec. 5). Sans fiche : pidolate de calcium.
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour

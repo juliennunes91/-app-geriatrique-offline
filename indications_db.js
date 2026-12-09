@@ -43,6 +43,7 @@
  * Lots 6a-4 à 8a (7.35-8.05) : voir docs/plan_indications.md.
  * Lot 8b (8.15) : antihistaminiques, antitussifs, sevrage tabagique (STOPP p. 18, Beers 2023, SFD 2019, HAS 2014).
  * Lot 9 (8.25) : urologie et néphrologie (EAU 2026 homme et femme, KDIGO 2024 MRC, START p. 39, STOPP p. 15, 23, 25, Beers 2023).
+ * Lot 10 (8.35) : os, vitamine D, calcium, vitamines (SFR/GRIO 2018, HAS CT 2026 romosozumab, EFNS 2010, START p. 33-34, STOPP p. 16, 24).
  * ============================================================================ */
 (function (root) {
     'use strict';
@@ -263,6 +264,21 @@
             ref: 'HAS. Arrêt de la consommation de tabac : du dépistage individuel au maintien de l\'abstinence en premier recours, recommandation de bonne pratique, octobre 2014 — document « questions-réponses », 5 points clés : substituts nicotiniques en première intention, varénicline et bupropion en seconde intention seulement',
             lecture: 'document de synthèse « questions-réponses » lu en texte intégral ; recommandation complète non relue'
         },
+        SFR_GRIO_OPM_2018: {
+            court: 'SFR/GRIO 2018 (ostéoporose post-ménopausique)',
+            ref: 'Briot K, Roux C, Thomas T et al. 2018 update of French recommendations on the management of postmenopausal osteoporosis. Joint Bone Spine 2018;85:519-530 (doi 10.1016/j.jbspin.2018.02.009) — encadré 3 p. 6 (fracture sévère : alendronate, risédronate, acide zolédronique, dénosumab ; acide zolédronique après fracture de hanche, grade A ; tériparatide si ≥ 2 fractures vertébrales, grade A ; voie parentérale préférée si troubles mnésiques, mauvaise observance, polymédication), p. 6-7 (raloxifène réservé au risque modéré : < 70 ans, pas de T-score fémoral ≤ −3, pas de risque de chute élevé, pas de fracture non vertébrale), p. 7 (calcium : apports alimentaires 1 000-1 200 mg/j d\'abord), p. 8 (25-OH D ≥ 30 ng/mL ; 800-1 200 UI/j ou 80 000-100 000 UI tous les 2-3 mois ; pas de 500 000-600 000 UI), p. 9 (arrêt du dénosumab : bisphosphonate 6-12 mois ; tériparatide suivi d\'un antirésorbeur)',
+            lecture: 'texte intégral (version auteur, grio.org) ; ibandronate non cité ; romosozumab postérieur au texte'
+        },
+        HAS_CT_EVENITY_2026: {
+            court: 'HAS CT 2026 (romosozumab)',
+            ref: 'HAS, Commission de la Transparence, avis du 10/06/2026 (et du 10/03/2021) sur Evenity : SMR important uniquement chez la femme ménopausée de moins de 75 ans atteinte d\'ostéoporose sévère, avec au moins un antécédent de fracture sévère et sans antécédent coronarien ; SMR insuffisant ailleurs ; ASMR IV par rapport à l\'alendronate',
+            lecture: 'résumé des avis (BDPM) ; avis complet non relu'
+        },
+        EFNS_WERNICKE_2010: {
+            court: 'EFNS 2010 (encéphalopathie de Wernicke)',
+            ref: 'Galvin R, Bråthen G, Ivashynka A et al. EFNS guidelines for diagnosis, therapy and prevention of Wernicke encephalopathy. Eur J Neurol 2010;17:1408-1418 — rec. 5 (thiamine 200 mg trois fois par jour, de préférence IV, avant tout apport glucidique, niveau C), rec. 8 (thiamine parentérale à tout sujet à risque admis aux urgences)',
+            lecture: 'résumé (PubMed) ; texte intégral non relu'
+        },
         ANSM_AAC_PIMAVANSERINE: {
             court: 'ANSM — accès compassionnel pimavansérine',
             ref: 'ANSM, tableau des accès dérogatoires : Nuplazid (pimavansérine), critères d\'octroi mis à jour le 22/04/2026',
@@ -332,6 +348,16 @@
     const PDE5_DE = L(1, 'dysfonction érectile invalidante', 'STOPP_START_2024', 'p. 39', 'START : inhibiteur de la PDE-5.');
     const NOTE_PDE5 = 'STOPP p. 11 : à éviter en cas d\'angor traité par dérivés nitrés ou de décompensation cardiaque sévère avec hypotension (PAS < 90 mmHg).';
     const NOTE_HYPERK = 'Aucune recommandation lue ne hiérarchise les chélateurs du potassium. KDIGO 2024 (PP 3.6.3) : sous bloqueur du SRAA, faire baisser la kaliémie plutôt que réduire ou arrêter le bloqueur.';
+    // Os, vitamine D, calcium, vitamines (lot 10) — SFR/GRIO 2018, carnet START p. 33-34, HAS CT 2026, EFNS 2010.
+    const OPM_BP = L(1, 'ostéoporose post-ménopausique avec fracture ou T-score abaissé', 'SFR_GRIO_OPM_2018', 'encadré 3 p. 6-7', 'Alendronate, risédronate, acide zolédronique ou dénosumab, sans hiérarchie entre eux ; voie parentérale préférée si troubles mnésiques, mauvaise observance ou polymédication.');
+    const OPM_START = L(null, 'ostéoporose confirmée, fracture de fragilité ou T-score < −2,5', 'STOPP_START_2024', 'START p. 34', 'START : vitamine D (800-1 000 UI/j) + calcium (1-1,2 g/j) + inhibiteur de la résorption osseuse ou anabolique.');
+    const NOTE_BP_CORTICO = 'START p. 34 : corticothérapie systémique > 3 mois → vitamine D + calcium + bisphosphonate. L\'AMM de cette spécialité (rubrique 4.1 relue) ne couvre pas l\'ostéoporose cortico-induite : à rapprocher de l\'acide zolédronique, du dénosumab ou du tériparatide, qui l\'ont.';
+    const NOTE_STOPP_BP = 'STOPP p. 16 : bisphosphonate oral à éviter en cas d\'atteinte digestive haute (dysphagie, œsophagite, gastrite, ulcère, saignement digestif haut). STOPP p. 24 : à éviter si DFG < 30 mL/min/1,73 m².';
+    const VITD_CARENCE = [L(1, 'ostéoporose ; sujet âgé', 'SFR_GRIO_OPM_2018', 'p. 8', 'Objectif 25-OH D ≥ 30 ng/mL ; entretien 800-1 200 UI/j, ou 80 000-100 000 UI tous les 2-3 mois ; pas de doses de 500 000-600 000 UI (délétères).'),
+        L(null, 'confinement au domicile, chutes, ostéopénie', 'STOPP_START_2024', 'START p. 34', 'START : cholécalciférol 800-1 000 UI/j.')];
+    const CA_APPOINT = [L(null, 'ostéoporose', 'SFR_GRIO_OPM_2018', 'p. 7', 'Apports alimentaires de 1 000-1 200 mg/j d\'abord ; supplément seulement si apports insuffisants. Le calcium seul ne réduit pas les fractures et a été associé à des événements cardiovasculaires.'),
+        L(null, 'ostéoporose confirmée ou corticothérapie > 3 mois', 'STOPP_START_2024', 'START p. 34', 'START : calcium 1-1,2 g/j avec vitamine D et traitement anti-ostéoporotique.')];
+    const NOTE_ANALOGUE_D = 'Dérivé 1α-hydroxylé : ne corrige pas une carence en vitamine D native (25-OH D), qui se traite par cholécalciférol. KDIGO MRC-TMO 2017 non relue.';
     // Lot 6b-3 : antipsychotiques restants (SFGG 2024 SPC p. 38, 41-42 ; carnet STOPP p. 20).
     const PHENO_PSY = L(2, SA, 'STOPP_START_2024', 'STOPP D21', 'Phénothiazine réservée à la seconde ligne dans la psychose et les symptômes non cognitifs de la démence.');
     const SPC_FOND_AP1 = (ref, texte) => ({ id: 'spc_fond', libelle: 'Traitement de fond des SPC d\'un trouble neurocognitif', statut: 'hors_amm', lignes: [
@@ -3881,6 +3907,106 @@
             rcp: BDPM('60875266'),
             indications: [
                 { id: 'hypokaliemie', libelle: 'Hypokaliémies, en particulier médicamenteuses (diurétiques, corticoïdes, laxatifs)', statut: 'amm', note: 'RCP 4.4 : prudence chez le sujet âgé. Aucune place publiée relue.', lignes: [] }
+            ]
+        },
+        // ------------------------------------------------ Lot 10 : os, vitamine D, calcium, vitamines
+        'Alendronate': {
+            rcp: BDPM('62158815'),
+            indications: [
+                { id: 'opm', libelle: 'Ostéoporose post-ménopausique (réduit le risque de fractures vertébrales et de la hanche)', statut: 'amm', lignes: [OPM_BP, OPM_START], note: NOTE_STOPP_BP + ' ' + NOTE_BP_CORTICO + ' SFR/GRIO p. 9 : relais de 6 à 12 mois à l\'arrêt du dénosumab.' }
+            ]
+        },
+        'Risedronate': {
+            rcp: BDPM('64392560'),
+            indications: [
+                { id: 'opm', libelle: 'Ostéoporose post-ménopausique chez la femme à haut risque de fractures (Actonel 35 mg)', statut: 'amm', lignes: [OPM_BP, OPM_START], note: NOTE_STOPP_BP + ' ' + NOTE_BP_CORTICO }
+            ]
+        },
+        'Ibandronate': {
+            rcp: EMA('bonviva'),
+            indications: [
+                { id: 'opm', libelle: 'Ostéoporose post-ménopausique chez la femme à risque élevé de fracture (efficacité sur le col du fémur non établie)', statut: 'amm', lignes: [OPM_START], note: 'Non cité par les recommandations SFR/GRIO 2018 ; aucune place relue. ' + NOTE_STOPP_BP }
+            ]
+        },
+        'Acide zoledronique': {
+            rcp: EMA('aclasta'),
+            indications: [
+                { id: 'opm', libelle: 'Ostéoporose post-ménopausique et ostéoporose de l\'homme à risque élevé de fracture, y compris après une fracture de hanche récente (Aclasta 5 mg)', statut: 'amm', lignes: [L(1, 'après fracture de hanche', 'SFR_GRIO_OPM_2018', 'encadré 3 p. 6', 'Seul traitement dont l\'efficacité est démontrée après fracture de hanche (grade A).'), OPM_BP, OPM_START] },
+                { id: 'giop', libelle: 'Ostéoporose associée à une corticothérapie systémique au long cours, chez la femme ménopausée et l\'homme à risque élevé de fracture', statut: 'amm', lignes: [L(null, 'corticothérapie systémique > 3 mois', 'STOPP_START_2024', 'START p. 34', 'START : vitamine D + calcium + bisphosphonate.')] },
+                { id: 'paget', libelle: 'Maladie osseuse de Paget de l\'adulte', statut: 'amm', lignes: [], note: 'Aucune place relue.' }
+            ]
+        },
+        'Denosumab': {
+            rcp: EMA('prolia'),
+            indications: [
+                { id: 'opm', libelle: 'Ostéoporose de la femme ménopausée et de l\'homme à risque élevé de fracture (Prolia 60 mg)', statut: 'amm', lignes: [OPM_BP, OPM_START], note: 'SFR/GRIO p. 6 : remboursé après un bisphosphonate ; recours aussi en cas d\'intolérance ou d\'échec des bisphosphonates. SFR/GRIO p. 9 et START p. 34 : à l\'arrêt, relais par un bisphosphonate (6 à 12 mois) — effet rebond et fractures vertébrales multiples sinon.' },
+                { id: 'giop', libelle: 'Perte osseuse associée à une corticothérapie systémique au long cours chez l\'adulte à risque élevé de fracture', statut: 'amm', lignes: [], note: 'Aucune place relue (START p. 34 nomme le bisphosphonate).' },
+                { id: 'prostate', libelle: 'Perte osseuse associée au traitement hormono-ablatif du cancer de la prostate chez l\'homme à risque élevé de fracture', statut: 'amm', lignes: [], note: 'Aucune place relue. Xgeva (120 mg, oncologie) n\'est pas couvert par cette fiche.' }
+            ]
+        },
+        'Teriparatide': {
+            rcp: EMA('forsteo'),
+            indications: [
+                { id: 'opm', libelle: 'Ostéoporose post-ménopausique et ostéoporose masculine à risque élevé de fracture', statut: 'amm', lignes: [L(1, 'au moins deux fractures vertébrales', 'SFR_GRIO_OPM_2018', 'encadré 3 p. 6', 'Possible dès le diagnostic en l\'absence de contre-indication (grade A).'), OPM_START], note: 'SFR/GRIO p. 9 : relais par un antirésorbeur (bisphosphonate ou dénosumab) à l\'arrêt (START p. 34 aussi).' },
+                { id: 'giop', libelle: 'Ostéoporose associée à une corticothérapie systémique au long cours, chez la femme et l\'homme à risque élevé de fracture', statut: 'amm', lignes: [], note: 'Aucune place relue.' }
+            ]
+        },
+        'Romosozumab': {
+            rcp: EMA('evenity'),
+            indications: [
+                { id: 'opm_severe', libelle: 'Ostéoporose sévère de la femme ménopausée à haut risque de fracture', statut: 'amm', lignes: [L(null, 'femme < 75 ans, au moins une fracture sévère, sans antécédent coronarien', 'HAS_CT_EVENITY_2026', 'avis du 10/06/2026', 'Seule population où le SMR est important ; ASMR IV par rapport à l\'alendronate. SMR insuffisant ailleurs.')], note: 'RCP 4.3 : contre-indiqué en cas d\'antécédent d\'infarctus du myocarde ou d\'AVC. Prescription réservée aux spécialistes (gériatrie, rhumatologie). Postérieur aux recommandations SFR/GRIO 2018.' }
+            ]
+        },
+        'Raloxifene': {
+            rcp: EMA('evista'),
+            indications: [
+                { id: 'opm', libelle: 'Traitement et prévention de l\'ostéoporose de la femme ménopausée (fractures vertébrales réduites, non celles de la hanche)', statut: 'amm', lignes: [L(null, 'risque fracturaire modéré', 'SFR_GRIO_OPM_2018', 'p. 6-7', 'Réservé à la femme de moins de 70 ans, sans T-score fémoral ≤ −3, sans risque de chute élevé, sans antécédent de fracture non vertébrale (grade A).')], note: 'Le terrain gériatrique habituel (≥ 70 ans, chutes) sort de la population que la SFR/GRIO lui réserve. Risque thromboembolique veineux (RCP 4.3, 4.4).' }
+            ]
+        },
+        'Cholecalciferol': {
+            rcp: BDPM('63489259'),
+            indications: [
+                { id: 'carence_vitd', libelle: 'Traitement et/ou prophylaxie de la carence en vitamine D', statut: 'amm', lignes: VITD_CARENCE }
+            ]
+        },
+        'Ergocalciferol': {
+            rcp: BDPM('62457493'),
+            indications: [
+                { id: 'carence_vitd', libelle: 'Prophylaxie et/ou traitement de la carence en vitamine D', statut: 'amm', lignes: [], note: 'Vitamine D2 : les sources relues (SFR/GRIO 2018, START p. 34) nomment la vitamine D ou le cholécalciférol, sans place propre à la D2.' }
+            ]
+        },
+        'Calcifediol': {
+            rcp: BDPM('68280975'),
+            indications: [
+                { id: 'carence_vitd', libelle: 'Ostéomalacie, carence en vitamine D, prévention des troubles calciques de la corticothérapie et des anticonvulsivants, prévention de la carence en vitamine D dans l\'insuffisance rénale (adulte)', statut: 'amm', lignes: [], note: 'Aucune place relue : les sources retenues nomment le cholécalciférol.' }
+            ]
+        },
+        'Alfacalcidol': {
+            rcp: BDPM('64696734'),
+            indications: [
+                { id: 'osteodystrophie_renale', libelle: 'Ostéodystrophie rénale (curative si clairance < 30 mL/min ; préventive chez l\'adulte non dialysé seulement en cas d\'hyperparathyroïdie authentifiée après correction de l\'hyperphosphorémie)', statut: 'amm', lignes: [], note: 'START p. 33 nomme le calcitriol, non l\'alfacalcidol. ' + NOTE_ANALOGUE_D },
+                { id: 'hypoparathyroidie', libelle: 'Hypoparathyroïdies, pseudo-hypoparathyroïdies ; prévention de l\'hypocalcémie après parathyroïdectomie ; rachitismes et ostéomalacies vitamino-résistants', statut: 'amm', lignes: [], note: 'Aucune place relue.' }
+            ]
+        },
+        'Calcitriol': {
+            rcp: BDPM('61847953'),
+            indications: [
+                { id: 'osteodystrophie_renale', libelle: 'Ostéodystrophie rénale', statut: 'amm', lignes: [L(null, 'DFG < 30 avec hypocalcémie (Ca corrigé < 2,10 mmol/L) et hyperparathyroïdie secondaire', 'STOPP_START_2024', 'START p. 33', 'START : cholécalciférol et calcitriol.')], note: NOTE_ANALOGUE_D },
+                { id: 'hypoparathyroidie', libelle: 'Hypoparathyroïdie, pseudo-hypoparathyroïdie ; ostéomalacies et rachitismes vitamino-résistants', statut: 'amm', lignes: [], note: 'Aucune place relue.' }
+            ]
+        },
+        'Carbonate de calcium': {
+            rcp: BDPM('63103152'),
+            indications: [
+                { id: 'osteoporose_appoint', libelle: 'Traitement d\'appoint des ostéoporoses (séniles, post-ménopausiques, sous corticothérapie, d\'immobilisation lors de la reprise de la mobilité)', statut: 'amm', lignes: CA_APPOINT },
+                { id: 'carence_calcique', libelle: 'Carences calciques (croissance, grossesse, allaitement)', statut: 'amm', lignes: [], note: 'Hors du champ gériatrique.' }
+            ]
+        },
+        'Thiamine': {
+            rcp: BDPM('66676755'),
+            indications: [
+                { id: 'wernicke', libelle: 'Encéphalopathie de Gayet-Wernicke, en relais de la forme injectable (Benerva 250 mg)', statut: 'amm', lignes: [L(2, 'encéphalopathie de Wernicke suspectée ou avérée', 'EFNS_WERNICKE_2010', 'rec. 5', 'Thiamine 200 mg trois fois par jour, de préférence IV, avant tout apport glucidique ; la forme orale prend le relais.')] },
+                { id: 'carence_b1', libelle: 'Carence en vitamine B1 (béribéri)', statut: 'amm', lignes: [], note: 'Aucune place relue. EFNS rec. 8 : thiamine parentérale à tout sujet à risque admis aux urgences.' }
             ]
         },
         'Tropatepine': {

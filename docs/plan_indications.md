@@ -209,6 +209,17 @@ sans redemander le domaine.
   KDIGO 2024 PP 3.10.1 (bicarbonate < 18) sans rang ; Kayexalate, Lokelma, potassium, flavoxate : sans place. **Sans fiche** :
   propivérine (aucune spécialité française). Les références « STOPP p. 24 » des α-bloquants (lot 2b-1) corrigées en p. 25.
 
+- **Lot 10 — os, vitamine D, calcium, vitamines (8.35)** : 15 fiches. `SFR_GRIO_OPM_2018` (texte intégral, grio.org) :
+  alendronate, risédronate, acide zolédronique, dénosumab 1re sans hiérarchie (encadré 3), acide zolédronique 1re après fracture
+  de hanche (grade A), tériparatide 1re si ≥ 2 fractures vertébrales, raloxifène non hiérarchisé (< 70 ans, risque modéré :
+  hors du terrain gériatrique habituel, dit en note), ibandronate non cité ; START p. 34 en ligne non hiérarchisée. Ostéoporose
+  cortico-induite : AMM seulement pour acide zolédronique, dénosumab, tériparatide (alendronate 70 mg et Actonel 35 mg : note
+  START p. 34). Romosozumab : `HAS_CT_EVENITY_2026` (SMR important < 75 ans, fracture sévère, sans antécédent coronarien), sans
+  rang. Cholécalciférol 1re (SFR p. 8) + START p. 34 ; ergocalciférol, calcifédiol sans place ; calcitriol START p. 33 (DFG < 30,
+  hypocalcémie, hyperparathyroïdie), alfacalcidol sans place. Carbonate de calcium sans rang (apports alimentaires d'abord,
+  SFR p. 7). Thiamine orale 2e (relais de l'IV, `EFNS_WERNICKE_2010` rec. 5). **Sans fiche** : pidolate de calcium (aucune
+  spécialité trouvée à la BDPM). Non lus : KDIGO MRC-TMO 2017, recommandations françaises de l'ostéoporose cortico-induite.
+
 ## À faire (373 molécules, dans cet ordre)
 
 Répartition proposée automatiquement à partir du libellé de classe, puis corrigée à la main :
@@ -238,7 +249,7 @@ Alimemazine, Aminophylline, Beclometasone, Brompheniramine, Budesonide, Carbinox
 
 Alfuzosine, Bicarbonate de sodium, Cyclosilicate de zirconium sodique, Darifenacin, Desmopressine, Dutastéride, Fesoterodine, Finastéride, Mirabegron, Oxybutynine, Polystyrene sulfonate de sodium, Potassium, Propiverine, Sildenafil, Silodosine, Solifenacine, Tadalafil, Tamsulosine, Toltérodine, Trospium, Flavoxate (venu du lot 7)
 
-### Lot 10 — Os, vitamine D, calcium, vitamines (14) — à faire
+### Lot 10 — Os, vitamine D, calcium, vitamines (14) — fait (8.35)
 
 Acide zoledronique, Alendronate, Alfacalcidol, Calcifediol, Calcitriol, Cholecalciferol, Denosumab, Ergocalciferol, Ibandronate, Raloxifene, Risedronate, Romosozumab, Teriparatide, Thiamine, Carbonate de calcium, Pidolate de calcium (venus du lot 7)
 

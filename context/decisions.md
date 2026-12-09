@@ -280,3 +280,6 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   cas général en gériatrie. Les critères de terrain précis (STOPP p. 23 démence, glaucome, résidu ; mirabégron et HTA) vont en note.
 - **09/12/2026 — 8.26** : Julien juge « un peu trop strict » le « éviter » des anticholinergiques de l'hyperactivité vésicale
   chez le chuteur : le critère STOPP p. 25 passe en note (`NOTE_ANTIM`). `HBP_ALPHA` (α-bloquant de l'HBP chez le chuteur) reste « éviter ».
+- **09/12/2026 — Lot 10 (8.35)** : ostéoporose cortico-induite déclarée seulement là où le RCP relu la porte (acide zolédronique,
+  dénosumab, tériparatide) ; pour alendronate 70 mg et risédronate 35 mg, START p. 34 reste en note plutôt qu'une indication au
+  statut incertain. Raloxifène : la restriction SFR/GRIO (< 70 ans, pas de chute) est dite dans la ligne et la note, pas en « éviter ».

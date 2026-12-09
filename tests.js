@@ -5301,6 +5301,28 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.strictEqual(ind('Midazolam', 'crise_comportementale_tnc').statut, 'hors_amm');
         assert.strictEqual(IDB.indicationsDe('Bromazepam').indications[0].lignes.length, 0);
     });
+    test('Os, vitamine D, calcium, vitamines (8.35) : SFR/GRIO 2018, HAS CT 2026, EFNS 2010, START p. 33-34', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
+        // Ostéoporose : bisphosphonate ou dénosumab en 1re ligne (SFR/GRIO 2018, encadré 3).
+        ['Alendronate', 'Risedronate', 'Acide zoledronique', 'Denosumab'].forEach(d => assert.strictEqual(cmp(d, 'opm', '1').niveau, 'conforme', d));
+        // Tériparatide en 1re ligne si ≥ 2 fractures vertébrales (grade A).
+        assert.strictEqual(cmp('Teriparatide', 'opm', '1').niveau, 'conforme');
+        // Ibandronate et raloxifène : non hiérarchisés ; l'AMM cortico-induite est dite là où le RCP la porte.
+        assert.ok(ind('Ibandronate', 'opm').lignes.every(l => l.rang === null));
+        assert.ok(ind('Raloxifene', 'opm').lignes.every(l => l.rang === null));
+        assert.ok(ind('Acide zoledronique', 'giop') && ind('Denosumab', 'giop') && ind('Teriparatide', 'giop'));
+        assert.strictEqual(ind('Alendronate', 'giop'), undefined);
+        assert.ok(/START p\. 34/.test(ind('Alendronate', 'opm').note));
+        assert.strictEqual(ind('Romosozumab', 'opm_severe').lignes[0].source, 'HAS_CT_EVENITY_2026');
+        // Vitamine D : cholécalciférol en 1re (SFR/GRIO p. 8) ; dérivés 1α-hydroxylés sans place dans la carence.
+        assert.strictEqual(cmp('Cholecalciferol', 'carence_vitd', '1').niveau, 'conforme');
+        assert.strictEqual(ind('Calcitriol', 'osteodystrophie_renale').lignes[0].ref, 'START p. 33');
+        assert.ok(ind('Carbonate de calcium', 'osteoporose_appoint').lignes.every(l => l.rang === null));
+        // Thiamine orale : relais de la forme IV (EFNS rec. 5).
+        assert.strictEqual(cmp('Thiamine', 'wernicke', '1').niveau, 'avant');
+        assert.strictEqual(IDB.indicationsDe('Pidolate de calcium'), null);
+    });
     test('Urologie et néphrologie (8.25) : EAU 2026, KDIGO 2024, START p. 39, STOPP p. 15, 23, 25, Beers 2023', () => {
         const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
         const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
