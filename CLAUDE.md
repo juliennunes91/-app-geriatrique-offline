@@ -292,6 +292,12 @@ carnet GOLD 2023 p. 37-38 (source `STOPP_START_2024`) ; `BPCO_EXAC_BD` (`GOLD_20
 `NOTE_ICS_LABA_BPCO`, sans ligne. Asthme (`GINA_2026`) : `ASTHME_ICS_FORMO` 1re, les autres sans rang ; théophylline « éviter ».
 Piège : les constantes posées avant `EDM_TNC_IRSN` ne peuvent pas employer `SS`, déclaré plus bas — écrire `'STOPP_START_2024'`.
 
+**Lot 8b — antihistaminiques, antitussifs, sevrage tabagique (8.15)** : 17 fiches. `AH2_UCS` (`SFD_UCS_2019`, 1re dans l'urticaire
+chronique ; une seule ligne, la quadruple dose dans le texte — deux rangs d'une même source feraient une fausse divergence) ;
+rhinite sans place (`NOTE_AH2_RHINITE`). `AH1_ALLERGIE` (STOPP p. 18, 2e) + `AH1_BEERS` pour les molécules que Beers nomme ;
+alimémazine et prométhazine « éviter » (STOPP p. 18, RCP 4.4). `HAS_TABAC_2014` : nicotine 1re, varénicline et bupropion 2e.
+Sans fiche : carbinoxamine, clémastine, bromphéniramine. Lot 8 terminé.
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour

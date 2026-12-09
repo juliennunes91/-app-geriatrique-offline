@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 09/12/2026 — **version 8.05**, `BUILD_ID` `20261209-indications-bpco-asthme`,
-cache `geriaassist-v216`.*
+*Dernière mise à jour : 09/12/2026 — **version 8.15**, `BUILD_ID` `20261209-indications-antihistaminiques`,
+cache `geriaassist-v217`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -99,6 +99,8 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 
 ## 4. Historique des livraisons (récent → ancien)
 
+- **8.15** (09/12) — Avis pharma, lot 8b : antihistaminiques, antitussifs, sevrage tabagique, 17 fiches (STOPP p. 18,
+  Beers 2023, SFD 2019 urticaire chronique, HAS 2014 tabac) ; nicotine 1re et bupropion 2e. Lot 8 terminé ; suivant : lot 9.
 - **8.05** (09/12) — Avis pharma, lot 8a : BPCO et asthme, 19 fiches (carnet GOLD 2023 p. 37-38, STOPP p. 22, GOLD 2026
   p. 41, GINA 2026). Suivant : lot 8b (antihistaminiques, antitussifs, varénicline…).
 - **7.95** (09/12) — Avis pharma, lot 7b-2 : antiémétiques, prokinétiques, antispasmodiques, 13 fiches (MASCC/ESMO 2023,

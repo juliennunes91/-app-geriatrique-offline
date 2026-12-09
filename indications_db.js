@@ -235,6 +235,16 @@
             ref: 'Global Initiative for Chronic Obstructive Lung Disease. Pocket Guide to COPD Diagnosis, Management, and Prevention, 2026 — p. 41 (exacerbations : β2-mimétique de courte durée ± anticholinergique de courte durée en premier ; méthylxanthines non recommandées)',
             lecture: 'texte du guide de poche ; les figures de traitement (images) n\'ont pas pu être lues — la stratégie de fond vient du carnet STOPP/START (GOLD 2023, p. 37-38)'
         },
+        SFD_UCS_2019: {
+            court: 'SFD 2019 (urticaire chronique spontanée)',
+            ref: 'Société française de dermatologie, Centre de preuves en dermatologie. Recommandations pour la prise en charge de l\'urticaire chronique spontanée, novembre 2019 — algorithme : palier 1 anti-H1 de 2e génération à simple dose, palier 2 jusqu\'à quatre doses par jour, palier 3 omalizumab (privilégié) ou ciclosporine',
+            lecture: 'algorithme de traitement lu en texte intégral ; texte long non relu'
+        },
+        HAS_TABAC_2014: {
+            court: 'HAS 2014 (arrêt du tabac)',
+            ref: 'HAS. Arrêt de la consommation de tabac : du dépistage individuel au maintien de l\'abstinence en premier recours, recommandation de bonne pratique, octobre 2014 — document « questions-réponses », 5 points clés : substituts nicotiniques en première intention, varénicline et bupropion en seconde intention seulement',
+            lecture: 'document de synthèse « questions-réponses » lu en texte intégral ; recommandation complète non relue'
+        },
         ANSM_AAC_PIMAVANSERINE: {
             court: 'ANSM — accès compassionnel pimavansérine',
             ref: 'ANSM, tableau des accès dérogatoires : Nuplazid (pimavansérine), critères d\'octroi mis à jour le 22/04/2026',
@@ -289,6 +299,11 @@
     const BZD_LONGUE_TNC = EVITER(TNC, SPC, 'p. 51 et 95', 'Benzodiazépine à demi-vie longue : dans les SPC, molécules à demi-vie courte et sans métabolite actif seulement ; en crise, midazolam ou lorazépam préférés au diazépam et au clorazépate.');
     const HYPNO_BZD = L(2, TNC, SPC, 'p. 51-52', 'Hypnotique en 2e intention après les thérapies non médicamenteuses, insomnie sévère, court terme ; la SFGG ne retient que la zopiclone dans son tableau ; pas d\'hypnotique si une benzodiazépine est déjà prescrite.');
     const AH1_BEERS = EVITER(SA + ' (antihistaminique H1 de 1re génération)', 'BEERS_2023', 'tableau 2 p. 2057', 'Éviter : fortement anticholinergique, tolérance à l\'usage hypnotique.');
+    const AH1_ALLERGIE = L(2, 'allergie ou prurit', 'STOPP_START_2024', 'p. 18', 'STOPP : antihistaminique de 1re génération inapproprié en 1re ligne d\'une allergie ou d\'un prurit.');
+    const AH1_UCS = L(2, 'urticaire chronique', 'SFD_UCS_2019', 'algorithme', 'L\'algorithme commence par un anti-H1 de 2e génération ; aucune place pour un anti-H1 de 1re génération.');
+    const AH2_UCS = [L(1, 'urticaire chronique spontanée', 'SFD_UCS_2019', 'algorithme, paliers 1-2', 'Anti-H1 de 2e génération à simple dose ; en cas d\'échec, jusqu\'à quatre doses par jour (hors AMM au-delà de la dose du RCP), avant omalizumab.')];
+    const NOTE_AH2_RHINITE = 'Aucune recommandation sur la rhinite allergique relue dans ce lot. STOPP p. 18 réserve les anti-H1 de 1re génération à la 2e ligne d\'une allergie : un anti-H1 de 2e génération est le choix attendu chez le sujet âgé.';
+    const NOTE_AH1_RHUME = 'Association à visée symptomatique du rhume : aucune recommandation ne lui donne de place. Anti-H1 de 1re génération (atropinique, sédatif) : RCP 4.4, prudence chez le sujet âgé (hypotension orthostatique, sédation, constipation, rétention urinaire).';
     // Lot 6b-3 : antipsychotiques restants (SFGG 2024 SPC p. 38, 41-42 ; carnet STOPP p. 20).
     const PHENO_PSY = L(2, SA, 'STOPP_START_2024', 'STOPP D21', 'Phénothiazine réservée à la seconde ligne dans la psychose et les symptômes non cognitifs de la démence.');
     const SPC_FOND_AP1 = (ref, texte) => ({ id: 'spc_fond', libelle: 'Traitement de fond des SPC d\'un trouble neurocognitif', statut: 'hors_amm', lignes: [
@@ -2911,7 +2926,8 @@
         'Bupropion': {
             rcp: BDPM('64556383'),
             indications: [
-                { id: 'sevrage_tabagique', libelle: 'Aide au sevrage tabagique avec soutien de la motivation, en cas de dépendance à la nicotine', statut: 'amm', note: 'Seule indication française (Zyban LP). RCP 4.2 : 150 mg/j en une prise chez le sujet âgé. Place dans le sevrage tabagique non relue dans ce lot.', lignes: [] }
+                { id: 'sevrage_tabagique', libelle: 'Aide au sevrage tabagique avec soutien de la motivation, en cas de dépendance à la nicotine', statut: 'amm', note: 'Seule indication française (Zyban LP). RCP 4.2 : 150 mg/j en une prise chez le sujet âgé ; abaisse le seuil épileptogène (4.4).', lignes: [
+                    L(2, 'sevrage tabagique', 'HAS_TABAC_2014', 'points clés', 'Varénicline et bupropion en seconde intention seulement, après les substituts nicotiniques.')] }
             ]
         },
         'Millepertuis': {
@@ -3161,7 +3177,8 @@
         'Nicotine': {
             rcp: BDPM('69005619'),
             indications: [
-                { id: 'sevrage_tabagique', libelle: 'Dépendance tabagique : soulager les symptômes du sevrage chez le fumeur désireux d\'arrêter', statut: 'amm', note: 'RCP 5.2 : pas d\'adaptation chez le sujet âgé. Place dans le sevrage tabagique non relue dans ce lot.', lignes: [] }
+                { id: 'sevrage_tabagique', libelle: 'Dépendance tabagique : soulager les symptômes du sevrage chez le fumeur désireux d\'arrêter', statut: 'amm', note: 'RCP 5.2 : pas d\'adaptation chez le sujet âgé.', lignes: [
+                    L(1, 'sevrage tabagique', 'HAS_TABAC_2014', 'points clés', 'Les substituts nicotiniques peuvent être prescrits en première intention.')] }
             ]
         },
         // ------------------------------------------------ Lot 7a : antisécrétoires, pansements, rifaximine
@@ -3591,6 +3608,118 @@
             indications: [
                 { id: 'asthme_aigu_grave', libelle: 'Asthme aigu grave insuffisamment contrôlé par un β2-mimétique nébulisé ou intraveineux', statut: 'amm', lignes: [
                     L(2, 'asthme aigu grave', 'RCP', 'rubrique 4.1', 'Seulement en cas de contrôle insuffisant par le β2-mimétique (± anticholinergique inhalé).')] }
+            ]
+        },
+        // ------------------------------------------------ Lot 8b : antihistaminiques, antitussifs, sevrage tabagique
+        'Cetirizine': {
+            rcp: BDPM('60807297'),
+            indications: [
+                { id: 'rhinite_allergique', libelle: 'Symptômes nasaux et oculaires des rhinites allergiques saisonnières et perannuelles', statut: 'amm', note: NOTE_AH2_RHINITE + ' RCP 4.2 : pas d\'adaptation chez le sujet âgé à fonction rénale normale.', lignes: [] },
+                { id: 'urticaire_chronique', libelle: 'Symptômes de l\'urticaire chronique idiopathique', statut: 'amm', lignes: AH2_UCS }
+            ]
+        },
+        'Levocetirizine': {
+            rcp: BDPM('61881763'),
+            indications: [
+                { id: 'rhinite_allergique', libelle: 'Rhinite allergique, y compris persistante', statut: 'amm', note: NOTE_AH2_RHINITE + ' RCP 4.2 : adapter la dose chez le sujet âgé en insuffisance rénale modérée à sévère.', lignes: [] },
+                { id: 'urticaire_chronique', libelle: 'Urticaire', statut: 'amm', lignes: AH2_UCS }
+            ]
+        },
+        'Loratadine': {
+            rcp: BDPM('61010258'),
+            indications: [
+                { id: 'rhinite_allergique', libelle: 'Rhinite allergique', statut: 'amm', note: NOTE_AH2_RHINITE + ' RCP 4.2 : pas d\'adaptation chez le sujet âgé.', lignes: [] },
+                { id: 'urticaire_chronique', libelle: 'Urticaire chronique idiopathique', statut: 'amm', lignes: AH2_UCS }
+            ]
+        },
+        'Desloratadine': {
+            rcp: BDPM('68344004'),
+            indications: [
+                { id: 'rhinite_allergique', libelle: 'Rhinite allergique', statut: 'amm', note: NOTE_AH2_RHINITE, lignes: [] },
+                { id: 'urticaire_chronique', libelle: 'Urticaire', statut: 'amm', lignes: AH2_UCS }
+            ]
+        },
+        'Fexofenadine': {
+            rcp: BDPM('63361640'),
+            indications: [
+                { id: 'urticaire_chronique', libelle: 'Prurit au cours de l\'urticaire chronique (180 mg)', statut: 'amm', note: 'RCP 4.4 : données limitées chez le sujet âgé, prudence. Le dosage à 120 mg (rhinite allergique saisonnière) n\'a pas été relu.', lignes: AH2_UCS }
+            ]
+        },
+        'Dexchlorpheniramine': {
+            rcp: BDPM('65570749'),
+            indications: [
+                { id: 'allergie', libelle: 'Manifestations allergiques : rhinite saisonnière ou perannuelle, conjonctivite, urticaire', statut: 'amm', note: 'RCP 4.4 : prudence chez le sujet âgé (hypotension orthostatique, sédation, constipation, hypertrophie prostatique).', lignes: [AH1_ALLERGIE, AH1_UCS, AH1_BEERS] }
+            ]
+        },
+        'Cyproheptadine': {
+            rcp: BDPM('67231270'),
+            indications: [
+                { id: 'allergie', libelle: 'Manifestations allergiques : rhinite saisonnière ou perannuelle, conjonctivite, urticaire', statut: 'amm', note: 'Prescription obligatoire depuis le 10/07/2024 (mésusage orexigène, ANSM). RCP 4.4 : prudence chez le sujet âgé. L\'emploi dans le syndrome sérotoninergique n\'est pas une indication du RCP.', lignes: [AH1_ALLERGIE, AH1_UCS, AH1_BEERS] }
+            ]
+        },
+        'Mequitazine': {
+            rcp: BDPM('63036718'),
+            indications: [
+                { id: 'allergie', libelle: 'Manifestations allergiques : rhinite saisonnière ou perannuelle, conjonctivite, urticaire', statut: 'amm', note: 'Phénothiazine, anti-H1 de 1re génération (STOPP p. 18) ; Beers 2023 ne la nomme pas. RCP 4.2 et 4.4 : prise le soir, prudence chez le sujet âgé (sédation).', lignes: [AH1_ALLERGIE, AH1_UCS] }
+            ]
+        },
+        'Alimemazine': {
+            rcp: BDPM('66801066'),
+            indications: [
+                { id: 'insomnie', libelle: 'Insomnies occasionnelles ou transitoires de l\'adulte', statut: 'amm', lignes: [
+                    EVITER('Insomnie', 'STOPP_START_2024', 'p. 18', 'STOPP : antihistaminique de 1re génération pour traiter une insomnie.'),
+                    EVITER(SA, 'RCP', 'rubrique 4.4', 'L\'alimémazine est déconseillée chez le sujet âgé (hypotension orthostatique, chutes, sédation, effets atropiniques).')] }
+            ]
+        },
+        'Promethazine': {
+            rcp: BDPM('69764032'),
+            indications: [
+                { id: 'insomnie', libelle: 'Insomnies occasionnelles ou transitoires', statut: 'amm', lignes: [
+                    EVITER('Insomnie', 'STOPP_START_2024', 'p. 18', 'STOPP : antihistaminique de 1re génération pour traiter une insomnie.'), AH1_BEERS,
+                    EVITER('75 ans et plus', 'RCP', 'rubrique 4.4', 'Déconseillé chez le sujet âgé de 75 ans et plus.')] }
+            ]
+        },
+        'Chlorpheniramine': {
+            rcp: BDPM('68144352'),
+            indications: [
+                { id: 'rhume', libelle: 'Rhumes, rhinites, rhinopharyngites et états grippaux : écoulement nasal, larmoiements, éternuements, céphalées, fièvre (association au paracétamol, Humexlib)', statut: 'amm', note: NOTE_AH1_RHUME + ' Chlorphénamine seule : aucune spécialité française ; la fiche de la base renvoie à la Polaramine (dexchlorphéniramine).', lignes: [AH1_BEERS] }
+            ]
+        },
+        'Pheniramine': {
+            rcp: BDPM('69329731'),
+            indications: [
+                { id: 'rhume', libelle: 'Rhumes, rhinites, rhinopharyngites et états grippaux : écoulement nasal, larmoiements, éternuements, céphalées, fièvre (association paracétamol, vitamine C, Fervex)', statut: 'amm', note: NOTE_AH1_RHUME + ' Beers 2023 ne nomme pas la phéniramine.', lignes: [] }
+            ]
+        },
+        'Triprolidine': {
+            rcp: BDPM('69928332'),
+            indications: [
+                { id: 'rhume', libelle: 'Rhumes : nez bouché, écoulement nasal, céphalées, fièvre (association paracétamol, pseudoéphédrine, Actifed Rhume)', statut: 'amm', note: NOTE_AH1_RHUME + ' Pseudoéphédrine associée (vasoconstricteur). Actifed Rhume est en arrêt de commercialisation.', lignes: [AH1_BEERS] }
+            ]
+        },
+        'Dextromethorphane': {
+            rcp: BDPM('60940109'),
+            indications: [
+                { id: 'toux_seche', libelle: 'Traitement symptomatique des toux non productives gênantes', statut: 'amm', note: 'RCP 4.2 : demi-dose initiale chez le sujet âgé. Aucune recommandation lue ne donne de place aux antitussifs.', lignes: [] }
+            ]
+        },
+        'Guaifenesine': {
+            rcp: BDPM('63320939'),
+            indications: [
+                { id: 'expectoration', libelle: 'Affections respiratoires récentes avec difficulté d\'expectoration', statut: 'amm', note: 'Spécialité sans ordonnance (Vicks expectorant). Aucune recommandation lue ne donne de place aux expectorants.', lignes: [] }
+            ]
+        },
+        'Ephedrine': {
+            rcp: BDPM('60237858'),
+            indications: [
+                { id: 'hypotension_anesthesie', libelle: 'Traitement de l\'hypotension au cours de l\'anesthésie générale ou locorégionale ; prévention au cours de la rachianesthésie', statut: 'amm', note: 'Seule forme française : injectable, usage hospitalier. Aucune place publiée relue.', lignes: [] }
+            ]
+        },
+        'Varenicline': {
+            rcp: BDPM('63612719'),
+            indications: [
+                { id: 'sevrage_tabagique', libelle: 'Sevrage tabagique chez l\'adulte', statut: 'amm', note: 'RCP 4.2 : pas d\'adaptation liée à l\'âge, mais tenir compte de la fonction rénale ; clairance < 30 mL/min : 1 mg/j au plus ; non recommandée en insuffisance rénale terminale.', lignes: [
+                    L(2, 'sevrage tabagique', 'HAS_TABAC_2014', 'points clés', 'Varénicline et bupropion en seconde intention seulement, après les substituts nicotiniques.')] }
             ]
         },
         'Tropatepine': {

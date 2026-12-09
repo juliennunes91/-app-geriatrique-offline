@@ -190,6 +190,15 @@ sans redemander le domaine.
   β2-mimétique de secours, LAMA au palier 5, montélukast : lignes **non hiérarchisées** (voie 2 ou option) ; théophylline
   orale « éviter » (p. 27). Aminophylline 2e par son RCP. La précision `composition` (seul / LAMA + LABA / corticoïde + LABA /
   trithérapie) choisit l'indication ; chaque association porte le `rcp` de sa spécialité (EPAR ou BDPM).
+- **Lot 8b — antihistaminiques, antitussifs, sevrage tabagique (8.15)** : 17 fiches. Anti-H1 de 2e génération (cétirizine,
+  lévocétirizine, loratadine, desloratadine, fexofénadine 180 mg) : 1re dans l'urticaire chronique (`SFD_UCS_2019`, algorithme ;
+  la quadruple dose dite dans le texte, une seule ligne par source) ; rhinite allergique **sans place** (aucune recommandation
+  relue, STOPP p. 18 en note). 1re génération dans l'allergie (dexchlorphéniramine, cyproheptadine, méquitazine) : 2e ligne
+  (STOPP p. 18) + « éviter » Beers quand elle les nomme (méquitazine non nommée). Alimémazine et prométhazine (insomnie) :
+  « éviter » STOPP p. 18 et RCP 4.4. Associations du rhume (chlorphénamine, phéniramine, triprolidine) : sans place, Beers
+  pour celles qu'il nomme. Dextrométhorphane, guaifénésine, éphédrine (injectable) : sans place. `HAS_TABAC_2014` :
+  substituts nicotiniques 1re, varénicline et bupropion 2e. **Sans fiche** : carbinoxamine, clémastine, bromphéniramine
+  (aucune spécialité française trouvée dans la BDPM). Délamanide → lot 11a. Lot 8 terminé.
 
 ## À faire (373 molécules, dans cet ordre)
 
@@ -212,9 +221,9 @@ Amisulpride, Amitriptyline, Amoxapine, Asenapine, Bromazepam, Bupropion, Buspiro
 
 Alginate de sodium / bicarbonate, Alverine, Anetholtrithione, Aprepitant, Bisacodyl, Casopitant, Cimetidine, Clidinium, Dicyclomine, Domperidone, Esomeprazole, Famotidine, Fosaprepitant, Ispaghul, Lactitol, Lactulose, Lansoprazole, Macrogol, Mebeverine, Metoclopramide, Omeprazole, Ondansetron, Pantoprazole, Paraffine, Phloroglucinol, Phosphate d'aluminium, Propantheline, Rabeprazole, Ranitidine, Rifaximine, Scopolamine, Sennosides, Sorbitol, Sterculia, Sucralfate, Tiemonium, Loperamide, Trimebutine (venus du lot 5)
 
-### Lot 8 — Respiratoire et allergie (40) — en cours (8a BPCO et asthme 8.05)
+### Lot 8 — Respiratoire et allergie (40) — fait (8a 8.05, 8b 8.15 ; délamanide → lot 11a)
 
-Alimemazine, Aminophylline, Beclometasone, Brompheniramine, Budesonide, Carbinoxamine, Cetirizine, Chlorpheniramine, Ciclesonide, Clemastine, Cyproheptadine, Delamanide, Desloratadine, Dexchlorpheniramine, Dextromethorphane, Ephedrine, Fexofenadine, Fluticasone, Formoterol, Glycopyrronium, Guaifenesine, Indacaterol, Ipratropium, Levocetirizine, Loratadine, Mequitazine, Mometasone, Montelukast, Olodaterol, Pheniramine, Promethazine, Roflumilast, Salbutamol, Salmeterol, Terbutaline, Theophylline, Tiotropium, Triprolidine, Umeclidinium, Varenicline
+Alimemazine, Aminophylline, Beclometasone, Brompheniramine, Budesonide, Carbinoxamine, Cetirizine, Chlorpheniramine, Ciclesonide, Clemastine, Cyproheptadine, Desloratadine, Dexchlorpheniramine, Dextromethorphane, Ephedrine, Fexofenadine, Fluticasone, Formoterol, Glycopyrronium, Guaifenesine, Indacaterol, Ipratropium, Levocetirizine, Loratadine, Mequitazine, Mometasone, Montelukast, Olodaterol, Pheniramine, Promethazine, Roflumilast, Salbutamol, Salmeterol, Terbutaline, Theophylline, Tiotropium, Triprolidine, Umeclidinium, Varenicline
 
 ### Lot 9 — Urologie et néphrologie (20) — à faire
 
@@ -226,7 +235,7 @@ Acide zoledronique, Alendronate, Alfacalcidol, Calcifediol, Calcitriol, Cholecal
 
 ### Lot 11a — Antibiotiques (82) — à faire
 
-Acide fusidique, Amikacine, Amoxicilline, Amoxicilline + acide clavulanique, Ampicilline, Ampicilline + sulbactam, Azithromycine, Aztreonam, Bedaquiline, Benzathine benzylpenicilline, Cefaclor, Cefadroxil, Cefalexine, Cefamandole, Cefazoline, Cefepime, Cefiderocol, Cefixime, Cefotaxime, Cefoxitine, Cefpodoxime, Ceftaroline, Ceftazidime, Ceftazidime + avibactam, Ceftobiprole, Ceftolozane + tazobactam, Ceftriaxone, Cefuroxime, Ciprofloxacine, Clarithromycine, Clindamycine, Cloxacilline, Colistimethate, Colistine, Cotrimoxazole, Cycloserine, Dalbavancine, Daptomycine, Delafloxacine, Doravirine, Doxycycline, Ertapenem, Erythromycine, Ethambutol, Fidaxomicine, Fosfomycine, Gentamicine, Imipenem + cilastatine, Imipenem/Cilastatine/Relebactam, Isoniazide, Levofloxacine, Linezolide, Lymecycline, Meropenem, Meropenem/Vaborbactam, Metronidazole, Minocycline, Moxifloxacine, Nitrofurantoine, Norfloxacine, Ofloxacine, Oritavancine, Oxacilline, Phenoxymethylpenicilline, Piperacilline, Piperacilline + tazobactam, Pivmecillinam, Pristinamycine, Pyrazinamide, Rifabutine, Rifampicine, Roxithromycine, Spiramycine, Spiramycine + metronidazole, Sulfadiazine, Tedizolide, Teicoplanine, Temocilline, Tigecycline, Tobramycine, Trimethoprime, Vancomycine
+Acide fusidique, Amikacine, Amoxicilline, Amoxicilline + acide clavulanique, Ampicilline, Ampicilline + sulbactam, Azithromycine, Aztreonam, Bedaquiline, Benzathine benzylpenicilline, Cefaclor, Cefadroxil, Cefalexine, Cefamandole, Cefazoline, Cefepime, Cefiderocol, Cefixime, Cefotaxime, Cefoxitine, Cefpodoxime, Ceftaroline, Ceftazidime, Ceftazidime + avibactam, Ceftobiprole, Ceftolozane + tazobactam, Ceftriaxone, Cefuroxime, Ciprofloxacine, Clarithromycine, Clindamycine, Cloxacilline, Colistimethate, Colistine, Cotrimoxazole, Cycloserine, Dalbavancine, Daptomycine, Delafloxacine, Delamanide (venu du lot 8), Doravirine, Doxycycline, Ertapenem, Erythromycine, Ethambutol, Fidaxomicine, Fosfomycine, Gentamicine, Imipenem + cilastatine, Imipenem/Cilastatine/Relebactam, Isoniazide, Levofloxacine, Linezolide, Lymecycline, Meropenem, Meropenem/Vaborbactam, Metronidazole, Minocycline, Moxifloxacine, Nitrofurantoine, Norfloxacine, Ofloxacine, Oritavancine, Oxacilline, Phenoxymethylpenicilline, Piperacilline, Piperacilline + tazobactam, Pivmecillinam, Pristinamycine, Pyrazinamide, Rifabutine, Rifampicine, Roxithromycine, Spiramycine, Spiramycine + metronidazole, Sulfadiazine, Tedizolide, Teicoplanine, Temocilline, Tigecycline, Tobramycine, Trimethoprime, Vancomycine
 
 ### Lot 11b — Antiviraux, antifongiques, antiparasitaires (20) — à faire
 

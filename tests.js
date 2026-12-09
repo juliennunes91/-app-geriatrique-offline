@@ -5301,6 +5301,23 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.strictEqual(ind('Midazolam', 'crise_comportementale_tnc').statut, 'hors_amm');
         assert.strictEqual(IDB.indicationsDe('Bromazepam').indications[0].lignes.length, 0);
     });
+    test('Antihistaminiques, antitussifs, sevrage tabagique (8.15) : STOPP p. 18, SFD 2019, HAS 2014', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
+        // Urticaire chronique : anti-H1 de 2e génération en 1re ligne (SFD 2019).
+        ['Cetirizine', 'Levocetirizine', 'Loratadine', 'Desloratadine', 'Fexofenadine'].forEach(d =>
+            assert.strictEqual(cmp(d, 'urticaire_chronique', '1').niveau, 'conforme', d));
+        // 1re génération : pas en 1re ligne d'une allergie (STOPP p. 18) ; méquitazine non nommée par Beers.
+        assert.strictEqual(cmp('Mequitazine', 'allergie', '1').niveau, 'avant');
+        assert.strictEqual(cmp('Mequitazine', 'allergie', '2').niveau, 'conforme');
+        ['Dexchlorpheniramine', 'Cyproheptadine', 'Alimemazine', 'Promethazine'].forEach(d =>
+            assert.strictEqual(cmp(d, IDB.indicationsDe(d).indications[0].id, '').niveau, 'eviter', d));
+        // Sevrage tabagique : substituts en 1re intention, varénicline et bupropion en 2e (HAS 2014).
+        assert.strictEqual(cmp('Nicotine', 'sevrage_tabagique', '1').niveau, 'conforme');
+        ['Varenicline', 'Bupropion'].forEach(d => assert.strictEqual(cmp(d, 'sevrage_tabagique', '1').niveau, 'avant', d));
+        assert.strictEqual(ind('Dextromethorphane', 'toux_seche').lignes.length, 0);
+        ['Carbinoxamine', 'Clemastine', 'Brompheniramine'].forEach(d => assert.strictEqual(IDB.indicationsDe(d), null, d));
+    });
     test('BPCO et asthme (8.05) : carnet GOLD 2023 p. 37-38, GOLD 2026, GINA 2026', () => {
         const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
         const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);

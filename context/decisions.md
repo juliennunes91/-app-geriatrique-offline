@@ -270,3 +270,7 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   (macrogol puis bisacodyl en ajout) ; la gomme de sterculia sous opioïde (START p. 41) reste en note, l'analyse gardant
   l'alerte d'obstruction des mucilages. Métoclopramide : « éviter » Beers sur l'indication symptomatique, pas sur la
   prévention oncologique où la MASCC/ESMO le cite.
+
+- **09/12/2026 — Lot 8b (8.15)** : un anti-H1 de 1re génération dans l'allergie reçoit la **2e ligne** (STOPP p. 18 : pas en 1re
+  ligne) et non un « éviter » qui sortirait toujours ; l'« éviter » vient de Beers quand il nomme la molécule. La 2e génération
+  n'a de rang que là où une recommandation le donne (urticaire chronique, SFD 2019) : pas de rang « a contrario » tiré de STOPP.
