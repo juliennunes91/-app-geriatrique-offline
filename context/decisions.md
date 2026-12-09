@@ -251,3 +251,8 @@ Format : date — décision — raison. Ajouter en fin de fichier.
 - **09/12/2026 — Lot 6b-1 antidépresseurs (7.45)** : un tricyclique dans la dépression reçoit « éviter » (consensus 2026
   items 9, 14) en plus du rang 2 STOPP ; la clomipramine garde son rang 4 explicite (item 55). Les IMAO ne reçoivent pas de
   rang du consensus (la phrase « dernier recours » est dans la discussion, pas dans un item) : dit en note.
+
+- **09/12/2026 — Lot 6b-2 BZD/hypnotiques (7.55)** : Beers 2023 « éviter les benzodiazépines » reste en **note** (comme
+  pour le lot 1 : la SFGG donne une place courte, et Beers prévoit des exceptions) ; il devient une ligne « éviter » pour les
+  antihistaminiques H1, sans exception. « Éviter » dans les SPC seulement pour les molécules que la SFGG nomme (diazépam,
+  clorazépate) : le bromazépam et le prazépam, non nommés, l'ont en note.

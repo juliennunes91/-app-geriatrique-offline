@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 09/12/2026 — **version 7.45**, `BUILD_ID` `20261209-indications-antidepresseurs`,
-cache `geriaassist-v210`.*
+*Dernière mise à jour : 09/12/2026 — **version 7.55**, `BUILD_ID` `20261209-indications-bzd`,
+cache `geriaassist-v211`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -99,6 +99,8 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 
 ## 4. Historique des livraisons (récent → ancien)
 
+- **7.55** (09/12) — Avis pharma, lot 6b-2 : benzodiazépines, hypnotiques, anxiolytiques, 20 fiches (SFGG 2024 SPC p. 51-52,
+  79-80, 95-96 ; Beers 2023 ; STOPP p. 18-19, 25). Suivant : lot 6b-3 (antipsychotiques).
 - **7.45** (09/12) — Avis pharma, lot 6b-1 : antidépresseurs restants, 13 fiches (consensus 2026, STOPP p. 18, SFETD,
   RCP). Suivant : lot 6b-2 (benzodiazépines, hypnotiques, anxiolytiques), puis 6b-3 (antipsychotiques).
 - **7.35** (09/12) — Avis pharma, lot 6a-4 : vertiges et antiémétiques, 5 fiches (AAO-HNS Ménière 2020 KAS 7 et 9,

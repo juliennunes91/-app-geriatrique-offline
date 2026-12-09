@@ -140,6 +140,14 @@ sans redemander le domaine.
   consensus, dépendance), maprotiline (indisponible depuis 07/2025, ANSM), bupropion (Zyban, sevrage tabagique),
   millepertuis (Milirès) : sans place. **Sans fiche** : amoxapine (Défanyl arrêté fin 2022), désipramine, nortriptyline,
   desvenlafaxine (aucune spécialité française).
+- **Lot 6b-2 — Benzodiazépines, hypnotiques, anxiolytiques (7.55)** : 20 fiches. SFGG 2024 SPC (chapitre transmis par
+  Julien) : diazépam et clorazépate « éviter » dans les SPC (demi-vie longue, p. 51 et 95) ; hypnotiques benzodiazépiniques
+  (estazolam, loprazolam, lormétazépam, nitrazépam) en 2e intention (p. 51-52, comme le zolpidem) ; mélatonine sans rang
+  (p. 79-80, TCSP en hors AMM) ; midazolam s/c hors AMM dans la crise comportementale (p. 95-96). Beers 2023 (p. 2060) en
+  **note** pour les benzodiazépines (exceptions : épilepsie, TCSP, sevrages, TAG sévère, anesthésie) ; « éviter » pour les
+  antihistaminiques H1 (hydroxyzine, doxylamine, diphénhydramine, p. 2057) et le chlordiazépoxide (Librax, contre-indiqué
+  après 75 ans au RCP). Bromazépam, prazépam, clotiazépam, clobazam, clonazépam, daridorexant, buspirone : sans place.
+  **Sans fiche** : nordazépam (absent de la BDPM), méprobamate (AMM orales suspendues en 2012), zaleplon (AMM retirée en 2015).
 
 ## À faire (373 molécules, dans cet ordre)
 
@@ -154,7 +162,7 @@ Aceclofenac, Acide tiaprofenique, Allopurinol, Baclofene, Benzbromarone, Bupreno
 
 Amantadine, Benserazide, Benztropine, Betahistine, Biperidene, Brivaracetam, Carbamazepine, Carbidopa, Cinnarizine, Dimenhydrinate, Divalproate de sodium, Entacapone, Flunarizine, Galantamine, Ginkgo biloba, Lacosamide, Levetiracetam, Levodopa, Meclozine, Memantine, Metopimazine, Opicapone, Orphenadrine, Oxcarbazepine, Perampanel, Phenobarbital, Phenytoine, Piracetam, Pramipexole, Primidone, Prochlorperazine, Rasagiline, Rivastigmine, Safinamide, Selegiline, Topiramate, Trihexyphenidyle, Tropatepine, Valproate, Valpromide, Zonisamide, Piribedil, Ropinirole, Rotigotine (venus du lot 5)
 
-### Lot 6b — Psychotropes restants (BZD, antipsychotiques, antidépresseurs, hypnotiques) (56) — antidépresseurs (6b-1, 7.45) faits ; reste 6b-2 BZD/hypnotiques/anxiolytiques, 6b-3 antipsychotiques
+### Lot 6b — Psychotropes restants (BZD, antipsychotiques, antidépresseurs, hypnotiques) (56) — antidépresseurs (6b-1, 7.45) et BZD/hypnotiques (6b-2, 7.55) faits ; reste 6b-3 antipsychotiques
 
 Amisulpride, Amitriptyline, Amoxapine, Asenapine, Bromazepam, Bupropion, Buspirone, Chlordiazepoxide, Chlorpromazine, Clobazam, Clonazepam, Clorazepate, Clotiazepam, Daridorexant, Desipramine, Desvenlafaxine, Diphenhydramine, Dosulepine, Doxepine, Doxylamine, Estazolam, Flupentixol, Fluphenazine, Fluvoxamine, Hydroxyzine, Imipramine, Iproniazide, Levomepromazine, Loprazolam, Lormetazepam, Loxapine, Maprotiline, Mélatonine, Meprobamate, Midazolam, Millepertuis, Moclobemide, Nicotine, Nitrazepam, Nordazepam, Nortriptyline, Paliperidone, Perphenazine, Pimavansérine, Pimozide, Pipamperone, Pipotiazine, Prazepam, Propericiazine, Sulpiride, Thioridazine, Trifluoperazine, Trimipramine, Zaleplon, Zuclopenthixol, Diazepam, Esketamine, Tianeptine (venus du lot 5)
 

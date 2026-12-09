@@ -252,6 +252,13 @@
         L(null, SA, 'SFETD_DN_2020', 'p. 3 et 10', 'Chez le sujet âgé, tricycliques en 2e intention (accord d\'experts) ; non recommandés après 70 ans aux doses étudiées (p. 3).')
     ];
     const NOTE_IMAO = 'Consensus 2026 (discussion, p. 9) : comme la clomipramine, les IMAO sont réservés au dernier recours, après avis spécialisé, idéalement à l\'hôpital. Jamais associés à un ISRS, un IRSN ou un tricyclique (item 50).';
+    // Lot 6b-2 : benzodiazépines, hypnotiques, anxiolytiques (SFGG 2024 SPC p. 51-52, 79-80, 95-96 ; Beers 2023).
+    const NOTE_BEERS_BZD = 'Beers 2023 (tableau 2 p. 2060) : benzodiazépines à éviter chez le sujet âgé (troubles cognitifs, delirium, chutes, fractures), sauf épilepsie, TCSP, sevrage alcoolique ou en benzodiazépines, anxiété généralisée sévère, anesthésie. STOPP : au-delà de 4 semaines (p. 18), chutes récurrentes (p. 25).';
+    const NOTE_BEERS_HYPNO = 'Beers 2023 (tableau 2 p. 2060) : benzodiazépines et hypnotiques Z à éviter chez le sujet âgé, l\'insomnie ne figurant pas parmi les exceptions. STOPP : hypnotique au-delà de 2 semaines (p. 19), chutes récurrentes (p. 25).';
+    const NOTE_SPC_ANXIO = 'Dans les SPC d\'un TNC, la SFGG ne retient que des molécules à demi-vie courte sans métabolite actif : alprazolam, lorazépam, oxazépam (p. 51).';
+    const BZD_LONGUE_TNC = EVITER(TNC, SPC, 'p. 51 et 95', 'Benzodiazépine à demi-vie longue : dans les SPC, molécules à demi-vie courte et sans métabolite actif seulement ; en crise, midazolam ou lorazépam préférés au diazépam et au clorazépate.');
+    const HYPNO_BZD = L(2, TNC, SPC, 'p. 51-52', 'Hypnotique en 2e intention après les thérapies non médicamenteuses, insomnie sévère, court terme ; la SFGG ne retient que la zopiclone dans son tableau ; pas d\'hypnotique si une benzodiazépine est déjà prescrite.');
+    const AH1_BEERS = EVITER(SA + ' (antihistaminique H1 de 1re génération)', 'BEERS_2023', 'tableau 2 p. 2057', 'Éviter : fortement anticholinergique, tolérance à l\'usage hypnotique.');
     const EDM_TNC_IRSN = L(2, TNC, SPC, 'p. 44 et tableau p. 46', 'Seconde intention, en cas de résistance au traitement de 1re ligne (sertraline, mirtazapine).');
 
     // ---------------------------------------------------------------- Cardiovasculaire
@@ -2840,6 +2847,139 @@
             rcp: BDPM('60448702'),
             indications: [
                 { id: 'symptomes_depressifs_legers', libelle: 'Traitement à court terme des symptômes dépressifs légers', statut: 'amm', note: 'Inducteur puissant (CYP3A4, CYP2C9, CYP2C19, P-gp) : contre-indiqué avec AVK, digoxine, vérapamil, anticonvulsivants, immunosuppresseurs… (RCP 4.5). Aucune recommandation lue ne lui donne de place.', lignes: [] }
+            ]
+        },
+        // ------------------------------------------------ Lot 6b-2 : benzodiazépines, hypnotiques, anxiolytiques
+        'Diazepam': {
+            rcp: BDPM('60290800'),
+            indications: [
+                { id: 'anxiete', libelle: 'Manifestations anxieuses sévères et/ou invalidantes, traitement symptomatique', statut: 'amm', note: NOTE_BEERS_BZD + ' RCP 4.2 : la plus faible dose possible chez le sujet âgé.', lignes: [BZD_LONGUE_TNC] },
+                { id: 'sevrage_alcool', libelle: 'Prévention et traitement du delirium tremens et du sevrage alcoolique', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Clorazepate': {
+            rcp: BDPM('67956742'),
+            indications: [
+                { id: 'anxiete', libelle: 'Manifestations anxieuses sévères et/ou invalidantes, traitement symptomatique', statut: 'amm', note: NOTE_BEERS_BZD + ' RCP 4.2 : diminuer la posologie de moitié chez le sujet âgé.', lignes: [BZD_LONGUE_TNC] },
+                { id: 'sevrage_alcool', libelle: 'Prévention et traitement du delirium tremens et du sevrage alcoolique', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Bromazepam': {
+            rcp: BDPM('66796142'),
+            indications: [
+                { id: 'anxiete', libelle: 'Manifestations anxieuses sévères et/ou invalidantes, traitement symptomatique', statut: 'amm', note: NOTE_SPC_ANXIO + ' ' + NOTE_BEERS_BZD + ' RCP 4.2 : 8 à 12 semaines au plus.', lignes: [] },
+                { id: 'sevrage_alcool', libelle: 'Prévention et traitement du delirium tremens et du sevrage alcoolique', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Prazepam': {
+            rcp: BDPM('62949690'),
+            indications: [
+                { id: 'anxiete', libelle: 'Manifestations anxieuses sévères et/ou invalidantes, traitement symptomatique', statut: 'amm', note: NOTE_SPC_ANXIO + ' ' + NOTE_BEERS_BZD, lignes: [] },
+                { id: 'sevrage_alcool', libelle: 'Prévention et traitement du delirium tremens et du sevrage alcoolique', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Clotiazepam': {
+            rcp: BDPM('65558647'),
+            indications: [
+                { id: 'anxiete', libelle: 'Manifestations anxieuses sévères et/ou invalidantes, traitement symptomatique', statut: 'amm', note: 'Non retenu par la SFGG dans les SPC (absence de preuve, p. 51). ' + NOTE_BEERS_BZD, lignes: [] },
+                { id: 'sevrage_alcool', libelle: 'Prévention et traitement du delirium tremens et du sevrage alcoolique', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Clobazam': {
+            rcp: BDPM('62905911'),
+            indications: [
+                { id: 'epilepsie', libelle: 'Épilepsies généralisées ou partielles, en association à un autre antiépileptique', statut: 'amm', note: 'Absent des listes NICE NG217 (5.1-5.2) lues au lot 6a-3. Exception Beers pour l\'épilepsie.', lignes: [] },
+                { id: 'anxiete', libelle: 'Manifestations anxieuses sévères et/ou invalidantes, traitement symptomatique', statut: 'amm', note: NOTE_SPC_ANXIO + ' ' + NOTE_BEERS_BZD, lignes: [] },
+                { id: 'sevrage_alcool', libelle: 'Prévention et traitement du delirium tremens et du sevrage alcoolique', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Clonazepam': {
+            rcp: BDPM('68429141'),
+            indications: [
+                { id: 'epilepsie', libelle: 'Épilepsies généralisées ou partielles de l\'adulte et de l\'enfant (monothérapie temporaire ou association)', statut: 'amm', note: 'Seule indication française. Primo-prescription annuelle neurologue ou pédiatre, ordonnance sécurisée, 12 semaines. Absent des listes NICE NG217 (5.1-5.2). RCP 4.2 : la plus faible dose possible chez le sujet âgé.', lignes: [] }
+            ]
+        },
+        'Chlordiazepoxide': {
+            rcp: BDPM('67627992'),
+            indications: [
+                { id: 'anxiete_digestive', libelle: 'Manifestations anxieuses sévères avec troubles fonctionnels digestifs spasmodiques (association avec le clidinium, Librax)', statut: 'amm', lignes: [
+                    EVITER('Plus de 75 ans, ou plus de 65 ans polypathologique', 'RCP', 'rubriques 4.3 et 4.4 (Librax)', 'Contre-indiqué.'),
+                    EVITER(SA, 'BEERS_2023', 'tableau 2 p. 2060', 'Chlordiazépoxide, seul ou associé au clidinium : éviter.')] }
+            ]
+        },
+        'Estazolam': {
+            rcp: BDPM('69888457'),
+            indications: [
+                { id: 'insomnie', libelle: 'Troubles sévères du sommeil : insomnie occasionnelle ou transitoire', statut: 'amm', note: NOTE_BEERS_HYPNO + ' RCP : 4 semaines au plus, demi-dose chez le sujet âgé.', lignes: [HYPNO_BZD] }
+            ]
+        },
+        'Loprazolam': {
+            rcp: BDPM('69071035'),
+            indications: [
+                { id: 'insomnie', libelle: 'Insomnie occasionnelle ou transitoire sévère, traitement de courte durée', statut: 'amm', note: NOTE_BEERS_HYPNO + ' RCP : 4 semaines au plus, demi-dose chez le sujet âgé (accumulation).', lignes: [HYPNO_BZD] }
+            ]
+        },
+        'Lormetazepam': {
+            rcp: BDPM('64821401'),
+            indications: [
+                { id: 'insomnie', libelle: 'Insomnie sévère, traitement à court terme', statut: 'amm', note: NOTE_BEERS_HYPNO + ' Noctamide arrêté (2019-2020), génériques. RCP : 4 semaines au plus, posologie la plus faible chez le sujet âgé.', lignes: [HYPNO_BZD] }
+            ]
+        },
+        'Nitrazepam': {
+            rcp: BDPM('66205536'),
+            indications: [
+                { id: 'insomnie', libelle: 'Troubles sévères du sommeil : insomnie occasionnelle ou transitoire', statut: 'amm', note: NOTE_BEERS_HYPNO + ' RCP : 4 semaines au plus, 5 mg au plus chez le sujet âgé. Non remboursé.', lignes: [HYPNO_BZD] }
+            ]
+        },
+        'Mélatonine': {
+            rcp: EMA('circadin'),
+            indications: [
+                { id: 'insomnie_primaire', libelle: 'Insomnie primaire à partir de 55 ans, monothérapie de courte durée (13 semaines au plus)', statut: 'amm', note: 'Compléments alimentaires à la mélatonine non recommandés (ANSES, cité p. 79).', lignes: [
+                    L(null, TNC, SPC, 'p. 79-80', 'Insomnie d\'un TNC (rythme veille-sommeil, qualité du sommeil, somnolence diurne) et syndrome du coucher de soleil : 2 mg LP 1 à 2 h avant le coucher, avec exposition lumineuse ; 1 à 4 mois dans les études.')] },
+                { id: 'tcsp', libelle: 'Trouble du comportement en sommeil paradoxal', statut: 'hors_amm', lignes: [
+                    L(null, 'TCSP', SPC, 'p. 79-80', 'Mélatonine à libération immédiate, 2 mg au coucher, paliers de 2 ou 3 mg par semaine, 25 mg au plus.')] }
+            ]
+        },
+        'Daridorexant': {
+            rcp: EMA('quviviq'),
+            indications: [
+                { id: 'insomnie_chronique', libelle: 'Insomnie présente depuis au moins 3 mois avec retentissement diurne significatif', statut: 'amm', note: 'SFGG 2024 (p. 79) : intérêt sur l\'endormissement et le temps de sommeil chez le sujet âgé sans TNC seulement. RCP 4.2 : données limitées après 75 ans, aucune après 85 ans ; réévaluer à 3 mois. Aucune place hiérarchisée publiée.', lignes: [] }
+            ]
+        },
+        'Midazolam': {
+            rcp: BDPM('60703989'),
+            indications: [
+                { id: 'sedation', libelle: 'Sédation vigile, anesthésie (prémédication, induction, entretien), sédation en soins intensifs', statut: 'amm', note: 'RCP 4.2 : après 60 ans, sédation vigile à 0,5-1 mg initialement, 3,5 mg au total en général. Exception Beers pour l\'anesthésie.', lignes: [] },
+                { id: 'crise_comportementale_tnc', libelle: 'Crise comportementale d\'un trouble neurocognitif (voie sous-cutanée)', statut: 'hors_amm', lignes: [
+                    L(null, TNC, SPC, 'p. 95-96', 'Après échec des approches non médicamenteuses et refus d\'un anxiolytique per os ; préféré aux benzodiazépines à demi-vie longue et aux antipsychotiques. 1 mg à la 1re prise, 3 mg par injection, 2 h entre deux prises, 9 mg/24 h au plus ; structure médicalisée.')] }
+            ]
+        },
+        'Hydroxyzine': {
+            rcp: BDPM('61519586'),
+            indications: [
+                { id: 'anxiete_mineure', libelle: 'Manifestations mineures de l\'anxiété chez l\'adulte', statut: 'amm', note: 'RCP 4.2 : demi-dose initiale, 50 mg/j au plus chez le sujet âgé ; allongement du QT (4.4).', lignes: [AH1_BEERS] },
+                { id: 'premedication', libelle: 'Prémédication à l\'anesthésie générale', statut: 'amm', lignes: [AH1_BEERS] },
+                { id: 'prurit', libelle: 'Traitement symptomatique du prurit', statut: 'amm', lignes: [
+                    EVITER('1re ligne d\'un prurit', 'STOPP_START_2024', 'p. 18', 'STOPP : antihistaminique de 1re génération en 1re ligne d\'une allergie ou d\'un prurit.'), AH1_BEERS] }
+            ]
+        },
+        'Doxylamine': {
+            rcp: BDPM('62382724'),
+            indications: [
+                { id: 'insomnie', libelle: 'Insomnie occasionnelle de l\'adulte', statut: 'amm', note: 'RCP : 5 jours au plus ; prudence chez le sujet âgé (troubles cognitifs, sédation, chutes, 4.4).', lignes: [
+                    EVITER('Insomnie', 'STOPP_START_2024', 'p. 18', 'STOPP : antihistaminique de 1re génération pour traiter une insomnie.'), AH1_BEERS] }
+            ]
+        },
+        'Diphenhydramine': {
+            rcp: BDPM('62444574'),
+            indications: [
+                { id: 'mal_transports', libelle: 'Prévention et traitement du mal des transports (diphénhydramine diacéfylline, Nautamine)', statut: 'amm', note: 'RCP 4.4 : sensibilité accrue du sujet âgé à l\'hypotension orthostatique, aux vertiges et à la sédation.', lignes: [AH1_BEERS] }
+            ]
+        },
+        'Buspirone': {
+            rcp: BDPM('63305905'),
+            indications: [
+                { id: 'tag', libelle: 'Anxiété généralisée ; anxiété réactionnelle, associée à une affection somatique ou au cours des névroses', statut: 'amm', note: 'Non benzodiazépinique. RCP 4.2 : pas d\'adaptation liée à l\'âge. Aucune recommandation lue ne lui donne de place.', lignes: [] }
             ]
         },
         'Tropatepine': {

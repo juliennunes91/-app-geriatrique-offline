@@ -260,6 +260,11 @@ prochlorpérazine (aucune spécialité française). Lot 6a terminé.
 « éviter ») et `TCA_DN` (SFETD) pour les tricycliques ; `NOTE_IMAO` (dernier recours, discussion p. 9). Eskétamine 3e et
 iproniazide 2e par leur RCP. Sans fiche : amoxapine, désipramine, nortriptyline, desvenlafaxine.
 
+**Lot 6b-2 — benzodiazépines, hypnotiques, anxiolytiques (7.55)** : 20 fiches. `BZD_LONGUE_TNC` (SPC p. 51, 95 : diazépam,
+clorazépate), `HYPNO_BZD` (2e intention, p. 51-52), `AH1_BEERS` (« éviter », p. 2057) ; `NOTE_BEERS_BZD` / `NOTE_BEERS_HYPNO` en
+note seulement. Mélatonine (p. 79-80) et midazolam s/c (p. 95-96, hors AMM) sans rang. Sans fiche : nordazépam, méprobamate,
+zaleplon.
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour

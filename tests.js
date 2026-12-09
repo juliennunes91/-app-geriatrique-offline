@@ -5278,6 +5278,29 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.ok(/nitrosamines/.test(ind('Maprotiline', 'edm').note));
         assert.strictEqual(IDB.deduireDepuisPrecisions('Amitriptyline', { indication_tca: 'douleur' }).indication, 'douleur_neuro');
     });
+    test('Benzodiazépines, hypnotiques, anxiolytiques (7.55) : SFGG 2024, Beers 2023', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
+        // Demi-vie longue dans les SPC : « éviter » (contexte TNC dit).
+        ['Diazepam', 'Clorazepate'].forEach(d => {
+            const c = cmp(d, 'anxiete', '');
+            assert.strictEqual(c.niveau, 'eviter', d);
+            assert.ok(/trouble neurocognitif/.test(c.texte), d);
+        });
+        // Hypnotiques benzodiazépiniques : 2e intention (SFGG p. 51-52), Beers en note.
+        ['Estazolam', 'Loprazolam', 'Lormetazepam', 'Nitrazepam'].forEach(d => {
+            assert.strictEqual(cmp(d, 'insomnie', '1').niveau, 'avant', d);
+            assert.ok(/Beers/.test(ind(d, 'insomnie').note), d);
+        });
+        // Antihistaminiques H1 de 1re génération : Beers « éviter ».
+        assert.strictEqual(cmp('Hydroxyzine', 'anxiete_mineure', '1').niveau, 'eviter');
+        assert.strictEqual(cmp('Doxylamine', 'insomnie', '').niveau, 'eviter');
+        assert.strictEqual(cmp('Chlordiazepoxide', 'anxiete_digestive', '').niveau, 'eviter');
+        // Mélatonine et midazolam : place non hiérarchisée, pas de constat.
+        assert.strictEqual(cmp('Mélatonine', 'insomnie_primaire', '1'), null);
+        assert.strictEqual(ind('Midazolam', 'crise_comportementale_tnc').statut, 'hors_amm');
+        assert.strictEqual(IDB.indicationsDe('Bromazepam').indications[0].lignes.length, 0);
+    });
 })();
 
 // ============================================================================
