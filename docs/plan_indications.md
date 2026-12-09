@@ -39,7 +39,8 @@ sans redemander le domaine.
   non lisibles en ligne : le PDF permettrait de placer ézétimibe, acide bempédoïque, fibrates hors SCC.
   **6.55** : mise à jour ciblée ESC/EAS 2025 transmise (PDF) et lue — tables 2, 3, 5 citées (non-statines
   si statine impossible, acide bempédoïque, ézétimibe d'emblée dans le SCA). Elle ne traite pas des
-  fibrates : leur place reste celle du RCP (tables complètes 2019 non transmises).
+  fibrates. **6.76** : recommandations ESC/EAS 2019 transmises (PDF) et lues — statine → ézétimibe →
+  anti-PCSK9 (p. 145), fibrates (p. 148, § 9.1.4.1), statine du sujet âgé (p. 153).
 - **Lot 2b-3 — angor, post-infarctus, nitrés, vasodilatateurs, antiarythmique Ia, formes IV** (6.44) :
   places angor des bêtabloquants et inhibiteurs calciques (HAS SCC p. 43 : 1re ligne), ivabradine après
   eux (RCP Procoralan 4.1), post-infarctus des bêtabloquants (HAS p. 47 + START p. 28) et des IEC /

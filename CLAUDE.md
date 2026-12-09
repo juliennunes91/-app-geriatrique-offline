@@ -160,8 +160,15 @@ démontré — ézétimibe, anti-PCSK9, acide bempédoïque — si statine impos
 I B, et en ajout IIa C), Rec. Table 3 p. 4370 (statine + ézétimibe d'emblée dans le SCA, IIa B → la
 grille rend « divergence » avec la HAS, qui place l'ézétimibe en 2e ligne). L'inclisiran n'est **pas**
 compté parmi les traitements au bénéfice démontré (note c) : dit en note. Ce document **ne traite pas
-des fibrates** ni de l'ordre statine → ézétimibe hors SCA (tables 2019, non transmises) : leur place
-reste celle du RCP.
+des fibrates** ni de l'ordre statine → ézétimibe hors SCA.
+**ESC/EAS 2019 lipides (6.76)** — texte intégral transmis par Julien (clé `ESC_EAS_LIPIDES_2019`, Eur
+Heart J 2020;41:111-188) : statine de forte intensité 1re (Rec. p. 145, I A), ézétimibe 2e (I B), anti-PCSK9
+après statine + ézétimibe (I A en prévention secondaire → « divergence » avec le RCP, qui permet la 2e
+ligne) ; fénofibrate 1re dans l'HTG sévère > 10 mmol/L (§ 9.1.4.1, texte), fénofibrate ou bézafibrate en
+ajout à une statine à l'objectif si TG > 2,3 (Rec. p. 148, IIb) ; sujet âgé (Rec. p. 153) en lignes non
+hiérarchisées (> 75 ans en prévention primaire : IIb B). Là où 2025 a réécrit une recommandation
+(non-statines si statine impossible), seule 2025 est citée. Bézafibrate + statine : « déconseillée » au
+RCP de Befizal (4.5) → pas d'indication hors AMM créée, dit en note.
 
 **Lot 2b-3 — angor, post-infarctus, nitrés, vasodilatateurs (6.44)** : les indications angor des
 bêtabloquants et inhibiteurs calciques reçoivent la 1re ligne (HAS SCC p. 43 ; vérapamil/diltiazem

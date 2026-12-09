@@ -30,6 +30,7 @@
  * vasodilatateurs, disopyramide, formes IV péri-opératoires.
  * Lot 3 (6.54) : antithrombotiques hors FA (SPLF 2019 MTEV), ASE (KDIGO 2012, START p. 33),
  * fer oral (HAS 2019, avis Ferinject), folates, vitamine B12, cilostazol (RCP harmonisé EMA).
+ * 6.76 : ESC/EAS 2019 (PDF transmis) — ordre statine → ézétimibe → anti-PCSK9, fibrates, statine du sujet âgé.
  * 6.55 : ESC/EAS 2025 (mise à jour ciblée des dyslipidémies, PDF transmis) — non-statines si statine
  * impossible, acide bempédoïque, statine + ézétimibe d'emblée dans le SCA.
  * Lot 4a (6.65) : diabète de type 2 (HAS 2024, R.58-R.105 ; STOPP p. 15 sulfamides à longue durée d'action).
@@ -83,6 +84,11 @@
             court: 'ESC/EAS 2025 (dyslipidémies, mise à jour)',
             ref: 'Mach F, Koskinas KC, Roeters van Lennep JE et al. 2025 Focused Update of the 2019 ESC/EAS Guidelines for the management of dyslipidaemias. Eur Heart J 2025;46:4359-4378 (doi 10.1093/eurheartj/ehaf190) — tables de recommandations 2 (p. 4369), 3 (p. 4370) et 5 (p. 4373)',
             lecture: 'texte intégral (PDF transmis par le prescripteur le 08/12/2026)'
+        },
+        ESC_EAS_LIPIDES_2019: {
+            court: 'ESC/EAS 2019 (dyslipidémies)',
+            ref: 'Mach F, Baigent C, Catapano AL et al. 2019 ESC/EAS Guidelines for the management of dyslipidaemias: lipid modification to reduce cardiovascular risk. Eur Heart J 2020;41:111-188 (doi 10.1093/eurheartj/ehz455) — tables de recommandations p. 145 (baisse du LDL-c), p. 148 (hypertriglycéridémie), p. 153 (sujet âgé) ; § 8.1.4.6 p. 139 et § 9.1.4.1 p. 151-152 (texte)',
+            lecture: 'texte intégral (PDF transmis par le prescripteur le 09/12/2026) ; sur les points qu\'elle met à jour, la mise à jour ciblée de 2025 prévaut'
         },
         SPLF_MTEV_2019: {
             court: 'SPLF 2019 (maladie veineuse thromboembolique)',
@@ -221,7 +227,8 @@
     // STOPP/START (p. 12-13, START p. 28), ESC 2024 FA (Rec. Table 6). Sans recommandation lipidique
     // française en vigueur (fiche HAS 2017 abrogée en 2018), la place hors maladie coronaire vient du RCP
     // lui-même (« après une statine », « si statine contre-indiquée ») ; la mise à jour ESC/EAS 2025 (6.55)
-    // y ajoute ses tables 2 et 3, mais ne traite ni des fibrates ni de l'ordre statine → ézétimibe.
+    // y ajoute ses tables 2 et 3 ; les recommandations ESC/EAS 2019 (6.76, PDF transmis) donnent l'ordre
+    // statine → ézétimibe → anti-PCSK9, la place des fibrates et celle de la statine chez le sujet âgé.
     const SCC = 'HAS_SCC_2021';
     const SCC_CTX = 'Syndrome coronarien chronique';
     const START_ATHERO_AAP = L(1, 'Athérosclérose (coronaire, cérébrovasculaire ou périphérique)', SS, 'p. 28', 'START : antiagrégant plaquettaire — aspirine (75-100 mg/j), clopidogrel, prasugrel, ticagrelor.');
@@ -250,12 +257,23 @@
     const NOTE_FER_ORAL = 'Insuffisance cardiaque à FE réduite : le fer oral n\'est pas recommandé (HAS, avis Ferinject p. 2) ; START p. 29 y propose le fer IV. STOPP p. 14 : fer élément > 200 mg/j par voie orale. Ce terrain est jugé par l\'analyse, pas par la grille.';
     const ASE_AUTRES = 'Aucune place publiée par les sources retenues (KDIGO et START ne traitent que l\'IRC).';
     // ESC/EAS 2025 (mise à jour ciblée) — seules ses tables de recommandations sont citées. Elle ne
-    // traite ni des fibrates ni de l'ordre statine → ézétimibe hors SCA (tables 2019, non transmises).
+    // traite ni des fibrates ni de l'ordre statine → ézétimibe hors SCA : ce sont les tables 2019 (6.76).
     const ESC_LIP = 'ESC_EAS_LIPIDES_2025';
     const ESC_NON_STATINE = L(2, 'Statine impossible (intolérance ou contre-indication)', ESC_LIP, 'Rec. Table 2 p. 4369, I A', 'Traitements non-statine au bénéfice cardiovasculaire démontré (ézétimibe, anticorps anti-PCSK9, acide bempédoïque), seuls ou associés, pour baisser le LDL-c et le risque CV ; choix selon la baisse supplémentaire nécessaire.');
     const ESC_BEMP_SANS_STATINE = L(2, 'Statine impossible (intolérance ou contre-indication)', ESC_LIP, 'Rec. Table 2 p. 4369, I B', 'Acide bempédoïque recommandé quand la statine est impossible, pour atteindre l\'objectif de LDL-c.');
     const ESC_BEMP_AJOUT = L(2, 'Haut ou très haut risque CV, objectif non atteint sous statine à dose maximale tolérée (± ézétimibe)', ESC_LIP, 'Rec. Table 2 p. 4369, IIa C', 'Ajout de l\'acide bempédoïque à considérer pour atteindre l\'objectif de LDL-c.');
     const ESC_SCA_EZE = L(1, 'Syndrome coronarien aigu, pendant l\'hospitalisation, patient sans hypolipémiant', ESC_LIP, 'Rec. Table 3 p. 4370, IIa B', 'Statine de forte intensité + ézétimibe d\'emblée si l\'objectif de LDL-c ne sera vraisemblablement pas atteint par la statine seule (IMPROVE-IT) ; patient déjà traité : intensifier pendant l\'hospitalisation (I C).');
+    // ESC/EAS 2019 (6.76). Là où la mise à jour 2025 a réécrit une recommandation (traitements non-statine
+    // quand la statine est impossible : 2019 IIa C / IIb C → 2025 I A), seule la version 2025 est citée.
+    const ESC19 = 'ESC_EAS_LIPIDES_2019';
+    const ESC19_STATINE = L(1, 'Hypercholestérolémie : baisse du LDL-c selon le niveau de risque cardiovasculaire', ESC19, 'Rec. p. 145, I A', 'Statine de forte intensité jusqu\'à la dose maximale tolérée, pour atteindre l\'objectif de LDL-c fixé selon le risque.');
+    const ESC19_EZE_AJOUT = L(2, 'Objectif de LDL-c non atteint sous statine à la dose maximale tolérée', ESC19, 'Rec. p. 145, I B', 'Association à l\'ézétimibe recommandée.');
+    const ESC19_PCSK9 = L(3, 'Objectif de LDL-c non atteint sous statine à la dose maximale tolérée + ézétimibe', ESC19, 'Rec. p. 145, I A', 'Anti-PCSK9 recommandé en prévention secondaire à très haut risque (I A) et dans l\'hypercholestérolémie familiale à très haut risque (I C) ; « peut être envisagé » en prévention primaire à très haut risque sans hypercholestérolémie familiale (IIb C).');
+    const ESC19_SA_SEC = L(null, 'Sujet âgé (> 65 ans) avec maladie cardiovasculaire athéroscléreuse', ESC19, 'Rec. p. 153, I A ; I C', 'Statine recommandée comme chez le sujet plus jeune ; débuter à faible dose en cas d\'insuffisance rénale significative ou de risque d\'interaction, puis titrer jusqu\'à l\'objectif (I C).');
+    const ESC19_SA_PRIM = L(null, 'Sujet âgé (> 65 ans), prévention primaire', ESC19, 'Rec. p. 153, I A ; IIb B ; I C', 'Statine recommandée selon le niveau de risque jusqu\'à 75 ans (I A) ; au-delà de 75 ans, initiation « peut être envisagée » si le risque est élevé ou très élevé (IIb B). Débuter à faible dose en cas d\'insuffisance rénale significative ou de risque d\'interaction (I C).');
+    const ESC19_FIB_PANCREATITE = L(1, 'Hypertriglycéridémie sévère (TG > 10 mmol/L) : prévention de la pancréatite aiguë', ESC19, '§ 9.1.4.1 p. 151-152 (texte, non gradé)', 'Restriction calorique et lipidique et arrêt de l\'alcool obligatoires ; fénofibrate à initier, acides gras oméga-3 (2 à 4 g/j) en complément.');
+    const ESC19_FIB_STATINE = L(2, 'TG > 2,3 mmol/L persistants, LDL-c à l\'objectif sous statine', ESC19, 'Rec. p. 148, IIb B (prévention primaire) ; IIb C (haut risque)', 'Fénofibrate ou bézafibrate « peuvent être envisagés » en association à la statine ; la statine est le traitement de 1re intention du patient à haut risque avec TG > 2,3 mmol/L (I B).');
+    const NOTE_FIB_ESC19 = 'ESC/EAS 2019 (p. 148, IIb) : hors hypertriglycéridémie sévère, un fibrate ne vient qu\'en association à une statine qui a atteint l\'objectif de LDL-c, et seuls le fénofibrate et le bézafibrate sont nommés ; § 9.1.4.1 (p. 151-152) nomme le fénofibrate dans l\'hypertriglycéridémie sévère.';
     const NOTE_STATINE_PRIMAIRE = 'STOPP (p. 13) : statine à éviter en prévention primaire à ≥ 85 ans, fragile, avec une espérance de vie < 3 ans — ce terrain est jugé par l\'analyse, pas par la grille.';
 
     // Diabète de type 2 (lot 4a, 6.65) — HAS 2024. La « ligne » est le rang dans la stratégie :
@@ -1289,49 +1307,49 @@
         'Atorvastatine': {
             rcp: BDPM('67143532'),
             indications: [
-                { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie primaire (dont familiale hétérozygote), dyslipidémie, familiale homozygote en complément', statut: 'amm', lignes: [] },
-                { id: 'prevention_primaire', libelle: 'Prévention d\'un premier événement cardiovasculaire chez l\'adulte à risque élevé', statut: 'amm', note: NOTE_STATINE_PRIMAIRE, lignes: [] },
+                { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie primaire (dont familiale hétérozygote), dyslipidémie, familiale homozygote en complément', statut: 'amm', lignes: [ESC19_STATINE] },
+                { id: 'prevention_primaire', libelle: 'Prévention d\'un premier événement cardiovasculaire chez l\'adulte à risque élevé', statut: 'amm', note: NOTE_STATINE_PRIMAIRE, lignes: [ESC19_SA_PRIM] },
                 { id: 'prevention_secondaire', libelle: 'Prévention secondaire : maladie coronaire ou athérosclérose établie', statut: 'hors_amm',
-                  note: 'Le RCP ne porte que la prévention d\'un premier événement ; START et la HAS retiennent une statine en prévention secondaire.', lignes: [SCC_STATINE, START_ATHERO_STATINE] }
+                  note: 'Le RCP ne porte que la prévention d\'un premier événement ; START et la HAS retiennent une statine en prévention secondaire.', lignes: [SCC_STATINE, START_ATHERO_STATINE, ESC19_SA_SEC] }
             ]
         },
         'Rosuvastatine': {
             rcp: BDPM('63191743'),
             indications: [
-                { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie pure (IIa) ou dyslipidémie mixte (IIb), familiale homozygote en complément', statut: 'amm', lignes: [] },
-                { id: 'prevention_primaire', libelle: 'Prévention des événements cardiovasculaires majeurs chez le patient à haut risque de premier événement', statut: 'amm', note: NOTE_STATINE_PRIMAIRE, lignes: [] },
+                { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie pure (IIa) ou dyslipidémie mixte (IIb), familiale homozygote en complément', statut: 'amm', lignes: [ESC19_STATINE] },
+                { id: 'prevention_primaire', libelle: 'Prévention des événements cardiovasculaires majeurs chez le patient à haut risque de premier événement', statut: 'amm', note: NOTE_STATINE_PRIMAIRE, lignes: [ESC19_SA_PRIM] },
                 { id: 'prevention_secondaire', libelle: 'Prévention secondaire : maladie coronaire ou athérosclérose établie', statut: 'hors_amm',
-                  note: 'Le RCP ne porte que la prévention d\'un premier événement ; START et la HAS retiennent une statine en prévention secondaire.', lignes: [SCC_STATINE, START_ATHERO_STATINE] }
+                  note: 'Le RCP ne porte que la prévention d\'un premier événement ; START et la HAS retiennent une statine en prévention secondaire.', lignes: [SCC_STATINE, START_ATHERO_STATINE, ESC19_SA_SEC] }
             ]
         },
         'Simvastatine': {
             rcp: BDPM('67037301'),
             indications: [
-                { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie primaire ou dyslipidémie mixte, familiale homozygote en complément', statut: 'amm', lignes: [] },
-                { id: 'prevention_cv', libelle: 'Réduction de la morbi-mortalité cardiovasculaire : pathologie cardiovasculaire athéroscléreuse avérée ou diabète', statut: 'amm', note: NOTE_STATINE_PRIMAIRE, lignes: [SCC_STATINE, START_ATHERO_STATINE] }
+                { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie primaire ou dyslipidémie mixte, familiale homozygote en complément', statut: 'amm', lignes: [ESC19_STATINE] },
+                { id: 'prevention_cv', libelle: 'Réduction de la morbi-mortalité cardiovasculaire : pathologie cardiovasculaire athéroscléreuse avérée ou diabète', statut: 'amm', note: NOTE_STATINE_PRIMAIRE, lignes: [SCC_STATINE, START_ATHERO_STATINE, ESC19_SA_SEC] }
             ]
         },
         'Pravastatine': {
             rcp: BDPM('69511004'),
             indications: [
-                { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie primaire ou dyslipidémie mixte', statut: 'amm', lignes: [] },
-                { id: 'prevention_primaire', libelle: 'Prévention primaire : hypercholestérolémie modérée ou sévère à risque élevé de premier événement', statut: 'amm', note: NOTE_STATINE_PRIMAIRE, lignes: [] },
-                { id: 'prevention_secondaire', libelle: 'Prévention secondaire : antécédent d\'infarctus ou d\'angor instable', statut: 'amm', lignes: [SCC_STATINE, START_ATHERO_STATINE] },
+                { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie primaire ou dyslipidémie mixte', statut: 'amm', lignes: [ESC19_STATINE] },
+                { id: 'prevention_primaire', libelle: 'Prévention primaire : hypercholestérolémie modérée ou sévère à risque élevé de premier événement', statut: 'amm', note: NOTE_STATINE_PRIMAIRE, lignes: [ESC19_SA_PRIM] },
+                { id: 'prevention_secondaire', libelle: 'Prévention secondaire : antécédent d\'infarctus ou d\'angor instable', statut: 'amm', lignes: [SCC_STATINE, START_ATHERO_STATINE, ESC19_SA_SEC] },
                 { id: 'transplantation', libelle: 'Hyperlipidémie post-transplantation sous immunosuppresseur', statut: 'amm', lignes: [] }
             ]
         },
         'Fluvastatine': {
             rcp: BDPM('60852004'),
             indications: [
-                { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie primaire ou dyslipidémie mixte', statut: 'amm', lignes: [] },
-                { id: 'post_icp', libelle: 'Prévention secondaire des événements cardiaques majeurs après angioplastie coronaire', statut: 'amm', lignes: [SCC_STATINE] }
+                { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie primaire ou dyslipidémie mixte', statut: 'amm', lignes: [ESC19_STATINE] },
+                { id: 'post_icp', libelle: 'Prévention secondaire des événements cardiaques majeurs après angioplastie coronaire', statut: 'amm', lignes: [SCC_STATINE, ESC19_SA_SEC] }
             ]
         },
         'Ezetimibe': {
             rcp: BDPM('60981789'),
             indications: [
                 { id: 'hypercholesterolemie_association', libelle: 'Hypercholestérolémie primaire non contrôlée par une statine seule, en association à la statine', statut: 'amm', lignes: [
-                    RCP_APRES_STATINE('rubrique 4.1 (Ezetrol)', 'En association, chez le patient non contrôlé par une statine seule.') ] },
+                    RCP_APRES_STATINE('rubrique 4.1 (Ezetrol)', 'En association, chez le patient non contrôlé par une statine seule.'), ESC19_EZE_AJOUT ] },
                 { id: 'hypercholesterolemie_monotherapie', libelle: 'Hypercholestérolémie primaire, en monothérapie si une statine est inappropriée ou mal tolérée', statut: 'amm', lignes: [
                     RCP_APRES_STATINE('rubrique 4.1 (Ezetrol)', 'En monothérapie, quand une statine est inappropriée ou mal tolérée.'), ESC_NON_STATINE ],
                     note: 'ESC/EAS 2025 (p. 4369, texte) : bénéfice de l\'ézétimibe sans statine chez des personnes de 75 ans et plus sans maladie coronaire (EWTOPIA 75, essai ouvert).' },
@@ -1345,19 +1363,19 @@
             rcp: EMA('praluent'),
             indications: [
                 { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie primaire ou dyslipidémie mixte : avec une statine si l\'objectif de LDL-c n\'est pas atteint à dose maximale tolérée, ou seul si statine intolérée ou contre-indiquée', statut: 'amm', lignes: [
-                    RCP_APRES_STATINE('rubrique 4.1 (Praluent)', 'Après une statine à la dose maximale tolérée, ou en cas d\'intolérance ou de contre-indication aux statines.'), ESC_NON_STATINE ] },
+                    RCP_APRES_STATINE('rubrique 4.1 (Praluent)', 'Après une statine à la dose maximale tolérée, ou en cas d\'intolérance ou de contre-indication aux statines.'), ESC_NON_STATINE, ESC19_PCSK9 ] },
                 { id: 'mcv_etablie', libelle: 'Maladie cardiovasculaire athéroscléreuse établie : réduction du risque cardiovasculaire par la baisse du LDL-c', statut: 'amm', lignes: [
-                    L(3, SCC_CTX, SCC, 'p. 47', 'Après statine et ézétimibe ; 3e intention, SCA récent (≤ 1 an) et LDL-c ≥ 0,7 g/L (conditions de prise en charge).') ] }
+                    L(3, SCC_CTX, SCC, 'p. 47', 'Après statine et ézétimibe ; 3e intention, SCA récent (≤ 1 an) et LDL-c ≥ 0,7 g/L (conditions de prise en charge).'), ESC19_PCSK9 ] }
             ]
         },
         'Evolocumab': {
             rcp: EMA('repatha'),
             indications: [
                 { id: 'hypercholesterolemie', libelle: 'Hypercholestérolémie primaire ou dyslipidémie mixte : avec une statine si l\'objectif de LDL-c n\'est pas atteint à dose maximale tolérée, ou seul si statine intolérée ou contre-indiquée', statut: 'amm', lignes: [
-                    RCP_APRES_STATINE('rubrique 4.1 (Repatha)', 'Après une statine à la dose maximale tolérée, ou en cas d\'intolérance ou de contre-indication aux statines.'), ESC_NON_STATINE ] },
+                    RCP_APRES_STATINE('rubrique 4.1 (Repatha)', 'Après une statine à la dose maximale tolérée, ou en cas d\'intolérance ou de contre-indication aux statines.'), ESC_NON_STATINE, ESC19_PCSK9 ] },
                 { id: 'hfho', libelle: 'Hypercholestérolémie familiale homozygote, avec d\'autres hypolipémiants', statut: 'amm', lignes: [] },
                 { id: 'mcv_etablie', libelle: 'Maladie cardiovasculaire athéroscléreuse établie ou à risque élevé : réduction du risque cardiovasculaire par la baisse du LDL-c', statut: 'amm', lignes: [
-                    L(3, SCC_CTX, SCC, 'p. 47', 'Après statine et ézétimibe ; 3e intention, très haut risque cardiovasculaire et LDL-c ≥ 0,7 g/L (conditions de prise en charge).') ] }
+                    L(3, SCC_CTX, SCC, 'p. 47', 'Après statine et ézétimibe ; 3e intention, très haut risque cardiovasculaire et LDL-c ≥ 0,7 g/L (conditions de prise en charge).'), ESC19_PCSK9 ] }
             ]
         },
         'Inclisiran': {
@@ -1380,17 +1398,17 @@
         'Fenofibrate': {
             rcp: BDPM('69612398'),
             indications: [
-                { id: 'htg_severe', libelle: 'Hypertriglycéridémie sévère, avec ou sans HDL-c bas', statut: 'amm', lignes: [] },
+                { id: 'htg_severe', libelle: 'Hypertriglycéridémie sévère, avec ou sans HDL-c bas', statut: 'amm', lignes: [ESC19_FIB_PANCREATITE] },
                 { id: 'mixte_sans_statine', libelle: 'Hyperlipidémie mixte quand une statine est contre-indiquée ou non tolérée', statut: 'amm', lignes: [
                     RCP_APRES_STATINE('rubrique 4.1 (Lipanthyl)', 'Seulement si une statine est contre-indiquée ou non tolérée.') ] },
                 { id: 'mixte_avec_statine', libelle: 'Hyperlipidémie mixte à risque cardiovasculaire élevé, avec une statine, si TG et HDL-c restent mal contrôlés', statut: 'amm', lignes: [
-                    RCP_APRES_STATINE('rubrique 4.1 (Lipanthyl)', 'En association, quand triglycérides et HDL-c restent mal contrôlés sous statine.') ] }
+                    RCP_APRES_STATINE('rubrique 4.1 (Lipanthyl)', 'En association, quand triglycérides et HDL-c restent mal contrôlés sous statine.'), ESC19_FIB_STATINE ] }
             ]
         },
         'Ciprofibrate': {
             rcp: BDPM('66475325'),
             indications: [
-                { id: 'htg_severe', libelle: 'Hypertriglycéridémie sévère, avec ou sans HDL-c bas', statut: 'amm', lignes: [] },
+                { id: 'htg_severe', libelle: 'Hypertriglycéridémie sévère, avec ou sans HDL-c bas', statut: 'amm', note: NOTE_FIB_ESC19, lignes: [] },
                 { id: 'mixte_sans_statine', libelle: 'Hyperlipidémie mixte quand une statine est contre-indiquée ou non tolérée', statut: 'amm', lignes: [
                     RCP_APRES_STATINE('rubrique 4.1 (Lipanor)', 'Seulement si une statine est contre-indiquée ou non tolérée.') ] }
             ]
@@ -1398,7 +1416,7 @@
         'Bezafibrate': {
             rcp: BDPM('62119207'),
             indications: [
-                { id: 'htg_severe', libelle: 'Hypertriglycéridémie sévère, avec ou sans HDL-c bas', statut: 'amm', lignes: [] },
+                { id: 'htg_severe', libelle: 'Hypertriglycéridémie sévère, avec ou sans HDL-c bas', statut: 'amm', note: NOTE_FIB_ESC19 + ' L\'association bézafibrate + statine, que l\'ESC/EAS 2019 envisage (p. 148, IIb), est « déconseillée » par le RCP de Befizal LP (rubrique 4.5 ; contre-indiquée avec la rosuvastatine 40 mg) : elle n\'est pas retenue comme indication.', lignes: [] },
                 { id: 'mixte_sans_statine', libelle: 'Hyperlipidémie mixte quand une statine est contre-indiquée ou non tolérée', statut: 'amm', lignes: [
                     RCP_APRES_STATINE('rubrique 4.1 (Befizal LP)', 'Seulement si une statine est contre-indiquée ou non tolérée.') ] }
             ]
@@ -1406,7 +1424,7 @@
         'Gemfibrozil': {
             rcp: BDPM('68696386'),
             indications: [
-                { id: 'htg_severe', libelle: 'Hypertriglycéridémie sévère, avec ou sans HDL-c bas', statut: 'amm', lignes: [] },
+                { id: 'htg_severe', libelle: 'Hypertriglycéridémie sévère, avec ou sans HDL-c bas', statut: 'amm', note: NOTE_FIB_ESC19 + ' Gemfibrozil + statine : association à éviter (ESC/EAS 2019, § 8.1.4.6 p. 139 — risque de myopathie).', lignes: [] },
                 { id: 'mixte_sans_statine', libelle: 'Hyperlipidémie mixte quand une statine est contre-indiquée ou non tolérée', statut: 'amm', lignes: [
                     RCP_APRES_STATINE('rubrique 4.1 (Lipur)', 'Seulement si une statine est contre-indiquée ou non tolérée.') ] },
                 { id: 'hypercholesterolemie_sans_statine', libelle: 'Hypercholestérolémie primaire quand une statine est contre-indiquée ou non tolérée', statut: 'amm', lignes: [

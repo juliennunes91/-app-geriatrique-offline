@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 08/12/2026 — **version 6.75**, `BUILD_ID` `20261208-indications-endocrino`,
-cache `geriaassist-v202`.*
+*Dernière mise à jour : 09/12/2026 — **version 6.76**, `BUILD_ID` `20261209-indications-lipides-esc2019`,
+cache `geriaassist-v203`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -99,6 +99,8 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 
 ## 4. Historique des livraisons (récent → ancien)
 
+- **6.76** (09/12) — Avis pharma, lipides : recommandations ESC/EAS 2019 (PDF transmis par Julien) —
+  statine 1re, ézétimibe 2e, anti-PCSK9 3e, place des fibrates, statine du sujet âgé. Suite : lot 5.
 - **6.75** (08/12) — Avis pharma, lot 4b : thyroïde (HAS 2022 hypo/hyper, AE), corticoïdes (indications RCP,
   STOPP PR > 3 mois et fond de BPCO), estradiol (HAS 2025 THM), endocrinologie (RCP seul). 18 fiches ;
   cortisone et estrogènes conjugués sans fiche. Lot 4 terminé ; suite : lot 5 (douleur, goutte, rhumato).

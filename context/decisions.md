@@ -208,3 +208,7 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   monothérapie, fond de BPCO) portent sur la bonne ligne ; les autres groupes restent sans place faute
   de recommandation lue. Une importation dérogatoire (Thybon 20 Henning) garde le statut AMM, la note dit
   qu'il s'agit de l'AMM étrangère.
+- **09/12/2026** — ESC/EAS 2019 et mise à jour 2025 (6.76) : quand 2025 réécrit une recommandation de 2019
+  (non-statines si statine impossible), seule 2025 est citée, pour ne pas fabriquer une divergence entre
+  deux versions d'un même texte. Une association que l'ESC envisage mais que le RCP français déconseille
+  (bézafibrate + statine) ne devient pas une indication hors AMM : dit en note.

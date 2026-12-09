@@ -5106,6 +5106,28 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         // Sans spécialité française : pas de fiche.
         ['Cortisone', 'Estrogenes conjugues'].forEach(d => assert.ok(!IDB.indicationsDe(d), d));
     });
+    test('ESC/EAS 2019 dyslipidémies (6.76) : statine → ézétimibe → anti-PCSK9, fibrates, sujet âgé', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
+        assert.ok(IDB.SOURCES.ESC_EAS_LIPIDES_2019, 'source déclarée');
+        // Statine 1re dans l'hypercholestérolémie ; ézétimibe 2e (RCP et ESC concordent).
+        ['Atorvastatine', 'Rosuvastatine', 'Simvastatine', 'Pravastatine', 'Fluvastatine'].forEach(d =>
+            assert.strictEqual(cmp(d, 'hypercholesterolemie', '1').niveau, 'conforme', d));
+        assert.strictEqual(cmp('Ezetimibe', 'hypercholesterolemie_association', '1').niveau, 'avant');
+        assert.strictEqual(cmp('Ezetimibe', 'hypercholesterolemie_association', '2').niveau, 'conforme');
+        // Anti-PCSK9 : le RCP permet la 2e ligne, l'ESC 2019 dit après statine + ézétimibe.
+        assert.strictEqual(cmp('Alirocumab', 'hypercholesterolemie', '2').niveau, 'divergence');
+        assert.strictEqual(cmp('Evolocumab', 'mcv_etablie', '3').niveau, 'conforme');
+        // Fénofibrate : 1re dans l'HTG sévère (pancréatite), 2e en association à la statine.
+        assert.strictEqual(cmp('Fenofibrate', 'htg_severe', '1').niveau, 'conforme');
+        assert.strictEqual(cmp('Fenofibrate', 'mixte_avec_statine', '1').niveau, 'avant');
+        // Bézafibrate + statine : déconseillé par le RCP, donc pas d'indication créée.
+        assert.ok(!ind('Bezafibrate', 'htg_sous_statine'));
+        assert.ok(/déconseillée/.test(ind('Bezafibrate', 'htg_severe').note));
+        // Sujet âgé : lignes non hiérarchisées, aucune 1re ligne inventée en prévention primaire.
+        assert.strictEqual(cmp('Atorvastatine', 'prevention_primaire', '1'), null);
+        assert.ok(ind('Atorvastatine', 'prevention_primaire').lignes.some(l => l.source === 'ESC_EAS_LIPIDES_2019' && /IIb B/.test(l.ref)));
+    });
 })();
 
 // ============================================================================
