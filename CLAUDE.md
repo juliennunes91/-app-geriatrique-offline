@@ -315,6 +315,11 @@ calcitriol). Thiamine orale 2e (`EFNS_WERNICKE_2010` rec. 5). Sans fiche : pidol
 comorbidités cardiopulmonaires, Table 11) ; `GOLD_2026` = rapport complet (constantes BPCO sur p. 64-66 ; `BPCO_ICS_LABA` sans
 rang, p. 69). Lot 11a (antibiotiques) écarté par Julien, référent antibiotique.
 
+**Lot 12a — collyres antiglaucomateux, pilocarpine (8.45)** : 12 fiches. `EGS_2025` (Q3 p. 21 ; chapitre II.3 non lu) + `NICE_NG81` :
+`PGA_1` (1re), `BB_COLLYRE` (2e, `NOTE_BB_COLLYRE` : RCP 4.3), `GLAU_AJOUT` (2e en ajout) et `GLAU_INTOL` (3e en monothérapie, que
+le RCP des IAC et de la brimonidine réserve à l'échec des bêtabloquants). Tafluprost découpé selon le RCP (RCP britannique).
+Pilocarpine : collyre 3e, fermeture de l'angle en note (EGS « Choosing wisely » n° 11), Salagen Sjögren 2e (`EULAR_SJOGREN_2019`).
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour

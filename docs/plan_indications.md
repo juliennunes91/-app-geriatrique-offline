@@ -268,7 +268,18 @@ Acide fusidique, Amikacine, Amoxicilline, Amoxicilline + acide clavulanique, Amp
 
 Albendazole, Amphotericine B, Asunaprevir, Atazanavir, Boceprevir, Cobicistat, Daclatasvir, Darunavir, Efavirenz, Emtricitabine, Fluconazole, Itraconazole, Ketoconazole, Lopinavir, Posaconazole, Ritonavir, Sofosbuvir, Terbinafine, Valaciclovir, Voriconazole
 
-### Lot 12 — Ophtalmologie, immunosuppresseurs, oncologie et divers (26) — à faire
+### Lot 12 — Ophtalmologie, immunosuppresseurs, oncologie et divers (26) — 12a fait (8.45), 12b à faire
+
+**12a (8.45) — collyres antiglaucomateux, pilocarpine, 12 fiches.** `EGS_2025` (6e éd., Q2-Q3 p. 21, « Choosing wisely »
+p. 32 ; chapitre II.3 non lu, le PDF étant tronqué par la lecture en ligne) et `NICE_NG81` (mise à jour 2022, texte intégral) :
+analogue des prostaglandines 1re (`PGA_1`), bêtabloquant collyre 2e (`BB_COLLYRE`, contre-indications du RCP 4.3 en note),
+IAC et brimonidine 2e en ajout (`GLAU_AJOUT`) et 3e en monothérapie (`GLAU_INTOL`, NICE 1.4.7 — le RCP réserve lui-même la
+monothérapie à l'échec ou à la contre-indication des bêtabloquants). Tafluprost découpé selon son RCP (sans conservateur 1re,
+après la 1re intention 2e ; RCP britannique, procédure décentralisée). Apraclonidine sans place. Pilocarpine : collyre 3e
+(myotique, NICE 1.4.7), fermeture de l'angle en note (EGS n° 11), Salagen dans le Sjögren 2e (`EULAR_SJOGREN_2019`). Bétaxolol
+oral (Kerlone) : HTA (`HTA_BB`) et angor (`ANGOR_BB_ICA`).
+
+**12b — reste :**
 
 Abiratérone, Apraclonidine, Atropine, Azathioprine, Belladonna, Betaxolol, Bimatoprost, Bosentan, Brimonidine, Brinzolamide, Carteolol, Ciclosporine, Dorzolamide, Hyoscyamine, Latanoprost, Megestrol, Mycophenolate, Mycophenolate mofetil, Pilocarpine, Pseudoephedrine, Somatropine, Tacrolimus, Tafluprost, Tamoxifene, Timolol, Travoprost, Ambrisentan (venu du lot 7)
 

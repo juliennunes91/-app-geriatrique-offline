@@ -44,6 +44,7 @@
  * Lot 8b (8.15) : antihistaminiques, antitussifs, sevrage tabagique (STOPP p. 18, Beers 2023, SFD 2019, HAS 2014).
  * Lot 9 (8.25) : urologie et néphrologie (EAU 2026 homme et femme, KDIGO 2024 MRC, START p. 39, STOPP p. 15, 23, 25, Beers 2023).
  * Lot 10 (8.35) : os, vitamine D, calcium, vitamines (SFR/GRIO 2018, HAS CT 2026 romosozumab, EFNS 2010, START p. 33-34, STOPP p. 16, 24).
+ * Lot 12a (8.45) : collyres antiglaucomateux, pilocarpine (EGS 2025 6e éd., NICE NG81 2022, EULAR Sjögren 2019).
  * ============================================================================ */
 (function (root) {
     'use strict';
@@ -279,6 +280,21 @@
             ref: 'HAS, Commission de la Transparence, avis du 10/06/2026 (et du 10/03/2021) sur Evenity : SMR important uniquement chez la femme ménopausée de moins de 75 ans atteinte d\'ostéoporose sévère, avec au moins un antécédent de fracture sévère et sans antécédent coronarien ; SMR insuffisant ailleurs ; ASMR IV par rapport à l\'alendronate',
             lecture: 'résumé des avis (BDPM) ; avis complet non relu'
         },
+        EGS_2025: {
+            court: 'EGS 2025 (glaucome, 6e éd.)',
+            ref: 'European Glaucoma Society. Terminology and Guidelines for Glaucoma, 6th edition. 2025 (Br J Ophthalmol, doi 10.1136/bjophthalmol-2025-egsguidelines) — Q2 et Q3 p. 21 (monothérapie initiale ; analogues des prostaglandines, médicament le plus efficace, 1er choix médical, preuve élevée, recommandation forte ; trabéculoplastie laser possible en 1re intention), « Choosing wisely » n° 11 p. 32',
+            lecture: 'PDF de la 6e édition lu jusqu\'au 100 000e caractère (questions-recommandations et « Choosing wisely », p. 21-32) ; le chapitre II.3 sur le traitement médical (p. 159-206) n\'a pas été lu'
+        },
+        NICE_NG81: {
+            court: 'NICE NG81 (glaucome, mise à jour 2022)',
+            ref: 'NICE. Glaucoma: diagnosis and management. NG81, novembre 2017, mis à jour le 26 janvier 2022 — 1.4.6-1.4.8 (hypertonie oculaire), 1.4.17-1.4.22 (glaucome chronique à angle ouvert)',
+            lecture: 'texte intégral (PDF de la recommandation)'
+        },
+        EULAR_SJOGREN_2019: {
+            court: 'EULAR 2019 (Sjögren)',
+            ref: 'Ramos-Casals M, Brito-Zerón P, Bombardieri S et al. EULAR recommendations for the management of Sjögren\'s syndrome with topical and systemic therapies. Ann Rheum Dis 2020;79:3-18 — principe général (traitements topiques de la sécheresse d\'abord) et recommandation sur la sécheresse buccale (stimulation pharmacologique par agoniste muscarinique si dysfonction modérée, LoE 1b, grade B)',
+            lecture: 'texte en ligne (ard.bmj.com), recommandations ; numérotation non relevée'
+        },
         EFNS_WERNICKE_2010: {
             court: 'EFNS 2010 (encéphalopathie de Wernicke)',
             ref: 'Galvin R, Bråthen G, Ivashynka A et al. EFNS guidelines for diagnosis, therapy and prevention of Wernicke encephalopathy. Eur J Neurol 2010;17:1408-1418 — rec. 5 (thiamine 200 mg trois fois par jour, de préférence IV, avant tout apport glucidique, niveau C), rec. 8 (thiamine parentérale à tout sujet à risque admis aux urgences)',
@@ -363,6 +379,14 @@
     const CA_APPOINT = [L(null, 'ostéoporose', 'SFR_GRIO_OPM_2018', 'p. 7', 'Apports alimentaires de 1 000-1 200 mg/j d\'abord ; supplément seulement si apports insuffisants. Le calcium seul ne réduit pas les fractures et a été associé à des événements cardiovasculaires.'),
         L(null, 'ostéoporose confirmée ou corticothérapie > 3 mois', 'STOPP_START_2024', 'START p. 34', 'START : calcium 1-1,2 g/j avec vitamine D et traitement anti-ostéoporotique.')];
     const NOTE_ANALOGUE_D = 'Dérivé 1α-hydroxylé : ne corrige pas une carence en vitamine D native (25-OH D), qui se traite par cholécalciférol. KDIGO MRC-TMO 2017 non relue.';
+    // Lot 12a : collyres antiglaucomateux, pilocarpine — EGS 2025, NICE NG81, EULAR Sjögren 2019.
+    const GLAU = 'glaucome à angle ouvert ou hypertonie oculaire';
+    const PGA_1 = [L(1, GLAU, 'EGS_2025', 'Q3 p. 21', 'Analogue des prostaglandines : médicament le plus efficace, 1er choix médical (preuve élevée, recommandation forte) ; traitement débuté en monothérapie (Q2), trabéculoplastie laser possible en 1re intention.'),
+        L(1, GLAU, 'NICE_NG81', '1.4.6 ; 1.4.17', 'PGA générique en 1re intention (si la trabéculoplastie sélective n\'est pas retenue ou en attendant) ; en cas d\'intolérance, d\'abord un autre PGA générique (1.4.7).')];
+    const BB_COLLYRE = L(2, GLAU, 'NICE_NG81', '1.4.7 ; 1.4.8 ; 1.4.20', 'Bêtabloquant après le PGA : s\'il n\'est pas toléré (après un autre PGA générique), ou en ajout d\'une autre classe si la PIO reste trop haute.');
+    const NOTE_BB_COLLYRE = 'Passage systémique (bradycardie, bronchospasme, cumul avec un bêtabloquant oral) : contre-indications du RCP 4.3 (Timoptol : asthme, BPCO sévère, bradycardie sinusale, BAV 2-3 non appareillé, insuffisance cardiaque avérée). NICE 1.4.2 : vérifier comorbidités et interactions avant tout traitement. EGS 2025, chapitre II.3 (classes) non relu.';
+    const GLAU_AJOUT = L(2, 'PIO insuffisamment abaissée sous une 1re classe', 'NICE_NG81', '1.4.8 ; 1.4.20', 'Médicament d\'une autre classe en ajout (bêtabloquant, inhibiteur de l\'anhydrase carbonique ou sympathomimétique), ou trabéculoplastie, ou chirurgie.');
+    const GLAU_INTOL = L(3, 'intolérance au traitement en cours', 'NICE_NG81', '1.4.7', 'Après un autre PGA générique puis un bêtabloquant : PGA non générique, inhibiteur de l\'anhydrase carbonique, sympathomimétique, myotique ou association.');
     // Lot 6b-3 : antipsychotiques restants (SFGG 2024 SPC p. 38, 41-42 ; carnet STOPP p. 20).
     const PHENO_PSY = L(2, SA, 'STOPP_START_2024', 'STOPP D21', 'Phénothiazine réservée à la seconde ligne dans la psychose et les symptômes non cognitifs de la démence.');
     const SPC_FOND_AP1 = (ref, texte) => ({ id: 'spc_fond', libelle: 'Traitement de fond des SPC d\'un trouble neurocognitif', statut: 'hors_amm', lignes: [
@@ -4014,6 +4038,92 @@
                 { id: 'wernicke', libelle: 'Encéphalopathie de Gayet-Wernicke, en relais de la forme injectable (Benerva 250 mg)', statut: 'amm', lignes: [L(2, 'encéphalopathie de Wernicke suspectée ou avérée', 'EFNS_WERNICKE_2010', 'rec. 5', 'Thiamine 200 mg trois fois par jour, de préférence IV, avant tout apport glucidique ; la forme orale prend le relais.')] },
                 { id: 'carence_b1', libelle: 'Carence en vitamine B1 (béribéri)', statut: 'amm', lignes: [], note: 'Aucune place relue. EFNS rec. 8 : thiamine parentérale à tout sujet à risque admis aux urgences.' }
             ]
+        },
+        // ------------------------------------------------ Lot 12a : collyres antiglaucomateux, pilocarpine
+        'Latanoprost': {
+            rcp: BDPM('60047271'),
+            indications: [
+                { id: 'gao_hto', libelle: 'Réduction de la pression intraoculaire élevée dans le glaucome à angle ouvert et l\'hypertonie intraoculaire de l\'adulte (y compris le sujet âgé)', statut: 'amm', lignes: PGA_1 }
+            ]
+        },
+        'Bimatoprost': {
+            rcp: EMA('lumigan'),
+            indications: [
+                { id: 'gao_hto', libelle: 'Réduction de la pression intraoculaire élevée dans le glaucome à angle ouvert et l\'hypertonie intraoculaire de l\'adulte, seul ou en association à un bêtabloquant', statut: 'amm', lignes: PGA_1 }
+            ]
+        },
+        'Travoprost': {
+            rcp: EMA('travatan'),
+            indications: [
+                { id: 'gao_hto', libelle: 'Réduction de la pression intraoculaire élevée dans le glaucome à angle ouvert et l\'hypertonie intraoculaire de l\'adulte', statut: 'amm', lignes: PGA_1 }
+            ]
+        },
+        'Tafluprost': {
+            rcp: 'https://www.medicines.org.uk/emc/product/5115/smpc',
+            indications: [
+                { id: 'gao_sans_conservateur', libelle: 'PIO élevée (glaucome à angle ouvert, hypertonie oculaire) : en monothérapie chez le patient qui bénéficierait d\'un collyre sans conservateur', statut: 'amm', lignes: [L(1, GLAU, 'EGS_2025', 'Q3 p. 21', 'PGA en 1er choix médical ; les collyres sans conservateur sont probablement mieux tolérés par la surface oculaire, à efficacité égale (commentaire de Q3).')] },
+                { id: 'gao_apres_1re', libelle: 'PIO élevée : en monothérapie après réponse insuffisante, intolérance ou contre-indication au traitement de 1re intention', statut: 'amm', lignes: [L(2, 'intolérance au PGA de 1re intention', 'NICE_NG81', '1.4.7', 'En cas d\'intolérance, d\'abord un autre PGA générique, puis un bêtabloquant.')] },
+                { id: 'gao_association_bb', libelle: 'PIO élevée : en association à un bêtabloquant', statut: 'amm', lignes: [], note: 'Aucune place relue pour cette association.' }
+            ],
+            note: 'RCP Saflutan (procédure décentralisée) lu dans sa version britannique, la fiche française n\'ayant pas été trouvée.'
+        },
+        'Timolol': {
+            rcp: BDPM('64342874'),
+            indications: [
+                { id: 'gao_hto', libelle: 'Hypertonie intraoculaire ; glaucome chronique à angle ouvert', statut: 'amm', lignes: [BB_COLLYRE], note: NOTE_BB_COLLYRE }
+            ]
+        },
+        'Betaxolol': {
+            rcp: BDPM('60100877'),
+            indications: [
+                { id: 'gao_hto', libelle: 'Glaucome chronique à angle ouvert ; hypertonie intraoculaire (Betoptic, collyre)', statut: 'amm', lignes: [BB_COLLYRE], note: NOTE_BB_COLLYRE },
+                { id: 'hta', libelle: 'Hypertension artérielle (Kerlone, voie orale)', statut: 'amm', rcp: BDPM('67702384'), lignes: HTA_BB },
+                { id: 'angor', libelle: 'Prophylaxie des crises d\'angor d\'effort (Kerlone, voie orale)', statut: 'amm', rcp: BDPM('67702384'), lignes: [ANGOR_BB_ICA] }
+            ]
+        },
+        'Carteolol': {
+            rcp: BDPM('63185466'),
+            indications: [
+                { id: 'gao_hto', libelle: 'Hypertonie intraoculaire ; glaucome chronique à angle ouvert', statut: 'amm', lignes: [BB_COLLYRE], note: NOTE_BB_COLLYRE }
+            ]
+        },
+        'Brimonidine': {
+            rcp: BDPM('68451230'),
+            indications: [
+                { id: 'gao_association', libelle: 'PIO élevée (hypertonie oculaire, glaucome à angle ouvert) : en association à d\'autres traitements quand une monothérapie n\'atteint pas la PIO cible', statut: 'amm', lignes: [GLAU_AJOUT] },
+                { id: 'gao_monotherapie', libelle: 'PIO élevée : en monothérapie si les bêtabloquants sont contre-indiqués ou inefficaces', statut: 'amm', lignes: [GLAU_INTOL], note: 'Le RCP lui-même réserve la monothérapie à l\'échec ou à la contre-indication des bêtabloquants.' }
+            ]
+        },
+        'Dorzolamide': {
+            rcp: BDPM('69918085'),
+            indications: [
+                { id: 'gao_association', libelle: 'PIO élevée (hypertonie oculaire, glaucome à angle ouvert) : en association à un collyre bêtabloquant (glaucome pseudo-exfoliatif compris)', statut: 'amm', lignes: [GLAU_AJOUT] },
+                { id: 'gao_monotherapie', libelle: 'PIO élevée : en monothérapie si les bêtabloquants sont contre-indiqués ou inefficaces', statut: 'amm', lignes: [GLAU_INTOL], note: 'Le RCP lui-même réserve la monothérapie à l\'échec ou à la contre-indication des bêtabloquants.' }
+            ]
+        },
+        'Brinzolamide': {
+            rcp: EMA('azopt'),
+            indications: [
+                { id: 'gao_association', libelle: 'PIO élevée (hypertonie oculaire, glaucome à angle ouvert) : en association aux bêtabloquants ou aux analogues des prostaglandines', statut: 'amm', lignes: [GLAU_AJOUT] },
+                { id: 'gao_monotherapie', libelle: 'PIO élevée : en monothérapie si les bêtabloquants sont contre-indiqués ou inefficaces', statut: 'amm', lignes: [GLAU_INTOL], note: 'Le RCP lui-même réserve la monothérapie à l\'échec ou à la contre-indication des bêtabloquants.' }
+            ]
+        },
+        'Apraclonidine': {
+            rcp: BDPM('60941378'),
+            indications: [
+                { id: 'glaucome_court_terme', libelle: 'Traitement additionnel à court terme du glaucome chronique, sous traitement maximal toléré, pour retarder le laser ou la chirurgie (Iopidine 0,5 %)', statut: 'amm', lignes: [], note: 'Aucune place relue. RCP 4.1 : effet qui n\'excède pas un mois chez la plupart des patients, bénéfice incertain en 3e médicament réduisant la sécrétion d\'humeur aqueuse.' }
+            ]
+        },
+        'Pilocarpine': {
+            rcp: BDPM('66997501'),
+            indications: [
+                { id: 'glaucome_chronique', libelle: 'Glaucome chronique simple (Isopto-Pilocarpine, collyre)', statut: 'amm', lignes: [GLAU_INTOL] },
+                { id: 'fermeture_angle', libelle: 'Crise aiguë de glaucome par fermeture de l\'angle (collyre)', statut: 'amm', lignes: [], note: 'Aucune place relue. EGS 2025 (« Choosing wisely » n° 11, p. 32) : la fermeture aiguë de l\'angle n\'est pas toujours due au bloc pupillaire, et la pilocarpine peut l\'aggraver par mécanisme cristallinien ou rétro-cristallinien.' },
+                { id: 'diagnostic_mydriase', libelle: 'Diagnostic des causes de mydriase (collyre)', statut: 'amm', lignes: [], note: 'Usage diagnostique, sans place thérapeutique.' },
+                { id: 'xerostomie_radiotherapie', libelle: 'Hyposialies et xérostomies post-radiothérapiques de l\'adulte (Salagen, voie orale)', statut: 'amm', rcp: BDPM('67995282'), lignes: [], note: 'Aucune place relue.' },
+                { id: 'sjogren', libelle: 'Sécheresses buccale et oculaire du syndrome de Gougerot-Sjögren, en cas d\'inefficacité des traitements locaux (Salagen, voie orale)', statut: 'amm', rcp: BDPM('67995282'), lignes: [L(2, 'syndrome de Sjögren, dysfonction salivaire modérée', 'EULAR_SJOGREN_2019', 'sécheresse buccale', 'Traitements topiques d\'abord ; stimulation pharmacologique (agoniste muscarinique, LoE 1b, grade B) si la dysfonction glandulaire est modérée ; substituts salivaires si elle est sévère.')] }
+            ],
+            note: 'Salagen, RCP 4.2 : prudence chez le sujet âgé (déshydratation par sueurs excessives, effets cardiaques, ophtalmologiques et neurologiques).'
         },
         'Tropatepine': {
             rcp: BDPM('66631817'),

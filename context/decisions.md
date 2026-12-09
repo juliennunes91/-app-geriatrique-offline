@@ -285,3 +285,6 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   statut incertain. Raloxifène : la restriction SFR/GRIO (< 70 ans, pas de chute) est dite dans la ligne et la note, pas en « éviter ».
 - **09/12/2026 — 8.36** : Julien, référent antibiotique, écarte le lot 11a (antibiotiques) du chantier des indications : les
   recommandations viennent de sources multiples, il s'en occupe. Lot 11b (antiviraux, antifongiques) à confirmer avec lui.
+- **09/12/2026 — Lot 12a (8.45)** : glaucome sur NICE NG81 (texte intégral) pour l'ordre des classes, l'EGS 2025 n'ayant été lue
+  que jusqu'au chapitre des recommandations (p. 21-32). IAC et brimonidine : deux indications (ajout 2e, monothérapie 3e), comme
+  leur RCP le fait lui-même.

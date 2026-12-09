@@ -5301,6 +5301,28 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.strictEqual(ind('Midazolam', 'crise_comportementale_tnc').statut, 'hors_amm');
         assert.strictEqual(IDB.indicationsDe('Bromazepam').indications[0].lignes.length, 0);
     });
+    test('Collyres antiglaucomateux, pilocarpine (8.45) : EGS 2025, NICE NG81, EULAR Sjögren 2019', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
+        // Analogue des prostaglandines en 1re ligne (EGS Q3, NICE 1.4.6/1.4.17).
+        ['Latanoprost', 'Bimatoprost', 'Travoprost'].forEach(d => assert.strictEqual(cmp(d, 'gao_hto', '1').niveau, 'conforme', d));
+        assert.strictEqual(cmp('Tafluprost', 'gao_sans_conservateur', '1').niveau, 'conforme');
+        // Bêtabloquant collyre : 2e (NICE 1.4.7-1.4.8) → « avant » en 1re ligne ; contre-indications en note.
+        ['Timolol', 'Carteolol', 'Betaxolol'].forEach(d => {
+            assert.strictEqual(cmp(d, 'gao_hto', '1').niveau, 'avant', d);
+            assert.ok(/RCP 4\.3/.test(ind(d, 'gao_hto').note), d);
+        });
+        // IAC et brimonidine : 2e en ajout, 3e en monothérapie (le RCP la réserve à l'échec des bêtabloquants).
+        ['Brimonidine', 'Dorzolamide', 'Brinzolamide'].forEach(d => {
+            assert.strictEqual(cmp(d, 'gao_association', '2').niveau, 'conforme', d);
+            assert.strictEqual(ind(d, 'gao_monotherapie').lignes[0].rang, 3, d);
+        });
+        assert.strictEqual(ind('Apraclonidine', 'glaucome_court_terme').lignes.length, 0);
+        // Pilocarpine : fermeture de l'angle en note (EGS « Choosing wisely » n° 11) ; Sjögren après les topiques.
+        assert.ok(/Choosing wisely/.test(ind('Pilocarpine', 'fermeture_angle').note));
+        assert.strictEqual(ind('Pilocarpine', 'sjogren').lignes[0].source, 'EULAR_SJOGREN_2019');
+        assert.strictEqual(ind('Betaxolol', 'hta').rcp, ind('Betaxolol', 'angor').rcp);
+    });
     test('Os, vitamine D, calcium, vitamines (8.35) : SFR/GRIO 2018, HAS CT 2026, EFNS 2010, START p. 33-34', () => {
         const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
         const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
