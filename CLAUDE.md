@@ -265,6 +265,10 @@ clorazépate), `HYPNO_BZD` (2e intention, p. 51-52), `AH1_BEERS` (« éviter »,
 note seulement. Mélatonine (p. 79-80) et midazolam s/c (p. 95-96, hors AMM) sans rang. Sans fiche : nordazépam, méprobamate,
 zaleplon.
 
+**Lot 6b-3 — antipsychotiques restants (7.65)** : 16 fiches. `PHENO_PSY` (STOPP D21, 2e ligne), `SPC_FOND_AP1(ref, texte)`
+(indication hors AMM « fond des SPC » en « éviter », SFGG p. 38/42), `NOTE_AP_RETARD` (p. 41). Amisulpride 1re dans la
+schizophrénie tardive (p. 41) ; pimavansérine en AAC (`ANSM_AAC_PIMAVANSERINE`). Lot 6b terminé.
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour

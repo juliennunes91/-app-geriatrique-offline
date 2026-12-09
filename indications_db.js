@@ -210,6 +210,11 @@
             ref: 'American Geriatrics Society 2023 updated AGS Beers Criteria. J Am Geriatr Soc 2023;71:2052-2081 — tableau 2 p. 2057 (antihistaminiques de 1re génération, dont dimenhydrinate et méclizine : éviter, qualité modérée, recommandation forte)',
             lecture: 'texte intégral'
         },
+        ANSM_AAC_PIMAVANSERINE: {
+            court: 'ANSM — accès compassionnel pimavansérine',
+            ref: 'ANSM, tableau des accès dérogatoires : Nuplazid (pimavansérine), critères d\'octroi mis à jour le 22/04/2026',
+            lecture: 'page lue en ligne'
+        },
         ANSM_AAC_TRAZODONE: {
             court: 'ANSM — accès compassionnel trazodone',
             ref: 'ANSM, tableau des accès dérogatoires : Trazolan / Trittico (trazodone), mise à jour du 06/05/2026',
@@ -259,6 +264,11 @@
     const BZD_LONGUE_TNC = EVITER(TNC, SPC, 'p. 51 et 95', 'Benzodiazépine à demi-vie longue : dans les SPC, molécules à demi-vie courte et sans métabolite actif seulement ; en crise, midazolam ou lorazépam préférés au diazépam et au clorazépate.');
     const HYPNO_BZD = L(2, TNC, SPC, 'p. 51-52', 'Hypnotique en 2e intention après les thérapies non médicamenteuses, insomnie sévère, court terme ; la SFGG ne retient que la zopiclone dans son tableau ; pas d\'hypnotique si une benzodiazépine est déjà prescrite.');
     const AH1_BEERS = EVITER(SA + ' (antihistaminique H1 de 1re génération)', 'BEERS_2023', 'tableau 2 p. 2057', 'Éviter : fortement anticholinergique, tolérance à l\'usage hypnotique.');
+    // Lot 6b-3 : antipsychotiques restants (SFGG 2024 SPC p. 38, 41-42 ; carnet STOPP p. 20).
+    const PHENO_PSY = L(2, SA, 'STOPP_START_2024', 'STOPP D21', 'Phénothiazine réservée à la seconde ligne dans la psychose et les symptômes non cognitifs de la démence.');
+    const SPC_FOND_AP1 = (ref, texte) => ({ id: 'spc_fond', libelle: 'Traitement de fond des SPC d\'un trouble neurocognitif', statut: 'hors_amm', lignes: [
+        EVITER(TNC, SPC, ref || 'p. 42', texte || 'Antipsychotique classique ou de 1re génération : non recommandé dans les SPC des maladies neurocognitives.')] });
+    const NOTE_AP_RETARD = 'SFGG 2024 (p. 41) : antipsychotiques retard non recommandés dans les SPC (risque iatrogène élevé, aucune étude).';
     const EDM_TNC_IRSN = L(2, TNC, SPC, 'p. 44 et tableau p. 46', 'Seconde intention, en cas de résistance au traitement de 1re ligne (sertraline, mirtazapine).');
 
     // ---------------------------------------------------------------- Cardiovasculaire
@@ -2980,6 +2990,117 @@
             rcp: BDPM('63305905'),
             indications: [
                 { id: 'tag', libelle: 'Anxiété généralisée ; anxiété réactionnelle, associée à une affection somatique ou au cours des névroses', statut: 'amm', note: 'Non benzodiazépinique. RCP 4.2 : pas d\'adaptation liée à l\'âge. Aucune recommandation lue ne lui donne de place.', lignes: [] }
+            ]
+        },
+        // ------------------------------------------------ Lot 6b-3 : antipsychotiques restants
+        'Chlorpromazine': {
+            rcp: BDPM('62816804'),
+            indications: [
+                { id: 'psychose', libelle: 'États psychotiques aigus et chroniques (schizophrénies, délires chroniques non schizophréniques)', statut: 'amm', note: 'STOPP p. 20 : exception de la chlorpromazine dans le hoquet persistant. RCP 4.2 : demi-dose initiale chez le sujet âgé.', lignes: [PHENO_PSY] },
+                SPC_FOND_AP1()
+            ]
+        },
+        'Levomepromazine': {
+            rcp: BDPM('68270422'),
+            indications: [
+                { id: 'psychose', libelle: 'États psychotiques aigus et chroniques (schizophrénies, délires chroniques non schizophréniques)', statut: 'amm', note: 'STOPP p. 20 : exception de la lévomépromazine antiémétique en soins palliatifs.', lignes: [PHENO_PSY] },
+                { id: 'edm_severe_assoc', libelle: 'Formes sévères d\'épisode dépressif majeur, en association à un antidépresseur (4 à 6 premières semaines)', statut: 'amm', lignes: [] },
+                SPC_FOND_AP1()
+            ]
+        },
+        'Propericiazine': {
+            rcp: BDPM('64775943'),
+            indications: [
+                { id: 'psychose', libelle: 'États psychotiques aigus et chroniques (schizophrénies, délires chroniques non schizophréniques)', statut: 'amm', lignes: [PHENO_PSY] },
+                SPC_FOND_AP1()
+            ]
+        },
+        'Pipotiazine': {
+            rcp: BDPM('69069251'),
+            indications: [
+                { id: 'psychose_chronique', libelle: 'Traitement au long cours des états psychotiques chroniques (forme retard IM)', statut: 'amm', note: 'Arrêt de commercialisation déclaré le 30/08/2025 (BDPM). ' + NOTE_AP_RETARD, lignes: [PHENO_PSY] }
+            ]
+        },
+        'Loxapine': {
+            rcp: BDPM('69893582'),
+            indications: [
+                { id: 'psychose', libelle: 'États psychotiques aigus et chroniques (schizophrénies, délires chroniques non schizophréniques)', statut: 'amm', note: 'RCP 4.2 : doses diminuées de moitié chez le sujet âgé ; 4.4 : non indiquée dans la psychose liée à une démence.', lignes: [] },
+                { id: 'agitation_psychotique', libelle: 'États d\'agitation, d\'agressivité et anxiété associée à des troubles psychotiques ou de la personnalité (court terme)', statut: 'amm', note: 'SFGG 2024 (p. 42) : rôle possible dans la crise comportementale, pas en traitement de fond.', lignes: [] },
+                SPC_FOND_AP1('p. 38', 'Antipsychotique de 1re génération (effets extrapyramidaux, anticholinergiques) : déconseillé comme traitement de fond ; usage discuté dans la crise comportementale.')
+            ]
+        },
+        'Amisulpride': {
+            rcp: BDPM('64726693'),
+            indications: [
+                { id: 'schizophrenie', libelle: 'Traitement de la schizophrénie', statut: 'amm', note: 'SFGG 2024 (p. 41) : alternative possible aux autres antipsychotiques atypiques dans les SPC, mais niveau de preuve insuffisant pour la recommander. RCP : précaution chez le sujet âgé (hypotension, sédation).', lignes: [
+                    L(1, 'Schizophrénie à début tardif', SPC, 'p. 41', 'Traitement de choix dans la schizophrénie tardive (peu d\'effets parkinsoniens et anticholinergiques à faible dose).')] }
+            ]
+        },
+        'Sulpiride': {
+            rcp: BDPM('67208161'),
+            indications: [
+                { id: 'psychose', libelle: 'États psychotiques aigus et chroniques (schizophrénies, délires chroniques non schizophréniques)', statut: 'amm', lignes: [] },
+                { id: 'anxiete', libelle: 'Anxiété de l\'adulte, traitement symptomatique de courte durée en cas d\'échec des thérapeutiques habituelles (50 mg)', statut: 'amm', rcp: BDPM('62344129'), lignes: [
+                    L(2, 'adulte', 'RCP', 'rubrique 4.1 (Dogmatil 50 mg)', 'Après échec des thérapeutiques habituelles, courte durée.')] },
+                SPC_FOND_AP1()
+            ]
+        },
+        'Pipamperone': {
+            rcp: BDPM('64210075'),
+            indications: [
+                { id: 'agitation_psychotique', libelle: 'Agitation et agressivité au cours des états psychotiques aigus et chroniques (courte durée)', statut: 'amm', lignes: [] },
+                SPC_FOND_AP1('p. 42', 'Antipsychotique classique : non recommandé dans les SPC ; le RCP (4.4) précise qu\'il n\'est pas indiqué dans les troubles du comportement liés à la démence.')
+            ]
+        },
+        'Flupentixol': {
+            rcp: BDPM('62571671'),
+            indications: [
+                { id: 'psychose', libelle: 'États psychotiques aigus et chroniques (schizophrénies, délires chroniques non schizophréniques)', statut: 'amm', note: 'Forme retard (Fluanxol LP) : ' + NOTE_AP_RETARD, lignes: [] },
+                { id: 'agitation_psychotique', libelle: 'Agitation et agressivité au cours des états psychotiques aigus et chroniques (courte durée)', statut: 'amm', lignes: [] },
+                SPC_FOND_AP1()
+            ]
+        },
+        'Zuclopenthixol': {
+            rcp: BDPM('61323662'),
+            indications: [
+                { id: 'psychose', libelle: 'États psychotiques chroniques (schizophrénies, délires chroniques non schizophréniques)', statut: 'amm', note: 'Forme retard (Clopixol AP) : ' + NOTE_AP_RETARD, lignes: [] },
+                { id: 'agitation_psychotique', libelle: 'Agitation et agressivité au cours des états psychotiques aigus et chroniques (courte durée)', statut: 'amm', lignes: [] },
+                SPC_FOND_AP1()
+            ]
+        },
+        'Pimozide': {
+            rcp: BDPM('62495939'),
+            indications: [
+                { id: 'psychose', libelle: 'États psychotiques chroniques (schizophrénies, délires chroniques non schizophréniques)', statut: 'amm', lignes: [] },
+                { id: 'chorees_tics', libelle: 'Chorées et maladie des tics de Gilles de la Tourette', statut: 'amm', lignes: [] },
+                SPC_FOND_AP1()
+            ]
+        },
+        'Paliperidone': {
+            rcp: EMA('xeplion'),
+            indications: [
+                { id: 'schizophrenie_entretien', libelle: 'Traitement d\'entretien de la schizophrénie chez l\'adulte stabilisé par la palipéridone ou la rispéridone (forme injectable à action prolongée)', statut: 'amm', note: 'RCP 4.2 : efficacité et sécurité non établies après 65 ans ; 4.4 : non étudiée chez le sujet âgé dément. ' + NOTE_AP_RETARD, lignes: [] }
+            ]
+        },
+        'Asenapine': {
+            rcp: EMA('sycrest'),
+            indications: [
+                { id: 'manie', libelle: 'Épisodes maniaques modérés à sévères des troubles bipolaires de type I de l\'adulte', statut: 'amm', note: 'RCP 4.2 : données limitées après 65 ans, précaution ; non recommandée dans la psychose démentielle (4.4).', lignes: [] }
+            ]
+        },
+        'Pimavansérine': {
+            rcp: 'https://ansm.sante.fr/tableau-acces-derogatoire/nuplazid',
+            indications: [
+                { id: 'psychose_parkinson', libelle: 'Hallucinations et idées délirantes sévères de la maladie de Parkinson, après échec des traitements disponibles', statut: 'aac', source_statut: 'ANSM_AAC_PIMAVANSERINE', lignes: [
+                    L(2, 'Maladie de Parkinson', 'ANSM_AAC_PIMAVANSERINE', 'critères d\'octroi', 'Après échec des traitements disponibles.')] },
+                { id: 'psychose_mcl', libelle: 'Hallucinations et idées délirantes sévères de la maladie à corps de Lewy, après échec des traitements disponibles', statut: 'aac', source_statut: 'ANSM_AAC_PIMAVANSERINE', note: 'SFGG 2024 (p. 41) : AAC dans les formes réfractaires.', lignes: [
+                    L(2, 'Maladie à corps de Lewy', 'ANSM_AAC_PIMAVANSERINE', 'critères d\'octroi', 'Après échec des traitements disponibles.')] }
+            ]
+        },
+        'Nicotine': {
+            rcp: BDPM('69005619'),
+            indications: [
+                { id: 'sevrage_tabagique', libelle: 'Dépendance tabagique : soulager les symptômes du sevrage chez le fumeur désireux d\'arrêter', statut: 'amm', note: 'RCP 5.2 : pas d\'adaptation chez le sujet âgé. Place dans le sevrage tabagique non relue dans ce lot.', lignes: [] }
             ]
         },
         'Tropatepine': {

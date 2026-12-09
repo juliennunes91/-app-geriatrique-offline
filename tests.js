@@ -5301,6 +5301,20 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.strictEqual(ind('Midazolam', 'crise_comportementale_tnc').statut, 'hors_amm');
         assert.strictEqual(IDB.indicationsDe('Bromazepam').indications[0].lignes.length, 0);
     });
+    test('Antipsychotiques restants (7.65) : STOPP D21, SFGG 2024 SPC, AAC pimavansérine', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
+        // Phénothiazines dans la psychose : seconde ligne (STOPP D21).
+        ['Chlorpromazine', 'Levomepromazine', 'Propericiazine', 'Pipotiazine'].forEach(d =>
+            assert.strictEqual(cmp(d, d === 'Pipotiazine' ? 'psychose_chronique' : 'psychose', '1').niveau, 'avant', d));
+        // Antipsychotiques de 1re génération en fond des SPC : « éviter » (SFGG p. 38, 42).
+        ['Chlorpromazine', 'Loxapine', 'Sulpiride', 'Pipamperone', 'Flupentixol', 'Zuclopenthixol', 'Pimozide'].forEach(d =>
+            assert.strictEqual(cmp(d, 'spc_fond', '').niveau, 'eviter', d));
+        assert.strictEqual(cmp('Amisulpride', 'schizophrenie', '1').niveau, 'conforme');
+        assert.strictEqual(ind('Pimavansérine', 'psychose_mcl').statut, 'aac');
+        assert.strictEqual(cmp('Pimavansérine', 'psychose_parkinson', '1').niveau, 'avant');
+        assert.ok(/retard/.test(ind('Paliperidone', 'schizophrenie_entretien').note));
+    });
 })();
 
 // ============================================================================

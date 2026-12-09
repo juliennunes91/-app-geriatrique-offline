@@ -256,3 +256,7 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   pour le lot 1 : la SFGG donne une place courte, et Beers prévoit des exceptions) ; il devient une ligne « éviter » pour les
   antihistaminiques H1, sans exception. « Éviter » dans les SPC seulement pour les molécules que la SFGG nomme (diazépam,
   clorazépate) : le bromazépam et le prazépam, non nommés, l'ont en note.
+
+- **09/12/2026 — Lot 6b-3 antipsychotiques (7.65)** : le « non recommandé dans les SPC » de la SFGG porte sur une
+  indication hors AMM `spc_fond` (comme pour la cyamémazine au lot 1), pas sur l'indication psychiatrique de l'AMM, que la
+  SFGG ne juge pas.
