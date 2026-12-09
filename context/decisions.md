@@ -283,3 +283,5 @@ Format : date — décision — raison. Ajouter en fin de fichier.
 - **09/12/2026 — Lot 10 (8.35)** : ostéoporose cortico-induite déclarée seulement là où le RCP relu la porte (acide zolédronique,
   dénosumab, tériparatide) ; pour alendronate 70 mg et risédronate 35 mg, START p. 34 reste en note plutôt qu'une indication au
   statut incertain. Raloxifène : la restriction SFR/GRIO (< 70 ans, pas de chute) est dite dans la ligne et la note, pas en « éviter ».
+- **09/12/2026 — 8.36** : Julien, référent antibiotique, écarte le lot 11a (antibiotiques) du chantier des indications : les
+  recommandations viennent de sources multiples, il s'en occupe. Lot 11b (antiviraux, antifongiques) à confirmer avec lui.

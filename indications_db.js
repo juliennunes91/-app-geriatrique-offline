@@ -235,9 +235,14 @@
             lecture: 'texte intégral du guide de synthèse (les 20 000 derniers caractères non relus)'
         },
         GOLD_2026: {
-            court: 'GOLD 2026 (BPCO, guide de poche)',
-            ref: 'Global Initiative for Chronic Obstructive Lung Disease. Pocket Guide to COPD Diagnosis, Management, and Prevention, 2026 — p. 41 (exacerbations : β2-mimétique de courte durée ± anticholinergique de courte durée en premier ; méthylxanthines non recommandées)',
-            lecture: 'texte du guide de poche ; les figures de traitement (images) n\'ont pas pu être lues — la stratégie de fond vient du carnet STOPP/START (GOLD 2023, p. 37-38)'
+            court: 'GOLD 2026 (BPCO, rapport)',
+            ref: 'Global Initiative for Chronic Obstructive Lung Disease. Global Strategy for the Diagnosis, Management, and Prevention of COPD, 2026 Report (v1.3) — p. 64-65 (traitement initial : groupe A un bronchodilatateur, de longue durée de préférence ; groupes B et E LABA + LAMA ; trithérapie d\'emblée dans le groupe E si éosinophiles ≥ 300/µL ; LABA + corticoïde inhalé non encouragé), p. 66 (suivi : exacerbation sous LABA + LAMA → trithérapie si éosinophiles ≥ 100/µL ; roflumilast si VEMS < 50 %, bronchite chronique et hospitalisation pour exacerbation), p. 69 (patient déjà sous LABA + corticoïde inhalé : poursuite possible s\'il est contrôlé), p. 92 (exacerbation : β2-mimétique de courte durée ± anticholinergique de courte durée ; méthylxanthines non recommandées)',
+            lecture: 'rapport complet transmis par Julien (texte) ; figures 3.8-3.12 non relues, le texte qui les accompagne l\'a été'
+        },
+        ESC_ERS_HTP_2022: {
+            court: 'ESC/ERS 2022 (hypertension pulmonaire)',
+            ref: 'Humbert M, Kovacs G, Hoeper MM et al. 2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension. Eur Respir J 2023;61:2200879 — Rec. Table 9 p. 60 (HTAP sans comorbidité cardiopulmonaire : association initiale ambrisentan + tadalafil ou macitentan + tadalafil, I B ; autres ARE + iPDE5, IIa B), Rec. Table 11 p. 63 (HTAP avec comorbidités cardiopulmonaires, surtout chez le sujet âgé : monothérapie initiale par iPDE5 ou ARE, IIa C), Rec. Table 10 (riociguat + iPDE5, III B), Rec. Table 22A p. 87 (traitements de l\'HTAP non recommandés dans l\'HTP du cœur gauche, III A)',
+            lecture: 'texte intégral transmis par Julien'
         },
         EAU_MLUTS_2026: {
             court: 'EAU 2026 (troubles mictionnels de l\'homme)',
@@ -387,12 +392,13 @@
     const NOTE_SPASMO = 'Aucune recommandation lue ne hiérarchise les antispasmodiques musculotropes.';
     // Lot 8a : BPCO (carnet STOPP/START p. 22, 37-38 — GOLD 2023 ; GOLD 2026 p. 41) et asthme (GINA 2026).
     const G23 = 'p. 37 (critères GOLD 2023)', G23S = 'p. 38 (critères GOLD 2023)';
-    const BPCO_BD1 = L(1, 'BPCO, groupe A (0 ou 1 exacerbation modérée)', 'STOPP_START_2024', G23, 'Un bronchodilatateur de longue durée d\'action (LABA ou LAMA).');
-    const BPCO_DOUBLE = L(1, 'BPCO, groupes B et E', 'STOPP_START_2024', G23, 'LABA + LAMA, en un seul inhalateur de préférence.');
-    const BPCO_TRIPLE = L(2, 'BPCO : exacerbations sous LABA + LAMA, éosinophiles ≥ 100/µL', 'STOPP_START_2024', G23S, 'Ajout du corticoïde inhalé ; envisageable d\'emblée dans le groupe E si éosinophiles ≥ 300/µL (p. 37).');
-    const BPCO_ROFLU = L(3, 'BPCO : VEMS < 50 % et bronchite chronique, exacerbations sous LABA + LAMA (± corticoïde inhalé)', 'STOPP_START_2024', G23S, 'Roflumilast en ajout.');
-    const BPCO_EXAC_BD = L(1, 'exacerbation de BPCO', 'GOLD_2026', 'p. 41', 'β2-mimétique de courte durée, avec ou sans anticholinergique de courte durée, en bronchodilatateur initial.');
-    const NOTE_ICS_LABA_BPCO = 'Le carnet (GOLD 2023, p. 37-38) ne fait pas de place à l\'association corticoïde inhalé + LABA sans LAMA dans la BPCO : le corticoïde y entre en trithérapie, chez le patient qui s\'aggrave avec des éosinophiles élevés.';
+    const BPCO_BD1 = L(1, 'BPCO, groupe A (0 ou 1 exacerbation modérée)', 'GOLD_2026', 'p. 64', 'Un bronchodilatateur, de longue durée d\'action de préférence (LABA ou LAMA) ; dans le groupe B, si LABA + LAMA ne convient pas, LABA ou LAMA sans préférence.');
+    const BPCO_DOUBLE = L(1, 'BPCO, groupes B et E', 'GOLD_2026', 'p. 64', 'LABA + LAMA, choix initial recommandé ; aussi en escalade après une exacerbation ou une dyspnée persistante sous un seul bronchodilatateur (p. 66).');
+    const BPCO_TRIPLE = L(2, 'BPCO : exacerbation modérée ou sévère sous LABA + LAMA, éosinophiles ≥ 100/µL', 'GOLD_2026', 'p. 66', 'Ajout du corticoïde inhalé ; envisageable d\'emblée dans le groupe E si éosinophiles ≥ 300/µL (p. 64-65). Ne pas retirer le corticoïde d\'une trithérapie sans motif (pneumonies, absence de réponse).');
+    const BPCO_ROFLU = L(3, 'BPCO : VEMS < 50 %, bronchite chronique et hospitalisation pour exacerbation, sous LABA + LAMA (± corticoïde inhalé)', 'GOLD_2026', 'p. 66', 'Roflumilast en ajout ; éviter chez le patient dénutri, prudence en cas de dépression (p. 151).');
+    const BPCO_EXAC_BD = L(1, 'exacerbation de BPCO', 'GOLD_2026', 'p. 92', 'β2-mimétique de courte durée, avec ou sans anticholinergique de courte durée, en bronchodilatateur initial.');
+    const NOTE_ICS_LABA_BPCO = 'GOLD 2026 (p. 64) : l\'association LABA + corticoïde inhalé n\'est pas encouragée dans la BPCO ; si un corticoïde inhalé est indiqué, la trithérapie est préférée. Le carnet (GOLD 2023, p. 37-38) ne lui faisait pas de place non plus.';
+    const BPCO_ICS_LABA = L(null, 'BPCO sans asthme, déjà traitée par LABA + corticoïde inhalé', 'GOLD_2026', 'p. 69', 'Poursuite possible si symptômes et exacerbations sont contrôlés ; nouvelle exacerbation → trithérapie (éosinophiles ≥ 100/µL) ou LABA + LAMA (< 100/µL).');
     const ASTHME_ICS_FORMO = L(1, 'asthme, voie 1 de GINA (paliers 1 à 4)', 'GINA_2026', 'p. 23-24', 'Corticoïde + formotérol à faible dose à la demande (paliers 1-2), puis en traitement de fond et de secours (paliers 3-4).');
     const ASTHME_ICS = L(null, 'asthme, voie 2 de GINA (palier 2)', 'GINA_2026', 'p. 23, 25', 'Corticoïde inhalé à faible dose en traitement de fond ; GINA préfère la voie 1 (corticoïde-formotérol).');
     const ASTHME_ICS_LABA = L(null, 'asthme, voie 2 de GINA (paliers 3-4)', 'GINA_2026', 'p. 23, 25', 'Corticoïde + LABA en traitement de fond, avec un bronchodilatateur de secours.');
@@ -3558,7 +3564,7 @@
                 { id: 'asthme', libelle: 'Asthme : traitement symptomatique continu, associé à un corticoïde inhalé ; asthme d\'effort (Foradil)', statut: 'amm', precision: { composition: 'seul' }, note: NOTE_LABA_SEUL, lignes: [] },
                 { id: 'bpco', libelle: 'BPCO : obstruction bronchique (Foradil)', statut: 'amm', precision: { composition: 'seul' }, lignes: [BPCO_BD1] },
                 { id: 'asthme_ics_laba', libelle: 'Asthme : associé au budésonide ou à la béclométasone, en traitement de fond et de secours (DuoResp, Symbicort, Innovair)', statut: 'amm', rcp: EMA('duoresp-spiromax'), precision: { composition: 'ics_laba' }, lignes: [ASTHME_ICS_FORMO] },
-                { id: 'bpco_ics_laba', libelle: 'BPCO avec VEMS < 70 % et exacerbations malgré un bronchodilatateur de longue durée : associé au budésonide (DuoResp)', statut: 'amm', rcp: EMA('duoresp-spiromax'), note: NOTE_ICS_LABA_BPCO, lignes: [] },
+                { id: 'bpco_ics_laba', libelle: 'BPCO avec VEMS < 70 % et exacerbations malgré un bronchodilatateur de longue durée : associé au budésonide (DuoResp)', statut: 'amm', rcp: EMA('duoresp-spiromax'), note: NOTE_ICS_LABA_BPCO, lignes: [BPCO_ICS_LABA] },
                 { id: 'bpco_triple', libelle: 'BPCO modérée à sévère : trithérapie (Trimbow, Trixeo)', statut: 'amm', rcp: EMA('trimbow'), precision: { composition: 'triple' }, lignes: [BPCO_TRIPLE] }
             ]
         },
@@ -3568,7 +3574,7 @@
                 { id: 'asthme', libelle: 'Asthme : traitement symptomatique continu, associé à un corticoïde inhalé ; asthme d\'effort (Serevent)', statut: 'amm', precision: { composition: 'seul' }, note: NOTE_LABA_SEUL, lignes: [] },
                 { id: 'bpco', libelle: 'BPCO : traitement symptomatique (Serevent)', statut: 'amm', precision: { composition: 'seul' }, lignes: [BPCO_BD1] },
                 { id: 'asthme_ics_laba', libelle: 'Asthme : associé à la fluticasone en traitement continu (Seretide)', statut: 'amm', rcp: BDPM('60569419'), precision: { composition: 'ics_laba' }, lignes: [ASTHME_ICS_LABA] },
-                { id: 'bpco_ics_laba', libelle: 'BPCO avec VEMS < 60 %, exacerbations répétées et symptômes malgré un bronchodilatateur continu (Seretide)', statut: 'amm', rcp: BDPM('60569419'), note: NOTE_ICS_LABA_BPCO, lignes: [] }
+                { id: 'bpco_ics_laba', libelle: 'BPCO avec VEMS < 60 %, exacerbations répétées et symptômes malgré un bronchodilatateur continu (Seretide)', statut: 'amm', rcp: BDPM('60569419'), note: NOTE_ICS_LABA_BPCO, lignes: [BPCO_ICS_LABA] }
             ]
         },
         'Budesonide': {
@@ -3576,7 +3582,7 @@
             indications: [
                 { id: 'asthme', libelle: 'Asthme persistant : traitement continu anti-inflammatoire (Pulmicort)', statut: 'amm', precision: { composition: 'seul' }, lignes: [ASTHME_ICS] },
                 { id: 'asthme_ics_laba', libelle: 'Asthme : associé au formotérol, en traitement de fond et de secours (DuoResp, Symbicort)', statut: 'amm', rcp: EMA('duoresp-spiromax'), precision: { composition: 'ics_laba' }, lignes: [ASTHME_ICS_FORMO] },
-                { id: 'bpco_ics_laba', libelle: 'BPCO avec VEMS < 70 % et exacerbations malgré un bronchodilatateur de longue durée : associé au formotérol', statut: 'amm', rcp: EMA('duoresp-spiromax'), note: NOTE_ICS_LABA_BPCO, lignes: [] },
+                { id: 'bpco_ics_laba', libelle: 'BPCO avec VEMS < 70 % et exacerbations malgré un bronchodilatateur de longue durée : associé au formotérol', statut: 'amm', rcp: EMA('duoresp-spiromax'), note: NOTE_ICS_LABA_BPCO, lignes: [BPCO_ICS_LABA] },
                 { id: 'bpco_triple', libelle: 'BPCO modérée à sévère : trithérapie (Trixeo)', statut: 'amm', rcp: EMA('trixeo-aerosphere'), precision: { composition: 'triple' }, lignes: [BPCO_TRIPLE] }
             ]
         },
@@ -3585,7 +3591,7 @@
             indications: [
                 { id: 'asthme', libelle: 'Asthme persistant : traitement continu anti-inflammatoire (Qvar)', statut: 'amm', precision: { composition: 'seul' }, lignes: [ASTHME_ICS] },
                 { id: 'asthme_ics_laba', libelle: 'Asthme : associé au formotérol (Innovair)', statut: 'amm', rcp: BDPM('60701778'), precision: { composition: 'ics_laba' }, lignes: [ASTHME_ICS_FORMO] },
-                { id: 'bpco_ics_laba', libelle: 'BPCO sévère (VEMS < 50 %) avec exacerbations répétées malgré un bronchodilatateur de longue durée : associé au formotérol (Innovair)', statut: 'amm', rcp: BDPM('60701778'), note: NOTE_ICS_LABA_BPCO, lignes: [] },
+                { id: 'bpco_ics_laba', libelle: 'BPCO sévère (VEMS < 50 %) avec exacerbations répétées malgré un bronchodilatateur de longue durée : associé au formotérol (Innovair)', statut: 'amm', rcp: BDPM('60701778'), note: NOTE_ICS_LABA_BPCO, lignes: [BPCO_ICS_LABA] },
                 { id: 'bpco_triple', libelle: 'BPCO modérée à sévère : trithérapie (Trimbow)', statut: 'amm', rcp: EMA('trimbow'), precision: { composition: 'triple' }, lignes: [BPCO_TRIPLE] },
                 { id: 'asthme_triple', libelle: 'Asthme non contrôlé sous LABA + corticoïde avec exacerbation : trithérapie (Trimbow)', statut: 'amm', rcp: EMA('trimbow'), lignes: [ASTHME_TRIPLE] }
             ]
@@ -3595,7 +3601,7 @@
             indications: [
                 { id: 'asthme', libelle: 'Asthme persistant : traitement continu anti-inflammatoire (Flixotide)', statut: 'amm', precision: { composition: 'seul' }, lignes: [ASTHME_ICS] },
                 { id: 'asthme_ics_laba', libelle: 'Asthme : associé au salmétérol ou au vilantérol (Seretide, Relvar)', statut: 'amm', rcp: BDPM('60569419'), precision: { composition: 'ics_laba' }, lignes: [ASTHME_ICS_LABA] },
-                { id: 'bpco_ics_laba', libelle: 'BPCO avec exacerbations malgré un bronchodilatateur (Seretide, Relvar)', statut: 'amm', rcp: EMA('relvar-ellipta'), note: NOTE_ICS_LABA_BPCO, lignes: [] },
+                { id: 'bpco_ics_laba', libelle: 'BPCO avec exacerbations malgré un bronchodilatateur (Seretide, Relvar)', statut: 'amm', rcp: EMA('relvar-ellipta'), note: NOTE_ICS_LABA_BPCO, lignes: [BPCO_ICS_LABA] },
                 { id: 'bpco_triple', libelle: 'BPCO modérée à sévère : trithérapie (Trelegy)', statut: 'amm', rcp: EMA('trelegy-ellipta'), precision: { composition: 'triple' }, lignes: [BPCO_TRIPLE] }
             ]
         },
@@ -3872,7 +3878,7 @@
             rcp: EMA('viagra'),
             indications: [
                 { id: 'dysfonction_erectile', libelle: 'Troubles de l\'érection de l\'homme adulte (Viagra)', statut: 'amm', note: NOTE_PDE5, lignes: [PDE5_DE] },
-                { id: 'htap', libelle: 'Hypertension artérielle pulmonaire de l\'adulte, classes fonctionnelles II et III (Revatio)', statut: 'amm', rcp: EMA('revatio'), note: 'Recommandations ESC/ERS de l\'HTAP non relues : sans place. RCP 4.2 : efficacité sur la marche de 6 minutes possiblement moindre chez le sujet âgé.', lignes: [] }
+                { id: 'htap', libelle: 'Hypertension artérielle pulmonaire de l\'adulte, classes fonctionnelles II et III (Revatio)', statut: 'amm', rcp: EMA('revatio'), note: 'ESC/ERS 2022 : traitements de l\'HTAP non recommandés dans l\'hypertension pulmonaire du cœur gauche (Rec. Table 22A, III A) ni dans celle d\'une pneumopathie interstitielle non sévère (III) ; riociguat + iPDE5 non recommandé (III B). RCP 4.2 : efficacité sur la marche de 6 minutes possiblement moindre chez le sujet âgé.', lignes: [L(1, 'HTAP idiopathique, héritable ou médicamenteuse sans comorbidité cardiopulmonaire', 'ESC_ERS_HTP_2022', 'Rec. Table 9 p. 60', 'Association initiale d\'un antagoniste des récepteurs de l\'endothéline et d\'un iPDE5 à envisager (IIa B) ; les associations de classe I sont faites avec le tadalafil.'), L(1, 'HTAP avec comorbidités cardiopulmonaires (sujet âgé : HTA, diabète, coronaropathie, obésité)', 'ESC_ERS_HTP_2022', 'Rec. Table 11 p. 63', 'Monothérapie initiale par iPDE5 ou antagoniste des récepteurs de l\'endothéline (IIa C).')] }
             ]
         },
         'Tadalafil': {
@@ -3881,7 +3887,7 @@
                 { id: 'dysfonction_erectile', libelle: 'Dysfonction érectile de l\'homme adulte', statut: 'amm', note: NOTE_PDE5, lignes: [PDE5_DE] },
                 { id: 'hbp', libelle: 'Signes et symptômes de l\'hypertrophie bénigne de la prostate (5 mg)', statut: 'amm', note: NOTE_PDE5, lignes: [
                     L(null, 'SBAU modérés à sévères, avec ou sans dysfonction érectile', 'EAU_MLUTS_2026', '5.2.5, 5.2.7.d', 'Seul (forte), ou avec un α1-bloquant si les symptômes restent gênants (faible, effet modeste).')] },
-                { id: 'htap', libelle: 'Hypertension artérielle pulmonaire de l\'adulte, classes II et III (Adcirca)', statut: 'amm', rcp: EMA('adcirca'), note: 'Recommandations ESC/ERS de l\'HTAP non relues : sans place.', lignes: [] }
+                { id: 'htap', libelle: 'Hypertension artérielle pulmonaire de l\'adulte, classes II et III (Adcirca)', statut: 'amm', rcp: EMA('adcirca'), note: 'ESC/ERS 2022 : traitements de l\'HTAP non recommandés dans l\'hypertension pulmonaire du cœur gauche (Rec. Table 22A, III A) ni dans celle d\'une pneumopathie interstitielle non sévère (III) ; riociguat + iPDE5 non recommandé (III B).', lignes: [L(1, 'HTAP idiopathique, héritable ou médicamenteuse sans comorbidité cardiopulmonaire', 'ESC_ERS_HTP_2022', 'Rec. Table 9 p. 60', 'Association initiale ambrisentan + tadalafil ou macitentan + tadalafil (I B).'), L(1, 'HTAP avec comorbidités cardiopulmonaires (sujet âgé : HTA, diabète, coronaropathie, obésité)', 'ESC_ERS_HTP_2022', 'Rec. Table 11 p. 63', 'Monothérapie initiale par iPDE5 ou antagoniste des récepteurs de l\'endothéline (IIa C).')] }
             ]
         },
         'Bicarbonate de sodium': {

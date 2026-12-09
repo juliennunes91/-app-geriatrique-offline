@@ -311,6 +311,10 @@ L'ostéoporose cortico-induite n'est une indication que là où le RCP relu la p
 (SFR p. 8, 1re ; START p. 34), `CA_APPOINT` (sans rang), `NOTE_ANALOGUE_D` (alfacalcidol, calcitriol ; START p. 33 pour le
 calcitriol). Thiamine orale 2e (`EFNS_WERNICKE_2010` rec. 5). Sans fiche : pidolate de calcium.
 
+**8.36 — documents transmis** : `ESC_ERS_HTP_2022` (sildénafil, tadalafil : 1re en association, Rec. Table 9, ou seuls avec
+comorbidités cardiopulmonaires, Table 11) ; `GOLD_2026` = rapport complet (constantes BPCO sur p. 64-66 ; `BPCO_ICS_LABA` sans
+rang, p. 69). Lot 11a (antibiotiques) écarté par Julien, référent antibiotique.
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour

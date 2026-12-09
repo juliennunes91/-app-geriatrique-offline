@@ -220,6 +220,13 @@ sans redemander le domaine.
   SFR p. 7). Thiamine orale 2e (relais de l'IV, `EFNS_WERNICKE_2010` rec. 5). **Sans fiche** : pidolate de calcium (aucune
   spécialité trouvée à la BDPM). Non lus : KDIGO MRC-TMO 2017, recommandations françaises de l'ostéoporose cortico-induite.
 
+- **8.36 — documents transmis par Julien** : `ESC_ERS_HTP_2022` (texte intégral) donne la place du sildénafil et du tadalafil
+  dans l'HTAP (Rec. Table 9 association initiale, Table 11 monothérapie avec comorbidités cardiopulmonaires ; HTP du cœur
+  gauche III A en note). `GOLD_2026` passe au rapport complet (p. 64-66, 69, 92, 151) : les constantes BPCO quittent le
+  carnet GOLD 2023 ; LABA + corticoïde inhalé reçoit une ligne sans rang (poursuite si contrôlé, p. 69). Le PDF « EASL 2022 »
+  transmis est le livre des résumés du congrès ILC 2022, pas la recommandation sur l'encéphalopathie : rifaximine inchangée.
+  Item 127 (HBP, référentiel du collège) : concorde avec l'EAU 2026, aucune place modifiée.
+
 ## À faire (373 molécules, dans cet ordre)
 
 Répartition proposée automatiquement à partir du libellé de classe, puis corrigée à la main :
@@ -253,7 +260,7 @@ Alfuzosine, Bicarbonate de sodium, Cyclosilicate de zirconium sodique, Darifenac
 
 Acide zoledronique, Alendronate, Alfacalcidol, Calcifediol, Calcitriol, Cholecalciferol, Denosumab, Ergocalciferol, Ibandronate, Raloxifene, Risedronate, Romosozumab, Teriparatide, Thiamine, Carbonate de calcium, Pidolate de calcium (venus du lot 7)
 
-### Lot 11a — Antibiotiques (82) — à faire
+### Lot 11a — Antibiotiques (82) — écarté (09/12, Julien, référent antibiotique : recommandations de sources multiples, il s'en charge)
 
 Acide fusidique, Amikacine, Amoxicilline, Amoxicilline + acide clavulanique, Ampicilline, Ampicilline + sulbactam, Azithromycine, Aztreonam, Bedaquiline, Benzathine benzylpenicilline, Cefaclor, Cefadroxil, Cefalexine, Cefamandole, Cefazoline, Cefepime, Cefiderocol, Cefixime, Cefotaxime, Cefoxitine, Cefpodoxime, Ceftaroline, Ceftazidime, Ceftazidime + avibactam, Ceftobiprole, Ceftolozane + tazobactam, Ceftriaxone, Cefuroxime, Ciprofloxacine, Clarithromycine, Clindamycine, Cloxacilline, Colistimethate, Colistine, Cotrimoxazole, Cycloserine, Dalbavancine, Daptomycine, Delafloxacine, Delamanide (venu du lot 8), Doravirine, Doxycycline, Ertapenem, Erythromycine, Ethambutol, Fidaxomicine, Fosfomycine, Gentamicine, Imipenem + cilastatine, Imipenem/Cilastatine/Relebactam, Isoniazide, Levofloxacine, Linezolide, Lymecycline, Meropenem, Meropenem/Vaborbactam, Metronidazole, Minocycline, Moxifloxacine, Nitrofurantoine, Norfloxacine, Ofloxacine, Oritavancine, Oxacilline, Phenoxymethylpenicilline, Piperacilline, Piperacilline + tazobactam, Pivmecillinam, Pristinamycine, Pyrazinamide, Rifabutine, Rifampicine, Roxithromycine, Spiramycine, Spiramycine + metronidazole, Sulfadiazine, Tedizolide, Teicoplanine, Temocilline, Tigecycline, Tobramycine, Trimethoprime, Vancomycine
 

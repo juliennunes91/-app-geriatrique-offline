@@ -5371,9 +5371,17 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         ['Umeclidinium', 'Glycopyrronium', 'Budesonide', 'Beclometasone', 'Fluticasone'].forEach(d =>
             assert.strictEqual(cmp(d, 'bpco_triple', '1').niveau, 'avant', d));
         assert.strictEqual(cmp('Roflumilast', 'bpco_severe', '2').niveau, 'avant');
-        // Corticoïde + LABA sans LAMA dans la BPCO : aucune place, dit en note.
-        ['Budesonide', 'Beclometasone', 'Fluticasone', 'Salmeterol', 'Formoterol'].forEach(d =>
-            assert.ok(ind(d, 'bpco_ics_laba').lignes.length === 0 && /trithérapie/.test(ind(d, 'bpco_ics_laba').note), d));
+        // Corticoïde + LABA sans LAMA dans la BPCO : non encouragé (GOLD 2026 p. 64), poursuite possible sans rang (p. 69).
+        ['Budesonide', 'Beclometasone', 'Fluticasone', 'Salmeterol', 'Formoterol'].forEach(d => {
+            assert.ok(/trithérapie/.test(ind(d, 'bpco_ics_laba').note), d);
+            assert.ok(ind(d, 'bpco_ics_laba').lignes.every(l => l.rang === null && l.ref === 'p. 69'), d);
+        });
+        assert.strictEqual(ind('Tiotropium', 'bpco_laba').lignes[0].source, 'GOLD_2026');
+        // HTAP (ESC/ERS 2022) : iPDE5 en 1re, en association (Rec. Table 9) ou seul avec comorbidités (Table 11).
+        ['Sildenafil', 'Tadalafil'].forEach(d => {
+            assert.strictEqual(cmp(d, 'htap', '1').niveau, 'conforme', d);
+            assert.ok(/22A/.test(ind(d, 'htap').note), d);
+        });
         // Asthme : voie 1 corticoïde-formotérol, théophylline orale non recommandée.
         assert.strictEqual(cmp('Budesonide', 'asthme_ics_laba', '1').niveau, 'conforme');
         assert.strictEqual(cmp('Theophylline', 'asthme', '').niveau, 'eviter');
