@@ -274,3 +274,7 @@ Format : date — décision — raison. Ajouter en fin de fichier.
 - **09/12/2026 — Lot 8b (8.15)** : un anti-H1 de 1re génération dans l'allergie reçoit la **2e ligne** (STOPP p. 18 : pas en 1re
   ligne) et non un « éviter » qui sortirait toujours ; l'« éviter » vient de Beers quand il nomme la molécule. La 2e génération
   n'a de rang que là où une recommandation le donne (urticaire chronique, SFD 2019) : pas de rang « a contrario » tiré de STOPP.
+
+- **09/12/2026 — Lot 9 (8.25)** : le critère STOPP p. 25 « chez le patient à risque de chutes » reste une ligne « éviter » (comme
+  `HBP_ALPHA` du lot 2b-1) pour les α-bloquants de l'HBP et les anticholinergiques de l'hyperactivité vésicale : la chute est le
+  cas général en gériatrie. Les critères de terrain précis (STOPP p. 23 démence, glaucome, résidu ; mirabégron et HTA) vont en note.

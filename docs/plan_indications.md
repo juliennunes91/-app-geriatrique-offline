@@ -200,6 +200,15 @@ sans redemander le domaine.
   substituts nicotiniques 1re, varénicline et bupropion 2e. **Sans fiche** : carbinoxamine, clémastine, bromphéniramine
   (aucune spécialité française trouvée dans la BDPM). Délamanide → lot 11a. Lot 8 terminé.
 
+- **Lot 9 — urologie et néphrologie (8.25)** : 20 fiches. HBP (`EAU_MLUTS_2026`) : α1-bloquant 1re (5.2.1) ; tamsulosine et
+  alfuzosine gardent `HBP_ALPHA` (STOPP p. 25, chuteur, « éviter »), la silodosine en est exceptée ; finastéride et dutastéride
+  non hiérarchisés (EAU 5.2.2 et START p. 39). Hyperactivité vésicale : anticholinergique ou mirabégron 1re après la rééducation
+  (`EAU_FLUTS_2026`), non hiérarchisés chez l'homme ; anticholinergique « éviter » chez le chuteur (STOPP p. 25), STOPP p. 23 et
+  Beers en note. Desmopressine : nycturie « éviter » (RCP 4.3 dès 65 ans, Beers p. 2062). Sildénafil et tadalafil : dysfonction
+  érectile 1re (START p. 39), HTAP sans place (ESC/ERS non relue), tadalafil 5 mg non hiérarchisé dans l'HBP. Bicarbonate :
+  KDIGO 2024 PP 3.10.1 (bicarbonate < 18) sans rang ; Kayexalate, Lokelma, potassium, flavoxate : sans place. **Sans fiche** :
+  propivérine (aucune spécialité française). Les références « STOPP p. 24 » des α-bloquants (lot 2b-1) corrigées en p. 25.
+
 ## À faire (373 molécules, dans cet ordre)
 
 Répartition proposée automatiquement à partir du libellé de classe, puis corrigée à la main :
@@ -225,7 +234,7 @@ Alginate de sodium / bicarbonate, Alverine, Anetholtrithione, Aprepitant, Bisaco
 
 Alimemazine, Aminophylline, Beclometasone, Brompheniramine, Budesonide, Carbinoxamine, Cetirizine, Chlorpheniramine, Ciclesonide, Clemastine, Cyproheptadine, Desloratadine, Dexchlorpheniramine, Dextromethorphane, Ephedrine, Fexofenadine, Fluticasone, Formoterol, Glycopyrronium, Guaifenesine, Indacaterol, Ipratropium, Levocetirizine, Loratadine, Mequitazine, Mometasone, Montelukast, Olodaterol, Pheniramine, Promethazine, Roflumilast, Salbutamol, Salmeterol, Terbutaline, Theophylline, Tiotropium, Triprolidine, Umeclidinium, Varenicline
 
-### Lot 9 — Urologie et néphrologie (20) — à faire
+### Lot 9 — Urologie et néphrologie (20) — fait (8.25)
 
 Alfuzosine, Bicarbonate de sodium, Cyclosilicate de zirconium sodique, Darifenacin, Desmopressine, Dutastéride, Fesoterodine, Finastéride, Mirabegron, Oxybutynine, Polystyrene sulfonate de sodium, Potassium, Propiverine, Sildenafil, Silodosine, Solifenacine, Tadalafil, Tamsulosine, Toltérodine, Trospium, Flavoxate (venu du lot 7)
 

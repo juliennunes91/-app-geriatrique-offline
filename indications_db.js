@@ -40,6 +40,9 @@
  * Lot 6a-1 (7.05) : Parkinson (HAS 2016 annexes 5-6, NICE NG71 2017, DGN 2024, START p. 35, STOPP p. 19, 21).
  * Lot 6a-2 (7.15) : démences (NICE NG97 2018, NICE NG71 1.5, HAS CT 2016, START p. 35, STOPP p. 20).
  * Lot 6a-3 (7.25) : épilepsie (NICE NG217 2022 mis à jour, HAS 2020, STOPP p. 25).
+ * Lots 6a-4 à 8a (7.35-8.05) : voir docs/plan_indications.md.
+ * Lot 8b (8.15) : antihistaminiques, antitussifs, sevrage tabagique (STOPP p. 18, Beers 2023, SFD 2019, HAS 2014).
+ * Lot 9 (8.25) : urologie et néphrologie (EAU 2026 homme et femme, KDIGO 2024 MRC, START p. 39, STOPP p. 15, 23, 25, Beers 2023).
  * ============================================================================ */
 (function (root) {
     'use strict';
@@ -207,7 +210,7 @@
         },
         BEERS_2023: {
             court: 'Beers 2023',
-            ref: 'American Geriatrics Society 2023 updated AGS Beers Criteria. J Am Geriatr Soc 2023;71:2052-2081 — tableau 2 p. 2057 (antihistaminiques de 1re génération, dont dimenhydrinate et méclizine : éviter, qualité modérée, recommandation forte) et p. 2062 (appareil digestif : IPP, métoclopramide, antispasmodiques anticholinergiques, huile minérale orale)',
+            ref: 'American Geriatrics Society 2023 updated AGS Beers Criteria. J Am Geriatr Soc 2023;71:2052-2081 — tableau 2 p. 2057 (antihistaminiques de 1re génération, dont dimenhydrinate et méclizine : éviter, qualité modérée, recommandation forte), p. 2058 (α1-bloquants comme antihypertenseurs) et p. 2062 (appareil digestif : IPP, métoclopramide, antispasmodiques anticholinergiques, huile minérale orale ; génito-urinaire : desmopressine dans la nycturie) ; tableau 3 p. 2066-2067 (démence et anticholinergiques ; SBAU de l\'homme, sauf antimuscariniques de l\'incontinence)',
             lecture: 'texte intégral'
         },
         HAS_CT_IPP_2020: {
@@ -234,6 +237,21 @@
             court: 'GOLD 2026 (BPCO, guide de poche)',
             ref: 'Global Initiative for Chronic Obstructive Lung Disease. Pocket Guide to COPD Diagnosis, Management, and Prevention, 2026 — p. 41 (exacerbations : β2-mimétique de courte durée ± anticholinergique de courte durée en premier ; méthylxanthines non recommandées)',
             lecture: 'texte du guide de poche ; les figures de traitement (images) n\'ont pas pu être lues — la stratégie de fond vient du carnet STOPP/START (GOLD 2023, p. 37-38)'
+        },
+        EAU_MLUTS_2026: {
+            court: 'EAU 2026 (troubles mictionnels de l\'homme)',
+            ref: 'European Association of Urology. Guidelines on the Management of Non-neurogenic Male LUTS, édition 2026 — chapitre 5 : 5.2.1 α1-bloquants (« habituellement considérés comme le traitement médicamenteux de 1re ligne », forte), 5.2.2 inhibiteurs de la 5α-réductase (risque de progression, prostate > 40 mL, forte), 5.2.3 antimuscariniques (symptômes de remplissage ; pas si résidu > 150 mL), 5.2.4 agonistes β3, 5.2.5 inhibiteurs de la PDE5, 5.2.7 associations',
+            lecture: 'chapitre 5 lu en ligne (uroweb.org) jusqu\'à la section 5.3.2 ; les 20 000 derniers caractères non relus'
+        },
+        EAU_FLUTS_2026: {
+            court: 'EAU 2026 (troubles mictionnels de la femme)',
+            ref: 'European Association of Urology. Guidelines on Non-neurogenic Female LUTS, édition 2026 — 4.1.4.a (rééducation vésicale en 1re ligne, forte), 4.1.4.b.1.d (anticholinergiques après échec du traitement conservateur, forte), 4.1.4.b.2.a (agonistes β3 après échec du traitement conservateur, forte), 4.1.4.b.3.c (anticholinergique au long cours avec prudence chez la femme âgée, évaluer la charge anticholinergique, forte)',
+            lecture: 'chapitre 4 lu en ligne (uroweb.org) ; la partie incontinence d\'effort (duloxétine) non relue'
+        },
+        KDIGO_CKD_2024: {
+            court: 'KDIGO 2024 (maladie rénale chronique)',
+            ref: 'KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD. Kidney Int 2024;105(4S):S117-S314 — PP 3.6.3 p. S159 (hyperkaliémie sous bloqueur du SRAA : faire baisser la kaliémie plutôt qu\'arrêter), PP 3.10.1-3.10.2 p. S160 (acidose métabolique : traitement pharmacologique si bicarbonate < 18 mmol/L, sans dépasser la normale), PP 3.11.2.1 (hyperkaliémie non urgente)',
+            lecture: 'résumé officiel des recommandations et points de pratique (KDIGO, mis à jour 05/2026), texte intégral'
         },
         SFD_UCS_2019: {
             court: 'SFD 2019 (urticaire chronique spontanée)',
@@ -304,6 +322,17 @@
     const AH2_UCS = [L(1, 'urticaire chronique spontanée', 'SFD_UCS_2019', 'algorithme, paliers 1-2', 'Anti-H1 de 2e génération à simple dose ; en cas d\'échec, jusqu\'à quatre doses par jour (hors AMM au-delà de la dose du RCP), avant omalizumab.')];
     const NOTE_AH2_RHINITE = 'Aucune recommandation sur la rhinite allergique relue dans ce lot. STOPP p. 18 réserve les anti-H1 de 1re génération à la 2e ligne d\'une allergie : un anti-H1 de 2e génération est le choix attendu chez le sujet âgé.';
     const NOTE_AH1_RHUME = 'Association à visée symptomatique du rhume : aucune recommandation ne lui donne de place. Anti-H1 de 1re génération (atropinique, sédatif) : RCP 4.4, prudence chez le sujet âgé (hypotension orthostatique, sédation, constipation, rétention urinaire).';
+    // Urologie et néphrologie (lot 9) — EAU 2026, KDIGO 2024, carnet STOPP/START p. 15, 23, 25, 39, Beers 2023.
+    const HBP_A1_EAU = L(1, 'symptômes du bas appareil urinaire modérés à sévères', 'EAU_MLUTS_2026', '5.2.1', 'α1-bloquant : habituellement le traitement médicamenteux de 1re ligne (recommandation forte).');
+    const HBP_5ARI = [L(null, 'SBAU modérés à sévères avec risque de progression (prostate > 40 mL)', 'EAU_MLUTS_2026', '5.2.2, 5.2.7.a', 'Seul ou associé à un α1-bloquant ; effet lent (plusieurs mois), effets sexuels à annoncer.'),
+        L(null, 'prostatisme symptomatique sans indication de résection', 'STOPP_START_2024', 'p. 39', 'START : α1-bloquant + inhibiteur de la 5α-réductase.')];
+    const NOTE_ANTIM = 'STOPP p. 23 : à éviter en cas de démence, déclin cognitif, constipation, glaucome à angle fermé ou prostatisme persistant (résidu > 200 mL) ; Beers 2023 tableau 3 p. 2066 (démence). EAU femme 4.1.4.b.3.c : prudence au long cours chez la femme âgée, évaluer la charge anticholinergique.';
+    const HAV_ANTIM = [L(1, 'hyperactivité vésicale de la femme, après échec de la rééducation vésicale', 'EAU_FLUTS_2026', '4.1.4.b.1.d', 'Anticholinergique (forme LP de préférence) ou agoniste β3 ; si inefficace, augmenter la dose, changer de molécule ou associer un agoniste β3.'),
+        L(null, 'symptômes de remplissage de l\'homme', 'EAU_MLUTS_2026', '5.2.3, 5.2.7.b', 'Seul, ou ajouté à un α1-bloquant si les symptômes de remplissage persistent ; pas si résidu post-mictionnel > 150 mL.'),
+        EVITER('patient à risque de chutes', 'STOPP_START_2024', 'p. 25', 'STOPP : anticholinergique pour une hyperactivité vésicale ou une incontinence par impériosité chez un patient à risque de chutes.')];
+    const PDE5_DE = L(1, 'dysfonction érectile invalidante', 'STOPP_START_2024', 'p. 39', 'START : inhibiteur de la PDE-5.');
+    const NOTE_PDE5 = 'STOPP p. 11 : à éviter en cas d\'angor traité par dérivés nitrés ou de décompensation cardiaque sévère avec hypotension (PAS < 90 mmHg).';
+    const NOTE_HYPERK = 'Aucune recommandation lue ne hiérarchise les chélateurs du potassium. KDIGO 2024 (PP 3.6.3) : sous bloqueur du SRAA, faire baisser la kaliémie plutôt que réduire ou arrêter le bloqueur.';
     // Lot 6b-3 : antipsychotiques restants (SFGG 2024 SPC p. 38, 41-42 ; carnet STOPP p. 20).
     const PHENO_PSY = L(2, SA, 'STOPP_START_2024', 'STOPP D21', 'Phénothiazine réservée à la seconde ligne dans la psychose et les symptômes non cognitifs de la démence.');
     const SPC_FOND_AP1 = (ref, texte) => ({ id: 'spc_fond', libelle: 'Traitement de fond des SPC d\'un trouble neurocognitif', statut: 'hors_amm', lignes: [
@@ -404,12 +433,12 @@
     ];
     const HTA_SPIRO = L(4, 'HTA résistante (non contrôlée sous trithérapie), avant 80 ans', HAS, 'p. 8-9', 'Spironolactone 12,5 à 50 mg/j en 4e médicament, après élimination d\'une HTA secondaire ; contre-indiquée si DFG < 30 mL/min/1,73 m² (bêtabloquant en alternative).');
     const HTA_CENTRAL = L(2, SA, SS, 'p. 10', 'STOPP : antihypertenseur central (méthyldopa, clonidine, moxonidine) sauf intolérance ou inefficacité des autres classes. La fiche HAS 2016 ne le cite pas.');
-    const HTA_ALPHA = EVITER('patient à risque de chutes', SS, 'p. 24', 'STOPP : α-bloquant prescrit pour une hypertension chez un patient à risque de chutes. La fiche HAS 2016 ne cite pas les α-bloquants.');
+    const HTA_ALPHA = EVITER('patient à risque de chutes', SS, 'p. 25', 'STOPP : α-bloquant prescrit pour une hypertension chez un patient à risque de chutes. La fiche HAS 2016 ne cite pas les α-bloquants.');
     const NEPHRO_IEC = L(1, 'néphropathie diabétique ou IRC avec protéinurie (albuminurie > 300 mg/24 h), DFG ≥ 30', SS, 'p. 33', 'START : IEC (ARA2 si intolérance aux IEC).');
     const NEPHRO_ARA2 = L(2, 'néphropathie diabétique ou IRC avec protéinurie (albuminurie > 300 mg/24 h), DFG ≥ 30', SS, 'p. 33', 'START : IEC d\'abord ; ARA2 si intolérance aux IEC.');
     const HTA_ANSE_IRC = L(1, 'HTA avec insuffisance rénale sévère (stades 4-5)', HAS, 'p. 6 ; p. 9', 'Le diurétique de l\'anse remplace le thiazidique en cas d\'insuffisance rénale sévère.');
     const HTA_ANSE_STOPP = L(2, SA, SS, 'p. 11', 'STOPP : diurétique de l\'anse en 1re intention pour une HTA, ou pour une HTA avec incontinence urinaire.');
-    const HBP_ALPHA = EVITER('patient à risque de chutes', SS, 'p. 24', 'STOPP : α-bloquant pour un prostatisme chez un patient à risque de chutes (sauf silodosine).');
+    const HBP_ALPHA = EVITER('patient à risque de chutes', SS, 'p. 25', 'STOPP : α-bloquant pour un prostatisme chez un patient à risque de chutes (sauf silodosine).');
     const FA_BB_AMM = (libelle) => ({ id: 'fa', libelle: libelle, statut: 'amm', lignes: [FA_FREQ_BB_DIG, START_FA_BB] });
     // Maladie coronaire et lipides (lot 2b-2) — guide du parcours de soins HAS 2021 (SCC), carnet
     // STOPP/START (p. 12-13, START p. 28), ESC 2024 FA (Rec. Table 6). Sans recommandation lipidique
@@ -3720,6 +3749,139 @@
             indications: [
                 { id: 'sevrage_tabagique', libelle: 'Sevrage tabagique chez l\'adulte', statut: 'amm', note: 'RCP 4.2 : pas d\'adaptation liée à l\'âge, mais tenir compte de la fonction rénale ; clairance < 30 mL/min : 1 mg/j au plus ; non recommandée en insuffisance rénale terminale.', lignes: [
                     L(2, 'sevrage tabagique', 'HAS_TABAC_2014', 'points clés', 'Varénicline et bupropion en seconde intention seulement, après les substituts nicotiniques.')] }
+            ]
+        },
+        // ------------------------------------------------ Lot 9 : urologie et néphrologie
+        'Tamsulosine': {
+            rcp: BDPM('66281345'),
+            indications: [
+                { id: 'hbp', libelle: 'Symptômes fonctionnels de l\'hypertrophie bénigne de la prostate', statut: 'amm', lignes: [HBP_A1_EAU, HBP_ALPHA] }
+            ]
+        },
+        'Alfuzosine': {
+            rcp: BDPM('62607587'),
+            indications: [
+                { id: 'hbp', libelle: 'Symptômes fonctionnels de l\'hypertrophie bénigne de la prostate', statut: 'amm', note: 'RCP 4.4 : prudence chez le sujet âgé (hypotension, accident ischémique cérébral si troubles circulatoires cérébraux).', lignes: [HBP_A1_EAU, HBP_ALPHA] },
+                { id: 'rau', libelle: 'Traitement adjuvant au sondage dans la rétention aiguë d\'urine liée à l\'hypertrophie bénigne de la prostate', statut: 'amm', note: 'Aucune place publiée relue.', lignes: [] }
+            ]
+        },
+        'Silodosine': {
+            rcp: EMA('urorec'),
+            indications: [
+                { id: 'hbp', libelle: 'Signes et symptômes de l\'hypertrophie bénigne de la prostate', statut: 'amm', note: 'STOPP p. 25 : le critère « α-bloquant pour un prostatisme chez un patient à risque de chutes » excepte la silodosine.', lignes: [HBP_A1_EAU] }
+            ]
+        },
+        'Finastéride': {
+            rcp: BDPM('62828991'),
+            indications: [
+                { id: 'hbp', libelle: 'Symptômes modérés à sévères de l\'hypertrophie bénigne de la prostate ; réduction du risque de rétention aiguë d\'urine et de chirurgie (5 mg)', statut: 'amm', note: 'Le finastéride 1 mg (alopécie) n\'a pas été traité.', lignes: HBP_5ARI }
+            ]
+        },
+        'Dutastéride': {
+            rcp: BDPM('61398768'),
+            indications: [
+                { id: 'hbp', libelle: 'Symptômes modérés à sévères de l\'hypertrophie bénigne de la prostate ; réduction du risque de rétention aiguë d\'urine et de chirurgie', statut: 'amm', note: 'Combodart : association fixe avec la tamsulosine.', lignes: HBP_5ARI }
+            ]
+        },
+        'Oxybutynine': {
+            rcp: BDPM('63309558'),
+            indications: [
+                { id: 'hav', libelle: 'Incontinence urinaire, impériosité et pollakiurie par instabilité vésicale (hyperactivité vésicale idiopathique ou neurogène)', statut: 'amm', note: NOTE_ANTIM + ' RCP 4.2 : 2,5 mg deux fois par jour au début chez le sujet âgé ; 4.4 : risque de troubles cognitifs.', lignes: HAV_ANTIM }
+            ]
+        },
+        'Solifenacine': {
+            rcp: BDPM('62493347'),
+            indications: [
+                { id: 'hav', libelle: 'Incontinence urinaire par impériosité, pollakiurie et impériosité de l\'hyperactivité vésicale', statut: 'amm', note: NOTE_ANTIM, lignes: HAV_ANTIM }
+            ]
+        },
+        'Toltérodine': {
+            rcp: BDPM('64617270'),
+            indications: [
+                { id: 'hav', libelle: 'Incontinence urinaire par impériosité, pollakiurie et impériosité de l\'hyperactivité vésicale', statut: 'amm', note: NOTE_ANTIM, lignes: HAV_ANTIM }
+            ]
+        },
+        'Trospium': {
+            rcp: BDPM('65365616'),
+            indications: [
+                { id: 'hav', libelle: 'Incontinence urinaire par impériosité, pollakiurie et impériosité de l\'hyperactivité vésicale', statut: 'amm', note: NOTE_ANTIM + ' Ammonium quaternaire : passe peu la barrière hémato-encéphalique.', lignes: HAV_ANTIM }
+            ]
+        },
+        'Fesoterodine': {
+            rcp: EMA('toviaz'),
+            indications: [
+                { id: 'hav', libelle: 'Pollakiurie, impériosité et incontinence urinaire par impériosité de l\'hyperactivité vésicale', statut: 'amm', note: NOTE_ANTIM, lignes: HAV_ANTIM }
+            ]
+        },
+        'Darifenacin': {
+            rcp: EMA('emselex'),
+            indications: [
+                { id: 'hav', libelle: 'Incontinence urinaire par impériosité, pollakiurie et impériosité de l\'hyperactivité vésicale', statut: 'amm', note: NOTE_ANTIM + ' RCP 4.2 : 7,5 mg/j au début à partir de 65 ans, réévaluation à 2 semaines.', lignes: HAV_ANTIM }
+            ]
+        },
+        'Flavoxate': {
+            rcp: BDPM('63383409'),
+            indications: [
+                { id: 'hav', libelle: 'Impériosité urinaire de la femme, avec ou sans fuite, en cas de vessie instable (hors incontinence d\'effort)', statut: 'amm', note: 'Urispas : arrêt de commercialisation annoncé. RCP 4.4 : prudence chez le sujet âgé. Aucune recommandation lue ne le nomme.', lignes: [] }
+            ]
+        },
+        'Mirabegron': {
+            rcp: EMA('betmiga'),
+            indications: [
+                { id: 'hav', libelle: 'Impériosité, pollakiurie et incontinence urinaire par impériosité de l\'hyperactivité vésicale de l\'adulte', statut: 'amm', note: 'STOPP p. 23 : à éviter si hypertension labile ou sévère ; RCP 4.3 : contre-indiqué si PAS ≥ 180 ou PAD ≥ 110 mmHg. Sans effet anticholinergique.', lignes: [
+                    L(1, 'hyperactivité vésicale de la femme, après échec de la rééducation vésicale', 'EAU_FLUTS_2026', '4.1.4.b.2.a', 'Agoniste β3 (comme l\'anticholinergique) ; en ajout possible si la solifénacine 5 mg ne suffit pas (faible).'),
+                    L(null, 'symptômes de remplissage de l\'homme', 'EAU_MLUTS_2026', '5.2.4, 5.2.7.c', 'Seul, ou ajouté à un α1-bloquant si les symptômes de remplissage persistent.')] }
+            ]
+        },
+        'Desmopressine': {
+            rcp: BDPM('62822682'),
+            indications: [
+                { id: 'diabete_insipide', libelle: 'Diabète insipide central pitresso-sensible', statut: 'amm', note: 'RCP 4.4 : prudence chez le sujet âgé, natrémie à surveiller. STOPP p. 15 : à éviter en cas d\'incontinence urinaire ou de pollakiurie.', lignes: [] },
+                { id: 'enuresie', libelle: 'Énurésie nocturne de l\'enfant de plus de 6 ans et de l\'adulte, après élimination d\'une cause organique (3 mois, renouvelable une fois)', statut: 'amm', note: 'Aucune place publiée relue.', lignes: [] },
+                { id: 'nycturie', libelle: 'Nycturie avec polyurie nocturne de l\'adulte de moins de 65 ans', statut: 'amm', lignes: [
+                    EVITER('65 ans et plus', 'RCP', 'rubrique 4.3', 'Contre-indiquée dans cette indication à partir de 65 ans (hyponatrémie).'),
+                    EVITER(SA, 'BEERS_2023', 'tableau 2 p. 2062', 'Éviter dans la nycturie ou la polyurie nocturne (hyponatrémie ; qualité modérée, recommandation forte).')] }
+            ]
+        },
+        'Sildenafil': {
+            rcp: EMA('viagra'),
+            indications: [
+                { id: 'dysfonction_erectile', libelle: 'Troubles de l\'érection de l\'homme adulte (Viagra)', statut: 'amm', note: NOTE_PDE5, lignes: [PDE5_DE] },
+                { id: 'htap', libelle: 'Hypertension artérielle pulmonaire de l\'adulte, classes fonctionnelles II et III (Revatio)', statut: 'amm', rcp: EMA('revatio'), note: 'Recommandations ESC/ERS de l\'HTAP non relues : sans place. RCP 4.2 : efficacité sur la marche de 6 minutes possiblement moindre chez le sujet âgé.', lignes: [] }
+            ]
+        },
+        'Tadalafil': {
+            rcp: EMA('cialis'),
+            indications: [
+                { id: 'dysfonction_erectile', libelle: 'Dysfonction érectile de l\'homme adulte', statut: 'amm', note: NOTE_PDE5, lignes: [PDE5_DE] },
+                { id: 'hbp', libelle: 'Signes et symptômes de l\'hypertrophie bénigne de la prostate (5 mg)', statut: 'amm', note: NOTE_PDE5, lignes: [
+                    L(null, 'SBAU modérés à sévères, avec ou sans dysfonction érectile', 'EAU_MLUTS_2026', '5.2.5, 5.2.7.d', 'Seul (forte), ou avec un α1-bloquant si les symptômes restent gênants (faible, effet modeste).')] },
+                { id: 'htap', libelle: 'Hypertension artérielle pulmonaire de l\'adulte, classes II et III (Adcirca)', statut: 'amm', rcp: EMA('adcirca'), note: 'Recommandations ESC/ERS de l\'HTAP non relues : sans place.', lignes: [] }
+            ]
+        },
+        'Bicarbonate de sodium': {
+            rcp: BDPM('64610621'),
+            indications: [
+                { id: 'acidose_irc', libelle: 'Acidose métabolique de l\'insuffisance rénale chronique (adulte et adolescent ≥ 14 ans, Bicafres)', statut: 'amm', note: 'Bicafres en rupture : l\'ANSM autorise les préparations magistrales de gélules (500 et 1 000 mg, 2026).', lignes: [
+                    L(null, 'MRC avec acidose métabolique', 'KDIGO_CKD_2024', 'PP 3.10.1-3.10.2', 'Traitement pharmacologique à envisager si bicarbonate < 18 mmol/L ; ne pas dépasser la normale, surveiller pression artérielle, kaliémie et volémie (apport sodé).')] }
+            ]
+        },
+        'Polystyrene sulfonate de sodium': {
+            rcp: BDPM('67499717'),
+            indications: [
+                { id: 'hyperkaliemie', libelle: 'Hyperkaliémie', statut: 'amm', note: NOTE_HYPERK, lignes: [] }
+            ]
+        },
+        'Cyclosilicate de zirconium sodique': {
+            rcp: EMA('lokelma'),
+            indications: [
+                { id: 'hyperkaliemie', libelle: 'Hyperkaliémie de l\'adulte', statut: 'amm', note: NOTE_HYPERK, lignes: [] }
+            ]
+        },
+        'Potassium': {
+            rcp: BDPM('60875266'),
+            indications: [
+                { id: 'hypokaliemie', libelle: 'Hypokaliémies, en particulier médicamenteuses (diurétiques, corticoïdes, laxatifs)', statut: 'amm', note: 'RCP 4.4 : prudence chez le sujet âgé. Aucune place publiée relue.', lignes: [] }
             ]
         },
         'Tropatepine': {

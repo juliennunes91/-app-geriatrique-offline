@@ -4954,7 +4954,7 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.strictEqual(bb.niveau, 'divergence');
         assert.ok(/HAS 2016/.test(bb.texte));
         assert.strictEqual(niv('Bisoprolol', 'hta', '2'), 'conforme');
-        // Antihypertenseur central : après les autres classes (STOPP p. 10) ; α-bloquant : chutes (STOPP p. 24).
+        // Antihypertenseur central : après les autres classes (STOPP p. 10) ; α-bloquant : chutes (STOPP p. 25).
         assert.strictEqual(niv('Clonidine', 'hta', '1'), 'avant');
         assert.strictEqual(niv('Rilmenidine', 'hta', '2'), 'conforme');
         const alpha = IDB.comparerLigne(ind('Doxazosine', 'hta'), '1');
@@ -5300,6 +5300,26 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.strictEqual(cmp('Mélatonine', 'insomnie_primaire', '1'), null);
         assert.strictEqual(ind('Midazolam', 'crise_comportementale_tnc').statut, 'hors_amm');
         assert.strictEqual(IDB.indicationsDe('Bromazepam').indications[0].lignes.length, 0);
+    });
+    test('Urologie et néphrologie (8.25) : EAU 2026, KDIGO 2024, START p. 39, STOPP p. 15, 23, 25, Beers 2023', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
+        // HBP : α1-bloquant en 1re (EAU) ; STOPP p. 25 chez le chuteur, sauf silodosine.
+        assert.strictEqual(cmp('Silodosine', 'hbp', '1').niveau, 'conforme');
+        ['Tamsulosine', 'Alfuzosine'].forEach(d => assert.strictEqual(cmp(d, 'hbp', '1').niveau, 'eviter', d));
+        ['Finastéride', 'Dutastéride'].forEach(d => assert.ok(ind(d, 'hbp').lignes.every(l => l.rang === null), d));
+        // Hyperactivité vésicale : anticholinergique ou β3 après la rééducation ; anticholinergique chez le chuteur : éviter.
+        assert.strictEqual(cmp('Mirabegron', 'hav', '1').niveau, 'conforme');
+        ['Oxybutynine', 'Solifenacine', 'Toltérodine', 'Trospium', 'Fesoterodine', 'Darifenacin'].forEach(d =>
+            assert.strictEqual(cmp(d, 'hav', '1').niveau, 'eviter', d));
+        // Desmopressine : nycturie contre-indiquée à partir de 65 ans (RCP 4.3, Beers).
+        assert.strictEqual(cmp('Desmopressine', 'nycturie', '').niveau, 'eviter');
+        assert.strictEqual(ind('Desmopressine', 'diabete_insipide').lignes.length, 0);
+        // Dysfonction érectile : START p. 39.
+        ['Sildenafil', 'Tadalafil'].forEach(d => assert.strictEqual(cmp(d, 'dysfonction_erectile', '1').niveau, 'conforme', d));
+        assert.ok(/KDIGO/.test(ind('Polystyrene sulfonate de sodium', 'hyperkaliemie').note));
+        assert.strictEqual(ind('Bicarbonate de sodium', 'acidose_irc').lignes[0].source, 'KDIGO_CKD_2024');
+        assert.strictEqual(IDB.indicationsDe('Propiverine'), null);
     });
     test('Antihistaminiques, antitussifs, sevrage tabagique (8.15) : STOPP p. 18, SFD 2019, HAS 2014', () => {
         const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);

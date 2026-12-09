@@ -134,7 +134,7 @@ midodrine, nimodipine) et la place dans l'HTA donnée aux molécules du lot 2a. 
 ARA2 en 1re intention (p. 6) ; bêtabloquant en second choix, 1er chez le coronarien ou
 l'insuffisant cardiaque (tableau 1 p. 10) → « divergence » à la 1re ligne ; spironolactone en
 4e médicament (p. 9) ; anse seulement en IR sévère. STOPP/START : central après échec des autres
-classes (p. 10), α-bloquant à éviter chez le chuteur (p. 24, la HAS ne les cite pas), IEC puis
+classes (p. 10), α-bloquant à éviter chez le chuteur (p. 25, la HAS ne les cite pas), IEC puis
 ARA2 dans la néphropathie (START p. 33). Les contre-indications de terrain (thiazidique et
 goutte…) restent à l'analyse : la grille parle de la place, pas du terrain. Sans fiche, dits dans
 `docs/plan_indications.md` : éprosartan (AMM abrogée), torasémide (aucune AMM française),
@@ -297,6 +297,12 @@ chronique ; une seule ligne, la quadruple dose dans le texte — deux rangs d'un
 rhinite sans place (`NOTE_AH2_RHINITE`). `AH1_ALLERGIE` (STOPP p. 18, 2e) + `AH1_BEERS` pour les molécules que Beers nomme ;
 alimémazine et prométhazine « éviter » (STOPP p. 18, RCP 4.4). `HAS_TABAC_2014` : nicotine 1re, varénicline et bupropion 2e.
 Sans fiche : carbinoxamine, clémastine, bromphéniramine. Lot 8 terminé.
+
+**Lot 9 — urologie et néphrologie (8.25)** : 20 fiches. `HBP_A1_EAU` (EAU 2026 homme 5.2.1, 1re) + `HBP_ALPHA` (STOPP p. 25,
+« éviter » chez le chuteur, sauf silodosine) ; `HBP_5ARI` sans rang (EAU 5.2.2, START p. 39). `HAV_ANTIM` : 1re après rééducation
+chez la femme (EAU 2026 femme 4.1.4.b.1.d), sans rang chez l'homme, « éviter » chez le chuteur (STOPP p. 25) ; `NOTE_ANTIM`
+(STOPP p. 23, Beers tableau 3). Desmopressine : nycturie « éviter » (RCP 4.3 ≥ 65 ans, Beers p. 2062). `PDE5_DE` (START p. 39).
+Bicarbonate : `KDIGO_CKD_2024` PP 3.10.1, sans rang. Le carnet place le critère « α-bloquant chez le chuteur » p. 25 (pas p. 24).
 
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
