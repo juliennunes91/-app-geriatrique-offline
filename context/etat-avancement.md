@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 09/12/2026 — **version 8.45**, `BUILD_ID` `20261209-indications-glaucome`,
-cache `geriaassist-v222`.*
+*Dernière mise à jour : 09/12/2026 — **version 8.55**, `BUILD_ID` `20261209-indications-lot12`,
+cache `geriaassist-v223`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -99,6 +99,8 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 
 ## 4. Historique des livraisons (récent → ancien)
 
+- **8.55** (09/12) — Avis pharma, lot 12b : 13 fiches (ESC/ERS 2022, EULAR SSc 2023, ANSM 2023, STOPP p. 14, Beers 2023,
+  KDIGO 2009 greffe, EULAR lupus 2023). Lot 12 terminé : il ne reste que le lot 11b, en attente de Julien (11a écarté).
 - **8.45** (09/12) — Avis pharma, lot 12a : collyres antiglaucomateux et pilocarpine, 12 fiches (EGS 2025, NICE NG81,
   EULAR Sjögren 2019). Suivant : lot 12b (immunosuppresseurs, oncologie, divers).
 - **8.36** (09/12) — Avis pharma : HTAP (ESC/ERS 2022) pour sildénafil et tadalafil, BPCO sur le rapport GOLD 2026 complet.

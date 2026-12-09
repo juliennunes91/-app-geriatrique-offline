@@ -288,3 +288,6 @@ Format : date — décision — raison. Ajouter en fin de fichier.
 - **09/12/2026 — Lot 12a (8.45)** : glaucome sur NICE NG81 (texte intégral) pour l'ordre des classes, l'EGS 2025 n'ayant été lue
   que jusqu'au chapitre des recommandations (p. 21-32). IAC et brimonidine : deux indications (ajout 2e, monothérapie 3e), comme
   leur RCP le fait lui-même.
+- **09/12/2026 — Lot 12b (8.55)** : oncologie (tamoxifène, abiratérone) laissée sans place — décision de RCP d'oncologie, aucune
+  recommandation lue ; un mégestrol orexigène est une indication hors AMM portant les « éviter » STOPP p. 14 et Beers, l'AMM
+  (cancer du sein palliatif) restant sans place. Fin des lots, sauf 11b (antiviraux, antifongiques) à confirmer avec Julien.

@@ -268,7 +268,7 @@ Acide fusidique, Amikacine, Amoxicilline, Amoxicilline + acide clavulanique, Amp
 
 Albendazole, Amphotericine B, Asunaprevir, Atazanavir, Boceprevir, Cobicistat, Daclatasvir, Darunavir, Efavirenz, Emtricitabine, Fluconazole, Itraconazole, Ketoconazole, Lopinavir, Posaconazole, Ritonavir, Sofosbuvir, Terbinafine, Valaciclovir, Voriconazole
 
-### Lot 12 — Ophtalmologie, immunosuppresseurs, oncologie et divers (26) — 12a fait (8.45), 12b à faire
+### Lot 12 — Ophtalmologie, immunosuppresseurs, oncologie et divers (26) — fait (8.45, 8.55)
 
 **12a (8.45) — collyres antiglaucomateux, pilocarpine, 12 fiches.** `EGS_2025` (6e éd., Q2-Q3 p. 21, « Choosing wisely »
 p. 32 ; chapitre II.3 non lu, le PDF étant tronqué par la lecture en ligne) et `NICE_NG81` (mise à jour 2022, texte intégral) :
@@ -279,7 +279,14 @@ après la 1re intention 2e ; RCP britannique, procédure décentralisée). Aprac
 (myotique, NICE 1.4.7), fermeture de l'angle en note (EGS n° 11), Salagen dans le Sjögren 2e (`EULAR_SJOGREN_2019`). Bétaxolol
 oral (Kerlone) : HTA (`HTA_BB`) et angor (`ANGOR_BB_ICA`).
 
-**12b — reste :**
+**12b (8.55) — 13 fiches.** Ambrisentan et bosentan sur l'ESC/ERS 2022 (Rec. Tables 9 et 11, 1re), bosentan et ulcères digitaux
+sans rang (`EULAR_SSC_2023`). Pseudoéphédrine « éviter » (`ANSM_VASOCONSTRICTEURS_2023`). Mégestrol : orexigène hors AMM « éviter »
+(STOPP p. 14, Beers tableau 2) ; cancer du sein sans place. Somatropine : Beers sans rang (déficit établi). Atropine : collyre et
+injectable sans place, Beers (antispasmodique oral, non commercialisé en France) en note. Greffe rénale `KDIGO_GREFFE_2009`
+(chapitre 2 p. S10) : tacrolimus et mycophénolate 1re, ciclosporine et azathioprine 2e. Lupus `EULAR_LUPUS_2023` : immunosuppresseur
+2e (rec. 3, après l'hydroxychloroquine), néphropathie lupique (rec. 8-9) en indication à part. Tamoxifène, abiratérone : sans place
+(décision de RCP d'oncologie, `NOTE_ONCO`). **Sans fiche** : belladone (homéopathie seule), hyoscyamine (aucune spécialité française).
+Liste initiale :
 
 Abiratérone, Apraclonidine, Atropine, Azathioprine, Belladonna, Betaxolol, Bimatoprost, Bosentan, Brimonidine, Brinzolamide, Carteolol, Ciclosporine, Dorzolamide, Hyoscyamine, Latanoprost, Megestrol, Mycophenolate, Mycophenolate mofetil, Pilocarpine, Pseudoephedrine, Somatropine, Tacrolimus, Tafluprost, Tamoxifene, Timolol, Travoprost, Ambrisentan (venu du lot 7)
 

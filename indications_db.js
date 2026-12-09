@@ -45,6 +45,7 @@
  * Lot 9 (8.25) : urologie et néphrologie (EAU 2026 homme et femme, KDIGO 2024 MRC, START p. 39, STOPP p. 15, 23, 25, Beers 2023).
  * Lot 10 (8.35) : os, vitamine D, calcium, vitamines (SFR/GRIO 2018, HAS CT 2026 romosozumab, EFNS 2010, START p. 33-34, STOPP p. 16, 24).
  * Lot 12a (8.45) : collyres antiglaucomateux, pilocarpine (EGS 2025 6e éd., NICE NG81 2022, EULAR Sjögren 2019).
+ * Lot 12b (8.55) : antagonistes de l'endothéline, vasoconstricteur, mégestrol, somatropine, atropine, immunosuppresseurs, oncologie.
  * ============================================================================ */
 (function (root) {
     'use strict';
@@ -295,6 +296,21 @@
             ref: 'Ramos-Casals M, Brito-Zerón P, Bombardieri S et al. EULAR recommendations for the management of Sjögren\'s syndrome with topical and systemic therapies. Ann Rheum Dis 2020;79:3-18 — principe général (traitements topiques de la sécheresse d\'abord) et recommandation sur la sécheresse buccale (stimulation pharmacologique par agoniste muscarinique si dysfonction modérée, LoE 1b, grade B)',
             lecture: 'texte en ligne (ard.bmj.com), recommandations ; numérotation non relevée'
         },
+        EULAR_SSC_2023: {
+            court: 'EULAR 2023 (sclérodermie systémique)',
+            ref: 'Del Galdo F, Lescoat A, Conaghan PG et al. EULAR recommendations for the treatment of systemic sclerosis: 2023 update. Ann Rheum Dis 2025;84:29-40 — tableau 1, ulcères digitaux (iPDE5 et/ou iloprost IV pour les traiter, LoE 1a, A ; bosentan pour réduire le nombre de nouveaux ulcères, LoE 1a, A)',
+            lecture: 'texte intégral (dépôt institutionnel)'
+        },
+        ANSM_VASOCONSTRICTEURS_2023: {
+            court: 'ANSM 2023 (vasoconstricteurs oraux)',
+            ref: 'ANSM. « En cas de rhume, évitez les médicaments vasoconstricteurs par voie orale ! », 22/10/2023, mis à jour le 10/12/2024 (infarctus, AVC, PRES, syndrome de vasoconstriction cérébrale réversible)',
+            lecture: 'texte intégral (site de l\'ANSM)'
+        },
+        KDIGO_GREFFE_2009: {
+            court: 'KDIGO 2009 (transplantation rénale)',
+            ref: 'KDIGO Transplant Work Group. KDIGO clinical practice guideline for the care of kidney transplant recipients. Am J Transplant 2009;9 Suppl 3:S1-S155 — chapitre 2 p. S10 (tacrolimus en inhibiteur de la calcineurine de 1re intention, 2A ; mycophénolate en antiprolifératif de 1re intention, 2B)',
+            lecture: 'chapitre 2 (immunosuppression initiale d\'entretien), texte intégral'
+        },
         EFNS_WERNICKE_2010: {
             court: 'EFNS 2010 (encéphalopathie de Wernicke)',
             ref: 'Galvin R, Bråthen G, Ivashynka A et al. EFNS guidelines for diagnosis, therapy and prevention of Wernicke encephalopathy. Eur J Neurol 2010;17:1408-1418 — rec. 5 (thiamine 200 mg trois fois par jour, de préférence IV, avant tout apport glucidique, niveau C), rec. 8 (thiamine parentérale à tout sujet à risque admis aux urgences)',
@@ -387,6 +403,13 @@
     const NOTE_BB_COLLYRE = 'Passage systémique (bradycardie, bronchospasme, cumul avec un bêtabloquant oral) : contre-indications du RCP 4.3 (Timoptol : asthme, BPCO sévère, bradycardie sinusale, BAV 2-3 non appareillé, insuffisance cardiaque avérée). NICE 1.4.2 : vérifier comorbidités et interactions avant tout traitement. EGS 2025, chapitre II.3 (classes) non relu.';
     const GLAU_AJOUT = L(2, 'PIO insuffisamment abaissée sous une 1re classe', 'NICE_NG81', '1.4.8 ; 1.4.20', 'Médicament d\'une autre classe en ajout (bêtabloquant, inhibiteur de l\'anhydrase carbonique ou sympathomimétique), ou trabéculoplastie, ou chirurgie.');
     const GLAU_INTOL = L(3, 'intolérance au traitement en cours', 'NICE_NG81', '1.4.7', 'Après un autre PGA générique puis un bêtabloquant : PGA non générique, inhibiteur de l\'anhydrase carbonique, sympathomimétique, myotique ou association.');
+    // Lot 12b : immunosuppresseurs — KDIGO 2009 (greffe rénale), EULAR 2023 (lupus).
+    const GREFFE_ICN1 = L(1, 'transplantation rénale', 'KDIGO_GREFFE_2009', 'chapitre 2 p. S10', 'Tacrolimus en inhibiteur de la calcineurine de 1re intention (2A), associé à un antiprolifératif, avec ou sans corticoïde.');
+    const GREFFE_ICN2 = L(2, 'transplantation rénale', 'KDIGO_GREFFE_2009', 'chapitre 2 p. S10', 'Le tacrolimus est suggéré de préférence à la ciclosporine en 1re intention (2A).');
+    const GREFFE_AP1 = L(1, 'transplantation rénale', 'KDIGO_GREFFE_2009', 'chapitre 2 p. S10', 'Mycophénolate en antiprolifératif de 1re intention (2B).');
+    const GREFFE_AP2 = L(2, 'transplantation rénale', 'KDIGO_GREFFE_2009', 'chapitre 2 p. S10-S11', 'Le mycophénolate est suggéré de préférence à l\'azathioprine (moins de rejets aigus), arbitrage selon coût et tolérance.');
+    const LUPUS_IS = L(2, 'lupus systémique non rénal', 'EULAR_LUPUS_2023', 'tableau 1 p. 17, rec. 3', 'Ajout d\'un immunosuppresseur (méthotrexate 1b/B, azathioprine 2b/C, mycophénolate 2a/B) si l\'hydroxychloroquine, seule ou avec corticoïde, ne suffit pas ou si la corticothérapie ne descend pas sous 5 mg/j.');
+    const NOTE_ONCO = 'Place décidée en réunion de concertation pluridisciplinaire d\'oncologie : aucune recommandation lue pour ce chantier.';
     // Lot 6b-3 : antipsychotiques restants (SFGG 2024 SPC p. 38, 41-42 ; carnet STOPP p. 20).
     const PHENO_PSY = L(2, SA, 'STOPP_START_2024', 'STOPP D21', 'Phénothiazine réservée à la seconde ligne dans la psychose et les symptômes non cognitifs de la démence.');
     const SPC_FOND_AP1 = (ref, texte) => ({ id: 'spc_fond', libelle: 'Traitement de fond des SPC d\'un trouble neurocognitif', statut: 'hors_amm', lignes: [
@@ -4124,6 +4147,112 @@
                 { id: 'sjogren', libelle: 'Sécheresses buccale et oculaire du syndrome de Gougerot-Sjögren, en cas d\'inefficacité des traitements locaux (Salagen, voie orale)', statut: 'amm', rcp: BDPM('67995282'), lignes: [L(2, 'syndrome de Sjögren, dysfonction salivaire modérée', 'EULAR_SJOGREN_2019', 'sécheresse buccale', 'Traitements topiques d\'abord ; stimulation pharmacologique (agoniste muscarinique, LoE 1b, grade B) si la dysfonction glandulaire est modérée ; substituts salivaires si elle est sévère.')] }
             ],
             note: 'Salagen, RCP 4.2 : prudence chez le sujet âgé (déshydratation par sueurs excessives, effets cardiaques, ophtalmologiques et neurologiques).'
+        },
+        // ------------------------------------------------ Lot 12b : endothéline, divers, immunosuppresseurs, oncologie
+        'Bosentan': {
+            rcp: EMA('tracleer'),
+            indications: [
+                { id: 'htap', libelle: 'Hypertension artérielle pulmonaire en classe fonctionnelle OMS III (idiopathique, héritable, sclérodermie sans atteinte interstitielle significative, Eisenmenger) ; améliorations aussi en classe II', statut: 'amm', note: 'ESC/ERS 2022 : ajout du bosentan au sildénafil non recommandé pour réduire la morbi-mortalité (Rec. Table 10, III B) ; interactions avec le sildénafil, les AVK et les contraceptifs ; bilan hépatique mensuel. Traitements de l\'HTAP non recommandés dans l\'HTP du cœur gauche (Rec. Table 22A, III A).', lignes: [
+                    L(1, 'HTAP idiopathique, héritable ou médicamenteuse sans comorbidité cardiopulmonaire', 'ESC_ERS_HTP_2022', 'Rec. Table 9 p. 60', 'Association initiale d\'un antagoniste des récepteurs de l\'endothéline autre que l\'ambrisentan ou le macitentan et d\'un iPDE5 à envisager (IIa B).'),
+                    L(1, 'HTAP avec comorbidités cardiopulmonaires (sujet âgé : HTA, diabète, coronaropathie, obésité)', 'ESC_ERS_HTP_2022', 'Rec. Table 11 p. 63', 'Monothérapie initiale par iPDE5 ou antagoniste des récepteurs de l\'endothéline (IIa C).')] },
+                { id: 'ulceres_digitaux', libelle: 'Réduction du nombre de nouveaux ulcères digitaux de la sclérodermie systémique avec ulcères digitaux évolutifs', statut: 'amm', lignes: [L(null, 'sclérodermie systémique avec ulcères digitaux', 'EULAR_SSC_2023', 'tableau 1', 'Bosentan à envisager pour réduire le nombre de nouveaux ulcères digitaux (LoE 1a, A) ; iPDE5 et/ou iloprost IV pour traiter les ulcères constitués.')] }
+            ]
+        },
+        'Ambrisentan': {
+            rcp: EMA('volibris'),
+            indications: [
+                { id: 'htap', libelle: 'Hypertension artérielle pulmonaire de l\'adulte en classe fonctionnelle OMS II et III, seul ou en association (HTAP idiopathique, collagénose)', statut: 'amm', note: 'RCP 4.3 : contre-indiqué dans la fibrose pulmonaire idiopathique, avec ou sans HTP. ESC/ERS 2022 : traitements de l\'HTAP non recommandés dans l\'HTP du cœur gauche (Rec. Table 22A, III A).', lignes: [
+                    L(1, 'HTAP idiopathique, héritable ou médicamenteuse sans comorbidité cardiopulmonaire', 'ESC_ERS_HTP_2022', 'Rec. Table 9 p. 60', 'Association initiale ambrisentan + tadalafil (I B).'),
+                    L(1, 'HTAP avec comorbidités cardiopulmonaires (sujet âgé : HTA, diabète, coronaropathie, obésité)', 'ESC_ERS_HTP_2022', 'Rec. Table 11 p. 63', 'Monothérapie initiale par iPDE5 ou antagoniste des récepteurs de l\'endothéline (IIa C).')] }
+            ]
+        },
+        'Pseudoephedrine': {
+            rcp: BDPM('69445376'),
+            indications: [
+                { id: 'rhume', libelle: 'Congestion nasale d\'une rhinosinusite aiguë présumée virale avec céphalée et/ou fièvre (associations orales, ex. Rhinadvil Rhume)', statut: 'amm', note: 'RCP 4.3 : contre-indiqué après un AVC ou un infarctus, dans l\'insuffisance coronarienne sévère, l\'HTA sévère ou mal équilibrée.', lignes: [EVITER('rhume', 'ANSM_VASOCONSTRICTEURS_2023', 'actualité du 22/10/2023, mise à jour 10/12/2024', 'Ne pas utiliser les formes orales des vasoconstricteurs pour soulager le rhume (infarctus, AVC, PRES, vasoconstriction cérébrale réversible).')] }
+            ]
+        },
+        'Megestrol': {
+            rcp: BDPM('67448384'),
+            indications: [
+                { id: 'cancer_sein', libelle: 'Traitement palliatif des carcinomes du sein (Megace)', statut: 'amm', lignes: [], note: 'Aucune place relue. Beers 2023 (tableau 2, système endocrinien) : éviter — effet minime sur le poids, risque thrombotique et peut-être de décès.' },
+                { id: 'orexigene', libelle: 'Stimulation de l\'appétit (anorexie, cachexie)', statut: 'hors_amm', lignes: [
+                    EVITER(SA, 'STOPP_START_2024', 'STOPP p. 14', 'STOPP : acétate de mégestrol prescrit comme orexigène.'),
+                    EVITER(SA, 'BEERS_2023', 'tableau 2 (système endocrinien)', 'Mégestrol : éviter (effet minime sur le poids, événements thrombotiques, peut-être décès ; qualité modérée, recommandation forte).')] }
+            ]
+        },
+        'Somatropine': {
+            rcp: BDPM('64679852'),
+            indications: [
+                { id: 'deficit_somatotrope_adulte', libelle: 'Traitement substitutif du déficit somatotrope sévère de l\'adulte (acquis à l\'âge adulte avec pathologie hypothalamo-hypophysaire, ou acquis dans l\'enfance), prouvé par un test dynamique', statut: 'amm', lignes: [L(null, 'déficit somatotrope rigoureusement établi', 'BEERS_2023', 'tableau 2 (système endocrinien)', 'Hormone de croissance : éviter, sauf déficit diagnostiqué sur des critères établis (œdème, arthralgies, canal carpien, gynécomastie, hyperglycémie ; qualité élevée, recommandation forte).')] },
+                { id: 'pediatrie', libelle: 'Indications pédiatriques (retards de croissance)', statut: 'amm', lignes: [], note: 'Hors du champ gériatrique.' }
+            ]
+        },
+        'Atropine': {
+            rcp: BDPM('69984085'),
+            indications: [
+                { id: 'uveite', libelle: 'Inflammations uvéales (uvéites antérieures et postérieures, réactions uvéales post-agression ou chirurgicales) (Atropine Alcon 1 %, collyre)', statut: 'amm', lignes: [], note: 'Aucune place relue.' },
+                { id: 'cycloplegie', libelle: 'Cycloplégie pour réfraction ; pénalisation optique de l\'amblyopie (collyre)', statut: 'amm', lignes: [], note: 'Usage diagnostique ou pédiatrique.' },
+                { id: 'injectable', libelle: 'Prémédication anesthésique, antagonisme des effets muscariniques de la néostigmine, bradycardie ou BAV vagal, réanimation, intoxication par les anticholinestérasiques (solution injectable)', statut: 'amm', rcp: BDPM('61308525'), lignes: [], note: 'Usages d\'urgence et d\'anesthésie, sans place à hiérarchiser.' }
+            ],
+            note: 'Beers 2023 (tableau 2 p. 2062) : antispasmodiques digestifs fortement anticholinergiques, dont l\'atropine sauf collyre, à éviter — aucune forme orale antispasmodique n\'est commercialisée en France.'
+        },
+        'Azathioprine': {
+            rcp: BDPM('64204250'),
+            indications: [
+                { id: 'greffe', libelle: 'Prévention du rejet du greffon après transplantation d\'organe, en association aux corticoïdes ou à d\'autres immunosuppresseurs', statut: 'amm', lignes: [GREFFE_AP2] },
+                { id: 'lupus', libelle: 'Formes sévères de lupus (corticodépendance, intolérance ou réponse insuffisante aux corticoïdes)', statut: 'amm', lignes: [LUPUS_IS, L(null, 'néphropathie lupique, entretien après cyclophosphamide', 'EULAR_LUPUS_2023', 'tableau 1 p. 17, rec. 9', 'Azathioprine ou mycophénolate en relais du cyclophosphamide (1a/A).')] },
+                { id: 'autoimmunes', libelle: 'Formes sévères de polyarthrite rhumatoïde, hépatite auto-immune, PTI, anémie hémolytique auto-immune, dermatomyosite, polymyosite, vascularites systémiques, pemphigus', statut: 'amm', lignes: [], note: 'Aucune place relue ; EULAR 2022 (polyarthrite rhumatoïde) ne cite pas l\'azathioprine.' },
+                { id: 'mici', libelle: 'Maladie de Crohn et rectocolite hémorragique modérées à sévères nécessitant une corticothérapie', statut: 'amm', lignes: [], note: 'Aucune place relue.' }
+            ]
+        },
+        'Ciclosporine': {
+            rcp: BDPM('65981679'),
+            indications: [
+                { id: 'greffe', libelle: 'Prévention et traitement du rejet après transplantation d\'organe solide ; allogreffe de moelle, prévention et traitement de la réaction du greffon contre l\'hôte', statut: 'amm', lignes: [GREFFE_ICN2] },
+                { id: 'uveite', libelle: 'Uvéites endogènes intermédiaires ou postérieures non infectieuses menaçant la vision, uvéite de Behçet', statut: 'amm', lignes: [], note: 'Aucune place relue.' },
+                { id: 'nephrotique', libelle: 'Syndromes néphrotiques corticodépendants ou corticorésistants des glomérulopathies primitives', statut: 'amm', lignes: [], note: 'Aucune place relue.' },
+                { id: 'pr', libelle: 'Polyarthrite rhumatoïde active et sévère', statut: 'amm', lignes: [], note: 'Aucune place relue ; EULAR 2022 ne cite pas la ciclosporine.' },
+                { id: 'dermatologie', libelle: 'Psoriasis sévère ; dermatite atopique sévère nécessitant un traitement systémique', statut: 'amm', lignes: [], note: 'Aucune place relue.' }
+            ]
+        },
+        'Tacrolimus': {
+            rcp: BDPM('63395596'),
+            indications: [
+                { id: 'greffe', libelle: 'Prévention du rejet du greffon chez le transplanté hépatique, rénal ou cardiaque ; rejet résistant aux autres immunosuppresseurs (Prograf)', statut: 'amm', lignes: [GREFFE_ICN1] },
+                { id: 'nephropathie_lupique', libelle: 'Néphropathie lupique, en association au mycophénolate', statut: 'hors_amm', lignes: [L(null, 'néphropathie lupique active', 'EULAR_LUPUS_2023', 'tableau 1 p. 17, rec. 8', 'Inhibiteur de la calcineurine (voclosporine ou tacrolimus) associé au mycophénolate, parmi les options d\'induction (1b/A).')] }
+            ]
+        },
+        'Mycophenolate mofetil': {
+            rcp: EMA('cellcept'),
+            indications: [
+                { id: 'greffe', libelle: 'Prévention du rejet aigu après allogreffe rénale, cardiaque ou hépatique, en association à la ciclosporine et aux corticoïdes (CellCept)', statut: 'amm', rcp: EMA('cellcept'), lignes: [GREFFE_AP1] },
+                { id: 'lupus', libelle: 'Lupus systémique non rénal, réponse insuffisante à l\'hydroxychloroquine ou corticodépendance', statut: 'hors_amm', lignes: [LUPUS_IS] },
+                { id: 'nephropathie_lupique', libelle: 'Néphropathie lupique (induction et entretien)', statut: 'hors_amm', lignes: [L(1, 'néphropathie lupique active', 'EULAR_LUPUS_2023', 'tableau 1 p. 17, rec. 8-9', 'Induction par mycophénolate ou cyclophosphamide IV faible dose (1a/A), éventuellement avec bélimumab ou un inhibiteur de la calcineurine ; entretien par mycophénolate au moins 3 ans.')] }
+            ]
+        },
+        'Mycophenolate': {
+            rcp: EMA('cellcept'),
+            indications: [
+                { id: 'greffe', libelle: 'Prévention du rejet aigu après allogreffe rénale, cardiaque ou hépatique, en association à la ciclosporine et aux corticoïdes (CellCept)', statut: 'amm', rcp: EMA('cellcept'), lignes: [GREFFE_AP1] },
+                { id: 'lupus', libelle: 'Lupus systémique non rénal, réponse insuffisante à l\'hydroxychloroquine ou corticodépendance', statut: 'hors_amm', lignes: [LUPUS_IS] },
+                { id: 'nephropathie_lupique', libelle: 'Néphropathie lupique (induction et entretien)', statut: 'hors_amm', lignes: [L(1, 'néphropathie lupique active', 'EULAR_LUPUS_2023', 'tableau 1 p. 17, rec. 8-9', 'Induction par mycophénolate ou cyclophosphamide IV faible dose (1a/A), éventuellement avec bélimumab ou un inhibiteur de la calcineurine ; entretien par mycophénolate au moins 3 ans.')] },
+                { id: 'greffe_renale_sodique', libelle: 'Prévention du rejet aigu après allogreffe rénale de l\'adulte, en association à la ciclosporine et aux corticoïdes (Myfortic, mycophénolate sodique)', statut: 'amm', rcp: BDPM('69678277'), lignes: [GREFFE_AP1] }
+            ]
+        },
+        'Tamoxifene': {
+            rcp: BDPM('69392468'),
+            indications: [
+                { id: 'sein_adjuvant', libelle: 'Carcinome mammaire, traitement adjuvant (prévention des récidives)', statut: 'amm', lignes: [], note: NOTE_ONCO },
+                { id: 'sein_avance', libelle: 'Carcinome mammaire évolué, localement ou métastatique', statut: 'amm', lignes: [], note: NOTE_ONCO }
+            ]
+        },
+        'Abiratérone': {
+            rcp: EMA('zytiga'),
+            indications: [
+                { id: 'mhspc', libelle: 'Cancer de la prostate métastatique hormonosensible à haut risque nouvellement diagnostiqué, avec suppression androgénique et prednisone ou prednisolone', statut: 'amm', lignes: [], note: NOTE_ONCO },
+                { id: 'mcrpc', libelle: 'Cancer de la prostate métastatique résistant à la castration, peu ou pas symptomatique après échec de la suppression androgénique, ou en progression après docétaxel', statut: 'amm', lignes: [], note: NOTE_ONCO }
+            ]
         },
         'Tropatepine': {
             rcp: BDPM('66631817'),

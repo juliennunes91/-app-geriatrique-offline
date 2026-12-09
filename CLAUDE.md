@@ -320,6 +320,12 @@ rang, p. 69). Lot 11a (antibiotiques) écarté par Julien, référent antibiotiq
 le RCP des IAC et de la brimonidine réserve à l'échec des bêtabloquants). Tafluprost découpé selon le RCP (RCP britannique).
 Pilocarpine : collyre 3e, fermeture de l'angle en note (EGS « Choosing wisely » n° 11), Salagen Sjögren 2e (`EULAR_SJOGREN_2019`).
 
+**Lot 12b (8.55)** : 13 fiches. ARE sur `ESC_ERS_HTP_2022`, bosentan ulcères digitaux `EULAR_SSC_2023` (sans rang) ; pseudoéphédrine
+« éviter » (`ANSM_VASOCONSTRICTEURS_2023`) ; mégestrol orexigène hors AMM « éviter » (STOPP p. 14, Beers) ; greffe rénale
+`KDIGO_GREFFE_2009` (`GREFFE_ICN1/2`, `GREFFE_AP1/2`) ; lupus `LUPUS_IS` (rec. 3, 2e) et néphropathie lupique à part (deux rangs
+d'une même source dans une indication feraient une fausse divergence) ; oncologie sans place (`NOTE_ONCO`). Sans fiche : belladone,
+hyoscyamine.
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour

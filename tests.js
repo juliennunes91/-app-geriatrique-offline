@@ -5301,6 +5301,33 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.strictEqual(ind('Midazolam', 'crise_comportementale_tnc').statut, 'hors_amm');
         assert.strictEqual(IDB.indicationsDe('Bromazepam').indications[0].lignes.length, 0);
     });
+    test('Endothéline, divers, immunosuppresseurs, oncologie (8.55) : ESC/ERS 2022, EULAR 2023, KDIGO 2009, Beers, STOPP p. 14, ANSM', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
+        // HTAP : ambrisentan + tadalafil d'emblée (Rec. Table 9) ; bosentan et ulcères digitaux (EULAR SSc).
+        assert.strictEqual(cmp('Ambrisentan', 'htap', '1').niveau, 'conforme');
+        assert.strictEqual(ind('Bosentan', 'ulceres_digitaux').lignes[0].source, 'EULAR_SSC_2023');
+        // Vasoconstricteur oral et mégestrol orexigène : éviter.
+        assert.strictEqual(cmp('Pseudoephedrine', 'rhume', '1').niveau, 'eviter');
+        assert.strictEqual(cmp('Megestrol', 'orexigene', '1').niveau, 'eviter');
+        assert.strictEqual(ind('Megestrol', 'cancer_sein').lignes.length, 0);
+        // Hormone de croissance : Beers sans rang (déficit rigoureusement établi).
+        assert.ok(ind('Somatropine', 'deficit_somatotrope_adulte').lignes.every(l => l.rang === null && !l.avis));
+        // Greffe rénale (KDIGO 2009) : tacrolimus et mycophénolate 1re, ciclosporine et azathioprine 2e.
+        assert.strictEqual(cmp('Tacrolimus', 'greffe', '1').niveau, 'conforme');
+        assert.strictEqual(cmp('Ciclosporine', 'greffe', '1').niveau, 'avant');
+        assert.strictEqual(cmp('Azathioprine', 'greffe', '1').niveau, 'avant');
+        ['Mycophenolate', 'Mycophenolate mofetil'].forEach(d => {
+            assert.strictEqual(cmp(d, 'greffe', '1').niveau, 'conforme', d);
+            assert.strictEqual(ind(d, 'lupus').statut, 'hors_amm', d);
+        });
+        // Lupus non rénal : immunosuppresseur après l'hydroxychloroquine (rec. 3).
+        assert.strictEqual(cmp('Azathioprine', 'lupus', '1').niveau, 'avant');
+        // Oncologie : sans place, dit en note ; belladone et hyoscyamine sans spécialité française.
+        assert.ok(/concertation/.test(ind('Tamoxifene', 'sein_adjuvant').note));
+        assert.strictEqual(IDB.indicationsDe('Belladonna'), null);
+        assert.strictEqual(IDB.indicationsDe('Hyoscyamine'), null);
+    });
     test('Collyres antiglaucomateux, pilocarpine (8.45) : EGS 2025, NICE NG81, EULAR Sjögren 2019', () => {
         const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
         const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
