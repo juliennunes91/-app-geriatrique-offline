@@ -281,6 +281,11 @@ protocole de la constipation du carnet (p. 32, source `STOPP_START_2024`) : macr
 « éviter » Beers 2023 p. 2062. Macrogol : `precision: { indication_peg }` sur `constipation` / `preparation_colique` (Moviprep).
 Sterculia sous opioïde : START p. 41 en note seulement (alerte d'obstruction des mucilages, `SUP_LEST_02`).
 
+**Lot 7b-2 — antiémétiques, antispasmodiques (7.95)** : 13 fiches. `MASCC_ESMO_2023` : `CINV_NK1` (aprépitant, fosaprépitant,
+1re en association), ondansétron 1re (risque modéré), métoclopramide sans rang (risque faible). Beers 2023 p. 2062 en « éviter » :
+métoclopramide (indication symptomatique seulement — l'oncologie garde la MASCC, Beers en note), scopolamine (mal des
+transports), clidinium. Sans fiche : casopitant, dicyclomine, propanthéline. Lot 7 terminé.
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour

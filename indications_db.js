@@ -220,6 +220,11 @@
             ref: 'Vilstrup H et al. Hepatic Encephalopathy in Chronic Liver Disease: 2014 Practice Guideline by AASLD and EASL. Hepatology 2014;60:715-735 — recommandations 25 (lactulose après le 1er épisode, GRADE II-1, A, 1) et 26 (rifaximine en ajout au lactulose après le 2e épisode, GRADE I, A, 1), p. 31-32',
             lecture: 'texte intégral ; la mise à jour EASL 2022 (J Hepatol 2022;77:807) n\'a pas pu être lue'
         },
+        MASCC_ESMO_2023: {
+            court: 'MASCC/ESMO 2023 (nausées et vomissements chimio-induits)',
+            ref: 'Herrstedt J et al. 2023 MASCC and ESMO guideline update for the prevention of chemotherapy- and radiotherapy-induced nausea and vomiting. ESMO Open 2024;9(2):102195 — risque élevé (NK1 + 5-HT3 + dexaméthasone + olanzapine, I A), carboplatine AUC ≥ 5 (NK1 + 5-HT3 + dexaméthasone, I A), risque modéré (5-HT3 + dexaméthasone, II C), risque faible (un seul antiémétique : dexaméthasone, 5-HT3 ou antidopaminergique comme le métoclopramide, II B)',
+            lecture: 'texte intégral (les 20 000 derniers caractères, radiothérapie comprise, non relus)'
+        },
         ANSM_AAC_PIMAVANSERINE: {
             court: 'ANSM — accès compassionnel pimavansérine',
             ref: 'ANSM, tableau des accès dérogatoires : Nuplazid (pimavansérine), critères d\'octroi mis à jour le 22/04/2026',
@@ -298,6 +303,9 @@
     const LAX_OPIO = L(1, 'sous opioïde au long cours', 'STOPP_START_2024', 'START p. 41', 'Laxatif associé à toute prise régulière d\'opioïde.');
     const LAX_FIBRES = L(1, 'constipation bénigne ou maladie diverticulaire', 'STOPP_START_2024', 'START p. 30', 'Supplémentation en fibres (gomme de sterculia).');
     const NOTE_LEST = 'Mucilage : boire un grand verre d\'eau à chaque prise ; risque d\'obstruction en cas de dysphagie, d\'alitement ou sous opioïde (signalé par l\'analyse).';
+    // Lot 7b-2 : antiémétiques, antispasmodiques.
+    const CINV_NK1 = L(1, 'chimiothérapie hautement émétisante, ou carboplatine AUC ≥ 5', 'MASCC_ESMO_2023', 'risque élevé et carboplatine (I A)', 'En association : anti-NK1 + sétron + dexaméthasone (+ olanzapine si risque élevé), avant la chimiothérapie.');
+    const NOTE_SPASMO = 'Aucune recommandation lue ne hiérarchise les antispasmodiques musculotropes.';
     const EDM_TNC_IRSN = L(2, TNC, SPC, 'p. 44 et tableau p. 46', 'Seconde intention, en cas de résistance au traitement de 1re ligne (sertraline, mirtazapine).');
 
     // ---------------------------------------------------------------- Cardiovasculaire
@@ -3314,6 +3322,98 @@
             rcp: BDPM('61651634'),
             indications: [
                 { id: 'diarrhee', libelle: 'Traitement symptomatique des diarrhées aiguës et chroniques', statut: 'amm', note: 'Ne dispense pas de la réhydratation (RCP 4.1). Aucune recommandation lue ne le hiérarchise.', lignes: [] }
+            ]
+        },
+        // ------------------------------------------------ Lot 7b-2 : antiémétiques, antispasmodiques
+        'Metoclopramide': {
+            rcp: BDPM('63177843'),
+            indications: [
+                { id: 'nausees_vomissements', libelle: 'Traitement symptomatique des nausées et vomissements, y compris de la crise migraineuse', statut: 'amm', note: 'RCP 4.2 : 5 jours au plus ; dose réduite chez le sujet âgé (rein, foie, fragilité). STOPP p. 14 : à éviter en cas de symptômes extrapyramidaux.', lignes: [
+                    EVITER(SA, 'BEERS_2023', 'tableau 2 p. 2062', 'Éviter (effets extrapyramidaux, dyskinésie tardive), sauf gastroparésie, 12 semaines au plus.')] },
+                { id: 'prevention_chimio_radio', libelle: 'Prévention des nausées et vomissements retardés des antimitotiques, et de ceux de la radiothérapie', statut: 'amm', note: 'Beers 2023 (p. 2062) : éviter hors gastroparésie ; la MASCC/ESMO le cite parmi les antiémétiques possibles en monothérapie quand le risque émétique est faible.', lignes: [
+                    L(null, 'chimiothérapie à faible risque émétique', 'MASCC_ESMO_2023', 'risque faible (II B)', 'Un seul antiémétique : dexaméthasone, sétron ou antidopaminergique (métoclopramide).')] }
+            ]
+        },
+        'Domperidone': {
+            rcp: BDPM('63630635'),
+            indications: [
+                { id: 'nausees_vomissements', libelle: 'Soulagement des nausées et vomissements', statut: 'amm', note: 'RCP : une semaine au plus (4.2) ; contre-indiquée si QTc allongé ou cardiopathie (4.3) ; risque d\'arythmie ventriculaire grave plus élevé après 60 ans (4.4). Aucune recommandation lue ne la hiérarchise.', lignes: [] }
+            ]
+        },
+        'Ondansetron': {
+            rcp: BDPM('68663863'),
+            indications: [
+                { id: 'cinv', libelle: 'Prévention des nausées et vomissements aigus de la chimiothérapie moyennement émétisante', statut: 'amm', note: 'Allonge le QT (STOPP : à éviter si QTc allongé) ; allongement plus marqué après 75 ans (RCP 5.2).', lignes: [
+                    L(1, 'chimiothérapie à risque émétique modéré', 'MASCC_ESMO_2023', 'risque modéré (II C)', 'Sétron + dexaméthasone le jour de la chimiothérapie ; associé à un anti-NK1 si risque élevé.')] },
+                { id: 'rinv', libelle: 'Prévention et traitement des nausées et vomissements de la radiothérapie hautement émétisante', statut: 'amm', note: 'Volet radiothérapie de la MASCC/ESMO non relu.', lignes: [] }
+            ]
+        },
+        'Aprepitant': {
+            rcp: EMA('emend'),
+            indications: [
+                { id: 'cinv', libelle: 'Prévention des nausées et vomissements de la chimiothérapie hautement ou moyennement émétisante (80 et 125 mg)', statut: 'amm', lignes: [CINV_NK1] },
+                { id: 'nvpo', libelle: 'Prévention des nausées et vomissements postopératoires (40 mg)', statut: 'amm', note: 'Aucune recommandation lue ne le hiérarchise.', lignes: [] }
+            ]
+        },
+        'Fosaprepitant': {
+            rcp: EMA('ivemend'),
+            indications: [
+                { id: 'cinv', libelle: 'Prévention des nausées et vomissements de la chimiothérapie hautement ou moyennement émétisante', statut: 'amm', lignes: [CINV_NK1] }
+            ]
+        },
+        'Scopolamine': {
+            rcp: BDPM('63958849'),
+            indications: [
+                { id: 'mal_transports', libelle: 'Prévention des symptômes du mal des transports (dispositif transdermique)', statut: 'amm', note: 'RCP 4.4 : prudence chez le sujet âgé ; confusion et hallucinations possibles.', lignes: [
+                    EVITER(SA, 'BEERS_2023', 'tableau 2 p. 2062', 'Scopolamine, fortement anticholinergique : éviter.')] },
+                { id: 'rales_agoniques', libelle: 'Râles agoniques par excès de sécrétions salivaires, en soins palliatifs', statut: 'amm', note: 'Aucune recommandation lue ne la hiérarchise ; en fin de vie, le bénéfice attendu prime sur la charge anticholinergique.', lignes: [] }
+            ]
+        },
+        'Clidinium': {
+            rcp: BDPM('67627992'),
+            indications: [
+                { id: 'anxiete_digestive', libelle: 'Manifestations anxieuses sévères avec troubles fonctionnels digestifs spasmodiques (association avec le chlordiazépoxide, Librax)', statut: 'amm', lignes: [
+                    EVITER('Plus de 75 ans, ou plus de 65 ans polypathologique', 'RCP', 'rubriques 4.3 et 4.4 (Librax)', 'Contre-indiqué.'),
+                    EVITER(SA, 'BEERS_2023', 'tableau 2 p. 2062', 'Antispasmodique fortement anticholinergique (clidinium-chlordiazépoxide) : éviter.')] }
+            ]
+        },
+        'Tiemonium': {
+            rcp: 'https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0202391.htm',
+            indications: [
+                { id: 'douleurs_digestives', libelle: 'Manifestations douloureuses aiguës des troubles fonctionnels du tube digestif et des voies biliaires', statut: 'amm', note: 'Ammonium quaternaire anticholinergique ; non cité par Beers 2023. ' + NOTE_SPASMO, lignes: [] },
+                { id: 'douleurs_urinaires_gyneco', libelle: 'Manifestations douloureuses gynécologiques et urinaires spasmodiques', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Phloroglucinol': {
+            rcp: BDPM('68081368'),
+            indications: [
+                { id: 'douleurs_digestives', libelle: 'Douleurs liées aux troubles fonctionnels du tube digestif et des voies biliaires', statut: 'amm', note: 'Non anticholinergique. ' + NOTE_SPASMO, lignes: [] },
+                { id: 'colique_nephretique', libelle: 'Manifestations spasmodiques douloureuses aiguës des voies urinaires (coliques néphrétiques)', statut: 'amm', lignes: [] },
+                { id: 'douleurs_gyneco', libelle: 'Manifestations spasmodiques douloureuses en gynécologie', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Trimebutine': {
+            rcp: BDPM('60246750'),
+            indications: [
+                { id: 'tfi', libelle: 'Douleurs, troubles du transit et inconfort intestinal des troubles fonctionnels intestinaux', statut: 'amm', note: NOTE_SPASMO, lignes: [] }
+            ]
+        },
+        'Mebeverine': {
+            rcp: BDPM('61703401'),
+            indications: [
+                { id: 'douleurs_digestives', libelle: 'Douleurs et inconfort intestinal des troubles fonctionnels du tube digestif et des voies biliaires', statut: 'amm', note: 'Non anticholinergique. ' + NOTE_SPASMO, lignes: [] }
+            ]
+        },
+        'Alverine': {
+            rcp: BDPM('61204836'),
+            indications: [
+                { id: 'tfi_meteorisme', libelle: 'Manifestations fonctionnelles intestinales, notamment avec météorisme (association avec la siméticone, Météospasmyl)', statut: 'amm', note: NOTE_SPASMO, lignes: [] }
+            ]
+        },
+        'Anetholtrithione': {
+            rcp: BDPM('69980699'),
+            indications: [
+                { id: 'hyposialie', libelle: 'Traitement d\'appoint des hyposialies (médicamenteuses, post-radiothérapiques, de la sénescence) et des insuffisances de sécrétion lacrymale', statut: 'amm', note: 'Devant une bouche sèche, rechercher d\'abord un médicament anticholinergique en cause. Aucune recommandation lue ne la hiérarchise.', lignes: [] }
             ]
         },
         'Tropatepine': {

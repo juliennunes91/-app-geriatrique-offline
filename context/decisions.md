@@ -265,3 +265,8 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   > 8 semaines, antiacide aluminique et constipation chronique) vont en note : une ligne « éviter » marquerait toute
   prescription, alors que la grille ne connaît ni la dose ni la durée ; l'analyse garde ces critères. RGO symptomatique :
   la HAS 2020 cite antiacide, alginate, anti-H2 et IPP sans ordre → lignes non hiérarchisées.
+
+- **09/12/2026 — Lot 7b (7.85-7.95)** : le protocole de la constipation du carnet STOPP/START (p. 32) sert de source de place
+  (macrogol puis bisacodyl en ajout) ; la gomme de sterculia sous opioïde (START p. 41) reste en note, l'analyse gardant
+  l'alerte d'obstruction des mucilages. Métoclopramide : « éviter » Beers sur l'indication symptomatique, pas sur la
+  prévention oncologique où la MASCC/ESMO le cite.

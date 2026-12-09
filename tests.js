@@ -5301,6 +5301,18 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.strictEqual(ind('Midazolam', 'crise_comportementale_tnc').statut, 'hors_amm');
         assert.strictEqual(IDB.indicationsDe('Bromazepam').indications[0].lignes.length, 0);
     });
+    test('Antiémétiques et antispasmodiques (7.95) : MASCC/ESMO 2023, Beers 2023 p. 2062', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
+        // Beers p. 2062 : métoclopramide hors gastroparésie, antispasmodiques fortement anticholinergiques.
+        assert.strictEqual(cmp('Metoclopramide', 'nausees_vomissements', '1').niveau, 'eviter');
+        ['Clidinium', 'Scopolamine'].forEach(d => assert.strictEqual(cmp(d, d === 'Clidinium' ? 'anxiete_digestive' : 'mal_transports', '').niveau, 'eviter', d));
+        assert.strictEqual(cmp('Scopolamine', 'rales_agoniques', '1'), null);
+        // Chimiothérapie : sétron et anti-NK1 en 1re ligne, en association.
+        ['Aprepitant', 'Fosaprepitant', 'Ondansetron'].forEach(d => assert.strictEqual(cmp(d, 'cinv', '1').niveau, 'conforme', d));
+        assert.strictEqual(ind('Metoclopramide', 'prevention_chimio_radio').lignes[0].rang, null);
+        ['Casopitant', 'Dicyclomine', 'Propantheline'].forEach(d => assert.strictEqual(IDB.indicationsDe(d), null, d));
+    });
     test('Laxatifs et lopéramide (7.85) : START p. 30 et 41, protocole p. 32, Beers 2023', () => {
         const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
         const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
