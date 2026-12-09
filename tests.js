@@ -5192,6 +5192,26 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.strictEqual(cmp('Zolmitriptan', 'crise_migraine', '1').niveau, 'conforme');
         assert.ok(IDB.SOURCES.SFEMC_MIGRAINE_2021 && IDB.SOURCES.SFETD_DN_2020);
     });
+    test('Maladie de Parkinson (7.05) : HAS 2016, NICE NG71, DGN 2024, START p. 35, STOPP p. 21', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
+        // Lévodopa en 1re ligne (HAS annexe 5 sujet âgé, NICE 1.3, START p. 35), ses partenaires aussi.
+        ['Levodopa', 'Carbidopa', 'Benserazide'].forEach(d =>
+            assert.strictEqual(cmp(d, 'parkinson', '1').niveau, 'conforme', d));
+        // Adjuvants des fluctuations : 2e ligne, après la lévodopa.
+        ['Pramipexole', 'Ropinirole', 'Rasagiline', 'Entacapone', 'Opicapone', 'Safinamide'].forEach(d =>
+            assert.strictEqual(cmp(d, 'parkinson_fluctuations', '1').niveau, 'avant', d));
+        assert.strictEqual(cmp('Pramipexole', 'parkinson_debut', '1').niveau, 'conforme');
+        assert.strictEqual(cmp('Rotigotine', 'sjsr', '1').niveau, 'conforme');
+        // Amantadine : dyskinésies en 3e ligne, jamais en monothérapie (DGN 2024).
+        assert.strictEqual(cmp('Amantadine', 'parkinson_dyskinesies', '2').niveau, 'avant');
+        assert.strictEqual(cmp('Amantadine', 'parkinson_monotherapie', '1').niveau, 'eviter');
+        // Anticholinergiques : « éviter » chez le sujet âgé, et dans le parkinsonisme des neuroleptiques (STOPP p. 21).
+        assert.strictEqual(cmp('Trihexyphenidyle', 'parkinson', '3').niveau, 'eviter');
+        assert.strictEqual(cmp('Tropatepine', 'parkinsonisme_neuroleptiques', '1').niveau, 'eviter');
+        assert.strictEqual(cmp('Biperidene', 'parkinsonisme_neuroleptiques', '1').niveau, 'eviter');
+        assert.ok(IDB.SOURCES.HAS_PARKINSON_2016 && IDB.SOURCES.NICE_NG71_2017 && IDB.SOURCES.DGN_PARKINSON_2024);
+    });
 })();
 
 // ============================================================================

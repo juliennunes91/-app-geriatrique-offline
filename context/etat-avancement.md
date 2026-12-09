@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 09/12/2026 — **version 6.95**, `BUILD_ID` `20261209-indications-opioides-migraine`,
-cache `geriaassist-v205`.*
+*Dernière mise à jour : 09/12/2026 — **version 7.05**, `BUILD_ID` `20261209-indications-parkinson`,
+cache `geriaassist-v206`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -99,6 +99,9 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 
 ## 4. Historique des livraisons (récent → ancien)
 
+- **7.05** (09/12) — Avis pharma, lot 6a-1 : Parkinson, 16 fiches. HAS 2016 (PDF transmis) mis à jour par NICE
+  NG71 2017 et DGN 2024 : lévodopa 1re, adjuvants des fluctuations 2e, amantadine 3e (dyskinésies) et « éviter »
+  en monothérapie, anticholinergiques « éviter ». Suivant : lot 6a-2 (démences, épilepsie, vertiges).
 - **6.95** (09/12) — Avis pharma, lot 5b : opioïdes (RCP, START p. 41 opioïde fort en 3e, STOPP p. 17/25/26
   en note), migraine (SFEMC 2021 : triptan 1re ; « éviter » > 65 ans tiré du RCP de 4 triptans), douleur
   neuropathique (SFETD 2020, version courte : gabapentine/IRSN/tricycliques 1re, prégabaline et tramadol 2e,

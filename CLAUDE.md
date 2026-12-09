@@ -232,6 +232,13 @@ d'experts) va en ligne **non hiérarchisée** — deux rangs d'une même source 
 (« éviter ») pour sumatriptan, naratriptan, élétriptan, frovatriptan ; le zolmitriptan (« non établi ») en note.
 Prégabaline : indications reliées à `indication_gaba` (neuropathique / épilepsie / TAG).
 
+**Lot 6a-1 — Parkinson (7.05)** : 16 fiches. `HAS_PARKINSON_2016` (annexes 5-6, PDF transmis) **mise à jour** par
+`NICE_NG71_2017` et `DGN_PARKINSON_2024` (texte intégral PMC) : lévodopa 1re (`LDOPA_PARK`, aussi pour carbidopa et
+bensérazide) ; RCP découpé en `parkinson_debut` (agoniste / IMAO-B sans rang) et `parkinson_fluctuations`
+(`PARK_ADJ1`, 2e) ; amantadine `parkinson_dyskinesies` 3e et `parkinson_monotherapie` « éviter » (DGN) ;
+anticholinergiques `PARK_ANTICHOL` (HAS 3e + « éviter » DGN/NICE) et `STOPP_ANTICHOL_NL` (p. 21). EAN 2025 en note
+(`NOTE_EAN`), non publiée. Sans fiche : benztropine, orphénadrine.
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour

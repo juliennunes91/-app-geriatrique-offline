@@ -97,6 +97,16 @@ sans redemander le domaine.
   RCP. Sans place : nalbuphine, naloxone, dihydrocodéine, méthadone et buprénorphine de substitution.
   **Déplacés** : diazépam, tianeptine, eskétamine → lot 6b ; piribédil, ropinirole, rotigotine → lot 6a ;
   lopéramide, trimébutine → lot 7.
+- **Lot 6a-1 — Parkinson (7.05)** : 16 fiches. Sources : `HAS_PARKINSON_2016` (guide du parcours de soins,
+  PDF transmis par Julien : annexe 5 p. 76-77 et figure 1, annexe 6 p. 78-81 et figure 2), **mise à jour** par
+  `NICE_NG71_2017` (1.3-1.5, lu par extraits) et `DGN_PARKINSON_2024` (Höllerhage, J Neurol 2024;271:7071,
+  texte intégral PMC jusqu'aux fluctuations). Lévodopa (+ carbidopa, bensérazide) 1re (HAS sujet âgé p. 77,
+  NICE 1.3, START p. 35) ; agoniste non ergoté ou IMAO-B en début de maladie sans rang (place selon l'âge et la
+  gêne) ; agoniste, IMAO-B, ICOMT (entacapone, opicapone), safinamide 2e dans les fluctuations ; amantadine 3e
+  dans les dyskinésies, « éviter » en monothérapie (DGN 2024) ; anticholinergiques 3e au tremblement (HAS) mais
+  « éviter » (DGN, NICE 1.4) et « éviter » dans le parkinsonisme des neuroleptiques (STOPP p. 21). SJSR :
+  pramipexole, rotigotine (START p. 35). EAN/MDS-ES 2025 seulement présentée en congrès : note, pas source.
+  Sans fiche : benztropine, orphénadrine (aucune spécialité française retrouvée).
 
 ## À faire (373 molécules, dans cet ordre)
 
@@ -107,7 +117,7 @@ une molécule mal rangée se déplace sans cérémonie (le noter ici).
 
 Aceclofenac, Acide tiaprofenique, Allopurinol, Baclofene, Benzbromarone, Buprenorphine, Celecoxib, Chloroquine, Codeine, Colchicine, Cyclobenzaprine, Diazepam, Diclofenac, Dihydrocodeine, Eletriptan, Esketamine, Etoricoxib, Febuxostat, Fentanyl, Frovatriptan, Gabapentine, Hydromorphone, Hydroxychloroquine, Ibuprofene, Indometacine, Ketamine, Ketoprofene, Leflunomide, Loperamide, Meloxicam, Meperidine, Methadone, Methocarbamol, Methotrexate, Methylnaltrexone, Morphine, Nabumetone, Nalbuphine, Naloxegol, Naloxone, Naproxene, Naratriptan, Nefopam, Nimesulide, Oxycodone, Paracetamol, Pethidine, Piribedil, Piroxicam, Poudre d'opium, Pregabaline, Ropinirole, Rotigotine, Sulindac, Sumatriptan, Tapentadol, Thiocolchicoside, Tianeptine, Tizanidine, Tramadol, Trimebutine, Zolmitriptan
 
-### Lot 6a — Neurologie (épilepsie, Parkinson, démences, vertiges) (41) — à faire
+### Lot 6a — Neurologie (épilepsie, Parkinson, démences, vertiges) (41) — Parkinson fait (6a-1, 7.05), reste 6a-2
 
 Amantadine, Benserazide, Benztropine, Betahistine, Biperidene, Brivaracetam, Carbamazepine, Carbidopa, Cinnarizine, Dimenhydrinate, Divalproate de sodium, Entacapone, Flunarizine, Galantamine, Ginkgo biloba, Lacosamide, Levetiracetam, Levodopa, Meclozine, Memantine, Metopimazine, Opicapone, Orphenadrine, Oxcarbazepine, Perampanel, Phenobarbital, Phenytoine, Piracetam, Pramipexole, Primidone, Prochlorperazine, Rasagiline, Rivastigmine, Safinamide, Selegiline, Topiramate, Trihexyphenidyle, Tropatepine, Valproate, Valpromide, Zonisamide, Piribedil, Ropinirole, Rotigotine (venus du lot 5)
 

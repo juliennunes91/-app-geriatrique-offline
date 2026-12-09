@@ -223,3 +223,9 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   deux rangs d'une même source fabriqueraient une « divergence ». L'opioïde fort est au 3e rang (START p. 41 :
   après paracétamol, AINS et opioïdes faibles) ; hydromorphone et méthadone antalgique au 2e de leur RCP
   (après un autre opioïde fort).
+
+- **09/12/2026 — Parkinson : HAS 2016 complétée par NICE NG71 2017 et DGN 2024.** Julien a demandé de vérifier
+  si les recommandations avaient bougé depuis 2016. Là où DGN 2024 déconseille (amantadine et anticholinergique
+  en monothérapie), la ligne « éviter » s'ajoute au rang HAS ; une recommandation seulement présentée en congrès
+  (EAN/MDS-ES 2025) va en note, jamais en source. L'indication RCP de l'amantadine est découpée (monothérapie /
+  dyskinésies), celle des agonistes et IMAO-B en début de maladie / fluctuations.

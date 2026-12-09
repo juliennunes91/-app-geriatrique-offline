@@ -37,6 +37,7 @@
  * Lot 4b (6.75) : thyroïde (HAS 2022 hypo- et hyperthyroïdies), corticoïdes (STOPP p. 17, 22), THM (HAS 2025), endocrinologie.
  * Lot 5a (6.85) : goutte (ACR 2020), polyarthrite rhumatoïde (EULAR 2022), lupus (EULAR 2023), AINS (RCP, STOPP p. 16), myorelaxants.
  * Lot 5b (6.95) : opioïdes (RCP, START p. 41, STOPP p. 17, 25, 26), migraine (SFEMC 2021), douleur neuropathique (SFETD 2020).
+ * Lot 6a-1 (7.05) : Parkinson (HAS 2016 annexes 5-6, NICE NG71 2017, DGN 2024, START p. 35, STOPP p. 19, 21).
  * ============================================================================ */
 (function (root) {
     'use strict';
@@ -161,6 +162,21 @@
             court: 'SFETD 2020 (douleur neuropathique)',
             ref: 'Moisset X, Bouhassira D, Attal N et al. Traitements pharmacologiques et non pharmacologiques de la douleur neuropathique : une synthèse des recommandations françaises. Douleur analg. 2020 (doi 10.3166/dea-2020-0113), version courte en français — tableau 1, p. 3-10',
             lecture: 'texte intégral de la version courte (la version longue, Rev Neurol 2020;176:325, non lue)'
+        },
+        HAS_PARKINSON_2016: {
+            court: 'HAS 2016 (parcours Parkinson)',
+            ref: 'HAS. Guide du parcours de soins « Maladie de Parkinson », septembre 2016 — annexe 5 (stade de début, p. 76-77, figure 1) et annexe 6 (stade avancé, p. 78-81, figure 2)',
+            lecture: 'texte intégral (PDF transmis par l\'utilisateur) ; synthèse de recommandations de 2006 à 2011'
+        },
+        NICE_NG71_2017: {
+            court: 'NICE NG71 (Parkinson, 2017)',
+            ref: 'NICE guideline NG71. Parkinson\'s disease in adults, juillet 2017 — recommandations 1.3 (1re intention), 1.4 (traitement adjuvant), 1.5 (symptômes non moteurs)',
+            lecture: 'page des recommandations lue en ligne, par extraits'
+        },
+        DGN_PARKINSON_2024: {
+            court: 'DGN 2024 (Parkinson, traitement moteur)',
+            ref: 'Höllerhage M, Becktepe J, Classen J et al. Pharmacotherapy of motor symptoms in early and mid-stage Parkinson\'s disease: guideline « Parkinson\'s disease » of the German Society of Neurology. J Neurol 2024;271:7071-7101 (doi 10.1007/s00415-024-12632-6)',
+            lecture: 'texte intégral (PMC11561004), jusqu\'aux recommandations sur les fluctuations ; la fin n\'a pas été relue'
         },
         ANSM_AAC_TRAZODONE: {
             court: 'ANSM — accès compassionnel trazodone',
@@ -395,6 +411,37 @@
     const NOTE_TRIPTAN = 'Résistance aux triptans retenue seulement après échec d\'au moins deux triptans (SFEMC Rt14b) ; les opioïdes sont à éviter dans la migraine (Rt8).';
     const TRIPTAN_SA = (nom, texte) => EVITER('> 65 ans', 'RCP', 'rubrique 4.2 (' + nom + ')', texte);
     const NOTE_DN_SA = 'Chez le sujet âgé (accord d\'experts, SFETD p. 10) : gabapentinoïdes, emplâtres de lidocaïne et duloxétine en 1re intention, tricycliques en 2e.';
+
+    // Maladie de Parkinson (lot 6a-1, 7.05) — HAS 2016 (guide du parcours, PDF transmis), mis à jour par
+    // NICE NG71 (2017) et la recommandation allemande DGN (2024) ; START p. 35, STOPP p. 19 et 21.
+    const PARK = 'HAS_PARKINSON_2016', NG71 = 'NICE_NG71_2017', DGN = 'DGN_PARKINSON_2024';
+    const FLUCT = 'Stade avancé : fluctuations motrices sous lévodopa';
+    const NOTE_EAN = 'Une recommandation EAN/MDS-ES sur le traitement initial (lévodopa préférée aux agonistes et aux IMAO-B) a été présentée au congrès EAN 2025 ; non publiée à notre connaissance, elle n\'est pas citée comme source.';
+    const START_PARK = L(1, 'Maladie de Parkinson avec déficience fonctionnelle et handicap', SS, 'p. 35', 'START : L-DOPA ou agoniste dopaminergique.');
+    const PARK_ADJ1 = [
+        L(2, FLUCT, PARK, 'annexe 6, p. 79 et figure 2', 'Après optimisation de la lévodopa (fractionnement, horaires), 1re intention des adjuvants : agoniste dopaminergique non ergoté, ICOMT ou IMAO-B.'),
+        L(2, FLUCT, NG71, '1.4', 'Agoniste dopaminergique, IMAO-B ou ICOMT en complément de la lévodopa en cas de dyskinésies ou de fluctuations motrices.')
+    ];
+    const PARK_AGONISTE_DEBUT = [
+        START_PARK,
+        L(null, 'Stade de début', PARK, 'annexe 5, p. 77 et figure 1', 'Agoniste non ergoté privilégié chez le sujet jeune (< 65 ans) ; chez le sujet âgé, la lévodopa peut être utilisée en 1re intention.'),
+        L(null, 'Stade de début', DGN, 'partie II (« peut »)', 'Monothérapie initiale possible, titrée jusqu\'à la dose efficace ; chez le patient biologiquement plus jeune, préférer agoniste ou IMAO-B à la lévodopa.')
+    ];
+    const PARK_IMAOB_DEBUT = [
+        L(null, 'Stade de début, gêne minime ou modérée', PARK, 'annexe 5, p. 77 et figure 1', 'IMAO-B possible quand la gêne est minime, surtout chez le sujet jeune ; agoniste si l\'efficacité est insuffisante.'),
+        L(null, 'Stade de début', DGN, 'partie II (« peut »)', 'Monothérapie possible si l\'effet symptomatique, modeste, suffit.')
+    ];
+    const NOTE_AGONISTE = 'Agonistes : informer le patient du risque de troubles du contrôle des impulsions, d\'accès de sommeil et de symptômes psychotiques (NICE 1.3) ; hallucinations : réduire d\'abord anticholinergiques, amantadine puis agonistes (HAS p. 28). STOPP p. 19 : L-dopa ou agoniste pour un tremblement essentiel ou un syndrome parkinsonien iatrogène.';
+    const PARK_ANTICHOL = [
+        L(3, 'Stade avancé, tremblement', PARK, 'annexe 6, p. 79', 'En 2e intention parmi les adjuvants, à visée antitrémorique seulement, sans détérioration cognitive.'),
+        EVITER('Monothérapie ; fluctuations ou dyskinésies', DGN, 'partie II (« ne devrait pas »)', 'Pas en monothérapie de la maladie de Parkinson ; usage très exceptionnel pour un tremblement non traitable autrement. NICE 1.4 : pas d\'anticholinergique dans les dyskinésies ou fluctuations.')
+    ];
+    const STOPP_ANTICHOL_NL = EVITER(SA, SS, 'p. 21', 'STOPP : anticholinergique pour traiter les effets extrapyramidaux induits par les neuroleptiques ; p. 20 : effets anticholinergiques chez le patient dément ou en délirium.');
+    const LDOPA_PARK = [
+        L(1, SA, PARK, 'annexe 5, p. 77', 'Avec retentissement fonctionnel, la lévodopa peut être utilisée en 1re intention chez le sujet âgé ; en cas de déclin cognitif, doses minimales efficaces. Chez le sujet jeune, retardée au profit d\'un agoniste.'),
+        L(1, 'Stade précoce, symptômes moteurs altérant la qualité de vie', NG71, '1.3', 'Lévodopa proposée en 1re intention.'),
+        START_PARK
+    ];
 
     const MEDICAMENTS = {
         // ---------------------------------------------------------------- ISRS
@@ -2324,6 +2371,125 @@
             rcp: BDPM('68232350'),
             indications: [
                 { id: 'crise_migraine', libelle: 'Phase céphalalgique de la crise de migraine', statut: 'amm', note: NOTE_TRIPTAN + ' RCP 4.2 (Zomig) : sécurité et efficacité non établies après 65 ans (sans « non recommandé », d\'où l\'absence de ligne « éviter »).', lignes: [TRIPTAN_CRISE] }
+            ]
+        },
+        // ------------------------------------------------ Lot 6a-1 : maladie de Parkinson
+        'Levodopa': {
+            rcp: BDPM('64470678'),
+            indications: [
+                { id: 'parkinson', libelle: 'Maladie de Parkinson et syndromes parkinsoniens d\'origine neurodégénérative (association à la bensérazide ou à la carbidopa)', statut: 'amm', note: 'RCP 4.4 : surveillance de l\'hypotension orthostatique chez le sujet âgé. STOPP p. 19 : L-dopa pour un tremblement essentiel ou un syndrome parkinsonien iatrogène. Stade avancé : fractionner et rapprocher les prises avant tout adjuvant (HAS annexe 6). ' + NOTE_EAN, lignes: LDOPA_PARK }
+            ]
+        },
+        'Benserazide': {
+            rcp: BDPM('64470678'),
+            indications: [
+                { id: 'parkinson', libelle: 'Maladie de Parkinson et syndromes parkinsoniens d\'origine neurodégénérative (avec la lévodopa : Modopar)', statut: 'amm', note: 'Inhibiteur de la dopa-décarboxylase : sa place est celle de la lévodopa qu\'il accompagne.', lignes: LDOPA_PARK }
+            ]
+        },
+        'Carbidopa': {
+            rcp: BDPM('60092590'),
+            indications: [
+                { id: 'parkinson', libelle: 'Maladie de Parkinson et syndromes parkinsoniens d\'origine neurodégénérative (avec la lévodopa : Sinemet)', statut: 'amm', note: 'Inhibiteur de la dopa-décarboxylase : sa place est celle de la lévodopa qu\'il accompagne.', lignes: LDOPA_PARK }
+            ]
+        },
+        'Pramipexole': {
+            rcp: EMA('sifrol'),
+            indications: [
+                { id: 'parkinson_debut', libelle: 'Maladie de Parkinson idiopathique : monothérapie', statut: 'amm', note: NOTE_AGONISTE, lignes: PARK_AGONISTE_DEBUT },
+                { id: 'parkinson_fluctuations', libelle: 'Maladie de Parkinson : association à la lévodopa quand son effet s\'épuise ou fluctue', statut: 'amm', note: NOTE_AGONISTE, lignes: PARK_ADJ1 },
+                { id: 'sjsr', libelle: 'Syndrome des jambes sans repos idiopathique modéré à sévère (forme à libération immédiate)', statut: 'amm', lignes: [
+                    L(1, 'Syndrome des jambes sans repos', SS, 'p. 35', 'START : agoniste dopaminergique après avoir écarté une carence martiale et une insuffisance rénale sévère (DFG < 30).')] }
+            ]
+        },
+        'Ropinirole': {
+            rcp: BDPM('61497951'),
+            indications: [
+                { id: 'parkinson_debut', libelle: 'Maladie de Parkinson : 1re intention en monothérapie pour différer la dopathérapie', statut: 'amm', note: NOTE_AGONISTE + ' Le syndrome des jambes sans repos relève d\'une autre spécialité (Adartrel), non relue.', lignes: PARK_AGONISTE_DEBUT },
+                { id: 'parkinson_fluctuations', libelle: 'Maladie de Parkinson : association à la lévodopa quand son effet s\'épuise ou fluctue', statut: 'amm', note: NOTE_AGONISTE, lignes: PARK_ADJ1 }
+            ]
+        },
+        'Rotigotine': {
+            rcp: EMA('neupro'),
+            indications: [
+                { id: 'parkinson_debut', libelle: 'Maladie de Parkinson idiopathique au stade précoce : monothérapie (dispositif transdermique)', statut: 'amm', note: NOTE_AGONISTE, lignes: PARK_AGONISTE_DEBUT },
+                { id: 'parkinson_fluctuations', libelle: 'Maladie de Parkinson avancée : association à la lévodopa en cas de fluctuations motrices', statut: 'amm', note: NOTE_AGONISTE, lignes: PARK_ADJ1 },
+                { id: 'sjsr', libelle: 'Syndrome des jambes sans repos idiopathique modéré à sévère', statut: 'amm', lignes: [
+                    L(1, 'Syndrome des jambes sans repos', SS, 'p. 35', 'START : agoniste dopaminergique après avoir écarté une carence martiale et une insuffisance rénale sévère (DFG < 30).')] }
+            ]
+        },
+        'Piribedil': {
+            rcp: BDPM('61598530'),
+            indications: [
+                { id: 'parkinson_debut', libelle: 'Maladie de Parkinson : monothérapie', statut: 'amm', note: NOTE_AGONISTE + ' RCP 4.4 : chez le sujet âgé, risque de chute (hypotension, accès de sommeil, confusion).', lignes: PARK_AGONISTE_DEBUT },
+                { id: 'parkinson_fluctuations', libelle: 'Maladie de Parkinson : association à la dopathérapie, d\'emblée ou secondairement', statut: 'amm', note: NOTE_AGONISTE, lignes: PARK_ADJ1 }
+            ]
+        },
+        'Rasagiline': {
+            rcp: EMA('azilect'),
+            indications: [
+                { id: 'parkinson_debut', libelle: 'Maladie de Parkinson idiopathique : monothérapie', statut: 'amm', lignes: PARK_IMAOB_DEBUT },
+                { id: 'parkinson_fluctuations', libelle: 'Maladie de Parkinson : association à la lévodopa en cas de fluctuations de fin de dose', statut: 'amm', lignes: PARK_ADJ1 }
+            ]
+        },
+        'Selegiline': {
+            rcp: BDPM('60498751'),
+            indications: [
+                { id: 'parkinson_debut', libelle: 'Maladie de Parkinson : monothérapie pour retarder la dopathérapie', statut: 'amm', lignes: PARK_IMAOB_DEBUT },
+                { id: 'parkinson_fluctuations', libelle: 'Maladie de Parkinson : association à la lévodopa (fluctuations de fin de dose)', statut: 'amm', lignes: PARK_ADJ1 }
+            ]
+        },
+        'Safinamide': {
+            rcp: EMA('xadago'),
+            indications: [
+                { id: 'parkinson_fluctuations', libelle: 'Maladie de Parkinson fluctuante, stade intermédiaire ou avancé : association à une dose stable de lévodopa', statut: 'amm', note: 'Non cité par le guide HAS 2016 (antérieur à son remboursement), qui place les IMAO-B parmi les adjuvants de 1re intention.', lignes: [
+                    L(2, FLUCT, DGN, 'partie fluctuations (« peut »)', 'Safinamide utilisable en association à la lévodopa pour traiter les fluctuations.')] }
+            ]
+        },
+        'Entacapone': {
+            rcp: EMA('comtan'),
+            indications: [
+                { id: 'parkinson_fluctuations', libelle: 'Maladie de Parkinson : adjuvant de la lévodopa (avec bensérazide ou carbidopa) en cas de fluctuations de fin de dose non stabilisées', statut: 'amm', lignes: PARK_ADJ1.concat([
+                    L(2, FLUCT, DGN, 'partie fluctuations (« peut »)', 'Entacapone et opicapone largement équivalents.')]) }
+            ]
+        },
+        'Opicapone': {
+            rcp: EMA('ongentys'),
+            indications: [
+                { id: 'parkinson_fluctuations', libelle: 'Maladie de Parkinson : adjuvant de la lévodopa et d\'un inhibiteur de la dopa-décarboxylase en cas de fluctuations de fin de dose', statut: 'amm', note: 'Non cité par le guide HAS 2016 (antérieur), qui place les ICOMT parmi les adjuvants de 1re intention.', lignes: [
+                    L(2, FLUCT, DGN, 'partie fluctuations (« peut »)', 'Opicapone et entacapone largement équivalents.'),
+                    L(2, FLUCT, NG71, '1.4', 'ICOMT en complément de la lévodopa en cas de dyskinésies ou de fluctuations motrices.')] }
+            ]
+        },
+        'Amantadine': {
+            rcp: BDPM('67703803'),
+            indications: [
+                { id: 'parkinson_dyskinesies', libelle: 'Maladie de Parkinson : dyskinésies ou fluctuations sous lévodopa', statut: 'amm', note: 'Hallucinations : l\'amantadine fait partie des premiers médicaments à réduire (HAS p. 28). Demi-vie allongée chez le sujet âgé (RCP 5.2).', lignes: [
+                    L(3, FLUCT, PARK, 'annexe 6, p. 79', 'En 2e intention parmi les adjuvants, parfois efficace dans les dyskinésies et les fluctuations.'),
+                    L(3, 'Dyskinésies non contrôlées par l\'ajustement du traitement', NG71, '1.4', 'Amantadine envisagée si les dyskinésies persistent malgré la modification du traitement.')] },
+                { id: 'parkinson_monotherapie', libelle: 'Maladie de Parkinson : monothérapie au stade de début', statut: 'amm', note: 'Le guide HAS 2016 la citait parmi les options quand la gêne est minime (niveau de preuve plus faible).', lignes: [
+                    EVITER('Monothérapie initiale', DGN, 'partie II (« ne devrait pas »)', 'L\'amantadine ne devrait pas être utilisée en monothérapie de la maladie de Parkinson débutante.')] },
+                { id: 'parkinsonisme_neuroleptiques', libelle: 'Syndromes parkinsoniens induits par les neuroleptiques', statut: 'amm', lignes: [] },
+                { id: 'grippe_a', libelle: 'Prophylaxie et traitement précoce de la grippe A (en complément de la vaccination)', statut: 'amm', note: 'Après 65 ans : 100 mg/24 h (RCP 4.2).', lignes: [] }
+            ]
+        },
+        'Trihexyphenidyle': {
+            rcp: BDPM('67900409'),
+            indications: [
+                { id: 'parkinson', libelle: 'Maladie de Parkinson', statut: 'amm', note: 'RCP 4.2 : ne pas dépasser 10 mg/j chez le sujet âgé.', lignes: PARK_ANTICHOL },
+                { id: 'parkinsonisme_neuroleptiques', libelle: 'Syndromes parkinsoniens induits par les neuroleptiques', statut: 'amm', lignes: [STOPP_ANTICHOL_NL] }
+            ]
+        },
+        'Biperidene': {
+            rcp: BDPM('66782153'),
+            indications: [
+                { id: 'parkinson', libelle: 'Maladie de Parkinson', statut: 'amm', lignes: PARK_ANTICHOL },
+                { id: 'parkinsonisme_neuroleptiques', libelle: 'Syndromes parkinsoniens induits par les neuroleptiques', statut: 'amm', lignes: [STOPP_ANTICHOL_NL] }
+            ]
+        },
+        'Tropatepine': {
+            rcp: BDPM('66631817'),
+            indications: [
+                { id: 'parkinsonisme_neuroleptiques', libelle: 'Syndromes parkinsoniens induits par les neuroleptiques', statut: 'amm', note: 'RCP 4.4 : risque d\'aggravation d\'une détérioration intellectuelle dans les démences.', lignes: [STOPP_ANTICHOL_NL] }
             ]
         }
     };
