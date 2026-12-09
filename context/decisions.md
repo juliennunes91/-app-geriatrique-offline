@@ -229,3 +229,9 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   en monothérapie), la ligne « éviter » s'ajoute au rang HAS ; une recommandation seulement présentée en congrès
   (EAN/MDS-ES 2025) va en note, jamais en source. L'indication RCP de l'amantadine est découpée (monothérapie /
   dyskinésies), celle des agonistes et IMAO-B en début de maladie / fluctuations.
+
+- **09/12/2026 — Médicaments d'Alzheimer : l'avis HAS 2016 en note, pas en « éviter ».** La HAS juge qu'ils n'ont
+  « plus de place dans la stratégie » (SMR insuffisant), NICE NG97 et START les placent en 1re intention. Une ligne
+  « éviter » l'emporterait sur toutes les autres dans le constat ; le prescripteur avait déjà retiré START D3 de
+  l'analyse pour le déremboursement, sans contester la molécule chez le patient qui la reçoit. La place affichée est
+  celle de NICE/START, l'avis HAS est écrit sous l'indication.

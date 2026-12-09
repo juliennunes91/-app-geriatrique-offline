@@ -38,6 +38,7 @@
  * Lot 5a (6.85) : goutte (ACR 2020), polyarthrite rhumatoïde (EULAR 2022), lupus (EULAR 2023), AINS (RCP, STOPP p. 16), myorelaxants.
  * Lot 5b (6.95) : opioïdes (RCP, START p. 41, STOPP p. 17, 25, 26), migraine (SFEMC 2021), douleur neuropathique (SFETD 2020).
  * Lot 6a-1 (7.05) : Parkinson (HAS 2016 annexes 5-6, NICE NG71 2017, DGN 2024, START p. 35, STOPP p. 19, 21).
+ * Lot 6a-2 (7.15) : démences (NICE NG97 2018, NICE NG71 1.5, HAS CT 2016, START p. 35, STOPP p. 20).
  * ============================================================================ */
 (function (root) {
     'use strict';
@@ -177,6 +178,16 @@
             court: 'DGN 2024 (Parkinson, traitement moteur)',
             ref: 'Höllerhage M, Becktepe J, Classen J et al. Pharmacotherapy of motor symptoms in early and mid-stage Parkinson\'s disease: guideline « Parkinson\'s disease » of the German Society of Neurology. J Neurol 2024;271:7071-7101 (doi 10.1007/s00415-024-12632-6)',
             lecture: 'texte intégral (PMC11561004), jusqu\'aux recommandations sur les fluctuations ; la fin n\'a pas été relue'
+        },
+        NICE_NG97_2018: {
+            court: 'NICE NG97 (démences, 2018)',
+            ref: 'NICE guideline NG97. Dementia: assessment, management and support for people living with dementia and their carers, juin 2018 — section 1.5 (interventions pharmacologiques : maladie d\'Alzheimer, démence à corps de Lewy, démences vasculaire et frontotemporale, produits à ne pas proposer)',
+            lecture: 'page des recommandations lue en ligne, par extraits ; numéros des recommandations non affichés'
+        },
+        HAS_CT_ALZHEIMER_2016: {
+            court: 'HAS CT 2016 (médicaments d\'Alzheimer)',
+            ref: 'HAS, Commission de la transparence. Médicaments de la maladie d\'Alzheimer : un intérêt médical insuffisant pour justifier leur prise en charge par la solidarité nationale, communiqué du 21/10/2016 (avis du 25/01/2017) — SMR insuffisant pour Aricept, Reminyl, Exelon, Ebixa',
+            lecture: 'communiqué lu en ligne ; avis détaillés non relus. Déremboursement au 01/08/2018'
         },
         ANSM_AAC_TRAZODONE: {
             court: 'ANSM — accès compassionnel trazodone',
@@ -417,6 +428,19 @@
     const PARK = 'HAS_PARKINSON_2016', NG71 = 'NICE_NG71_2017', DGN = 'DGN_PARKINSON_2024';
     const FLUCT = 'Stade avancé : fluctuations motrices sous lévodopa';
     const NOTE_EAN = 'Une recommandation EAN/MDS-ES sur le traitement initial (lévodopa préférée aux agonistes et aux IMAO-B) a été présentée au congrès EAN 2025 ; non publiée à notre connaissance, elle n\'est pas citée comme source.';
+    // Démences (lot 6a-2, 7.15) — NICE NG97 (2018), NICE NG71 1.5 (démence parkinsonienne), START p. 35, STOPP p. 20.
+    // La HAS (CT 2016) juge que ces médicaments « n'ont plus de place dans la stratégie thérapeutique » (SMR
+    // insuffisant, déremboursés le 01/08/2018) : dit en note, pas en ligne « éviter » — START et NICE les placent
+    // en 1re intention, et le prescripteur a retiré START D3 de l'analyse pour ce motif (5.70).
+    const NG97 = 'NICE_NG97_2018';
+    const NOTE_HAS_ALZ = 'HAS (Commission de la transparence, 21/10/2016) : SMR insuffisant, « n\'ont plus de place dans la stratégie thérapeutique » ; déremboursés depuis le 01/08/2018. NICE et START les maintiennent en 1re intention : la place affichée est la leur.';
+    const IACHE_ALZ = [
+        L(1, 'Maladie d\'Alzheimer légère à modérée', NG97, '1.5 (inhibiteurs de l\'acétylcholinestérase)', 'Donépézil, galantamine ou rivastigmine en monothérapie dans la maladie d\'Alzheimer légère à modérée ; ne pas les arrêter sur le seul critère de la sévérité.'),
+        L(1, 'Maladie d\'Alzheimer légère à modérée', SS, 'p. 35', 'START : inhibiteur de l\'acétylcholinestérase (exemple : donépézil).')
+    ];
+    const DCL_IACHE = L(1, 'Démence à corps de Lewy légère à modérée', NG97, '1.5 (démence à corps de Lewy)', 'Proposer le donépézil ou la rivastigmine ; les envisager aussi au stade sévère.');
+    const PDD_IACHE = L(1, 'Démence parkinsonienne légère ou modérée', NG71, '1.5 (démence parkinsonienne)', 'Proposer un inhibiteur de la cholinestérase ; l\'envisager au stade sévère.');
+    const NOOTROPE_DEMENCE = EVITER('Démence', SS, 'p. 20', 'STOPP : nootropiques (ginkgo biloba, piracétam…) prescrits pour une démence — pas de preuve d\'efficacité. NICE NG97 1.5 : pas de préparation à base de plantes pour traiter une démence.');
     const START_PARK = L(1, 'Maladie de Parkinson avec déficience fonctionnelle et handicap', SS, 'p. 35', 'START : L-DOPA ou agoniste dopaminergique.');
     const PARK_ADJ1 = [
         L(2, FLUCT, PARK, 'annexe 6, p. 79 et figure 2', 'Après optimisation de la lévodopa (fractionnement, horaires), 1re intention des adjuvants : agoniste dopaminergique non ergoté, ICOMT ou IMAO-B.'),
@@ -2484,6 +2508,57 @@
             indications: [
                 { id: 'parkinson', libelle: 'Maladie de Parkinson', statut: 'amm', lignes: PARK_ANTICHOL },
                 { id: 'parkinsonisme_neuroleptiques', libelle: 'Syndromes parkinsoniens induits par les neuroleptiques', statut: 'amm', lignes: [STOPP_ANTICHOL_NL] }
+            ]
+        },
+        // ------------------------------------------------ Lot 6a-2 : démences
+        'Donépézil': {
+            rcp: BDPM('62650485'),
+            indications: [
+                { id: 'alzheimer', libelle: 'Maladie d\'Alzheimer, formes légères à modérément sévères (traitement symptomatique)', statut: 'amm', note: NOTE_HAS_ALZ + ' STOPP p. 19 : à éviter si bradycardie < 60, bloc de conduction, syncopes inexpliquées ou médicament bradycardisant (laissé à l\'analyse).', lignes: IACHE_ALZ },
+                { id: 'dcl', libelle: 'Démence à corps de Lewy', statut: 'hors_amm', lignes: [DCL_IACHE] },
+                { id: 'demence_parkinson', libelle: 'Démence de la maladie de Parkinson', statut: 'hors_amm', lignes: [PDD_IACHE] }
+            ]
+        },
+        'Galantamine': {
+            rcp: BDPM('61601453'),
+            indications: [
+                { id: 'alzheimer', libelle: 'Maladie d\'Alzheimer, formes légères à modérément sévères (traitement symptomatique)', statut: 'amm', note: NOTE_HAS_ALZ + ' RCP 4.2 : réévaluer dans les 3 mois, arrêter s\'il n\'y a plus de preuve d\'effet.', lignes: IACHE_ALZ },
+                { id: 'dcl', libelle: 'Démence à corps de Lewy', statut: 'hors_amm', lignes: [L(2, 'Démence à corps de Lewy légère à modérée', NG97, '1.5 (démence à corps de Lewy)', 'Galantamine seulement si le donépézil et la rivastigmine ne sont pas tolérés.')] }
+            ]
+        },
+        'Rivastigmine': {
+            rcp: EMA('exelon'),
+            indications: [
+                { id: 'alzheimer', libelle: 'Maladie d\'Alzheimer, formes légères à modérément sévères (traitement symptomatique)', statut: 'amm', note: NOTE_HAS_ALZ, lignes: IACHE_ALZ },
+                { id: 'demence_parkinson', libelle: 'Démence légère à modérément sévère de la maladie de Parkinson idiopathique (gélules ; pas le dispositif transdermique)', statut: 'amm', note: 'HAS parcours Parkinson 2016 (p. 30) : sur avis du neurologue ; rapport efficacité/effets indésirables modeste à 24 semaines, interactions chez le sujet âgé polymédiqué.', lignes: [PDD_IACHE] },
+                { id: 'dcl', libelle: 'Démence à corps de Lewy', statut: 'hors_amm', lignes: [DCL_IACHE, L(1, 'Maladie à corps de Lewy ou démence parkinsonienne', SS, 'p. 35', 'START : rivastigmine.')] }
+            ]
+        },
+        'Memantine': {
+            rcp: EMA('ebixa'),
+            indications: [
+                { id: 'alzheimer', libelle: 'Maladie d\'Alzheimer, formes modérées à sévères', statut: 'amm', note: NOTE_HAS_ALZ + ' STOPP p. 19 : à éviter en cas d\'épilepsie ou d\'antécédent de crise (laissé à l\'analyse).', lignes: [
+                    L(2, 'Forme modérée', NG97, '1.5 (mémantine)', 'En monothérapie si les inhibiteurs de l\'acétylcholinestérase ne sont pas tolérés ou sont contre-indiqués ; en ajout à un IAChE déjà en place (à envisager).'),
+                    L(null, 'Forme sévère', NG97, '1.5 (mémantine)', 'En monothérapie, ou en ajout à un IAChE déjà en place (à proposer).')
+                ] },
+                { id: 'dcl', libelle: 'Démence à corps de Lewy', statut: 'hors_amm', lignes: [L(2, 'Démence à corps de Lewy', NG97, '1.5 (démence à corps de Lewy)', 'Si les inhibiteurs de l\'acétylcholinestérase ne sont pas tolérés ou sont contre-indiqués.')] },
+                { id: 'demence_parkinson', libelle: 'Démence de la maladie de Parkinson', statut: 'hors_amm', lignes: [L(2, 'Démence parkinsonienne', NG71, '1.5 (démence parkinsonienne)', 'Seulement si les inhibiteurs de la cholinestérase ne sont pas tolérés ou sont contre-indiqués.')] }
+            ]
+        },
+        'Ginkgo biloba': {
+            rcp: BDPM('66029390'),
+            indications: [
+                { id: 'troubles_cognitifs_sa', libelle: 'Troubles cognitifs du sujet âgé, traitement symptomatique (médicament à base de plantes ; démence confirmée, Parkinson, causes iatrogènes, dépressives ou métaboliques exclues)', statut: 'amm', note: 'Aucune recommandation lue ne lui donne de place.', lignes: [] },
+                { id: 'demence', libelle: 'Démence', statut: 'hors_amm', note: 'Exclue de l\'AMM (RCP 4.1).', lignes: [NOOTROPE_DEMENCE] }
+            ]
+        },
+        'Piracetam': {
+            rcp: BDPM('63426508'),
+            indications: [
+                { id: 'deficit_cognitif_sa', libelle: 'Déficit pathologique cognitif et neurosensoriel chronique du sujet âgé, traitement d\'appoint (maladie d\'Alzheimer et autres démences exclues)', statut: 'amm', note: 'Aucune recommandation lue ne lui donne de place. RCP 4.2 : adapter la dose à la clairance de la créatinine.', lignes: [] },
+                { id: 'vertiges', libelle: 'Vertiges, amélioration symptomatique', statut: 'amm', note: 'Place à voir avec les antivertigineux (lot 6a-4).', lignes: [] },
+                { id: 'myoclonies', libelle: 'Myoclonies d\'origine corticale', statut: 'amm', lignes: [] },
+                { id: 'demence', libelle: 'Démence', statut: 'hors_amm', note: 'Exclue de l\'AMM (RCP 4.1).', lignes: [NOOTROPE_DEMENCE] }
             ]
         },
         'Tropatepine': {

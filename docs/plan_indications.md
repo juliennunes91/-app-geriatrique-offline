@@ -107,6 +107,14 @@ sans redemander le domaine.
   « éviter » (DGN, NICE 1.4) et « éviter » dans le parkinsonisme des neuroleptiques (STOPP p. 21). SJSR :
   pramipexole, rotigotine (START p. 35). EAN/MDS-ES 2025 seulement présentée en congrès : note, pas source.
   Sans fiche : benztropine, orphénadrine (aucune spécialité française retrouvée).
+- **Lot 6a-2 — Démences (7.15)** : 6 fiches. `NICE_NG97_2018` (1.5, lu par extraits) : donépézil, galantamine,
+  rivastigmine 1re dans l'Alzheimer léger à modéré (avec START p. 35) ; mémantine 2e dans la forme modérée (IAChE non
+  tolérés), sans rang dans la forme sévère ; DCL hors AMM : donépézil, rivastigmine 1re (START p. 35 pour la
+  rivastigmine), galantamine et mémantine 2e. Démence parkinsonienne : rivastigmine (AMM, gélules) 1re, donépézil
+  hors AMM 1re, mémantine 2e (NICE NG71 1.5 ; HAS Parkinson p. 30 en note). L'avis HAS CT 2016 (SMR insuffisant,
+  « plus de place dans la stratégie », déremboursés 08/2018) est dit en note, pas en ligne « éviter ». Ginkgo et
+  piracétam : AMM sans place ; hors AMM « démence » en « éviter » (STOPP p. 20, NICE). **Déplacé** : donépézil,
+  du lot 6b au 6a-2.
 
 ## À faire (373 molécules, dans cet ordre)
 
@@ -117,13 +125,13 @@ une molécule mal rangée se déplace sans cérémonie (le noter ici).
 
 Aceclofenac, Acide tiaprofenique, Allopurinol, Baclofene, Benzbromarone, Buprenorphine, Celecoxib, Chloroquine, Codeine, Colchicine, Cyclobenzaprine, Diazepam, Diclofenac, Dihydrocodeine, Eletriptan, Esketamine, Etoricoxib, Febuxostat, Fentanyl, Frovatriptan, Gabapentine, Hydromorphone, Hydroxychloroquine, Ibuprofene, Indometacine, Ketamine, Ketoprofene, Leflunomide, Loperamide, Meloxicam, Meperidine, Methadone, Methocarbamol, Methotrexate, Methylnaltrexone, Morphine, Nabumetone, Nalbuphine, Naloxegol, Naloxone, Naproxene, Naratriptan, Nefopam, Nimesulide, Oxycodone, Paracetamol, Pethidine, Piribedil, Piroxicam, Poudre d'opium, Pregabaline, Ropinirole, Rotigotine, Sulindac, Sumatriptan, Tapentadol, Thiocolchicoside, Tianeptine, Tizanidine, Tramadol, Trimebutine, Zolmitriptan
 
-### Lot 6a — Neurologie (épilepsie, Parkinson, démences, vertiges) (41) — Parkinson fait (6a-1, 7.05), reste 6a-2
+### Lot 6a — Neurologie (épilepsie, Parkinson, démences, vertiges) (41) — Parkinson (6a-1, 7.05) et démences (6a-2, 7.15) faits ; restent épilepsie (6a-3), vertiges/antiémétiques (6a-4)
 
 Amantadine, Benserazide, Benztropine, Betahistine, Biperidene, Brivaracetam, Carbamazepine, Carbidopa, Cinnarizine, Dimenhydrinate, Divalproate de sodium, Entacapone, Flunarizine, Galantamine, Ginkgo biloba, Lacosamide, Levetiracetam, Levodopa, Meclozine, Memantine, Metopimazine, Opicapone, Orphenadrine, Oxcarbazepine, Perampanel, Phenobarbital, Phenytoine, Piracetam, Pramipexole, Primidone, Prochlorperazine, Rasagiline, Rivastigmine, Safinamide, Selegiline, Topiramate, Trihexyphenidyle, Tropatepine, Valproate, Valpromide, Zonisamide, Piribedil, Ropinirole, Rotigotine (venus du lot 5)
 
 ### Lot 6b — Psychotropes restants (BZD, antipsychotiques, antidépresseurs, hypnotiques) (56) — à faire
 
-Amisulpride, Amitriptyline, Amoxapine, Asenapine, Bromazepam, Bupropion, Buspirone, Chlordiazepoxide, Chlorpromazine, Clobazam, Clonazepam, Clorazepate, Clotiazepam, Daridorexant, Desipramine, Desvenlafaxine, Diphenhydramine, Donépézil, Dosulepine, Doxepine, Doxylamine, Estazolam, Flupentixol, Fluphenazine, Fluvoxamine, Hydroxyzine, Imipramine, Iproniazide, Levomepromazine, Loprazolam, Lormetazepam, Loxapine, Maprotiline, Mélatonine, Meprobamate, Midazolam, Millepertuis, Moclobemide, Nicotine, Nitrazepam, Nordazepam, Nortriptyline, Paliperidone, Perphenazine, Pimavansérine, Pimozide, Pipamperone, Pipotiazine, Prazepam, Propericiazine, Sulpiride, Thioridazine, Trifluoperazine, Trimipramine, Zaleplon, Zuclopenthixol, Diazepam, Esketamine, Tianeptine (venus du lot 5)
+Amisulpride, Amitriptyline, Amoxapine, Asenapine, Bromazepam, Bupropion, Buspirone, Chlordiazepoxide, Chlorpromazine, Clobazam, Clonazepam, Clorazepate, Clotiazepam, Daridorexant, Desipramine, Desvenlafaxine, Diphenhydramine, Dosulepine, Doxepine, Doxylamine, Estazolam, Flupentixol, Fluphenazine, Fluvoxamine, Hydroxyzine, Imipramine, Iproniazide, Levomepromazine, Loprazolam, Lormetazepam, Loxapine, Maprotiline, Mélatonine, Meprobamate, Midazolam, Millepertuis, Moclobemide, Nicotine, Nitrazepam, Nordazepam, Nortriptyline, Paliperidone, Perphenazine, Pimavansérine, Pimozide, Pipamperone, Pipotiazine, Prazepam, Propericiazine, Sulpiride, Thioridazine, Trifluoperazine, Trimipramine, Zaleplon, Zuclopenthixol, Diazepam, Esketamine, Tianeptine (venus du lot 5)
 
 ### Lot 7 — Digestif (40) — à faire
 

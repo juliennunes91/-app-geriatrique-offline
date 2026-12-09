@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 09/12/2026 — **version 7.05**, `BUILD_ID` `20261209-indications-parkinson`,
-cache `geriaassist-v206`.*
+*Dernière mise à jour : 09/12/2026 — **version 7.15**, `BUILD_ID` `20261209-indications-demences`,
+cache `geriaassist-v207`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -99,6 +99,8 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 
 ## 4. Historique des livraisons (récent → ancien)
 
+- **7.15** (09/12) — Avis pharma, lot 6a-2 : démences, 6 fiches (NICE NG97, NG71 1.5, START p. 35, STOPP p. 20) ;
+  avis HAS 2016 (SMR insuffisant) en note. Suivant : lot 6a-3 (épilepsie), puis 6a-4 (vertiges, antiémétiques).
 - **7.05** (09/12) — Avis pharma, lot 6a-1 : Parkinson, 16 fiches. HAS 2016 (PDF transmis) mis à jour par NICE
   NG71 2017 et DGN 2024 : lévodopa 1re, adjuvants des fluctuations 2e, amantadine 3e (dyskinésies) et « éviter »
   en monothérapie, anticholinergiques « éviter ». Suivant : lot 6a-2 (démences, épilepsie, vertiges).

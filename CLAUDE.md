@@ -239,6 +239,12 @@ bensérazide) ; RCP découpé en `parkinson_debut` (agoniste / IMAO-B sans rang)
 anticholinergiques `PARK_ANTICHOL` (HAS 3e + « éviter » DGN/NICE) et `STOPP_ANTICHOL_NL` (p. 21). EAN 2025 en note
 (`NOTE_EAN`), non publiée. Sans fiche : benztropine, orphénadrine.
 
+**Lot 6a-2 — démences (7.15)** : 6 fiches. `NICE_NG97_2018` (1.5) + START p. 35 : IAChE 1re (`IACHE_ALZ`), mémantine 2e
+dans la forme modérée ; DCL et démence parkinsonienne (NG71 1.5) en hors AMM sauf rivastigmine gélules (AMM PDD).
+`HAS_CT_ALZHEIMER_2016` (SMR insuffisant) en **note** (`NOTE_HAS_ALZ`), jamais en « éviter ». Nootropiques :
+`NOOTROPE_DEMENCE` (STOPP p. 20) sur une indication hors AMM « démence ». La clé d'une fiche est la DCI **exacte** de
+`MASTER_DB` (« Donépézil », accentué).
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour

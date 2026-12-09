@@ -5212,6 +5212,24 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.strictEqual(cmp('Biperidene', 'parkinsonisme_neuroleptiques', '1').niveau, 'eviter');
         assert.ok(IDB.SOURCES.HAS_PARKINSON_2016 && IDB.SOURCES.NICE_NG71_2017 && IDB.SOURCES.DGN_PARKINSON_2024);
     });
+    test('Démences (7.15) : NICE NG97, NICE NG71 1.5, START p. 35, STOPP p. 20 ; avis HAS 2016 en note', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
+        ['Donépézil', 'Galantamine', 'Rivastigmine'].forEach(d => {
+            assert.strictEqual(cmp(d, 'alzheimer', '1').niveau, 'conforme', d);
+            assert.ok(/plus de place/.test(ind(d, 'alzheimer').note), d + ' : avis HAS 2016 dit en note');
+        });
+        // Mémantine : après les IAChE dans la forme modérée ; galantamine après donépézil/rivastigmine dans la DCL.
+        assert.strictEqual(cmp('Memantine', 'alzheimer', '1').niveau, 'avant');
+        assert.strictEqual(cmp('Galantamine', 'dcl', '1').niveau, 'avant');
+        assert.strictEqual(cmp('Rivastigmine', 'dcl', '1').niveau, 'conforme');
+        assert.strictEqual(ind('Rivastigmine', 'demence_parkinson').statut, 'amm');
+        assert.strictEqual(ind('Donépézil', 'dcl').statut, 'hors_amm');
+        // Nootropiques prescrits pour une démence : à éviter (STOPP p. 20), hors de leur AMM.
+        ['Ginkgo biloba', 'Piracetam'].forEach(d =>
+            assert.strictEqual(cmp(d, 'demence', '1').niveau, 'eviter', d));
+        assert.ok(IDB.SOURCES.NICE_NG97_2018 && IDB.SOURCES.HAS_CT_ALZHEIMER_2016);
+    });
 })();
 
 // ============================================================================
