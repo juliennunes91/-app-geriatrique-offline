@@ -5163,6 +5163,35 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         // Sans spécialité française : pas de fiche.
         assert.ok(!IDB.indicationsDe('Cyclobenzaprine'));
     });
+    test('Opioïdes, migraine, douleur neuropathique (6.95) : RCP, START/STOPP, SFEMC 2021, SFETD 2020', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
+        // Opioïdes forts : 3e palier (START p. 41), pas en 1re ligne ; hydromorphone après un autre opioïde fort.
+        ['Morphine', 'Oxycodone'].forEach(d => {
+            assert.strictEqual(cmp(d, 'douleur_intense', '1').niveau, 'avant', d);
+            assert.strictEqual(cmp(d, 'douleur_intense', '3').niveau, 'conforme', d);
+        });
+        assert.strictEqual(cmp('Fentanyl', 'douleur_chronique', '2').niveau, 'avant');
+        assert.strictEqual(cmp('Hydromorphone', 'douleur_cancereuse', '1').niveau, 'avant');
+        assert.strictEqual(cmp('Codeine', 'douleur_aigue', '1').niveau, 'avant');
+        assert.strictEqual(cmp('Naloxegol', 'constipation_opioides', '1').niveau, 'avant');
+        assert.strictEqual(cmp('Methadone', 'substitution', '1'), null);
+        // Douleur neuropathique : gabapentine, IRSN, tricycliques 1re ; prégabaline et tramadol 2e.
+        assert.strictEqual(cmp('Gabapentine', 'douleur_neuro', '1').niveau, 'conforme');
+        assert.strictEqual(cmp('Duloxetine', 'douleur_neuro_diab', '1').niveau, 'conforme');
+        assert.strictEqual(cmp('Clomipramine', 'douleur_neuro', '1').niveau, 'conforme');
+        assert.strictEqual(ind('Venlafaxine', 'douleur_neuro').statut, 'hors_amm');
+        assert.strictEqual(cmp('Pregabaline', 'douleur_neuro', '1').niveau, 'avant');
+        assert.strictEqual(cmp('Tramadol', 'douleur_moderee_severe', '1').niveau, 'avant');
+        assert.deepStrictEqual(IDB.deduireDepuisPrecisions('Pregabaline', { indication_gaba: 'tag_apres_echec' }), { indication: 'tag' });
+        assert.deepStrictEqual(IDB.deduireDepuisPrecisions('Gabapentine', { indication_gaba: 'neuropathique' }), { indication: 'douleur_neuro' });
+        // Triptans : 1re dans la crise modérée à sévère (SFEMC Rt7b), « éviter » après 65 ans quand le
+        // RCP ne le recommande pas ; le zolmitriptan (« non établi ») n'a pas de ligne « éviter ».
+        ['Sumatriptan', 'Naratriptan', 'Eletriptan', 'Frovatriptan'].forEach(d =>
+            assert.strictEqual(cmp(d, 'crise_migraine', '1').niveau, 'eviter', d));
+        assert.strictEqual(cmp('Zolmitriptan', 'crise_migraine', '1').niveau, 'conforme');
+        assert.ok(IDB.SOURCES.SFEMC_MIGRAINE_2021 && IDB.SOURCES.SFETD_DN_2020);
+    });
 })();
 
 // ============================================================================

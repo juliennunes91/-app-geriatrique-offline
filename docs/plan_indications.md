@@ -85,27 +85,39 @@ sans redemander le domaine.
   p. 41 (avant l'opioïde fort). Néfopam : « déconseillé chez le sujet âgé » (RCP 4.4) en « éviter ».
   Méthocarbamol 2e (RCP), tizanidine en AAC 2e. **Sans fiche** : cyclobenzaprine (aucune spécialité française).
   Reportés au lot 5b : diazépam, gabapentine, prégabaline, tianeptine.
+- **Lot 5b — opioïdes, migraine, douleur neuropathique** (6.95) : 25 fiches. Opioïdes forts (morphine,
+  oxycodone, fentanyl transdermique, buprénorphine antalgique) au 3e rang (START p. 41) ; STOPP p. 17, 25, 26
+  en note. Hydromorphone et méthadone antalgique au 2e rang de leur RCP (après un autre opioïde fort) ;
+  codéine, opium (Izalgi) 2e (RCP, après le palier 1) ; naloxégol, méthylnaltrexone 2e (après laxatif).
+  Kétamine : DN réfractaire et palliatif 2e (RCP). SFETD 2020 (version courte) : gabapentine, IRSN
+  (duloxétine ; venlafaxine hors AMM), tricycliques 1re ; prégabaline, tramadol 2e ; opioïdes forts 3e ; sujet
+  âgé (p. 10) en ligne non hiérarchisée. SFEMC 2021 : triptan 1re dans la crise modérée à sévère (Rt7b) ;
+  sumatriptan, naratriptan, élétriptan, frovatriptan « éviter » > 65 ans (RCP 4.2) ; zolmitriptan en note
+  (« non établi »). Tapentadol : forme LI seule relue (Palexia, ANSM 2020). Péthidine et méperidine : même
+  RCP. Sans place : nalbuphine, naloxone, dihydrocodéine, méthadone et buprénorphine de substitution.
+  **Déplacés** : diazépam, tianeptine, eskétamine → lot 6b ; piribédil, ropinirole, rotigotine → lot 6a ;
+  lopéramide, trimébutine → lot 7.
 
 ## À faire (373 molécules, dans cet ordre)
 
 Répartition proposée automatiquement à partir du libellé de classe, puis corrigée à la main :
 une molécule mal rangée se déplace sans cérémonie (le noter ici).
 
-### Lot 5 — Douleur, goutte, migraine, rhumatologie (62) — 5a fait (6.85), 5b à faire (opioïdes, migraine, douleur neuropathique, divers)
+### Lot 5 — Douleur, goutte, migraine, rhumatologie (62) — fait (5a 6.85, 5b 6.95)
 
 Aceclofenac, Acide tiaprofenique, Allopurinol, Baclofene, Benzbromarone, Buprenorphine, Celecoxib, Chloroquine, Codeine, Colchicine, Cyclobenzaprine, Diazepam, Diclofenac, Dihydrocodeine, Eletriptan, Esketamine, Etoricoxib, Febuxostat, Fentanyl, Frovatriptan, Gabapentine, Hydromorphone, Hydroxychloroquine, Ibuprofene, Indometacine, Ketamine, Ketoprofene, Leflunomide, Loperamide, Meloxicam, Meperidine, Methadone, Methocarbamol, Methotrexate, Methylnaltrexone, Morphine, Nabumetone, Nalbuphine, Naloxegol, Naloxone, Naproxene, Naratriptan, Nefopam, Nimesulide, Oxycodone, Paracetamol, Pethidine, Piribedil, Piroxicam, Poudre d'opium, Pregabaline, Ropinirole, Rotigotine, Sulindac, Sumatriptan, Tapentadol, Thiocolchicoside, Tianeptine, Tizanidine, Tramadol, Trimebutine, Zolmitriptan
 
 ### Lot 6a — Neurologie (épilepsie, Parkinson, démences, vertiges) (41) — à faire
 
-Amantadine, Benserazide, Benztropine, Betahistine, Biperidene, Brivaracetam, Carbamazepine, Carbidopa, Cinnarizine, Dimenhydrinate, Divalproate de sodium, Entacapone, Flunarizine, Galantamine, Ginkgo biloba, Lacosamide, Levetiracetam, Levodopa, Meclozine, Memantine, Metopimazine, Opicapone, Orphenadrine, Oxcarbazepine, Perampanel, Phenobarbital, Phenytoine, Piracetam, Pramipexole, Primidone, Prochlorperazine, Rasagiline, Rivastigmine, Safinamide, Selegiline, Topiramate, Trihexyphenidyle, Tropatepine, Valproate, Valpromide, Zonisamide
+Amantadine, Benserazide, Benztropine, Betahistine, Biperidene, Brivaracetam, Carbamazepine, Carbidopa, Cinnarizine, Dimenhydrinate, Divalproate de sodium, Entacapone, Flunarizine, Galantamine, Ginkgo biloba, Lacosamide, Levetiracetam, Levodopa, Meclozine, Memantine, Metopimazine, Opicapone, Orphenadrine, Oxcarbazepine, Perampanel, Phenobarbital, Phenytoine, Piracetam, Pramipexole, Primidone, Prochlorperazine, Rasagiline, Rivastigmine, Safinamide, Selegiline, Topiramate, Trihexyphenidyle, Tropatepine, Valproate, Valpromide, Zonisamide, Piribedil, Ropinirole, Rotigotine (venus du lot 5)
 
 ### Lot 6b — Psychotropes restants (BZD, antipsychotiques, antidépresseurs, hypnotiques) (56) — à faire
 
-Amisulpride, Amitriptyline, Amoxapine, Asenapine, Bromazepam, Bupropion, Buspirone, Chlordiazepoxide, Chlorpromazine, Clobazam, Clonazepam, Clorazepate, Clotiazepam, Daridorexant, Desipramine, Desvenlafaxine, Diphenhydramine, Donépézil, Dosulepine, Doxepine, Doxylamine, Estazolam, Flupentixol, Fluphenazine, Fluvoxamine, Hydroxyzine, Imipramine, Iproniazide, Levomepromazine, Loprazolam, Lormetazepam, Loxapine, Maprotiline, Mélatonine, Meprobamate, Midazolam, Millepertuis, Moclobemide, Nicotine, Nitrazepam, Nordazepam, Nortriptyline, Paliperidone, Perphenazine, Pimavansérine, Pimozide, Pipamperone, Pipotiazine, Prazepam, Propericiazine, Sulpiride, Thioridazine, Trifluoperazine, Trimipramine, Zaleplon, Zuclopenthixol
+Amisulpride, Amitriptyline, Amoxapine, Asenapine, Bromazepam, Bupropion, Buspirone, Chlordiazepoxide, Chlorpromazine, Clobazam, Clonazepam, Clorazepate, Clotiazepam, Daridorexant, Desipramine, Desvenlafaxine, Diphenhydramine, Donépézil, Dosulepine, Doxepine, Doxylamine, Estazolam, Flupentixol, Fluphenazine, Fluvoxamine, Hydroxyzine, Imipramine, Iproniazide, Levomepromazine, Loprazolam, Lormetazepam, Loxapine, Maprotiline, Mélatonine, Meprobamate, Midazolam, Millepertuis, Moclobemide, Nicotine, Nitrazepam, Nordazepam, Nortriptyline, Paliperidone, Perphenazine, Pimavansérine, Pimozide, Pipamperone, Pipotiazine, Prazepam, Propericiazine, Sulpiride, Thioridazine, Trifluoperazine, Trimipramine, Zaleplon, Zuclopenthixol, Diazepam, Esketamine, Tianeptine (venus du lot 5)
 
 ### Lot 7 — Digestif (40) — à faire
 
-Alginate de sodium / bicarbonate, Alverine, Ambrisentan, Anetholtrithione, Aprepitant, Bisacodyl, Carbonate de calcium, Casopitant, Cimetidine, Clidinium, Dicyclomine, Domperidone, Esomeprazole, Famotidine, Flavoxate, Fosaprepitant, Ispaghul, Lactitol, Lactulose, Lansoprazole, Macrogol, Mebeverine, Metoclopramide, Omeprazole, Ondansetron, Pantoprazole, Paraffine, Phloroglucinol, Phosphate d'aluminium, Pidolate de calcium, Propantheline, Rabeprazole, Ranitidine, Rifaximine, Scopolamine, Sennosides, Sorbitol, Sterculia, Sucralfate, Tiemonium
+Alginate de sodium / bicarbonate, Alverine, Ambrisentan, Anetholtrithione, Aprepitant, Bisacodyl, Carbonate de calcium, Casopitant, Cimetidine, Clidinium, Dicyclomine, Domperidone, Esomeprazole, Famotidine, Flavoxate, Fosaprepitant, Ispaghul, Lactitol, Lactulose, Lansoprazole, Macrogol, Mebeverine, Metoclopramide, Omeprazole, Ondansetron, Pantoprazole, Paraffine, Phloroglucinol, Phosphate d'aluminium, Pidolate de calcium, Propantheline, Rabeprazole, Ranitidine, Rifaximine, Scopolamine, Sennosides, Sorbitol, Sterculia, Sucralfate, Tiemonium, Loperamide, Trimebutine (venus du lot 5)
 
 ### Lot 8 — Respiratoire et allergie (40) — à faire
 

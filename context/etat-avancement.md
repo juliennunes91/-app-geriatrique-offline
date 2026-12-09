@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 09/12/2026 — **version 6.85**, `BUILD_ID` `20261209-indications-goutte-rhumato`,
-cache `geriaassist-v204`.*
+*Dernière mise à jour : 09/12/2026 — **version 6.95**, `BUILD_ID` `20261209-indications-opioides-migraine`,
+cache `geriaassist-v205`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -99,6 +99,12 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 
 ## 4. Historique des livraisons (récent → ancien)
 
+- **6.95** (09/12) — Avis pharma, lot 5b : opioïdes (RCP, START p. 41 opioïde fort en 3e, STOPP p. 17/25/26
+  en note), migraine (SFEMC 2021 : triptan 1re ; « éviter » > 65 ans tiré du RCP de 4 triptans), douleur
+  neuropathique (SFETD 2020, version courte : gabapentine/IRSN/tricycliques 1re, prégabaline et tramadol 2e,
+  opioïdes forts 3e ; sujet âgé p. 10 en ligne non hiérarchisée). 25 fiches + lignes DN de duloxétine,
+  clomipramine, venlafaxine (hors AMM). Lot 5 terminé ; diazépam/tianeptine/eskétamine → 6b, piribédil/
+  ropinirole/rotigotine → 6a, lopéramide/trimébutine → 7. Suite : lot 6a.
 - **6.85** (09/12) — Avis pharma, lot 5a : goutte (ACR 2020), PR (EULAR 2022), lupus (EULAR 2023), AINS (RCP,
   STOPP p. 16), myorelaxants, paracétamol, néfopam. 28 fiches ; cyclobenzaprine sans fiche. Suite : lot 5b
   (opioïdes, migraine, douleur neuropathique, divers).

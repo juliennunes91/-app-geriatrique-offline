@@ -216,3 +216,10 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   (colchicine seule au long cours, AINS au long cours dans l'arthrose), l'indication est découpée pour que
   « éviter » ne porte pas sur l'usage recommandé (prophylaxie à l'instauration, poussée de courte durée).
   Un déconseil du RCP lui-même chez le sujet âgé (néfopam, 4.4) vaut ligne « éviter » de source RCP.
+- **09/12/2026** — Lot 5b (6.95) : un RCP qui dit « non recommandé après 65 ans » (sumatriptan, naratriptan,
+  élétriptan, frovatriptan, 4.2) vaut une ligne « éviter » ; « sécurité non établie » seul (zolmitriptan) reste
+  en note. Quand une recommandation donne un rang général et un autre pour le sujet âgé (prégabaline,
+  tricycliques dans la DN), le rang général est gardé et la place du sujet âgé passe en ligne non hiérarchisée :
+  deux rangs d'une même source fabriqueraient une « divergence ». L'opioïde fort est au 3e rang (START p. 41 :
+  après paracétamol, AINS et opioïdes faibles) ; hydromorphone et méthadone antalgique au 2e de leur RCP
+  (après un autre opioïde fort).

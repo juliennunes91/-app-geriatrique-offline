@@ -36,6 +36,7 @@
  * Lot 4a (6.65) : diabète de type 2 (HAS 2024, R.58-R.105 ; STOPP p. 15 sulfamides à longue durée d'action).
  * Lot 4b (6.75) : thyroïde (HAS 2022 hypo- et hyperthyroïdies), corticoïdes (STOPP p. 17, 22), THM (HAS 2025), endocrinologie.
  * Lot 5a (6.85) : goutte (ACR 2020), polyarthrite rhumatoïde (EULAR 2022), lupus (EULAR 2023), AINS (RCP, STOPP p. 16), myorelaxants.
+ * Lot 5b (6.95) : opioïdes (RCP, START p. 41, STOPP p. 17, 25, 26), migraine (SFEMC 2021), douleur neuropathique (SFETD 2020).
  * ============================================================================ */
 (function (root) {
     'use strict';
@@ -150,6 +151,16 @@
             court: 'ANSM — accès compassionnel tizanidine',
             ref: 'ANSM, tableau des accès dérogatoires : Sirdalud (tizanidine), AAC en cours, mise à jour du 07/02/2025',
             lecture: 'texte intégral'
+        },
+        SFEMC_MIGRAINE_2021: {
+            court: 'SFEMC 2021 (migraine)',
+            ref: 'Ducros A, de Gaalon S, Roos C et al. Revised guidelines of the French headache society for the diagnosis and management of migraine in adults. Part 2: Pharmacological treatment. Rev Neurol 2021;177:734-752 (doi 10.1016/j.neurol.2021.07.006) — recommandations citées par leur numéro (Rt), tableau 2 p. 737',
+            lecture: 'texte intégral'
+        },
+        SFETD_DN_2020: {
+            court: 'SFETD 2020 (douleur neuropathique)',
+            ref: 'Moisset X, Bouhassira D, Attal N et al. Traitements pharmacologiques et non pharmacologiques de la douleur neuropathique : une synthèse des recommandations françaises. Douleur analg. 2020 (doi 10.3166/dea-2020-0113), version courte en français — tableau 1, p. 3-10',
+            lecture: 'texte intégral de la version courte (la version longue, Rev Neurol 2020;176:325, non lue)'
         },
         ANSM_AAC_TRAZODONE: {
             court: 'ANSM — accès compassionnel trazodone',
@@ -374,6 +385,17 @@
     const AINS_ABARTICULAIRE = { id: 'abarticulaire_rachis', libelle: 'Poussées aiguës de rhumatismes abarticulaires (tendinites, bursites…), lombalgies, radiculalgies : traitement de courte durée', statut: 'amm', lignes: [] };
     const NOTE_COX2 = 'La décision de prescrire un inhibiteur sélectif de la COX-2 repose sur l\'évaluation des risques propres au patient (rubrique 4.1). ' + NOTE_AINS;
 
+    // Opioïdes, migraine, douleur neuropathique (lot 5b, 6.95) — RCP, carnet STOPP/START (p. 17, 25, 26, 41),
+    // SFEMC 2021 (migraine), SFETD 2020 (douleur neuropathique, version courte).
+    const MIG = 'SFEMC_MIGRAINE_2021', DN = 'SFETD_DN_2020';
+    const START_OPIO_FORT = L(3, 'Douleur non arthrosique modérée à sévère', SS, 'p. 41', 'START : opioïde fort (oxycodone, morphine, fentanyl, buprénorphine, hydromorphone) si le paracétamol, les AINS et les opioïdes faibles sont inefficaces.');
+    const DN_OPIO_FORT = L(3, 'Douleur neuropathique', DN, 'tableau 1, p. 7', 'Opioïdes forts (morphine, oxycodone LP) en 3e intention, seulement en l\'absence d\'alternative, sans dépasser 150 mg/j d\'équivalent morphine.');
+    const NOTE_OPIO = 'STOPP p. 26 : opioïde à longue durée d\'action en 1re intention pour une douleur légère, en traitement de fond sans laxatif, ou sans opioïde à action immédiate ; p. 17 : au long cours dans l\'arthrose (manque d\'efficacité) ; p. 25 : chutes récurrentes. START p. 41 : laxatif sous opioïde au long cours. Ce terrain est jugé par l\'analyse, pas par la grille.';
+    const TRIPTAN_CRISE = L(1, 'Crise de migraine modérée à sévère', MIG, 'Rt7b, tableau 2 p. 737', 'Triptan d\'emblée dans la crise modérée à sévère ; dans la crise légère, AINS d\'abord, triptan s\'il est insuffisant au bout d\'une heure (Rt7). Contre-indiqué en cas de risque cardiovasculaire accru (coronaropathie, infarctus, artériopathie, AVC ou AIT, HTA non contrôlée). Traitements de crise ≤ 8 jours par mois (Rt4).');
+    const NOTE_TRIPTAN = 'Résistance aux triptans retenue seulement après échec d\'au moins deux triptans (SFEMC Rt14b) ; les opioïdes sont à éviter dans la migraine (Rt8).';
+    const TRIPTAN_SA = (nom, texte) => EVITER('> 65 ans', 'RCP', 'rubrique 4.2 (' + nom + ')', texte);
+    const NOTE_DN_SA = 'Chez le sujet âgé (accord d\'experts, SFETD p. 10) : gabapentinoïdes, emplâtres de lidocaïne et duloxétine en 1re intention, tricycliques en 2e.';
+
     const MEDICAMENTS = {
         // ---------------------------------------------------------------- ISRS
         'Sertraline': {
@@ -469,7 +491,9 @@
                 { id: 'prevention_edm', libelle: 'Prévention des récidives des épisodes dépressifs majeurs', statut: 'amm', lignes: [] },
                 { id: 'tag', libelle: 'Trouble anxiété généralisée', statut: 'amm', lignes: [] },
                 { id: 'anxiete_sociale', libelle: 'Trouble anxiété sociale (phobie sociale)', statut: 'amm', lignes: [] },
-                { id: 'panique', libelle: 'Trouble panique, avec ou sans agoraphobie', statut: 'amm', lignes: [] }
+                { id: 'panique', libelle: 'Trouble panique, avec ou sans agoraphobie', statut: 'amm', lignes: [] },
+                { id: 'douleur_neuro', libelle: 'Douleur neuropathique', statut: 'hors_amm', note: 'Hors AMM en France (le RCP de la venlafaxine ne la cite pas).', lignes: [
+                    L(1, 'Douleur neuropathique', DN, 'tableau 1, p. 3-4', 'IRSN (duloxétine, venlafaxine) en 1re intention.')] }
             ]
         },
         'Duloxetine': {
@@ -477,7 +501,8 @@
             indications: [
                 { id: 'edm', libelle: 'Trouble dépressif majeur', statut: 'amm', lignes: [EDM_SA_IRSN, EDM_TNC_IRSN],
                   note: 'Pas de duloxétine si DFG < 30 ml/min (item 35) ni en insuffisance hépatique (item 38).' },
-                { id: 'douleur_neuro_diab', libelle: 'Douleur neuropathique diabétique périphérique', statut: 'amm', lignes: [] },
+                { id: 'douleur_neuro_diab', libelle: 'Douleur neuropathique diabétique périphérique', statut: 'amm', note: NOTE_DN_SA, lignes: [
+                    L(1, 'Douleur neuropathique', DN, 'tableau 1, p. 3-4, 10', 'IRSN (duloxétine, venlafaxine) en 1re intention ; chez le sujet âgé aussi (accord d\'experts, p. 10).')] },
                 { id: 'tag', libelle: 'Trouble d\'anxiété généralisée', statut: 'amm', lignes: [] }
             ]
         },
@@ -522,7 +547,9 @@
                 { id: 'toc', libelle: 'Troubles obsessionnels compulsifs', statut: 'amm', lignes: [] },
                 { id: 'panique', libelle: 'Prévention des attaques de panique avec ou sans agoraphobie', statut: 'amm', lignes: [] },
                 { id: 'depression_schizo', libelle: 'États dépressifs des schizophrénies, en association à un neuroleptique', statut: 'amm', lignes: [] },
-                { id: 'douleur_neuro', libelle: 'Douleurs neuropathiques de l\'adulte', statut: 'amm', precision: { indication_tca: 'douleur' }, lignes: [] }
+                { id: 'douleur_neuro', libelle: 'Douleurs neuropathiques de l\'adulte', statut: 'amm', precision: { indication_tca: 'douleur' }, lignes: [
+                    L(1, 'Douleur neuropathique', DN, 'tableau 1, p. 3-4', 'Tricycliques en 1re intention, comme la gabapentine et les IRSN.'),
+                    L(null, SA, DN, 'p. 3 et 10', 'Chez le sujet âgé, tricycliques en 2e intention (accord d\'experts) ; non recommandés après 70 ans aux doses étudiées (p. 3).')] }
             ]
         },
         // ------------------------------------------------------ Antipsychotiques
@@ -2121,6 +2148,182 @@
             rcp: BDPM('65617572'),
             indications: [
                 { id: 'contractures_rachis', libelle: 'Traitement d\'appoint des contractures musculaires douloureuses en pathologie rachidienne aiguë (à partir de 16 ans)', statut: 'amm', lignes: [] }
+            ]
+        },
+        // ------------------------------------------------ Lot 5b : opioïdes
+        'Morphine': {
+            rcp: BDPM('60696651'),
+            indications: [
+                { id: 'douleur_intense', libelle: 'Douleurs persistantes intenses ou rebelles aux autres analgésiques, en particulier d\'origine cancéreuse', statut: 'amm', note: NOTE_OPIO + ' Formes injectables : réduire de moitié la posologie initiale chez le sujet âgé (RCP de la morphine injectable, 4.4).', lignes: [START_OPIO_FORT, DN_OPIO_FORT] }
+            ]
+        },
+        'Oxycodone': {
+            rcp: BDPM('61287223'),
+            indications: [
+                { id: 'douleur_intense', libelle: 'Douleurs sévères qui ne peuvent être correctement traitées que par des opioïdes forts, en particulier d\'origine cancéreuse', statut: 'amm', note: NOTE_OPIO, lignes: [START_OPIO_FORT, DN_OPIO_FORT] }
+            ]
+        },
+        'Fentanyl': {
+            rcp: BDPM('65409532'),
+            indications: [
+                { id: 'douleur_chronique', libelle: 'Douleurs chroniques sévères nécessitant une administration continue au long cours d\'opioïdes (dispositif transdermique)', statut: 'amm', note: NOTE_OPIO + ' Les formes transmuqueuses (accès douloureux paroxystiques du patient cancéreux) n\'ont pas été relues.', lignes: [START_OPIO_FORT] }
+            ]
+        },
+        'Hydromorphone': {
+            rcp: BDPM('66598776'),
+            indications: [
+                { id: 'douleur_cancereuse', libelle: 'Douleurs intenses d\'origine cancéreuse, en cas de résistance ou d\'intolérance aux opioïdes forts', statut: 'amm', note: 'START p. 41 la cite parmi les opioïdes forts ; le RCP français la réserve à l\'échec ou à l\'intolérance d\'un autre opioïde fort. ' + NOTE_OPIO, lignes: [
+                    L(2, 'Douleur cancéreuse intense', 'RCP', 'rubrique 4.1 (Sophidone LP)', 'Après résistance ou intolérance à un autre opioïde fort.')] }
+            ]
+        },
+        'Methadone': {
+            rcp: BDPM('64699513'),
+            indications: [
+                { id: 'douleur_cancereuse', libelle: 'Douleurs d\'origine cancéreuse modérées à sévères, non soulagées par d\'autres opioïdes de palier 3', statut: 'amm', note: 'Spécialité signalée « bientôt indisponible » dans la BDPM. Allongement du QT et demi-vie longue : titration en milieu spécialisé. ' + NOTE_OPIO, lignes: [
+                    L(2, 'Douleur cancéreuse', 'RCP', 'rubrique 4.1 (Zoryon)', 'Après un autre opioïde de palier 3 insuffisant.')] },
+                { id: 'substitution', libelle: 'Traitement substitutif des pharmacodépendances majeures aux opioïdes, dans une prise en charge médicale, sociale et psychologique', statut: 'amm', rcp: BDPM('61144346'), lignes: [] }
+            ]
+        },
+        'Buprenorphine': {
+            rcp: BDPM('60549391'),
+            indications: [
+                { id: 'douleur_intense', libelle: 'Douleurs intenses, notamment postopératoires et néoplasiques (forme antalgique sublinguale ou injectable)', statut: 'amm', note: NOTE_OPIO, lignes: [START_OPIO_FORT] },
+                { id: 'substitution', libelle: 'Traitement substitutif de la pharmacodépendance aux opioïdes, dans une thérapeutique globale (adultes et adolescents de plus de 15 ans)', statut: 'amm', rcp: BDPM('63025935'), lignes: [] }
+            ]
+        },
+        'Tramadol': {
+            rcp: BDPM('64395332'),
+            indications: [
+                { id: 'douleur_moderee_severe', libelle: 'Douleurs modérées à sévères', statut: 'amm', note: NOTE_OPIO + ' ' + NOTE_DN_SA, lignes: [
+                    L(2, 'Douleur neuropathique', DN, 'tableau 1, p. 4 et 7', 'Tramadol (forme LP) en 2e intention.')] }
+            ]
+        },
+        'Tapentadol': {
+            rcp: 'https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0350758.htm',
+            indications: [
+                { id: 'douleur_aigue', libelle: 'Douleurs aiguës modérées à sévères de l\'adulte, qui ne peuvent être correctement traitées qu\'avec des antalgiques opioïdes (forme à libération immédiate)', statut: 'amm', note: 'RCP de Palexia relu (ANSM, mise à jour du 21/02/2020) ; l\'indication de la forme LP n\'a pas été relue. ' + NOTE_OPIO, lignes: [] }
+            ]
+        },
+        'Codeine': {
+            rcp: BDPM('60904643'),
+            indications: [
+                { id: 'douleur_aigue', libelle: 'Douleurs aiguës d\'intensité modérée ne répondant pas au paracétamol ou à l\'ibuprofène seul (association paracétamol-codéine)', statut: 'amm', note: 'Migraine : opioïdes à éviter (SFEMC Rt8). STOPP p. 25 : opiacé chez le chuteur.', lignes: [
+                    L(2, 'Douleur aiguë modérée', 'RCP', 'rubrique 4.1 (Codoliprane)', 'Quand le paracétamol ou l\'ibuprofène seul ne suffit pas.')] }
+            ]
+        },
+        'Dihydrocodeine': {
+            rcp: BDPM('67482372'),
+            indications: [
+                { id: 'douleur_moderee', libelle: 'Douleurs d\'intensité modérée (adulte et adolescent de 15 ans et plus)', statut: 'amm', note: 'STOPP p. 25 : opiacé chez le chuteur.', lignes: [] }
+            ]
+        },
+        'Poudre d\'opium': {
+            rcp: BDPM('67613291'),
+            indications: [
+                { id: 'douleur_aigue', libelle: 'Douleur aiguë d\'intensité modérée à intense, ou ne répondant pas aux antalgiques de palier 1 utilisés seuls (association paracétamol-opium)', statut: 'amm', note: 'STOPP p. 25 : opiacé chez le chuteur.', lignes: [
+                    L(2, 'Douleur aiguë', 'RCP', 'rubrique 4.1 (Izalgi)', 'Quand un antalgique de palier 1 seul ne suffit pas.')] }
+            ]
+        },
+        'Nalbuphine': {
+            rcp: BDPM('61214830'),
+            indications: [
+                { id: 'douleur_intense', libelle: 'Douleurs intenses et/ou rebelles aux antalgiques de niveau plus faible (voie injectable)', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Pethidine': {
+            rcp: 'https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0159586.htm',
+            indications: [
+                { id: 'douleur_intense', libelle: 'Douleurs intenses et/ou rebelles aux antalgiques de niveau plus faible (voie injectable)', statut: 'amm', note: 'RCP 4.4 : prudence chez le sujet âgé (rétention urinaire), posologie réduite de moitié.', lignes: [] }
+            ]
+        },
+        'Meperidine': {
+            rcp: 'https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0159586.htm',
+            indications: [
+                { id: 'douleur_intense', libelle: 'Douleurs intenses et/ou rebelles aux antalgiques de niveau plus faible (péthidine injectable)', statut: 'amm', note: 'Méperidine = péthidine (Péthidine Renaudin). RCP 4.4 : prudence chez le sujet âgé (rétention urinaire), posologie réduite de moitié.', lignes: [] }
+            ]
+        },
+        'Ketamine': {
+            rcp: BDPM('62768665'),
+            indications: [
+                { id: 'anesthesie', libelle: 'Anesthésie générale (agent unique, inducteur ou potentialisateur) et obstétrique', statut: 'amm', lignes: [] },
+                { id: 'douleur_aigue', libelle: 'Analgésie de la douleur aiguë : adjuvant peropératoire, urgence (morphine inefficace ou non souhaitable), soins douloureux en soins intensifs ou palliatifs après échec des thérapeutiques habituelles', statut: 'amm', lignes: [] },
+                { id: 'douleur_neuro_refractaire', libelle: 'Douleurs neuropathiques réfractaires sévères, après échec des traitements recommandés', statut: 'amm', lignes: [
+                    L(2, 'Douleur neuropathique réfractaire', 'RCP', 'rubrique 4.1 (Kétamine Panpharma)', 'Après échec des traitements recommandés.')] },
+                { id: 'douleur_palliative', libelle: 'Douleurs rebelles en situation palliative avancée, en association à un opioïde insuffisant ou mal toléré', statut: 'amm', lignes: [
+                    L(2, 'Situation palliative avancée', 'RCP', 'rubrique 4.1 (Kétamine Panpharma)', 'En association, quand l\'opioïde est insuffisant ou mal toléré.')] }
+            ]
+        },
+        'Naloxone': {
+            rcp: BDPM('66883896'),
+            indications: [
+                { id: 'antagonisation', libelle: 'Dépression respiratoire postopératoire induite par les morphiniques, intoxication aiguë aux morphiniques, diagnostic différentiel des comas toxiques', statut: 'amm', note: 'Durée d\'action courte (environ 30 minutes par voie IV) : surveillance prolongée, réinjection possible ; sevrage brutal chez le patient dépendant.', lignes: [] }
+            ]
+        },
+        'Naloxegol': {
+            rcp: EMA('moventig'),
+            indications: [
+                { id: 'constipation_opioides', libelle: 'Constipation induite par les opioïdes, après réponse inadéquate aux laxatifs', statut: 'amm', lignes: [
+                    L(2, 'Constipation sous opioïde', 'RCP', 'rubrique 4.1 (Moventig)', 'Après réponse inadéquate au(x) laxatif(s) ; START p. 41 : un laxatif (lactulose, macrogol) d\'abord.')] }
+            ]
+        },
+        'Methylnaltrexone': {
+            rcp: EMA('relistor'),
+            indications: [
+                { id: 'constipation_opioides', libelle: 'Constipation induite par les opioïdes, lorsque la réponse aux laxatifs a été insuffisante', statut: 'amm', lignes: [
+                    L(2, 'Constipation sous opioïde', 'RCP', 'rubrique 4.1 (Relistor)', 'Après réponse insuffisante aux laxatifs.')] }
+            ]
+        },
+        // ------------------------------------------------ Lot 5b : douleur neuropathique, migraine
+        'Gabapentine': {
+            rcp: BDPM('62283270'),
+            indications: [
+                { id: 'douleur_neuro', libelle: 'Douleurs neuropathiques périphériques (neuropathie diabétique, névralgie post-zostérienne…)', statut: 'amm', precision: { indication_gaba: 'neuropathique' }, note: NOTE_DN_SA + ' STOPP p. 26 : gabapentinoïde en dehors d\'une douleur neuropathique.', lignes: [
+                    L(1, 'Douleur neuropathique', DN, 'tableau 1, p. 3-4, 6', 'Gabapentine en 1re intention, comme les IRSN et les tricycliques ; chez le sujet âgé aussi (accord d\'experts, p. 10).')] },
+                { id: 'epilepsie', libelle: 'Épilepsies partielles avec ou sans généralisation secondaire (association ; monothérapie dès 12 ans)', statut: 'amm', precision: { indication_gaba: 'epilepsie' }, lignes: [] }
+            ]
+        },
+        'Pregabaline': {
+            rcp: EMA('lyrica'),
+            indications: [
+                { id: 'douleur_neuro', libelle: 'Douleurs neuropathiques périphériques et centrales', statut: 'amm', precision: { indication_gaba: 'neuropathique' }, note: 'STOPP p. 26 : gabapentinoïde en dehors d\'une douleur neuropathique.', lignes: [
+                    L(2, 'Douleur neuropathique', DN, 'tableau 1, p. 4 et 8', 'Prégabaline en 2e intention dans le tableau (la discussion, p. 8, la place en 3e).'),
+                    L(null, SA, DN, 'p. 10 (accord d\'experts)', 'Chez le sujet âgé, les gabapentinoïdes sont retenus en 1re intention avec les emplâtres de lidocaïne et la duloxétine.')] },
+                { id: 'epilepsie', libelle: 'Crises épileptiques partielles, en association', statut: 'amm', precision: { indication_gaba: 'epilepsie' }, lignes: [] },
+                { id: 'tag', libelle: 'Trouble anxieux généralisé', statut: 'amm', precision: { indication_gaba: ['tag', 'tag_apres_echec'] }, note: 'Aucune place relue au texte intégral d\'une recommandation (la ligne NICE de l\'analyse vient d\'une source secondaire).', lignes: [] }
+            ]
+        },
+        'Sumatriptan': {
+            rcp: BDPM('64676030'),
+            indications: [
+                { id: 'crise_migraine', libelle: 'Crise de migraine avec ou sans aura', statut: 'amm', note: NOTE_TRIPTAN, lignes: [TRIPTAN_CRISE,
+                    TRIPTAN_SA('Imigrane', 'L\'utilisation après 65 ans n\'est pas recommandée.')] }
+            ]
+        },
+        'Naratriptan': {
+            rcp: BDPM('64876127'),
+            indications: [
+                { id: 'crise_migraine', libelle: 'Phase céphalalgique de la crise de migraine avec ou sans aura', statut: 'amm', note: NOTE_TRIPTAN, lignes: [TRIPTAN_CRISE,
+                    TRIPTAN_SA('naratriptan', 'Sécurité et efficacité non évaluées après 65 ans : utilisation non recommandée.')] }
+            ]
+        },
+        'Eletriptan': {
+            rcp: BDPM('64350636'),
+            indications: [
+                { id: 'crise_migraine', libelle: 'Phase céphalalgique de la crise de migraine avec ou sans aura', statut: 'amm', note: NOTE_TRIPTAN + ' RCP 4.4 : hausse tensionnelle plus marquée chez le sujet âgé.', lignes: [TRIPTAN_CRISE,
+                    TRIPTAN_SA('Relpax', 'Non évalué de façon systématique après 65 ans : non recommandé.')] }
+            ]
+        },
+        'Frovatriptan': {
+            rcp: BDPM('66901771'),
+            indications: [
+                { id: 'crise_migraine', libelle: 'Phase céphalalgique de la crise de migraine avec ou sans aura', statut: 'amm', note: NOTE_TRIPTAN, lignes: [TRIPTAN_CRISE,
+                    TRIPTAN_SA('frovatriptan', 'Données limitées après 65 ans : utilisation non recommandée.')] }
+            ]
+        },
+        'Zolmitriptan': {
+            rcp: BDPM('68232350'),
+            indications: [
+                { id: 'crise_migraine', libelle: 'Phase céphalalgique de la crise de migraine', statut: 'amm', note: NOTE_TRIPTAN + ' RCP 4.2 (Zomig) : sécurité et efficacité non établies après 65 ans (sans « non recommandé », d\'où l\'absence de ligne « éviter »).', lignes: [TRIPTAN_CRISE] }
             ]
         }
     };

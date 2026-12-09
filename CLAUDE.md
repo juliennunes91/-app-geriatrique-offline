@@ -223,6 +223,15 @@ porte que sur `arthrose_long_cours`. AAC : benzbromarone (Desuric, 3e), tizanidi
 « éviter » tiré du RCP (4.4, sujet âgé). Le test « médicament non renseigné » vise désormais la
 cyclobenzaprine (sans spécialité française), le paracétamol ayant sa fiche.
 
+**Lot 5b — opioïdes, migraine, douleur neuropathique (6.95)** : 25 fiches. `START_OPIO_FORT` (rang 3, START
+p. 41 : après paracétamol, AINS, opioïdes faibles) ; STOPP p. 17/25/26 dans `NOTE_OPIO`. Hydromorphone et
+méthadone antalgique au 2e rang de leur RCP. `SFETD_DN_2020` (version courte, texte intégral) : gabapentine,
+IRSN, tricycliques 1re, prégabaline et tramadol 2e, opioïdes forts 3e ; la place du sujet âgé (p. 10, accord
+d'experts) va en ligne **non hiérarchisée** — deux rangs d'une même source feraient une fausse divergence.
+`SFEMC_MIGRAINE_2021` : triptan 1re (Rt7b) ; « non recommandé après 65 ans » au RCP 4.2 → `TRIPTAN_SA`
+(« éviter ») pour sumatriptan, naratriptan, élétriptan, frovatriptan ; le zolmitriptan (« non établi ») en note.
+Prégabaline : indications reliées à `indication_gaba` (neuropathique / épilepsie / TAG).
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour
