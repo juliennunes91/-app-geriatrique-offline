@@ -276,6 +276,11 @@ relue) : constantes `ANTISEC_UGD` (IPP ou anti-H2 1re, p. 9), `IPP_HP`, `IPP_AIN
 (`AASLD_EASL_EH_2014` rec. 26, en ajout au lactulose). Pantoprazole : les indications du 20 mg portent leur `rcp`. Sans fiche :
 ranitidine (retirée).
 
+**Lot 7b-1 — laxatifs (7.85)** : 10 fiches. `LAX_OSMO` (START p. 30), `LAX_OPIO` (START p. 41), `LAX_FIBRES` (START p. 30) ;
+protocole de la constipation du carnet (p. 32, source `STOPP_START_2024`) : macrogol 1re, bisacodyl 2e en ajout. Paraffine :
+« éviter » Beers 2023 p. 2062. Macrogol : `precision: { indication_peg }` sur `constipation` / `preparation_colique` (Moviprep).
+Sterculia sous opioïde : START p. 41 en note seulement (alerte d'obstruction des mucilages, `SUP_LEST_02`).
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour

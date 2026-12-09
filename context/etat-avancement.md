@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 09/12/2026 — **version 7.75**, `BUILD_ID` `20261209-indications-antisecretoires`,
-cache `geriaassist-v213`.*
+*Dernière mise à jour : 09/12/2026 — **version 7.85**, `BUILD_ID` `20261209-indications-laxatifs`,
+cache `geriaassist-v214`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -99,6 +99,9 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 
 ## 4. Historique des livraisons (récent → ancien)
 
+- **7.85** (09/12) — Avis pharma, lot 7b-1 : laxatifs et lopéramide, 10 fiches (START p. 30 et 41, protocole de la
+  constipation du carnet p. 32, Beers 2023 p. 2062 pour la paraffine). Suivant : lot 7b-2 (antiémétiques, prokinétiques,
+  antispasmodiques, trimébutine).
 - **7.75** (09/12) — Avis pharma, lot 7a : IPP, anti-H2, sucralfate, alginate, phosphate d'aluminium, rifaximine, 11 fiches
   (HAS CT réévaluation des IPP 2020, START p. 30-31, STOPP p. 14 en note, AASLD/EASL 2014). Suivant : lot 7b (laxatifs,
   antiémétiques, antispasmodiques, antidiarrhéiques).

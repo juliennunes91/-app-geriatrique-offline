@@ -5301,6 +5301,19 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.strictEqual(ind('Midazolam', 'crise_comportementale_tnc').statut, 'hors_amm');
         assert.strictEqual(IDB.indicationsDe('Bromazepam').indications[0].lignes.length, 0);
     });
+    test('Laxatifs et lopéramide (7.85) : START p. 30 et 41, protocole p. 32, Beers 2023', () => {
+        const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
+        const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);
+        ['Macrogol', 'Lactulose', 'Lactitol'].forEach(d => assert.strictEqual(cmp(d, 'constipation', '1').niveau, 'conforme', d));
+        ['Macrogol', 'Lactulose'].forEach(d => assert.strictEqual(cmp(d, 'constipation_opioides', '1').niveau, 'conforme', d));
+        // Bisacodyl : en ajout au macrogol (2e), paraffine orale : éviter (Beers p. 2062).
+        assert.strictEqual(cmp('Bisacodyl', 'constipation_occasionnelle', '1').niveau, 'avant');
+        assert.strictEqual(cmp('Paraffine', 'constipation_occasionnelle', '').niveau, 'eviter');
+        // La précision du macrogol choisit l'indication.
+        assert.strictEqual(IDB.deduireDepuisPrecisions('Macrogol', { indication_peg: 'preparation' }).indication, 'preparation_colique');
+        assert.strictEqual(IDB.deduireDepuisPrecisions('Macrogol', { indication_peg: 'constipation' }).indication, 'constipation');
+        assert.ok(/8 semaines/.test(ind('Omeprazole', 'ugd').note) && /Beers/.test(ind('Omeprazole', 'ugd').note));
+    });
     test('Antisécrétoires et rifaximine (7.75) : HAS 2020 IPP, START p. 30-31, AASLD/EASL 2014', () => {
         const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
         const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);

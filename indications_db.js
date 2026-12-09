@@ -207,7 +207,7 @@
         },
         BEERS_2023: {
             court: 'Beers 2023',
-            ref: 'American Geriatrics Society 2023 updated AGS Beers Criteria. J Am Geriatr Soc 2023;71:2052-2081 — tableau 2 p. 2057 (antihistaminiques de 1re génération, dont dimenhydrinate et méclizine : éviter, qualité modérée, recommandation forte)',
+            ref: 'American Geriatrics Society 2023 updated AGS Beers Criteria. J Am Geriatr Soc 2023;71:2052-2081 — tableau 2 p. 2057 (antihistaminiques de 1re génération, dont dimenhydrinate et méclizine : éviter, qualité modérée, recommandation forte) et p. 2062 (appareil digestif : IPP, métoclopramide, antispasmodiques anticholinergiques, huile minérale orale)',
             lecture: 'texte intégral'
         },
         HAS_CT_IPP_2020: {
@@ -290,9 +290,14 @@
         L(1, SA, 'STOPP_START_2024', 'START p. 31', 'IPP sous AINS, à court ou long terme.')];
     const IPP_AINS_CICAT = L(1, 'ulcère sous AINS', 'HAS_CT_IPP_2020', 'p. 10', 'IPP à pleine dose 4 à 8 semaines.');
     const IPP_ZE = L(1, 'syndrome de Zollinger-Ellison', 'HAS_CT_IPP_2020', 'p. 11', 'Traitement de 1re intention.');
-    const NOTE_IPP = 'STOPP p. 14 : IPP à dose maximale au-delà de 8 semaines dans une œsophagite peptique ou un ulcère non compliqués — réduire ou arrêter. HAS 2020 (p. 9, 13) : mésusage fréquent chez le sujet âgé polymédiqué ; dose minimale efficace, durée la plus courte.';
+    const NOTE_IPP = 'STOPP p. 14 : IPP à dose maximale au-delà de 8 semaines dans une œsophagite peptique ou un ulcère non compliqués — réduire ou arrêter. HAS 2020 (p. 9, 13) : mésusage fréquent chez le sujet âgé polymédiqué ; dose minimale efficace, durée la plus courte. Beers 2023 (p. 2062) : éviter l\'usage programmé au-delà de 8 semaines, sauf patient à haut risque (corticoïde oral, AINS au long cours), œsophagite érosive, Barrett, hypersécrétion pathologique ou entretien démontré nécessaire.';
     const IPP_ASPIRINE = { id: 'prevention_aspirine', libelle: 'Prévention de l\'ulcère sous aspirine à faible dose, en cas d\'antécédent d\'ulcère peptique ou d\'œsophagite de reflux', statut: 'hors_amm', lignes: [
         L(1, SA, 'STOPP_START_2024', 'START p. 31', 'IPP.')] };
+    // Lot 7b-1 : laxatifs (carnet STOPP/START : START p. 30 et 41, protocole gériatrique de la constipation p. 32).
+    const LAX_OSMO = L(1, 'constipation chronique, idiopathique ou secondaire', 'STOPP_START_2024', 'START p. 30', 'Laxatif osmotique (lactulose, macrogol).');
+    const LAX_OPIO = L(1, 'sous opioïde au long cours', 'STOPP_START_2024', 'START p. 41', 'Laxatif associé à toute prise régulière d\'opioïde.');
+    const LAX_FIBRES = L(1, 'constipation bénigne ou maladie diverticulaire', 'STOPP_START_2024', 'START p. 30', 'Supplémentation en fibres (gomme de sterculia).');
+    const NOTE_LEST = 'Mucilage : boire un grand verre d\'eau à chaque prise ; risque d\'obstruction en cas de dysphagie, d\'alitement ou sous opioïde (signalé par l\'analyse).';
     const EDM_TNC_IRSN = L(2, TNC, SPC, 'p. 44 et tableau p. 46', 'Seconde intention, en cas de résistance au traitement de 1re ligne (sertraline, mirtazapine).');
 
     // ---------------------------------------------------------------- Cardiovasculaire
@@ -3236,6 +3241,79 @@
             indications: [
                 { id: 'prevention_eh', libelle: 'Prévention des rechutes d\'encéphalopathie hépatique clinique (adulte)', statut: 'amm', note: 'RCP 5.1 : 91 % des patients de l\'essai pivot recevaient du lactulose.', lignes: [
                     L(2, 'après le 2e épisode', 'AASLD_EASL_EH_2014', 'recommandation 26', 'En ajout au lactulose, qui est la 1re ligne dès le 1er épisode (recommandation 25).')] }
+            ]
+        },
+        // ------------------------------------------------ Lot 7b-1 : laxatifs, antidiarrhéique
+        'Macrogol': {
+            rcp: BDPM('60885246'),
+            indications: [
+                { id: 'constipation', libelle: 'Traitement symptomatique de la constipation (adulte)', statut: 'amm', precision: { indication_peg: 'constipation' }, lignes: [
+                    LAX_OSMO,
+                    L(1, 'constipation du sujet hospitalisé en gériatrie', 'STOPP_START_2024', 'protocole p. 32', 'Macrogol 1 sachet/j si les mesures hygiéno-diététiques ne suffisent pas ; 2-3 sachets/j sur avis médical, puis 1-2 sachets/j au long cours.')] },
+                { id: 'constipation_opioides', libelle: 'Constipation sous opioïde (prévention et traitement)', statut: 'amm', lignes: [LAX_OPIO] },
+                { id: 'impaction_fecale', libelle: 'Traitement de l\'impaction fécale (adulte)', statut: 'amm', note: 'Aucune recommandation lue ne la hiérarchise.', lignes: [] },
+                { id: 'preparation_colique', libelle: 'Lavage intestinal avant un examen nécessitant un intestin propre (endoscopie, radiologie)', statut: 'amm', rcp: BDPM('61095956'), precision: { indication_peg: 'preparation' }, note: '2 à 4 L en quelques heures : charge hydrique, ionogramme, risque d\'inhalation si dysphagie (signalé par l\'analyse).', lignes: [] }
+            ]
+        },
+        'Lactulose': {
+            rcp: BDPM('62729121'),
+            indications: [
+                { id: 'constipation', libelle: 'Traitement symptomatique de la constipation', statut: 'amm', lignes: [LAX_OSMO] },
+                { id: 'constipation_opioides', libelle: 'Constipation sous opioïde (prévention et traitement)', statut: 'amm', lignes: [LAX_OPIO] },
+                { id: 'encephalopathie_hepatique', libelle: 'Encéphalopathie hépatique', statut: 'amm', lignes: [
+                    L(1, 'prévention des récidives après le 1er épisode', 'AASLD_EASL_EH_2014', 'recommandation 25', 'Lactulose ; la rifaximine s\'y ajoute après le 2e épisode (recommandation 26).')] }
+            ]
+        },
+        'Lactitol': {
+            rcp: BDPM('66100784'),
+            indications: [
+                { id: 'constipation', libelle: 'Traitement symptomatique de la constipation', statut: 'amm', lignes: [LAX_OSMO] },
+                { id: 'encephalopathie_hepatique', libelle: 'Encéphalopathie hépatique', statut: 'amm', note: 'AASLD/EASL 2014 (recommandation 25) nomme le lactulose ; le lactitol n\'y est pas hiérarchisé.', lignes: [] }
+            ]
+        },
+        'Sorbitol': {
+            rcp: BDPM('67851645'),
+            indications: [
+                { id: 'constipation_occasionnelle', libelle: 'Constipation occasionnelle de l\'adulte', statut: 'amm', note: 'Indication de courte durée ; START p. 30 vise la constipation chronique (lactulose, macrogol).', lignes: [] },
+                { id: 'dyspepsie', libelle: 'Traitement d\'appoint des troubles dyspeptiques (digestion difficile, ballonnements)', statut: 'amm', lignes: [] }
+            ]
+        },
+        'Sterculia': {
+            rcp: BDPM('69973822'),
+            indications: [
+                { id: 'constipation', libelle: 'Traitement symptomatique de la constipation (médicament à base de plantes)', statut: 'amm', note: NOTE_LEST + ' START p. 41 cite la gomme de sterculia parmi les laxatifs sous opioïde ; l\'analyse garde l\'alerte d\'obstruction.', lignes: [LAX_FIBRES] }
+            ]
+        },
+        'Ispaghul': {
+            rcp: BDPM('61467730'),
+            indications: [
+                { id: 'constipation', libelle: 'Traitement symptomatique de la constipation (médicament à base de plantes)', statut: 'amm', note: NOTE_LEST + ' Contre-indiqué en cas de troubles de la déglutition (RCP).', lignes: [LAX_FIBRES] }
+            ]
+        },
+        'Bisacodyl': {
+            rcp: BDPM('65323898'),
+            indications: [
+                { id: 'constipation_occasionnelle', libelle: 'Traitement symptomatique de la constipation occasionnelle', statut: 'amm', note: 'RCP 4.4 : usage prolongé (plus de 10 jours) déconseillé ; prudence chez le sujet âgé à l\'équilibre hydrique précaire.', lignes: [
+                    L(2, 'absence de selles malgré le macrogol', 'STOPP_START_2024', 'protocole p. 32', 'Bisacodyl 5 mg (ou suppositoire de glycérine) en ajout au macrogol, sur avis médical, arrêté à la reprise des selles.')] }
+            ]
+        },
+        'Sennosides': {
+            rcp: BDPM('69149943'),
+            indications: [
+                { id: 'constipation_occasionnelle', libelle: 'Traitement symptomatique de courte durée de la constipation occasionnelle', statut: 'amm', note: 'RCP 4.4 : utilisation prolongée déconseillée. Aucune recommandation lue ne le hiérarchise (le protocole p. 32 nomme le bisacodyl).', lignes: [] }
+            ]
+        },
+        'Paraffine': {
+            rcp: BDPM('62679978'),
+            indications: [
+                { id: 'constipation_occasionnelle', libelle: 'Traitement symptomatique de la constipation occasionnelle', statut: 'amm', note: 'RCP 4.3 : contre-indiquée en cas de troubles de la déglutition (inhalation bronchique) ; 4.4 : prudence chez la personne débilitée ou allongée.', lignes: [
+                    EVITER(SA, 'BEERS_2023', 'tableau 2 p. 2062', 'Huile minérale par voie orale : risque d\'inhalation, alternatives plus sûres.')] }
+            ]
+        },
+        'Loperamide': {
+            rcp: BDPM('61651634'),
+            indications: [
+                { id: 'diarrhee', libelle: 'Traitement symptomatique des diarrhées aiguës et chroniques', statut: 'amm', note: 'Ne dispense pas de la réhydratation (RCP 4.1). Aucune recommandation lue ne le hiérarchise.', lignes: [] }
             ]
         },
         'Tropatepine': {

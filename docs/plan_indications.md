@@ -165,6 +165,14 @@ sans redemander le domaine.
   toute prescription. Rifaximine 2e ligne, en ajout au lactulose après le 2e épisode (AASLD/EASL 2014 rec. 26 ; EASL 2022
   non lue). Sucralfate : sans place. **Sans fiche** : ranitidine (retirée en 2020, NDMA). **Déplacés** : carbonate et
   pidolate de calcium → lot 10 ; ambrisentan → lot 12 ; flavoxate → lot 9.
+- **Lot 7b-1 — Laxatifs, lopéramide (7.85)** : 10 fiches. START p. 30 : laxatif osmotique 1re dans la constipation chronique
+  (macrogol, lactulose, lactitol), fibres 1re dans la constipation bénigne / maladie diverticulaire (sterculia, ispaghul) ;
+  START p. 41 : laxatif sous opioïde (macrogol, lactulose ; sterculia en note, l'analyse gardant l'alerte d'obstruction des
+  mucilages). Protocole de la constipation en gériatrie du carnet (p. 32) : macrogol d'abord, bisacodyl 5 mg ou glycérine en
+  **2e**, en ajout, arrêté à la reprise des selles. Paraffine orale : « éviter » (Beers 2023 p. 2062, inhalation). Lactulose
+  1re dans la prévention des récidives d'encéphalopathie (AASLD/EASL rec. 25). Macrogol : précision `indication_peg` reliée
+  (constipation / préparation colique, Moviprep). Sénnosides, sorbitol, lopéramide : sans place. Beers 2023 sur les IPP
+  (> 8 semaines) ajouté à `NOTE_IPP`.
 
 ## À faire (373 molécules, dans cet ordre)
 
@@ -183,7 +191,7 @@ Amantadine, Benserazide, Benztropine, Betahistine, Biperidene, Brivaracetam, Car
 
 Amisulpride, Amitriptyline, Amoxapine, Asenapine, Bromazepam, Bupropion, Buspirone, Chlordiazepoxide, Chlorpromazine, Clobazam, Clonazepam, Clorazepate, Clotiazepam, Daridorexant, Desipramine, Desvenlafaxine, Diphenhydramine, Dosulepine, Doxepine, Doxylamine, Estazolam, Flupentixol, Fluphenazine, Fluvoxamine, Hydroxyzine, Imipramine, Iproniazide, Levomepromazine, Loprazolam, Lormetazepam, Loxapine, Maprotiline, Mélatonine, Meprobamate, Midazolam, Millepertuis, Moclobemide, Nicotine, Nitrazepam, Nordazepam, Nortriptyline, Paliperidone, Perphenazine, Pimavansérine, Pimozide, Pipamperone, Pipotiazine, Prazepam, Propericiazine, Sulpiride, Thioridazine, Trifluoperazine, Trimipramine, Zaleplon, Zuclopenthixol, Diazepam, Esketamine, Tianeptine (venus du lot 5)
 
-### Lot 7 — Digestif (40) — en cours (7a antisécrétoires 7.75)
+### Lot 7 — Digestif (40) — en cours (7a antisécrétoires 7.75, 7b-1 laxatifs 7.85)
 
 Alginate de sodium / bicarbonate, Alverine, Anetholtrithione, Aprepitant, Bisacodyl, Casopitant, Cimetidine, Clidinium, Dicyclomine, Domperidone, Esomeprazole, Famotidine, Fosaprepitant, Ispaghul, Lactitol, Lactulose, Lansoprazole, Macrogol, Mebeverine, Metoclopramide, Omeprazole, Ondansetron, Pantoprazole, Paraffine, Phloroglucinol, Phosphate d'aluminium, Propantheline, Rabeprazole, Ranitidine, Rifaximine, Scopolamine, Sennosides, Sorbitol, Sterculia, Sucralfate, Tiemonium, Loperamide, Trimebutine (venus du lot 5)
 
