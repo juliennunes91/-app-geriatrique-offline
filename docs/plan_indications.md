@@ -225,6 +225,10 @@ sans redemander le domaine.
   gauche III A en note). `GOLD_2026` passe au rapport complet (p. 64-66, 69, 92, 151) : les constantes BPCO quittent le
   carnet GOLD 2023 ; LABA + corticoïde inhalé reçoit une ligne sans rang (poursuite si contrôlé, p. 69). Le PDF « EASL 2022 »
   transmis est le livre des résumés du congrès ILC 2022, pas la recommandation sur l'encéphalopathie : rifaximine inchangée.
+- **8.56 (10/12) — EASL 2022 encéphalopathie hépatique** (J Hepatol 2022;77:807, PDF transmis par Julien, clé `EASL_EH_2022`,
+  texte intégral) : remplace AASLD/EASL 2014 dans la grille. Lactulose 1re en prévention secondaire (p. 813), rifaximine 2e en
+  ajout après récidive dans les 6 mois (p. 813), disaccharides non absorbables (lactulose, lactitol) 1re dans l'EH minime (p. 812) ;
+  TIPS programmé (p. 814) en note de la rifaximine.
   Item 127 (HBP, référentiel du collège) : concorde avec l'EAU 2026, aucune place modifiée.
 
 ## À faire (373 molécules, dans cet ordre)
@@ -264,7 +268,7 @@ Acide zoledronique, Alendronate, Alfacalcidol, Calcifediol, Calcitriol, Cholecal
 
 Acide fusidique, Amikacine, Amoxicilline, Amoxicilline + acide clavulanique, Ampicilline, Ampicilline + sulbactam, Azithromycine, Aztreonam, Bedaquiline, Benzathine benzylpenicilline, Cefaclor, Cefadroxil, Cefalexine, Cefamandole, Cefazoline, Cefepime, Cefiderocol, Cefixime, Cefotaxime, Cefoxitine, Cefpodoxime, Ceftaroline, Ceftazidime, Ceftazidime + avibactam, Ceftobiprole, Ceftolozane + tazobactam, Ceftriaxone, Cefuroxime, Ciprofloxacine, Clarithromycine, Clindamycine, Cloxacilline, Colistimethate, Colistine, Cotrimoxazole, Cycloserine, Dalbavancine, Daptomycine, Delafloxacine, Delamanide (venu du lot 8), Doravirine, Doxycycline, Ertapenem, Erythromycine, Ethambutol, Fidaxomicine, Fosfomycine, Gentamicine, Imipenem + cilastatine, Imipenem/Cilastatine/Relebactam, Isoniazide, Levofloxacine, Linezolide, Lymecycline, Meropenem, Meropenem/Vaborbactam, Metronidazole, Minocycline, Moxifloxacine, Nitrofurantoine, Norfloxacine, Ofloxacine, Oritavancine, Oxacilline, Phenoxymethylpenicilline, Piperacilline, Piperacilline + tazobactam, Pivmecillinam, Pristinamycine, Pyrazinamide, Rifabutine, Rifampicine, Roxithromycine, Spiramycine, Spiramycine + metronidazole, Sulfadiazine, Tedizolide, Teicoplanine, Temocilline, Tigecycline, Tobramycine, Trimethoprime, Vancomycine
 
-### Lot 11b — Antiviraux, antifongiques, antiparasitaires (20) — à faire
+### Lot 11b — Antiviraux, antifongiques, antiparasitaires (20) — écarté (10/12, Julien : en EGS, pas de pathologie aiguë ; seuls d'éventuels traitements au long cours, type terbinafine)
 
 Albendazole, Amphotericine B, Asunaprevir, Atazanavir, Boceprevir, Cobicistat, Daclatasvir, Darunavir, Efavirenz, Emtricitabine, Fluconazole, Itraconazole, Ketoconazole, Lopinavir, Posaconazole, Ritonavir, Sofosbuvir, Terbinafine, Valaciclovir, Voriconazole
 

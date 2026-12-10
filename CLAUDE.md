@@ -273,7 +273,7 @@ schizophrénie tardive (p. 41) ; pimavansérine en AAC (`ANSM_AAC_PIMAVANSERINE`
 relue) : constantes `ANTISEC_UGD` (IPP ou anti-H2 1re, p. 9), `IPP_HP`, `IPP_AINS_PREV` (patient à risque, avec START p. 31),
 `IPP_AINS_CICAT`, `IPP_ZE`, `IPP_RGO` (antiacide/alginate/anti-H2/IPP **sans rang**, p. 11), `IPP_ENTRETIEN` (sans rang),
 `IPP_OESO` (START p. 30, 1re) ; `IPP_ASPIRINE` hors AMM (START p. 31) ; STOPP p. 14 dans `NOTE_IPP`. Rifaximine 2e
-(`AASLD_EASL_EH_2014` rec. 26, en ajout au lactulose). Pantoprazole : les indications du 20 mg portent leur `rcp`. Sans fiche :
+(`EASL_EH_2022` p. 813, en ajout au lactulose, depuis 8.56 ; lactulose et lactitol 1re dans l'EH minime, p. 812). Pantoprazole : les indications du 20 mg portent leur `rcp`. Sans fiche :
 ranitidine (retirée).
 
 **Lot 7b-1 — laxatifs (7.85)** : 10 fiches. `LAX_OSMO` (START p. 30), `LAX_OPIO` (START p. 41), `LAX_FIBRES` (START p. 30) ;

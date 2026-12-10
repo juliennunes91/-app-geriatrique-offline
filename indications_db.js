@@ -224,7 +224,12 @@
         AASLD_EASL_EH_2014: {
             court: 'AASLD/EASL 2014 (encéphalopathie hépatique)',
             ref: 'Vilstrup H et al. Hepatic Encephalopathy in Chronic Liver Disease: 2014 Practice Guideline by AASLD and EASL. Hepatology 2014;60:715-735 — recommandations 25 (lactulose après le 1er épisode, GRADE II-1, A, 1) et 26 (rifaximine en ajout au lactulose après le 2e épisode, GRADE I, A, 1), p. 31-32',
-            lecture: 'texte intégral ; la mise à jour EASL 2022 (J Hepatol 2022;77:807) n\'a pas pu être lue'
+            lecture: 'texte intégral ; remplacée pour la grille par EASL 2022 (EASL_EH_2022), qui en reprend les recommandations'
+        },
+        EASL_EH_2022: {
+            court: 'EASL 2022 (encéphalopathie hépatique)',
+            ref: 'European Association for the Study of the Liver. EASL Clinical Practice Guidelines on the management of hepatic encephalopathy. J Hepatol 2022;77:807-824 — EH minime (covert) : disaccharides non absorbables (p. 812, LoE 3, forte) ; lactulose après le 1er épisode d\'EH clinique, 2-3 selles/j (p. 813, LoE 1, forte) ; rifaximine en ajout au lactulose après ≥ 1 épisode supplémentaire dans les 6 mois suivant le 1er (p. 813, LoE 2, forte) ; rifaximine avant un TIPS programmé (p. 814, LoE 2)',
+            lecture: 'texte intégral (PDF transmis par Julien)'
         },
         MASCC_ESMO_2023: {
             court: 'MASCC/ESMO 2023 (nausées et vomissements chimio-induits)',
@@ -3395,8 +3400,8 @@
         'Rifaximine': {
             rcp: BDPM('63467355'),
             indications: [
-                { id: 'prevention_eh', libelle: 'Prévention des rechutes d\'encéphalopathie hépatique clinique (adulte)', statut: 'amm', note: 'RCP 5.1 : 91 % des patients de l\'essai pivot recevaient du lactulose.', lignes: [
-                    L(2, 'après le 2e épisode', 'AASLD_EASL_EH_2014', 'recommandation 26', 'En ajout au lactulose, qui est la 1re ligne dès le 1er épisode (recommandation 25).')] }
+                { id: 'prevention_eh', libelle: 'Prévention des rechutes d\'encéphalopathie hépatique clinique (adulte)', statut: 'amm', note: 'RCP 5.1 : 91 % des patients de l\'essai pivot recevaient du lactulose. EASL 2022 (p. 814) : à envisager avant un TIPS programmé chez le patient aux antécédents d\'EH clinique ; dans l\'EH minime, disaccharide non absorbable « et/ou » rifaximine à titre d\'épreuve (p. 812, texte, non gradé).', lignes: [
+                    L(2, 'récidive dans les 6 mois du 1er épisode', 'EASL_EH_2022', 'p. 813', 'En ajout au lactulose, qui est la 1re ligne dès le 1er épisode d\'EH clinique (p. 813).')] }
             ]
         },
         // ------------------------------------------------ Lot 7b-1 : laxatifs, antidiarrhéique
@@ -3417,14 +3422,16 @@
                 { id: 'constipation', libelle: 'Traitement symptomatique de la constipation', statut: 'amm', lignes: [LAX_OSMO] },
                 { id: 'constipation_opioides', libelle: 'Constipation sous opioïde (prévention et traitement)', statut: 'amm', lignes: [LAX_OPIO] },
                 { id: 'encephalopathie_hepatique', libelle: 'Encéphalopathie hépatique', statut: 'amm', lignes: [
-                    L(1, 'prévention des récidives après le 1er épisode', 'AASLD_EASL_EH_2014', 'recommandation 25', 'Lactulose ; la rifaximine s\'y ajoute après le 2e épisode (recommandation 26).')] }
+                    L(1, 'prévention des récidives après le 1er épisode', 'EASL_EH_2022', 'p. 813', 'Lactulose titré pour 2-3 selles/j ; la rifaximine s\'y ajoute en cas de récidive dans les 6 mois (p. 813).'),
+                    L(1, 'EH minime (covert)', 'EASL_EH_2022', 'p. 812', 'Disaccharide non absorbable (LoE 3, forte).')] }
             ]
         },
         'Lactitol': {
             rcp: BDPM('66100784'),
             indications: [
                 { id: 'constipation', libelle: 'Traitement symptomatique de la constipation', statut: 'amm', lignes: [LAX_OSMO] },
-                { id: 'encephalopathie_hepatique', libelle: 'Encéphalopathie hépatique', statut: 'amm', note: 'AASLD/EASL 2014 (recommandation 25) nomme le lactulose ; le lactitol n\'y est pas hiérarchisé.', lignes: [] }
+                { id: 'encephalopathie_hepatique', libelle: 'Encéphalopathie hépatique', statut: 'amm', note: 'EASL 2022 nomme le lactulose en prévention secondaire (p. 813) ; le lactitol n\'y est hiérarchisé que dans l\'EH minime, avec les disaccharides non absorbables.', lignes: [
+                    L(1, 'EH minime (covert)', 'EASL_EH_2022', 'p. 812', 'Disaccharide non absorbable (LoE 3, forte).')] }
             ]
         },
         'Sorbitol': {

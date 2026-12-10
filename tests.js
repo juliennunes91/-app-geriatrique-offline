@@ -5476,8 +5476,14 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
             assert.strictEqual(ind(d, 'rgo_symptomatique').lignes[0].rang, null, d));
         assert.strictEqual(cmp('Pantoprazole', 'prevention_ains', '1').niveau, 'conforme');
         assert.strictEqual(cmp('Famotidine', 'ugd', '1').niveau, 'conforme');
-        // Rifaximine : en ajout au lactulose, après le 2e épisode.
+        // Rifaximine : en ajout au lactulose, après une récidive (EASL 2022 p. 813).
         assert.strictEqual(cmp('Rifaximine', 'prevention_eh', '1').niveau, 'avant');
+        assert.strictEqual(cmp('Rifaximine', 'prevention_eh', '2').niveau, 'conforme');
+        assert.strictEqual(ind('Rifaximine', 'prevention_eh').lignes[0].source, 'EASL_EH_2022');
+        // Lactulose 1re (prévention secondaire), disaccharides 1re dans l'EH minime (p. 812).
+        assert.strictEqual(cmp('Lactulose', 'encephalopathie_hepatique', '1').niveau, 'conforme');
+        assert.strictEqual(cmp('Lactitol', 'encephalopathie_hepatique', '1').niveau, 'conforme');
+        assert.ok(ind('Lactulose', 'encephalopathie_hepatique').lignes.every(l => l.source === 'EASL_EH_2022'));
         assert.strictEqual(IDB.indicationsDe('Ranitidine'), null);
     });
     test('Antipsychotiques restants (7.65) : STOPP D21, SFGG 2024 SPC, AAC pimavansérine', () => {
