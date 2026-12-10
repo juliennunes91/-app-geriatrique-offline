@@ -270,6 +270,9 @@ Acide fusidique, Amikacine, Amoxicilline, Amoxicilline + acide clavulanique, Amp
 
 ### Lot 11b — Antiviraux, antifongiques, antiparasitaires (20) — écarté (10/12, Julien : en EGS, pas de pathologie aiguë ; seuls d'éventuels traitements au long cours, type terbinafine)
 
+**8.57 (10/12)** : fiche Terbinafine seule — onychomycose 1re (`BAD_ONYCHO_2014`, § 10.2.2-10.2.4, efficacité moindre après 65 ans),
+dermatophyties et candidoses cutanées sans place. Itraconazole non renseigné : l'onychomycose n'est pas dans son AMM française.
+
 Albendazole, Amphotericine B, Asunaprevir, Atazanavir, Boceprevir, Cobicistat, Daclatasvir, Darunavir, Efavirenz, Emtricitabine, Fluconazole, Itraconazole, Ketoconazole, Lopinavir, Posaconazole, Ritonavir, Sofosbuvir, Terbinafine, Valaciclovir, Voriconazole
 
 ### Lot 12 — Ophtalmologie, immunosuppresseurs, oncologie et divers (26) — fait (8.45, 8.55)

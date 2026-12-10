@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 10/12/2026 — **version 8.56**, `BUILD_ID` `20261210-indications-easl-eh`,
-cache `geriaassist-v224`.*
+*Dernière mise à jour : 10/12/2026 — **version 8.57**, `BUILD_ID` `20261210-indications-terbinafine`,
+cache `geriaassist-v225`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -99,6 +99,7 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 
 ## 4. Historique des livraisons (récent → ancien)
 
+- **8.57** (10/12) — Avis pharma : fiche Terbinafine (onychomycose 1re, BAD 2014). Tous les lots sont faits (11a et 11b écartés).
 - **8.56** (10/12) — Avis pharma : EASL 2022 encéphalopathie hépatique (rifaximine, lactulose, lactitol) ; lot 11b écarté par Julien.
 - **8.55** (09/12) — Avis pharma, lot 12b : 13 fiches (ESC/ERS 2022, EULAR SSc 2023, ANSM 2023, STOPP p. 14, Beers 2023,
   KDIGO 2009 greffe, EULAR lupus 2023). Lot 12 terminé : il ne reste que le lot 11b, en attente de Julien (11a écarté).

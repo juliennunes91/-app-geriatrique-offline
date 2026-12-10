@@ -316,6 +316,11 @@
             ref: 'KDIGO Transplant Work Group. KDIGO clinical practice guideline for the care of kidney transplant recipients. Am J Transplant 2009;9 Suppl 3:S1-S155 — chapitre 2 p. S10 (tacrolimus en inhibiteur de la calcineurine de 1re intention, 2A ; mycophénolate en antiprolifératif de 1re intention, 2B)',
             lecture: 'chapitre 2 (immunosuppression initiale d\'entretien), texte intégral'
         },
+        BAD_ONYCHO_2014: {
+            court: 'BAD 2014 (onychomycoses)',
+            ref: 'Ameen M et al. British Association of Dermatologists\' guidelines for the management of onychomycosis 2014. Br J Dermatol 2014;171:937-958 — terbinafine (§ 10.2.2, A, 1+, p. 944), supérieure à l\'itraconazole dans l\'onychomycose à dermatophyte (§ 10.2.4, p. 945-946), qui est l\'alternative ; fluconazole si terbinafine et itraconazole mal tolérés (§ 10.2.5, B, p. 946) ; efficacité moindre après 65 ans (p. 946)',
+            lecture: 'texte en ligne (copie qmplus.qmul.ac.uk), lu jusqu\'au caractère 100 000 sur 120 000 ; la fin (tableaux de synthèse p. 951-953, références) n\'a pas été relue'
+        },
         EFNS_WERNICKE_2010: {
             court: 'EFNS 2010 (encéphalopathie de Wernicke)',
             ref: 'Galvin R, Bråthen G, Ivashynka A et al. EFNS guidelines for diagnosis, therapy and prevention of Wernicke encephalopathy. Eur J Neurol 2010;17:1408-1418 — rec. 5 (thiamine 200 mg trois fois par jour, de préférence IV, avant tout apport glucidique, niveau C), rec. 8 (thiamine parentérale à tout sujet à risque admis aux urgences)',
@@ -4259,6 +4264,17 @@
             indications: [
                 { id: 'mhspc', libelle: 'Cancer de la prostate métastatique hormonosensible à haut risque nouvellement diagnostiqué, avec suppression androgénique et prednisone ou prednisolone', statut: 'amm', lignes: [], note: NOTE_ONCO },
                 { id: 'mcrpc', libelle: 'Cancer de la prostate métastatique résistant à la castration, peu ou pas symptomatique après échec de la suppression androgénique, ou en progression après docétaxel', statut: 'amm', lignes: [], note: NOTE_ONCO }
+            ]
+        },
+        // ------------------------------------------------ Lot 11b (10/12) : seul traitement anti-infectieux au long cours retenu
+        'Terbinafine': {
+            rcp: BDPM('66387487'),
+            note: 'Lot 11b écarté par Julien (pas de pathologie aiguë en EGS) ; la terbinafine est gardée comme traitement de plusieurs mois. RCP 4.2 : 6 semaines (mains), 12 semaines (pieds), parfois 6 mois ou plus ; fonction hépatique et rénale à envisager chez le sujet âgé ; 4.4 : insuffisances hépatiques graves rares.',
+            indications: [
+                { id: 'onychomycose', libelle: 'Onychomycoses', statut: 'amm', note: 'Itraconazole (Sporanox), alternative de la BAD : son RCP français dit que son efficacité n\'a pas été déterminée dans les onychomycoses (4.1).', lignes: [
+                    L(1, 'onychomycose à dermatophyte', 'BAD_ONYCHO_2014', '§ 10.2.2 et 10.2.4, p. 944-946', 'Supérieure à l\'itraconazole in vitro et in vivo ; efficacité moindre après 65 ans (p. 946).')] },
+                { id: 'dermatophytie_cutanee', libelle: 'Dermatophyties cutanées étendues ou résistantes au traitement local', statut: 'amm', note: 'Aucune recommandation lue ne la hiérarchise.', lignes: [] },
+                { id: 'candidose_cutanee', libelle: 'Candidoses cutanées étendues ou résistantes au traitement local', statut: 'amm', note: 'Aucune recommandation lue ne la hiérarchise.', lignes: [] }
             ]
         },
         'Tropatepine': {

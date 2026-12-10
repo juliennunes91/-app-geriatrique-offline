@@ -326,6 +326,9 @@ Pilocarpine : collyre 3e, fermeture de l'angle en note (EGS « Choosing wisely �
 d'une même source dans une indication feraient une fausse divergence) ; oncologie sans place (`NOTE_ONCO`). Sans fiche : belladone,
 hyoscyamine.
 
+**8.56-8.57 (10/12)** : `EASL_EH_2022` (PDF transmis, texte intégral) remplace AASLD/EASL 2014 (rifaximine 2e p. 813, lactulose 1re,
+disaccharides 1re dans l'EH minime p. 812). Lot 11b écarté par Julien ; seule la terbinafine a sa fiche (`BAD_ONYCHO_2014`, onychomycose 1re).
+
 **Modales de précision en file** : un import (OCR, texte libre) appelle `selectMed` plusieurs
 fois, et chaque ouverture fermait la précédente — seul le dernier médicament se voyait
 demander sa précision. Les ouvertures automatiques attendent leur tour

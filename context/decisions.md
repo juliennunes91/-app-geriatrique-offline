@@ -292,3 +292,4 @@ Format : date — décision — raison. Ajouter en fin de fichier.
   recommandation lue ; un mégestrol orexigène est une indication hors AMM portant les « éviter » STOPP p. 14 et Beers, l'AMM
   (cancer du sein palliatif) restant sans place. Fin des lots, sauf 11b (antiviraux, antifongiques) à confirmer avec Julien.
 - **10/12/2026 — EASL 2022 EH (8.56), lot 11b** : la recommandation EASL 2022 remplace AASLD/EASL 2014 dans la grille (même place pour la rifaximine, l'EH minime en plus). Lot 11b écarté par Julien (pas de pathologie aiguë en EGS) ; seuls d'éventuels traitements au long cours (terbinafine) pourraient être renseignés.
+- **10/12/2026 — Terbinafine (8.57)** : seule molécule du lot 11b renseignée (traitement de plusieurs mois, suggestion de Julien). Endocardite et IOA relèvent des antibiotiques, laissés au référent. Itraconazole sans fiche : onychomycose hors AMM française.

@@ -5484,6 +5484,10 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.strictEqual(cmp('Lactulose', 'encephalopathie_hepatique', '1').niveau, 'conforme');
         assert.strictEqual(cmp('Lactitol', 'encephalopathie_hepatique', '1').niveau, 'conforme');
         assert.ok(ind('Lactulose', 'encephalopathie_hepatique').lignes.every(l => l.source === 'EASL_EH_2022'));
+        // Terbinafine (10/12) : 1re dans l'onychomycose (BAD 2014), dermatophyties sans place.
+        assert.strictEqual(cmp('Terbinafine', 'onychomycose', '1').niveau, 'conforme');
+        assert.strictEqual(ind('Terbinafine', 'onychomycose').lignes[0].source, 'BAD_ONYCHO_2014');
+        assert.strictEqual(ind('Terbinafine', 'dermatophytie_cutanee').lignes.length, 0);
         assert.strictEqual(IDB.indicationsDe('Ranitidine'), null);
     });
     test('Antipsychotiques restants (7.65) : STOPP D21, SFGG 2024 SPC, AAC pimavansérine', () => {
