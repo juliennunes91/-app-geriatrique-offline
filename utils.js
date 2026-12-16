@@ -135,7 +135,9 @@ const BIO_NORMES = {
     BIO_017: { haut: 21 },                                               // Bilirubine totale µmol/L
     BIO_018: { f: { haut: 145 }, h: { haut: 170 } },                     // CPK UI/L
     BIO_019: { bas: 0.4,  haut: 4.5 },                                   // TSH mUI/L
-    BIO_020: { f: { bas: 15, haut: 150 }, h: { bas: 30, haut: 300 } },   // Ferritine µg/L
+    // Ferritine µg/L (= ng/mL) — borne basse INCLUSE à 30 dans les deux sexes : ASH 2026,
+    // recommandation 2 (adulte hors grossesse, ≤ 30 au lieu de ≤ 15). Voir carenceMartiale().
+    BIO_020: { f: { bas: 30, basInclus: true, haut: 150 }, h: { bas: 30, basInclus: true, haut: 300 } },
     BIO_021: { bas: 148 },                                               // Vitamine B12 pmol/L
     BIO_022: { bas: 7 },                                                 // Vitamine B9 nmol/L
     BIO_023: { bas: 30 },                                                // Vitamine D ng/mL
@@ -176,9 +178,44 @@ const bioAnormal = (bioId, val, sexe) => {
     if (!n) return null;
     if (n.f || n.h) n = (String(sexe).toUpperCase() === 'M') ? n.h : n.f;
     if (!n) return null;
-    if (typeof n.bas === 'number' && v < n.bas) return { sens: 'bas', borne: n.bas };
+    if (typeof n.bas === 'number' && (n.basInclus ? v <= n.bas : v < n.bas)) return { sens: 'bas', borne: n.bas };
     if (typeof n.haut === 'number' && v > n.haut) return { sens: 'haut', borne: n.haut };
     return null;
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// CARENCE MARTIALE — critères ASH 2026, point de passage unique
+// ═══════════════════════════════════════════════════════════════════════════
+// Source : American Society of Hematology 2026 guidelines for diagnosis of iron
+// deficiency — Powers JM et al., Blood Adv 2026;10(21):7353,
+// doi:10.1182/bloodadvances.2025015950. Recommandations CONDITIONNELLES, preuve faible
+// (reco 2) ou très faible (reco 5). Lues au texte intégral (PDF transmis par Julien).
+//   - Reco 2, adulte sans inflammation : ferritine ≤ 30 ng/mL (au lieu de ≤ 15) ;
+//     ≤ 50 ng/mL en cas de signes ou de facteur de risque persistant (tableau 1 :
+//     IPP ou antiacide au long cours, gastrite / ulcère, RGO, saignement, cancer
+//     digestif, syndrome des jambes sans repos…).
+//   - Reco 5, anémie inflammatoire (IRC, insuffisance cardiaque, cancer, MICI,
+//     rhumatisme inflammatoire, infection) : carence envisageable si CST < 20 %
+//     (prélevé à jeun) OU ferritine < 100 ng/mL.
+//   - Aucun seuil propre au sujet âgé dans le texte.
+// Le contexte (inflammation, facteur de risque) est DÉCLARÉ par l'appelant : la fonction
+// ne devine rien. Une valeur non dosée ne vaut ni carence ni normalité. `critere` est
+// écrit sans chevron : il entre dans des titres, dont il casserait la clé de masquage.
+const ASH_FER_2026 = "ASH 2026 (American Society of Hematology 2026 guidelines for diagnosis of iron deficiency — Powers JM et al., Blood Adv 2026;10(21):7353, doi:10.1182/bloodadvances.2025015950 ; recommandations conditionnelles, niveau de preuve faible)";
+const carenceMartiale = ({ fer, cst, inflammation, facteurRisque } = {}) => {
+    const f = parseFloat(fer), c = parseFloat(cst);
+    const ferD = isFinite(f) && f > 0, cstD = isFinite(c) && c > 0;
+    if (inflammation) {
+        const parCst = cstD && c < 20, parFer = ferD && f < 100;
+        const criteres = [];
+        if (parFer) criteres.push(`ferritine ${f} µg/L, seuil 100`);
+        if (parCst) criteres.push(`CST ${c} %, seuil 20 %`);
+        return { retenue: parCst || parFer, contexte: 'inflammation', seuil: 100,
+            critere: criteres.join(' ; '), evaluable: ferD || cstD };
+    }
+    const seuil = facteurRisque ? 50 : 30;
+    return { retenue: ferD && f <= seuil, contexte: facteurRisque ? 'facteur_risque' : 'standard', seuil,
+        critere: ferD ? `ferritine ${f} µg/L, seuil ${seuil}` : '', evaluable: ferD };
 };
 
 // ═══════════════════════════════════════════════════════════════════════════

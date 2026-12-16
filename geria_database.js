@@ -1066,14 +1066,14 @@ const MASTER_DB = {
             "ID_SYNDROME": "SYND_006",
             "NOM_SYNDROME": "Anémie Ferriprive",
             "BIO_CIBLE": "BIO_009, BIO_020",
-            "CONDITION": "Hb basse + Ferritine < 30 µg/L",
+            "CONDITION": "Hb basse + ferritine ≤ 30 µg/L (≤ 50 si facteur de risque persistant) ; en contexte inflammatoire, CST < 20 % (à jeun) ou ferritine < 100 µg/L — ASH 2026, recommandations 2 et 5",
             "GRAVITE": "Modérée",
             "IMPUTABILITE_FREQ": "IPP (long cours, malabsorption), AINS/Anticoagulants (saignement chronique)",
             "ID_PATHO_ASSOC": "PAT_021, PAT_031",
             "BIO_SECONDAIRE": "BIO_038, BIO_039, BIO_024",
             "CONDUITE_IMMEDIATE": "Supplémentation fer per os (200 mg/j) ou IV si intolérance/malabsorption, recherche cause (endoscopie si > 50 ans)",
             "SEUIL_CRITIQUE": "Hb < 8 g/dL + symptômes → transfusion + fer IV",
-            "SOURCE": "HAS Carence martiale 2022"
+            "SOURCE": "American Society of Hematology 2026 guidelines for diagnosis of iron deficiency (Powers JM et al., Blood Adv 2026;10(21):7353, doi:10.1182/bloodadvances.2025015950 — recommandations conditionnelles, preuve faible) | HAS Carence martiale 2022"
         },
         "SYND_007": {
             "ID_SYNDROME": "SYND_007",

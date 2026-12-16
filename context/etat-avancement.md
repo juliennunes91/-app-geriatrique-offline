@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 10/12/2026 — **version 8.57**, `BUILD_ID` `20261210-indications-terbinafine`,
-cache `geriaassist-v225`.*
+*Dernière mise à jour : 16/12/2026 — **version 8.67**, `BUILD_ID` `20261216-ferritine-ash2026`,
+cache `geriaassist-v226`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce
@@ -99,6 +99,10 @@ dans le même commit ; section `CLAUDE.md` ; mise à jour de `context/`.
 
 ## 4. Historique des livraisons (récent → ancien)
 
+- **8.67** (16/12) — Carence martiale alignée sur l'ASH 2026 (Powers, Blood Adv 2026, PDF transmis) : `carenceMartiale()`
+  (`utils.js`) — ferritine ≤ 30, ≤ 50 sur facteur de risque (IPP/anti-H2, ulcère, RGO, SJSR) ; en inflammation (MRC, IC,
+  cancer, CRP > 5) CST < 20 % ou ferritine < 100. SYND_006, piège HbA1c, badge (borne 30 incluse, deux sexes), nouvelle carte
+  info « carence martiale sans anémie ». Source citée en toutes lettres dans le texte affiché.
 - **8.57** (10/12) — Avis pharma : fiche Terbinafine (onychomycose 1re, BAD 2014). Tous les lots sont faits (11a et 11b écartés).
 - **8.56** (10/12) — Avis pharma : EASL 2022 encéphalopathie hépatique (rifaximine, lactulose, lactitol) ; lot 11b écarté par Julien.
 - **8.55** (09/12) — Avis pharma, lot 12b : 13 fiches (ESC/ERS 2022, EULAR SSc 2023, ANSM 2023, STOPP p. 14, Beers 2023,

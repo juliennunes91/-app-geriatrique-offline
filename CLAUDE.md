@@ -2690,6 +2690,21 @@ imprécision de la calcémie corrigée (calcium ionisé) — attribution non vé
 pseudo-hyponatrémie des hypertriglycéridémies et paraprotéinémies (dépend de la méthode du
 laboratoire) ; hémolyse du prélèvement (seul le laboratoire la voit).
 
+## Carence martiale — ASH 2026 (8.67)
+
+`carenceMartiale({fer, cst, inflammation, facteurRisque})` (`utils.js`) est le **seul** point de
+lecture du diagnostic de carence (SYND_006, piège HbA1c, carte « carence martiale sans anémie »).
+Source : *American Society of Hematology 2026 guidelines for diagnosis of iron deficiency*, Powers
+JM et al., Blood Adv 2026;10(21):7353, doi:10.1182/bloodadvances.2025015950 (constante
+`ASH_FER_2026`, citée en toutes lettres dans le texte affiché, à la demande de Julien) :
+- sans inflammation : ferritine **≤ 30** (reco 2) ; **≤ 50** si facteur de risque persistant
+  déclaré (IPP ou anti-H2 prescrit, ulcère `PAT_021`, RGO `PAT_053`, SJSR `PAT_051`) ;
+- inflammation (MRC, IC, cancer, ou CRP > 5) : **CST < 20 % OU ferritine < 100** (reco 5) ;
+- un CST bas isolé sans inflammation ne suffit pas. Aucun seuil propre au sujet âgé.
+`critere` est écrit sans chevron (il entre dans des titres). Les seuils de maladie (ESC 2026 IC
+pour le fer IV, KDIGO pour l'ASE) restent distincts : l'ASH le prévoit. Badge ferritine : borne
+basse 30 **incluse** (`basInclus`) dans les deux sexes.
+
 ## Bornes biologiques (`BIO_NORMES`, `bioAnormal()` dans `utils.js`)
 
 `_bioStatusBadge` ne connaissait que **six** paramètres et rendait un badge VERT « OK »

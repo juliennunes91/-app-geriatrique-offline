@@ -1291,7 +1291,9 @@ function runLibelleClasseAudit(test, assert) {
 // warning 20 -> 21, info 11 -> 8 : l'encart d'anemie passe de `info` a `warning` (il
 // remplace desormais SYND_005, qui etait `warning`, et porte son imputabilite iatrogene),
 // et le regroupement des motifs a supprime trois encarts `info` devenus redondants.
-const COULEURS_EN_DUR_ATTENDUES = { danger: 8, warning: 21, info: 11 };
+// info 11 -> 12 : l'encart « carence martiale sans anemie » (ASH 2026), texte REDIGE SUR
+// PLACE a partir de carenceMartiale(), sans entree de table portant une severite.
+const COULEURS_EN_DUR_ATTENDUES = { danger: 8, warning: 21, info: 12 };
 function runCouleurCodeeEnDurAudit(test, assert) {
     const src = fs.readFileSync(path.join(__dirname, 'app_analysis.js'), 'utf8');
     ['danger', 'warning', 'info'].forEach(niveau => {

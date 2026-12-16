@@ -2181,6 +2181,35 @@ function analyserPrescription() {
         }
     }
 
+    // --- Carence martiale : critères ASH 2026 (carenceMartiale(), utils.js) ---
+    // Le contexte est lu sur ce qui est DÉCLARÉ : pathologie inflammatoire chronique de la
+    // reco 5 (MRC, insuffisance cardiaque, cancer) ou CRP > 5 mg/L ; facteur de risque
+    // persistant du tableau 1 (IPP ou anti-H2 prescrit, ulcère, RGO, jambes sans repos).
+    const _ctxMartial = (() => {
+        const inflPath = [['PAT_029', 'maladie rénale chronique'], ['PAT_002', 'insuffisance cardiaque'],
+            ['PAT_003', 'insuffisance cardiaque'], ['PAT_020', 'cancer']]
+            .filter(([id]) => activeComorbs.includes(id)).map(([, l]) => l);
+        const crpM = bioValues['BIO_024'];
+        const infl = [...new Set(inflPath)];
+        if (crpM > 5) infl.push(`CRP ${crpM} mg/L`);
+        const risque = [];
+        const antisec = medsImputables(['ipp', 'antih2']);
+        if (antisec.length) risque.push(`antisécrétoire au long cours (${antisec.join(', ')})`);
+        if (activeComorbs.includes('PAT_021')) risque.push('ulcère gastroduodénal');
+        if (activeComorbs.includes('PAT_053')) risque.push('RGO');
+        if (activeComorbs.includes('PAT_051')) risque.push('syndrome des jambes sans repos');
+        const res = carenceMartiale({ fer: bioValues['BIO_020'], cst: bioValues['BIO_CST'],
+            inflammation: infl.length > 0, facteurRisque: risque.length > 0 });
+        res.motifs = infl.length ? infl : risque;
+        // Phrase qui dit le critère retenu ET sa source (demande de Julien, 16/12/2026).
+        res.phrase = !res.retenue ? '' : res.contexte === 'inflammation'
+            ? `Carence martiale retenue en contexte inflammatoire (${res.motifs.join(', ')}) : ${res.critere} — critères CST < 20 % (à jeun) ou ferritine < 100 µg/L, ${ASH_FER_2026}, recommandation 5.`
+            : res.contexte === 'facteur_risque'
+            ? `Carence martiale retenue : ${res.critere} — seuil relevé de 30 à 50 µg/L devant un facteur de risque persistant (${res.motifs.join(', ')}) — ${ASH_FER_2026}, recommandation 2.`
+            : `Carence martiale retenue : ${res.critere} (ferritine ≤ 30 µg/L chez l'adulte sans inflammation ; ≤ 50 µg/L en cas de signes ou de facteur de risque persistant) — ${ASH_FER_2026}, recommandation 2.`;
+        return res;
+    })();
+
     // --- SYND_005 : Anémie (Hb < 13 H / < 12 F) ---
     {
         let hb = bioValues['BIO_009'];
@@ -2195,14 +2224,16 @@ function analyserPrescription() {
             let fer = bioValues['BIO_020']; let cst = bioValues['BIO_CST']; let crp = bioValues['BIO_024'];
             let b12 = bioValues['BIO_021']; let b9 = bioValues['BIO_022']; let dfg = bioValues['BIO_004'];
 
-            // SYND_006 : Anémie Ferriprive (critères ESC 2023 / HAS 2022)
-            //   - Ferritine < 30 µg/L (carence absolue, pas d'inflammation requise)
-            //   - OU Ferritine 30-299 + CST < 20% + CRP > 5 mg/L (carence fonctionnelle inflammatoire)
-            //   - Ne PAS déclencher sur CST < 20% isolé si ferritine normale et pas d'inflammation
-            //     (peut être dû à thalassémie, hypothyroïdie, variations préanalytiques)
-            const ferBas = (fer > 0 && fer < 30);
-            const ferFonctionnel = (fer > 0 && fer < 300 && cst > 0 && cst < 20 && crp > 5);
-            if (ferBas || ferFonctionnel) checkBioSyndrome('SYND_006', true);
+            // SYND_006 : Anémie Ferriprive — critères ASH 2026 (carenceMartiale, utils.js).
+            //   - sans inflammation : ferritine ≤ 30 (≤ 50 si facteur de risque persistant) ;
+            //   - inflammation déclarée : CST < 20 % OU ferritine < 100.
+            //   - un CST < 20 % isolé sans inflammation ne suffit pas (la reco 2 ne porte
+            //     que sur la ferritine ; thalassémie, préanalytique).
+            // Les anciens critères (ferritine < 30, ou 30-299 + CST < 20 + CRP > 5 —
+            // ESC 2023 / HAS 2022) sont remplacés.
+            if (_ctxMartial.retenue) checkBioSyndrome('SYND_006', true, {
+                labelOverride: `Anémie ferriprive — ${_ctxMartial.critere}`,
+                bilan: `<br><span class="small">${escapeHtml(_ctxMartial.phrase)}</span>` });
             // SYND_007 : Anémie Macrocytaire / Carence B12-B9
             if ((b12 > 0 && b12 < 150) || (b9 > 0 && b9 < 7)) checkBioSyndrome('SYND_007', true);
 
@@ -2237,7 +2268,7 @@ function analyserPrescription() {
                 cadre = `Anémie microcytaire (VGM ${vgmA} fL).`;
                 conduite = "Carence martiale jusqu'à preuve du contraire, et chez le sujet âgé elle impose de chercher un saignement digestif occulte — d'autant plus sous anticoagulant, antiagrégant ou AINS. Autres causes : thalassémie, anémie inflammatoire chronique. "
                     + phrase('Compléter par :', martial)
-                    + (_dose(fer) ? ` Ferritine ${fer} µg/L${_dose(crp) && crp > 5 ? ' — CRP élevée, le seuil carentiel monte à 100 µg/L en contexte inflammatoire' : ''}.` : '');
+                    + (_dose(fer) ? ` Ferritine ${fer} µg/L${_ctxMartial.contexte === 'inflammation' ? ' — contexte inflammatoire : carence envisageable si ferritine < 100 µg/L ou CST < 20 % (ASH 2026, reco 5)' : ''}.` : '');
             } else if (vgmA > 100) {
                 cadre = `Anémie macrocytaire (VGM ${vgmA} fL).`;
                 conduite = "L'enquête commence par les carences vitaminiques, non par le bilan martial : B12 et folates d'abord, puis TSH, consommation d'alcool, médicaments (méthotrexate, hydroxyurée, antiépileptiques) et, si tout revient normal, syndrome myélodysplasique. "
@@ -2274,6 +2305,20 @@ function analyserPrescription() {
 
             // SYND_039 : Anémie rénale (Hb < 11 + DFG < 45) — reprise dans la carte ci-dessus.
             if (hb < 11 && dfg > 0 && dfg < 45) checkBioSyndrome('SYND_039', true, { rendre: false });
+        }
+    }
+
+    // --- Carence martiale SANS anémie (ASH 2026) ---
+    // Le texte de l'ASH veut que la carence soit diagnostiquée « irrespective of the presence
+    // of anemia » : une ferritine à 25 sous IPP chez une patiente à Hb normale ne sortait que
+    // par son badge. Carte informative — le titre porte le critère et la source, le PDF ne
+    // gardant que le titre d'une carte informative.
+    {
+        const hbM = bioValues['BIO_009'];
+        const anemie = hbM > 0 && hbM < ((sexe === 'M') ? 13 : 12);
+        if (_ctxMartial.retenue && !anemie) {
+            addAlert('alertes-bio', `<div class="alert alert-info shadow-sm"><strong>ℹ️ Carence martiale sans anémie — ${escapeHtml(_ctxMartial.critere)} (ASH 2026)</strong>
+                <br><small>${escapeHtml(_ctxMartial.phrase)}${hbM > 0 ? '' : ' Hémoglobine non renseignée.'} La carence se diagnostique et se prend en charge avant l'anémie : en chercher la cause (chez le sujet âgé, saignement digestif occulte — d'autant plus sous anticoagulant, antiagrégant ou AINS —, malabsorption, antisécrétoire au long cours) et discuter la supplémentation.</small></div>`, 'bio');
         }
     }
 
@@ -2748,7 +2793,7 @@ function analyserPrescription() {
         // allonge cette durée la surestime, tout ce qui la raccourcit la sous-estime.
         const a1c = v('BIO_026');
         if (a1c > 0) {
-            const ferriprive = (ferP > 0 && ferP < 30) || (cstP > 0 && cstP < 20 && !(ferP >= 100));
+            const ferriprive = _ctxMartial.retenue;
             const raisons = [];
             if (ase.length) raisons.push(`agent stimulant l'érythropoïèse (${ase.join(', ')})`);
             if (dfgP > 0 && dfgP < 30) raisons.push(`insuffisance rénale (DFG ${dfgP})`);

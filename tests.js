@@ -909,6 +909,32 @@ console.log('\n🧪 Oracle — bio_strict (START à condition bio)');
         assert.ok(!re.test(cas({ bioFer: 150, bioCst: 28 })), 'ferritine 150 + CST 28 % : pas de carence');
         assert.ok(!re.test(cas({})), 'aucune donnee martiale : ne rien affirmer');
     });
+    test('Carence martiale : seuils ASH 2026 (Powers, Blood Adv 2026)', () => {
+        // Reco 2 : ferritine <= 30 (et non < 30 ou <= 15), <= 50 sur facteur de risque
+        // persistant (IPP...). Reco 5 : en inflammation, CST < 20 % OU ferritine < 100.
+        const titres = c => analyzeCase(Object.assign({ age: 82, sexe: 'F', dfg: 60 }, c))['alertes-bio']
+            .map(a => a.titre).filter(t => /ferriprive|Carence martiale/.test(t));
+        const html = c => analyzeCase(Object.assign({ age: 82, sexe: 'F', dfg: 60 }, c))._html['alertes-bio'];
+        assert.strictEqual(titres({ bio: { bioHb: 10, bioFer: 30 } }).length, 1, 'ferritine 30 : carence (borne incluse)');
+        assert.strictEqual(titres({ bio: { bioHb: 10, bioFer: 40 } }).length, 0, 'ferritine 40 sans facteur de risque : pas de carence');
+        assert.strictEqual(titres({ bio: { bioHb: 10, bioFer: 40 }, meds: ['Omeprazole'] }).length, 1, 'ferritine 40 sous IPP : carence (seuil 50)');
+        assert.strictEqual(titres({ bio: { bioHb: 10, bioFer: 55 }, meds: ['Omeprazole'] }).length, 0, 'ferritine 55 sous IPP : pas de carence');
+        assert.strictEqual(titres({ bio: { bioHb: 10, bioFer: 150, bioCst: 15 }, comorbs: ['PAT_029'] }).length, 1, 'MRC + CST 15 % : carence (reco 5)');
+        assert.strictEqual(titres({ bio: { bioHb: 10, bioFer: 80 }, comorbs: ['PAT_002'] }).length, 1, 'IC + ferritine 80 : carence (reco 5)');
+        assert.strictEqual(titres({ bio: { bioHb: 10, bioFer: 150, bioCst: 28 }, comorbs: ['PAT_029'] }).length, 0, 'MRC, ferritine 150, CST 28 : pas de carence');
+        assert.strictEqual(titres({ bio: { bioHb: 10, bioFer: 200, bioCst: 15 } }).length, 0, 'CST bas isolé sans inflammation : ne suffit pas');
+        // Sans anémie : carte informative, la carence se diagnostique avant l'anémie.
+        const sa = titres({ bio: { bioHb: 13, bioFer: 25 } });
+        assert.ok(sa.length === 1 && /sans anémie/.test(sa[0]), 'carence sans anémie signalée');
+        // La source est citée en toutes lettres (demande du prescripteur).
+        assert.ok(/American Society of Hematology 2026 guidelines for diagnosis of iron deficiency/.test(html({ bio: { bioHb: 10, bioFer: 25 } })), 'source ASH citée');
+        assert.ok(/10\.1182\/bloodadvances\.2025015950/.test(html({ bio: { bioHb: 13, bioFer: 25 } })), 'DOI cité');
+        // Badge : borne basse 30 incluse, dans les deux sexes.
+        const { sandbox } = require('./oracle_harness').loadApp();
+        const ba = (v, sx) => JSON.parse(require('vm').runInContext(`JSON.stringify(bioAnormal('BIO_020', ${v}, '${sx}'))`, sandbox));
+        assert.ok(ba(30, 'F') && ba(30, 'M'), 'badge bas à 30, borne incluse, deux sexes');
+        assert.strictEqual(ba(31, 'F'), null, 'badge normal à 31');
+    });
     // EV_J09 : lévothyroxine « déconseillée » réservée à l'infraclinique TSH ∈ [4,10[
     // (fourchette bio = tableau de critères). Ne doit pas frapper l'hypothyroïdie patente.
     test('EV_J09 : lévothyroxine + TSH infraclinique (6) → alerte', () => {
