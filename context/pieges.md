@@ -125,3 +125,7 @@ Bug → solution. Le détail est dans la section correspondante de `CLAUDE.md`.
   PMC). Les RCP des produits centralisés (AOD, iSGLT2, Entresto…) ne sont pas dans l'extrait BDPM :
   lire l'EPAR EMA ; pour Xarelto 20 mg / Pradaxa 150 mg, la page EPAR (« Product details ») donne
   l'indication quand le PDF est tronqué avant leur RCP.
+- **Test UI « Avis pharma » (30/12/2026)** : il prenait le paracétamol comme exemple de médicament
+  sans fiche ; la fiche ajoutée en 6.85 l'a cassé sans régression. Exemple remplacé par
+  l'amoxicilline (antibiotiques écartés du chantier), avec un préalable qui le dit s'il reçoit une
+  fiche un jour. Une fiche ajoutée peut casser ce test : `node tools/tests_ui_playwright.cjs`.

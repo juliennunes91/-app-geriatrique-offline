@@ -466,14 +466,16 @@ const MOTIF = 'Seconde ligne après échec de la rispéridone.';
             document.getElementById('patientAge').value = 84;
             document.getElementById('patientDFG').value = 55;
             const cle = re => [...unifiedMedsMap.keys()].find(k => re.test(k));
-            ['venlafaxine', 'sertraline', 'paracetamol', 'furosemide'].forEach(k => selectMed(unifiedMedsMap.get(k)));
+            // Médicament sans fiche d'indications : un antibiotique (lot 11a écarté, decisions.md
+            // du 10/12/2026). Le paracétamol a servi d'exemple jusqu'à sa fiche (6.85).
+            ['venlafaxine', 'sertraline', 'amoxicilline', 'furosemide'].forEach(k => selectMed(unifiedMedsMap.get(k)));
             selectMed(unifiedMedsMap.get(cle(/sacubitril/i)));
             if (typeof closeMedPrecisionModal === 'function') closeMedPrecisionModal({ tout: true });
             activeMeds.find(m => /venlafaxine/i.test(m.dci)).precisions = { ligne: 'premiere' };
             activeMeds.find(m => /furosemide/i.test(m.dci)).precisions = { indication_diu: 'ic' };
             _lastAnalysisHash = null; analyserPrescription();
             const L = re => window.conciliationData.lignes.find(l => re.test(l.medicament));
-            const venla = L(/venlafaxine/i), sert = L(/sertraline/i), para = L(/paracetamol/i), furo = L(/furosemide/i), arni = L(/sacubitril/i);
+            const venla = L(/venlafaxine/i), sert = L(/sertraline/i), sansFiche = L(/amoxicilline/i), furo = L(/furosemide/i), arni = L(/sacubitril/i);
             r.furoIndication = furo.indication;
             window.conciliationSetLine(arni.id, 'indication', 'ic');
             window.conciliationSetLine(arni.id, 'ligne', '1');
@@ -487,7 +489,8 @@ const MOTIF = 'Seconde ligne après échec de la rispéridone.';
                 ? c.querySelector(`[data-ligne-indication="${venla.id}"] [data-comparaison-ligne]`).getAttribute('data-comparaison-ligne') : null;
             r.sert = bloc(sert.id);
             r.optgroups = [...c.querySelectorAll(`[data-ligne-indication="${sert.id}"] optgroup`)].map(o => o.label);
-            r.para = bloc(para.id);
+            r.sansFiche = bloc(sansFiche.id);
+            r.sansFicheRepertorie = !!INDICATIONS_DB.indicationsDe(sansFiche.origine || sansFiche.medicament);
             r.arni = bloc(arni.id);
             r.cmpArni = (c.querySelector(`[data-ligne-indication="${arni.id}"] [data-comparaison-ligne]`) || { getAttribute: () => null }).getAttribute('data-comparaison-ligne');
             r.rapport = window.buildConciliationReportBlock();
@@ -506,7 +509,8 @@ const MOTIF = 'Seconde ligne après échec de la rispéridone.';
         test('Avis pharma : AMM et hors AMM sont distingués, l\'absence de donnée est dite', () => {
             ok(indic.optgroups.some(g => /AMM \(RCP\)/.test(g)) && indic.optgroups.some(g => /^Hors AMM/.test(g)), `groupes : ${indic.optgroups.join(' | ')}`);
             ok(/Hors AMM/.test(indic.sert) && /1re ligne/.test(indic.sert), `sertraline dans l'agitation d'un TNC : ${indic.sert.slice(0, 300)}`);
-            ok(/non encore répertoriées/.test(indic.para), 'un médicament non renseigné le dit');
+            ok(!indic.sansFicheRepertorie, 'préalable : l\'amoxicilline n\'a pas de fiche d\'indications — sinon choisir un autre exemple');
+            ok(/non encore répertoriées/.test(indic.sansFiche), 'un médicament non renseigné le dit');
         });
         test('Avis pharma (6.13) : l\'IC et la FA — indication reprise de la précision, sources divergentes dites', () => {
             ok(indic.furoIndication === 'oedemes_cardio_renaux', `furosémide « insuffisance cardiaque » à l'ajout : ${indic.furoIndication}`);
