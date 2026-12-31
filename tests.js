@@ -5489,6 +5489,22 @@ console.log('\n🧪 Indications AMM / hors AMM et ligne de traitement');
         assert.strictEqual(IDB.deduireDepuisPrecisions('Macrogol', { indication_peg: 'constipation' }).indication, 'constipation');
         assert.ok(/8 semaines/.test(ind('Omeprazole', 'ugd').note) && /Beers/.test(ind('Omeprazole', 'ugd').note));
     });
+    test('Sevrage des benzodiazépines (8.68) : HAS juin 2015, jamais de passage à une demi-vie courte', () => {
+        const { analyzeCase } = require('./oracle_harness');
+        const ev = o => analyzeCase(Object.assign({ age: 82, sexe: 'F' }, o))._html['alertes-eviter'];
+        const P = /Protocole de sevrage<\/b> \(prise/;
+        const diaz = ev({ meds: ['Diazepam'] }), lor = ev({ meds: ['Lorazepam'] });
+        [diaz, lor].forEach(h => { assert.ok(P.test(h)); assert.ok(/5 à 10 % toutes les 1 à 2 semaines/.test(h)); assert.ok(!/switch vers BZD/.test(h)); });
+        assert.ok(/ne pas passer à une demi-vie courte/.test(diaz) && !/Passage au diazépam/.test(diaz));
+        assert.ok(/Passage au diazépam<\/b> : pas systématique/.test(lor) && !/ne pas passer à une demi-vie courte/.test(lor));
+        assert.ok(P.test(ev({ meds: ['Zopiclone'] })));
+        // Hors sujet : ni benzodiazépine ni Z, traitement bref, antiépileptique, soins palliatifs.
+        assert.ok(!P.test(ev({ meds: ['Phenobarbital', 'Doxylamine'] })));
+        assert.ok(!P.test(ev({ meds: ['Oxazepam'], precisions: { Oxazepam: { duree: 'courte' } } })));
+        assert.ok(!P.test(ev({ meds: ['Clobazam'], comorbs: ['PAT_015'] })) && P.test(ev({ meds: ['Clobazam'] })));
+        assert.ok(!P.test(ev({ meds: ['Oxazepam'], comorbs: ['PAT_030'] })));
+        assert.ok(!P.test(ev({ meds: ['Lorazepam'], flags: ['chkCatatonie'] })));
+    });
     test('Antisécrétoires et rifaximine (7.75) : HAS 2020 IPP, START p. 30-31, AASLD/EASL 2014', () => {
         const ind = (dci, id) => IDB.indicationsDe(dci).indications.find(i => i.id === id);
         const cmp = (dci, id, l) => IDB.comparerLigne(ind(dci, id), l);

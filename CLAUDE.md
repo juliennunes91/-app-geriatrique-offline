@@ -2705,6 +2705,14 @@ JM et al., Blood Adv 2026;10(21):7353, doi:10.1182/bloodadvances.2025015950 (con
 pour le fer IV, KDIGO pour l'ASE) restent distincts : l'ASH le prévoit. Badge ferritine : borne
 basse 30 **incluse** (`basInclus`) dans les deux sexes.
 
+## Sevrage des benzodiazépines — HAS juin 2015 (8.68)
+
+Protocole unique (« Protocoles de déprescription guidée », `app_analysis.js`), même rythme dans les règles et
+les fiches : 5 à 10 % toutes les 1 à 2 semaines (p. 11), quelques semaines à plusieurs mois (p. 27 dit 4 à 10 semaines, p. 44 « en mois plus qu'en semaines »). **Ne jamais
+conseiller de passer à une demi-vie courte avant le sevrage** : la HAS ne le dit pas ; le diazépam est réservé aux
+cas difficiles, avec réserve chez le sujet âgé. Se tait si durée < 1 mois, catatonie, soins palliatifs, ou
+clobazam/clonazépam avec épilepsie déclarée. Clé `benzodiazepine` seule (« hypnotique » captait le phénobarbital).
+
 ## Bornes biologiques (`BIO_NORMES`, `bioAnormal()` dans `utils.js`)
 
 `_bioStatusBadge` ne connaissait que **six** paramètres et rendait un badge VERT « OK »

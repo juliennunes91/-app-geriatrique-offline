@@ -799,7 +799,7 @@ const GERIA_RECOS_DB = {
                 // Catatonie : la benzodiazépine (lorazépam) EST le traitement de première ligne.
                 contexte_clinique_absent: ["bzd_duree_breve", "catatonie"]
             },
-            alternatives: "Sevrage progressif (réduction 25% toutes les 2-4 semaines), TCC insomnie, mélatonine LP si insomnie"
+            alternatives: "Sevrage progressif (5 à 10 % toutes les 1 à 2 semaines, HAS 2015), TCC insomnie, mélatonine LP si insomnie"
         },
         {
             id: "EV_D09",
@@ -2281,7 +2281,7 @@ const GERIA_RECOS_DB = {
                 med_keys_2: ["morphine", "oxycodone", "fentanyl", "hydromorphone", "tramadol", "codeine", "methadone", "tapentadol", "buprenorphine"]
             },
             syndrome_declenche: "SYND_044",
-            alternatives: "Déprescrire la BZD (sevrage progressif 10 % / semaine) ou swap vers mélatonine LP / TCC-I pour le sommeil. Si opioïde indispensable : doses minimales, courte durée, surveillance SpO2, prescription de naloxone IN (Prenoxad) à l'entourage."
+            alternatives: "Déprescrire la BZD (sevrage progressif, 5 à 10 % toutes les 1 à 2 semaines) ou swap vers mélatonine LP / TCC-I pour le sommeil. Si opioïde indispensable : doses minimales, courte durée, surveillance SpO2, prescription de naloxone IN (Prenoxad) à l'entourage."
         },
         {
             id: "EV_SYND_045",

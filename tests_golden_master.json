@@ -2873,8 +2873,7 @@
  "cov_EV_D09": {
   "alertes-eviter": [
    "danger | Benzodiazépine chez le patient dément (agitation, SCPD : aucune efficacité démontrée)",
-   "info | Action immédiate",
-   "info | Benzodiazépines / Z-drugs : LORAZEPAM"
+   "info | Action immédiate"
   ],
   "alertes-initier": [],
   "alertes-bio": [],

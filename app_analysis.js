@@ -3578,17 +3578,37 @@ function analyserPrescription() {
     {
         const deprescriptionGuides = [];
 
-        // BZD / Z-drugs
-        const bzdMeds = activeMeds.filter(m => matchesDrugClass(sanitizeText(m.dci), sanitizeText(m.classe || ''), 'benzodiazepine') || matchesDrugClass(sanitizeText(m.dci), sanitizeText(m.classe || ''), 'hypnotique'));
-        if (bzdMeds.length > 0 && (isFragile || patientAge >= 75 || isChecked('chkChutes'))) {
+        // BZD / Z-drugs — rapport d'élaboration HAS, juin 2015 (texte intégral) : 5-10 % toutes les
+        // 1-2 semaines (NICE, repris p. 11), 4 à 10 semaines (p. 27), suivi p. 27-28. Le rapport ne
+        // décrit JAMAIS le passage à une demi-vie courte avant le sevrage : la seule substitution
+        // citée est l'inverse (diazépam, cas choisis, p. 11, 17, 20, 27).
+        // La clé `benzodiazepine` couvre les hypnotiques Z ; « hypnotique » captait en plus, par le
+        // libellé, la doxylamine et le phénobarbital, qui recevaient ce protocole.
+        // Sont hors sujet : traitement < 1 mois (démarche HAS au-delà de 30 jours), catatonie et soins
+        // palliatifs (comme EV_D08), clobazam et clonazépam dans l'épilepsie (HAS p. 44 : anxiété, insomnie).
+        const _bzdLongue = d => /^(diazepam|clorazepate|prazepam|nordazepam|clobazam|clonazepam|chlordiazepoxide|nitrazepam)$/.test(d);
+        const bzdMeds = activeMeds.filter(m => {
+            const d = sanitizeText(m.dci);
+            if (!matchesDrugClass(d, sanitizeText(m.classe || ''), 'benzodiazepine')) return false;
+            if ((m.precisions || {}).duree === 'courte') return false;
+            return !(/^(clobazam|clonazepam)$/.test(d) && activeComorbs.includes('PAT_015'));
+        });
+        if (bzdMeds.length > 0 && (isFragile || patientAge >= 75 || isChecked('chkChutes'))
+            && !activeComorbs.includes('PAT_030') && !isChecked('chkPalliatif') && !isChecked('chkCatatonie')) {
+            const nonLongues = bzdMeds.filter(m => !_bzdLongue(sanitizeText(m.dci)));
+            const longues = bzdMeds.filter(m => _bzdLongue(sanitizeText(m.dci)));
             deprescriptionGuides.push({
                 meds: bzdMeds.map(m => m.dci.toUpperCase()).join(', '),
                 classe: 'Benzodiazépines / Z-drugs',
                 color: 'info',
-                protocol: `<b>Protocole de sevrage :</b> Réduction de 25% de la dose tous les 15 jours. Si dose faible : passage à demi-dose pendant 2 semaines puis arrêt.
-                    <br>Si BZD à demi-vie longue (diazépam, clorazépate) → switch vers BZD demi-vie courte (oxazépam, lorazépam) avant sevrage.
-                    <br><em>Alternatives :</em> Mélatonine LP 2mg, hygiène du sommeil, TCC-I. Ne pas substituer par un antihistaminique (charge anticholinergique).`,
-                source: 'HAS 2015 / deprescribing.org'
+                protocol: `<b>Protocole de sevrage</b> (prise quotidienne depuis plus de 30 jours) : décroître la molécule en cours, de 5 à 10 % toutes les 1 à 2 semaines ou d'un huitième toutes les 2 semaines, par paliers plus petits aux faibles doses. Durée : environ 10 semaines à 10 % par semaine, plusieurs mois à un rythme plus lent.
+                    <br><b>Plus lent et suivi renforcé</b> si dépression, insomnie chronique, trouble anxieux, troubles cognitifs, échec antérieur ou alcool. Symptômes de sevrage : prolonger le palier ; s'ils sont importants, revenir à la dose précédente.`
+                    + (longues.length > 0 ? `<br><b>Demi-vie longue (${longues.map(m => m.dci.toUpperCase()).join(', ')})</b> : ne pas passer à une demi-vie courte avant le sevrage.` : '')
+                    + (nonLongues.length > 0 ? `<br><b>Passage au diazépam</b> : pas systématique. À réserver aux échecs de la décroissance directe, à une forte dépendance ou à un dosage qui ne se fractionne pas, après contrôle de la fonction hépatique. Chez le sujet âgé, sa demi-vie s'allonge (accumulation, chutes) : avis spécialisé.` : '')
+                    + `<br><b>Suivi :</b> une semaine après la première baisse, puis à chaque palier, et jusqu'à 6 mois après l'arrêt. Une simple réduction de dose est déjà un bénéfice.
+                    <br><em>Accompagnement :</em> hygiène du sommeil et TCC, qui améliorent les chances d'arrêt. Aucun médicament de remplacement systématique : mélatonine au cas par cas, pas d'antihistaminique (charge anticholinergique).
+                    <br><em>Rythme plus rapide publié dans l'insomnie (deprescribing.org 2018) :</em> 25 % toutes les 2 semaines, puis 12,5 % en fin de sevrage.`,
+                source: 'HAS, juin 2015'
             });
         }
 

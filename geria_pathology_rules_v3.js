@@ -2455,7 +2455,7 @@ const PATHOLOGY_RULES_DB = {
                 { classe: "Trazodone 25-50 mg", indication: "Insomnie + symptômes dépressifs", note: "Pas de données solides sur l'insomnie pure" }
             ],
             EVITER: [
-                { classe: "Benzodiazépines", raison: "Sédation résiduelle, chutes, confusion, dépendance, aggravation apnées du sommeil", gravite: "DECONSEILLE chez le sujet âgé", ref_stopp: "STOPP D5", ref_beers: "AGS 2023", note: "Si déjà en cours > 4 semaines : sevrage progressif sur 4-8 semaines" },
+                { classe: "Benzodiazépines", raison: "Sédation résiduelle, chutes, confusion, dépendance, aggravation apnées du sommeil", gravite: "DECONSEILLE chez le sujet âgé", ref_stopp: "STOPP D5", ref_beers: "AGS 2023", note: "Si déjà en cours > 4 semaines : sevrage progressif, de quelques semaines à plusieurs mois (HAS 2015)" },
                 { classe: "Benzodiazépines apparentées (Zolpidem, Zopiclone)", raison: "Mêmes risques que BZD : chutes, confusion, dépendance", gravite: "DECONSEILLE chez le sujet âgé" },
                 { classe: "Antihistaminiques H1 sédatifs (Hydroxyzine, Doxylamine)", raison: "Charge anticholinergique élevée, confusion, rétention urinaire", gravite: "DECONSEILLE" }
             ]
@@ -2724,7 +2724,7 @@ const PATHOLOGY_RULES_DB = {
                 { note: "Déprescription = acte thérapeutique chez le sujet fragile. La polymédication (≥ 5 médicaments) augmente le risque iatrogène de façon exponentielle." }
             ],
             DEPRESCRIPTION_CIBLES: [
-                { classe: "Benzodiazépines", action: "Sevrage progressif sur 4-8 semaines si > 4 semaines de traitement", ref: "STOPP D5" },
+                { classe: "Benzodiazépines", action: "Sevrage progressif, de quelques semaines à plusieurs mois (HAS 2015), si > 4 semaines de traitement", ref: "STOPP D5" },
                 { classe: "IPP > 8 semaines sans indication claire", action: "Réduction progressive puis arrêt", ref: "STOPP F1" },
                 { classe: "Statines", action: "Discuter arrêt si espérance de vie < 2-3 ans et pas d'événement CV récent", ref: "Contexte fragile/palliatif" },
                 { classe: "Antihypertenseurs", action: "Déprescrire si PAS < 120 ou symptômes (vertiges, chutes)", ref: "STOPP B6" },

@@ -1,7 +1,7 @@
 # État d'avancement — GeriaAssist
 
-*Dernière mise à jour : 16/12/2026 — **version 8.67**, `BUILD_ID` `20261216-ferritine-ash2026`,
-cache `geriaassist-v226`.*
+*Dernière mise à jour : 31/12/2026 — **version 8.68** (sevrage des benzodiazépines, HAS 2015),
+`BUILD_ID` `20261231-sevrage-bzd-has2015`, cache `geriaassist-v227`.*
 
 > **Reprise après plantage** : lire ce fichier en entier, puis `decisions.md` et
 > `pieges.md`. Vérifier l'état réel avec `git log --oneline -5` et `git status` : tout ce

@@ -7810,7 +7810,7 @@ const MASTER_DB = {
                               { "classe": "Inhibiteurs CYP3A4/CYP2C19", "dcis": ["ketoconazole", "itraconazole", "ritonavir", "fluconazole", "fluvoxamine", "omeprazole"], "commentaire": "↑ N-désméthyl-clobazam (métabolite actif).", "severite": "warning" },
                               { "classe": "Inducteurs enzymatiques", "dcis": ["rifampicine", "phenytoine", "carbamazepine", "phenobarbital", "millepertuis"], "commentaire": "↓ clobazam.", "severite": "warning" },
                               { "classe": "Sédatifs centraux (BZD/Z-drugs/opioïdes/alcool)", "dcis": ["alcool", "mirtazapine", "olanzapine", "quetiapine", "diphenhydramine", "promethazine"], "commentaire": "Sédation additive.", "severite": "danger" },
-                              { "classe": "SEVRAGE PROGRESSIF — convulsions rebond", "dcis": ["arret brutal"], "commentaire": "↓ 10-25%/sem.", "severite": "danger" }
+                              { "classe": "SEVRAGE PROGRESSIF — convulsions rebond", "dcis": ["arret brutal"], "commentaire": "5 à 10 % toutes les 1 à 2 semaines (HAS 2015).", "severite": "danger" }
                     ],
                     "suivi_initial": "Bilan hépatique | NFS",
                     "suivi_periodique": "Bilan hépatique (annuel) | NFS (annuelle)",
@@ -7897,7 +7897,7 @@ const MASTER_DB = {
                               { "classe": "Inhibiteurs CYP3A4 puissants — ↑ exposition", "dcis": ["ketoconazole", "itraconazole", "ritonavir", "cobicistat", "clarithromycine", "telithromycine"], "commentaire": "↑ exposition.", "severite": "warning" },
                               { "classe": "Inducteurs CYP3A4 — ↓ clonazépam", "dcis": ["rifampicine", "phenytoine", "carbamazepine", "phenobarbital", "millepertuis"], "commentaire": "↓ efficacité.", "severite": "warning" },
                               { "classe": "Sédatifs centraux (BZD/Z-drugs/opioïdes/alcool)", "dcis": ["mirtazapine", "amitriptyline", "olanzapine", "quetiapine", "haloperidol", "diphenhydramine", "doxylamine", "promethazine", "hydroxyzine"], "commentaire": "Sédation additive.", "severite": "danger" },
-                              { "classe": "SEVRAGE PROGRESSIF obligatoire (convulsions rebond)", "dcis": ["arret brutal"], "commentaire": "Demi-vie longue 30-40h. Sevrage progressif ≥ 4-8 sem (↓ 10-25%/sem). Risque convulsions rebond + anxiété/insomnie.", "severite": "danger" }
+                              { "classe": "SEVRAGE PROGRESSIF obligatoire (convulsions rebond)", "dcis": ["arret brutal"], "commentaire": "Demi-vie longue 30-40h. Sevrage progressif : 5 à 10 % toutes les 1 à 2 semaines (HAS 2015). Risque convulsions rebond + anxiété/insomnie.", "severite": "danger" }
                     ],
                     "suivi_initial": "Bilan hépatique | NFS",
                     "suivi_periodique": "Bilan hépatique (annuel) | NFS (annuelle)",
@@ -8055,7 +8055,7 @@ const MASTER_DB = {
                               { "classe": "GABAPENTINOÏDES — mise en garde FDA 2019", "dcis": ["pregabaline", "gabapentine"], "commentaire": "Dépression respi.", "severite": "warning" },
                               { "classe": "Sédatifs centraux (BZD/Z-drugs/opioïdes/alcool)", "dcis": ["alcool", "mirtazapine", "olanzapine", "quetiapine", "diphenhydramine"], "commentaire": "Sédation additive.", "severite": "danger" },
                               { "classe": "Inhibiteurs CYP3A4", "dcis": ["ketoconazole", "itraconazole", "ritonavir", "clarithromycine"], "commentaire": "↑ exposition.", "severite": "warning" },
-                              { "classe": "Sevrage progressif", "dcis": ["arret brutal"], "commentaire": "↓ 10-25%/sem si traitement > 4 sem.", "severite": "warning" }
+                              { "classe": "Sevrage progressif", "dcis": ["arret brutal"], "commentaire": "5 à 10 % toutes les 1 à 2 semaines si traitement > 4 sem (HAS 2015).", "severite": "warning" }
                     ],
                     "suivi_initial": "Bilan hépatique si insuffisance hépatique",
                     "suivi_periodique": "Pas de biologie systematique",
@@ -9337,7 +9337,7 @@ const MASTER_DB = {
                     "princeps": "Valium",
                     "classe": "Benzodiazepine (anxiolytique/myorelaxant)",
                     "poso_hab": "5-40 mg/j",
-                    "poso_ger": "À ÉVITER chez l'âgé (Beers 2023, STOPP/START v3 D5 — BZD longue ½ vie 30-100 h, métabolites actifs, sédation prolongée, chutes, confusion, dépression respi). Si sevrage progressif obligatoire : 2-5 mg/j avec décroissance 10 %/sem. Si BZD indispensable chez âgé : SWAP vers oxazépam 5-10 mg ou lorazépam 0.5-1 mg (½ vie courte, pas de métabolites actifs).",
+                    "poso_ger": "À ÉVITER chez l'âgé (Beers 2023, STOPP/START v3 D5 — BZD longue ½ vie 30-100 h, métabolites actifs, sédation prolongée, chutes, confusion, dépression respi). Si déjà en place : sevrage progressif de 5 à 10 % toutes les 1 à 2 semaines, sans passer à une demi-vie courte. Si BZD indispensable chez âgé : SWAP vers oxazépam 5-10 mg ou lorazépam 0.5-1 mg (½ vie courte, pas de métabolites actifs).",
                     "poso_ren": "Pas d'ajustement (métabolisme hépatique). MAIS attention : accumulation des métabolites actifs en gériatrie déjà majorée — éviter quel que soit le DFG.",
                     "acb": 1,
                     "cia": 1,
@@ -11445,7 +11445,7 @@ const MASTER_DB = {
                               { "classe": "Alcool", "dcis": ["alcool"], "commentaire": "CI cumul.", "severite": "danger" },
                               { "classe": "Inhibiteurs CYP3A4", "dcis": ["ketoconazole", "itraconazole", "ritonavir", "clarithromycine"], "commentaire": "↑ exposition.", "severite": "warning" },
                               { "classe": "Sédatifs centraux (BZD/Z-drugs/opioïdes/alcool)", "dcis": ["mirtazapine", "olanzapine", "quetiapine", "diphenhydramine", "promethazine"], "commentaire": "Sédation additive.", "severite": "danger" },
-                              { "classe": "SEVRAGE PROGRESSIF si > 4 sem", "dcis": ["arret brutal"], "commentaire": "↓ 10-25%/sem.", "severite": "warning" }
+                              { "classe": "SEVRAGE PROGRESSIF si > 4 sem", "dcis": ["arret brutal"], "commentaire": "5 à 10 % toutes les 1 à 2 semaines (HAS 2015).", "severite": "warning" }
                     ],
                     "suivi_initial": "Bilan hépatique si insuffisance hépatique",
                     "suivi_periodique": "Pas de biologie systematique",
@@ -15033,7 +15033,7 @@ const MASTER_DB = {
                               { "classe": "OPIOÏDES — encadré FDA 2016", "dcis": ["morphine", "oxycodone", "fentanyl", "tramadol", "codeine"], "commentaire": "Benzodiazépine ou hypnotique Z + opioïde : dépression respiratoire (encadré FDA 2016). Le risque de décès croît avec la dose de benzodiazépine (×1,69 de 10 à 20 mg/j d'équivalent diazépam, ×2,34 de 20 à 30 mg/j — Park, BMJ 2015) et avec celle de l'opioïde (CDC 2022). Préciser les doses (✎) : l'alerte passe au rouge au-delà de 20 mg/j d'équivalent diazépam, à partir de 50 mg/j d'équivalent morphine, ou sur BPCO / apnées du sommeil.", "severite": "warning" },
                               { "classe": "GABAPENTINOÏDES — FDA 2019", "dcis": ["pregabaline", "gabapentine"], "commentaire": "Dépression respi.", "severite": "danger" },
                               { "classe": "Sédatifs centraux (BZD/Z-drugs/opioïdes/alcool)", "dcis": ["alcool", "mirtazapine", "olanzapine", "quetiapine", "diphenhydramine"], "commentaire": "Sédation additive.", "severite": "danger" },
-                              { "classe": "SEVRAGE PROGRESSIF si > 4 sem", "dcis": ["arret brutal"], "commentaire": "↓ 10-25%/sem.", "severite": "warning" }
+                              { "classe": "SEVRAGE PROGRESSIF si > 4 sem", "dcis": ["arret brutal"], "commentaire": "5 à 10 % toutes les 1 à 2 semaines (HAS 2015).", "severite": "warning" }
                     ],
                     "suivi_initial": "Bilan hépatique si insuffisance hépatique",
                     "suivi_periodique": "Pas de biologie systematique",
@@ -15142,7 +15142,7 @@ const MASTER_DB = {
                               { "classe": "OPIOÏDES — encadré FDA 2016", "dcis": ["morphine", "oxycodone", "fentanyl", "tramadol", "codeine"], "commentaire": "Benzodiazépine ou hypnotique Z + opioïde : dépression respiratoire (encadré FDA 2016). Le risque de décès croît avec la dose de benzodiazépine (×1,69 de 10 à 20 mg/j d'équivalent diazépam, ×2,34 de 20 à 30 mg/j — Park, BMJ 2015) et avec celle de l'opioïde (CDC 2022). Préciser les doses (✎) : l'alerte passe au rouge au-delà de 20 mg/j d'équivalent diazépam, à partir de 50 mg/j d'équivalent morphine, ou sur BPCO / apnées du sommeil.", "severite": "warning" },
                               { "classe": "GABAPENTINOÏDES — mise en garde FDA 2019", "dcis": ["pregabaline", "gabapentine"], "commentaire": "Dépression respi.", "severite": "warning" },
                               { "classe": "Sédatifs centraux (BZD/Z-drugs/opioïdes/alcool)", "dcis": ["alcool", "mirtazapine", "olanzapine", "diphenhydramine"], "commentaire": "Sédation additive.", "severite": "danger" },
-                              { "classe": "SEVRAGE PROGRESSIF si > 4 sem", "dcis": ["arret brutal"], "commentaire": "↓ 10-25%/sem.", "severite": "warning" }
+                              { "classe": "SEVRAGE PROGRESSIF si > 4 sem", "dcis": ["arret brutal"], "commentaire": "5 à 10 % toutes les 1 à 2 semaines (HAS 2015).", "severite": "warning" }
                     ],
                     "suivi_initial": "Bilan hépatique si insuffisance hépatique",
                     "suivi_periodique": "Pas de biologie systematique",
@@ -17103,7 +17103,7 @@ const MASTER_DB = {
                               { "classe": "GABAPENTINOÏDES — mise en garde FDA 2019", "dcis": ["pregabaline", "gabapentine"], "commentaire": "Dépression respi.", "severite": "warning" },
                               { "classe": "Sédatifs centraux (BZD/Z-drugs/opioïdes/alcool)", "dcis": ["alcool", "mirtazapine", "olanzapine", "quetiapine", "diphenhydramine"], "commentaire": "Sédation additive.", "severite": "danger" },
                               { "classe": "Inhibiteurs CYP3A4", "dcis": ["ketoconazole", "itraconazole", "ritonavir", "clarithromycine"], "commentaire": "↑ exposition.", "severite": "warning" },
-                              { "classe": "SEVRAGE PROGRESSIF (demi-vie longue)", "dcis": ["arret brutal"], "commentaire": "↓ 10-25%/sem ≥ 4-8 sem.", "severite": "warning" }
+                              { "classe": "SEVRAGE PROGRESSIF (demi-vie longue)", "dcis": ["arret brutal"], "commentaire": "5 à 10 % toutes les 1 à 2 semaines (HAS 2015).", "severite": "warning" }
                     ],
                     "suivi_initial": "Bilan hépatique",
                     "suivi_periodique": "Bilan hépatique (annuel)",
@@ -28853,7 +28853,7 @@ const MASTER_DB = {
                     ],
                     "suivi_initial": "Ne pas prescrire (retire)",
                     "suivi_periodique": "Si patient encore sous traitement ancien: sevrage progressif obligatoire",
-                    "alerte_clinique": "RETIRE DU MARCHE (France 2012, Europe) | PIM absolu Beers/PRISCUS | Si encore prescrit (importation, ancien stock): SEVRAGE PROGRESSIF — risque de convulsions si arret brutal | Remplacer par BZD courte duree (oxazepam) si sevrage necessaire",
+                    "alerte_clinique": "RETIRE DU MARCHE (France 2012, Europe) | PIM absolu Beers/PRISCUS | Si encore prescrit (importation, ancien stock): SEVRAGE PROGRESSIF — risque de convulsions si arret brutal | Sevrage : avis specialise",
                     "bio_cible": [],
                     "atb_legere": "",
                     "atb_moderee": "",
